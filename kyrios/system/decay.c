@@ -1,15 +1,12 @@
-/* decay.c: the decay clock (section 7).
+/* The standalone graph's decay clock.
  *
  * A schedule is two arrays. `add` is the weight added for each traced use
  * of a document, by what the use was. The take table gives the weight
- * taken at each rho step; a document walks it (section 2.3), and a use
+ * taken at each rho step. A document walks the table and a use
  * sends the document back to the start of the table.
  *
- * Every number below is a placeholder. The numbers are those of
- * GAMEPLAN_ONYX_OX_20261117.md section 4.1 with one difference: a rho
- * step is 10 seconds here so that a session at the bench can see a
- * document go from made to flagged. Finding the right schedules is the
- * work, and it has not been done.
+ * The boot profile leaves the clock off. The legacy regression fixture
+ * opts into a 10-second interval to exercise the table.
  *
  *   start 100, never raised past 100
  *   rows  1..7    nothing taken
@@ -20,12 +17,14 @@
  *
  * A document that is not used is flagged at step 35.
  *
- * rho stops here only when kyrios is halted. The rho clock is meant to be
- * turned off and on by itself (specification section 7.2); that is not
- * built. Spaces have no schedule: a space decays by its documents
- * decaying.
+ * rho advances while the graph is running. Space activity derives from
+ * the documents in each space.
  */
 #include "kyrios.h"
+
+#ifndef KYRIOS_RHO_SECONDS
+#define KYRIOS_RHO_SECONDS 0
+#endif
 
 static const struct kseg documents_segs[] = {
     { 7, 0 }, { 14, 2 }, { 10, 4 }, { 0, 8 }
@@ -37,7 +36,7 @@ struct ksched ksched_documents = {
     .start = 100,
     .most  = 100,
     .add   = { [KU_READ] = 4, [KU_REVISE] = 10 },
-    .every = 10,
+    .every = KYRIOS_RHO_SECONDS,
     .segs  = documents_segs,
     .nsegs = 4,
 };
@@ -57,7 +56,7 @@ void decay_init(void) {
     }
     s->nrows = row;
     s->step = 0;
-    kwalk_in(&s->seconds, 1, s->every);
+    if (s->every) kwalk_in(&s->seconds, 1, s->every);
 }
 
 /* policy.jsonl: the metadata line, then the schedule. */
@@ -112,8 +111,8 @@ void decay_policy(struct kbuf *b) {
     kbuf_putc(b, '{');
     {
         int f = 1;
-        j_str(b, &f, "clock", "seconds");
-        j_hex(b, &f, "every", s->every);
+        j_str(b, &f, "clock", s->every ? "seconds" : "off");
+        if (s->every) j_hex(b, &f, "every", s->every);
     }
     kbuf_putc(b, '}');
     j_str(b, &first, "while_halted", "stop");
@@ -128,20 +127,20 @@ void decay_new(struct kdoc *d) {
     kwalk_in(&d->walk, 1, s->nrows);
 }
 
-/* A traced use. Counted here as it happens; the same counts can be had
- * from the record (section 7.3, step 1). */
+/* Track a use immediately. Its trace also allows the count to be rebuilt. */
 void decay_use(struct kdoc *d, enum kuse use) {
-    if (d->sched) d->uses[use]++;
+    if (d->sched && d->sched->every) d->uses[use]++;
 }
 
-/* One rho step (section 7.3). */
+/* Apply one step of the schedule. */
 void decay_step(struct ksched *s) {
     struct ktrace t;
     int i;
     u64 k;
 
+    if (!s->every) return;
     s->step++;
-    for (i = 0; i < K_SPACES; i++) {
+    for (i = 0; i < kspace_count; i++) {
         for (k = 0; k < kspaces[i].count; k++) {
             struct kdoc *d = &kspaces[i].docs[k];
             u64 add = 0, take;
@@ -181,12 +180,13 @@ void decay_step(struct ksched *s) {
     t.sched = s;
     t.result = "done";
     record_append(&t);
-    for (i = 1; i < K_SPACES; i++) table_render(&kspaces[i]);
+    for (i = 1; i < kspace_count; i++) table_render(&kspaces[i]);
 }
 
 /* Called once for each second that passes while kyrios is running. */
 void decay_second(void) {
     struct ksched *s = &ksched_documents;
+    if (!s->every) return;
     if (kwalk_next(&s->seconds, 1) != K_DONE) return;
     if (s->seconds.at != s->seconds.last) return;
     kwalk_restart(&s->seconds);

@@ -1,0 +1,354 @@
+{
+  "transport": "ssh",
+  "admission_policy_sha256": "154805fda0b9749ad963072d557e0f66b561f38c3e86c4537a11ca168fe06141",
+  "ports": {
+    "ingestion": {
+      "space": "tool-ingestion",
+      "port": 7040
+    },
+    "router": {
+      "space": "tool-router",
+      "port": 7041
+    },
+    "song": {
+      "space": "tool-song",
+      "port": 7042
+    },
+    "vulgar": {
+      "space": "tool-vulgar",
+      "port": 7043
+    },
+    "french_german": {
+      "space": "tool-french-german",
+      "port": 7044
+    }
+  },
+  "created_documents": 103,
+  "reused_documents": 0,
+  "calls": [
+    {
+      "role": "ingestion",
+      "page": "cover",
+      "call_doc": "3227f55a3ac1821ca0e1354d8659a799",
+      "result_doc": "fc864384d6931320e449a8b8c32e0fcc",
+      "result_label": "0003",
+      "result_sha256": "2c9f4cf2d8c061a50ead7ae6783594eeb1ee450828feeab094f8d9e49645bc5b"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1725",
+      "call_doc": "4534f84fbac334f182d792ae1f6d0413",
+      "result_doc": "11cf31e2f06de6470d233c7cd9a1a6fd",
+      "result_label": "0006",
+      "result_sha256": "84f009621926da66d9acea73066de8d7bfabcdcd0827d506932ab9c7aba659cc"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1726",
+      "call_doc": "f6131640af3cc8bba8469334ce294fd0",
+      "result_doc": "5a84a4e3fd7ee02bb3000d6019bf3855",
+      "result_label": "0009",
+      "result_sha256": "73999699b2b8cdcf97b194281d6b75c67ca66beabc7a42cea3b5cd35459e7175"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1727",
+      "call_doc": "b83d37025d905a235d2d7b4ff014c1d3",
+      "result_doc": "be7bb559d28de72433f0c48b8d6c5d39",
+      "result_label": "000c",
+      "result_sha256": "89faea7f68dd557e3695504796fc2b6c0267cad80bae905b03be2d41c7a15bcd"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1728",
+      "call_doc": "75d1d1ac96e99270588d55598c0d2e20",
+      "result_doc": "89f65022b0470ca47cf7658b5ef05806",
+      "result_label": "000f",
+      "result_sha256": "796a6879bc3b9bef7d0778cc0092163f61b5332d53b27ecdf678b8db67ca25e6"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1729",
+      "call_doc": "fc58fac529ecc561ff7835f3b108d6a4",
+      "result_doc": "b5ac38ded91e6d6974f1237785e8e915",
+      "result_label": "0012",
+      "result_sha256": "f4a1c41e943af1908a5d89be60d5fc6dae4c122fbcd6f3490d4c7e7e2927faac"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1730",
+      "call_doc": "768ba09a5063769dfae8871024a5535f",
+      "result_doc": "1aee78a2045c88e396d3fbb1b8fa1752",
+      "result_label": "0015",
+      "result_sha256": "83182dca7ffa240407a671146e8c35f30a32c297ee51af00c48dc717250e015d"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1731",
+      "call_doc": "e82a7a910360bf365d2c87b70644a5ee",
+      "result_doc": "7ed8008f98477617b54251909a1d4a43",
+      "result_label": "0018",
+      "result_sha256": "66cfe3e26986849611c72251dc7366c785f0b444d910ec2333cd8134523d538b"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1732",
+      "call_doc": "9372690996ab2816a1641bb4c48b2d9b",
+      "result_doc": "5adb453ca025162a454b83a94c55253e",
+      "result_label": "001b",
+      "result_sha256": "967b40b3206bc98868b5c66100b9f0afdf14c45871b27ea26a350685639cfd45"
+    },
+    {
+      "role": "router",
+      "page": "cover",
+      "call_doc": "d9ecb4215c5dd1e7e61764515affb6ad",
+      "result_doc": "680e5d9a018404930d2b6dbf1c0921bf",
+      "result_label": "0003",
+      "result_sha256": "f984bd16731c6e4440329f4665d3a7fde403c4cd7f0801c51cbf89a96c676dcf"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1725",
+      "call_doc": "a0b5cce587594bf67cc9f20f20550ddb",
+      "result_doc": "6c7d38672d65d7a3ae2913ffbb61151b",
+      "result_label": "0006",
+      "result_sha256": "bfbc71b27bb5532aac4b478408a72d89d64fc2719bc1c7221d84f0101e4c1403"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1726",
+      "call_doc": "b83cdf76cc1c8922451c68484ecbf830",
+      "result_doc": "131be96c646b2028486bf42e97bb54f9",
+      "result_label": "0009",
+      "result_sha256": "3a53465ef09ba3fd7828c798002ced6d087efe689986ba5959fe89b3a00f5249"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1727",
+      "call_doc": "1445297317f7cf64bbfab12cf9013c9d",
+      "result_doc": "7e1972029c06b6c6c2a38a87a6215d46",
+      "result_label": "000c",
+      "result_sha256": "80be77a53233abcb222b824a893efeb4564430cf188c6b32ba13587bf6c92014"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1728",
+      "call_doc": "97680c73c0bda046bdff44cf452afc55",
+      "result_doc": "3b28d803b5be16dff20316a29da5ff2b",
+      "result_label": "000f",
+      "result_sha256": "78bcc9c9c6141fabf8d60aaebab75e5936724945eae682dade0f2d54c1f5434b"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1729",
+      "call_doc": "1a1de57c2d3fd4508ebedb4c47e6f1ae",
+      "result_doc": "79d358257c3fdd0d28267016fae341fe",
+      "result_label": "0012",
+      "result_sha256": "f984bd16731c6e4440329f4665d3a7fde403c4cd7f0801c51cbf89a96c676dcf"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1730",
+      "call_doc": "f0c897d77bb7bc6000b92161a7944f2b",
+      "result_doc": "68f9766a2e21bf03bedf55116afeda57",
+      "result_label": "0015",
+      "result_sha256": "952b6ae467ef336f619d9c12158f1535419d9eaf673a042dfedec5cc452b8992"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1731",
+      "call_doc": "83b7d22222f7220a490b3dfb9d5a8603",
+      "result_doc": "2839e8be0e614c27615993f32d595edc",
+      "result_label": "0018",
+      "result_sha256": "a600ee9cbcd59db6d9ccd9500c3950c319850f44dea00a48bdb9579a490a63f0"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1732",
+      "call_doc": "75d94d1b05b503bd95e2c9c77dd49945",
+      "result_doc": "8c340b4989e51ce6a126fee24c480993",
+      "result_label": "001b",
+      "result_sha256": "f984bd16731c6e4440329f4665d3a7fde403c4cd7f0801c51cbf89a96c676dcf"
+    },
+    {
+      "role": "song",
+      "page": "IMG_1730",
+      "call_doc": "c250ffb452bc8319ce375743e57325de",
+      "result_doc": "6be04af08933c9915edaf351d9a99e5b",
+      "result_label": "0003",
+      "result_sha256": "7452a5f930316f8364139b2053e99973124bfbefe325beb8addcacdcef95c78c"
+    },
+    {
+      "role": "song",
+      "page": "IMG_1731",
+      "call_doc": "fd1ee7314e6870086c71f4de64799518",
+      "result_doc": "8b22ee07a1714e876469bcf53b23b983",
+      "result_label": "0006",
+      "result_sha256": "a471099544f08933affb8da9e9146464dda2829bde6ea40bcf7ba4e82fe6c20b"
+    },
+    {
+      "role": "vulgar",
+      "page": "IMG_1727",
+      "call_doc": "0819ce237b51e07016617e3f3921f5ea",
+      "result_doc": "be5f449d86b66a410ee21db37cd8c1a2",
+      "result_label": "0003",
+      "result_sha256": "46566eb19750108383b9f52a941073bb5efbc50991803744e460582c0ef60f2a"
+    },
+    {
+      "role": "vulgar",
+      "page": "IMG_1728",
+      "call_doc": "05263e56e993b6332b7e41108130729d",
+      "result_doc": "c31b185feac6bb00d3824f414fbc29c5",
+      "result_label": "0006",
+      "result_sha256": "27fdf04ffc14908c6c749154e64134bca02e3459da37dcf56924aa8e594b4888"
+    },
+    {
+      "role": "vulgar",
+      "page": "IMG_1730",
+      "call_doc": "d48fff69603212c73ade31d97b220eda",
+      "result_doc": "b8ec3f55ea5edd97aa85e8f252f567fc",
+      "result_label": "0009",
+      "result_sha256": "fb52bdf59574b82b0efd2f3197ace66a46247300f4872b71ecba00da693539dc"
+    },
+    {
+      "role": "french_german",
+      "page": "IMG_1725",
+      "call_doc": "be3e367888788f8bd04c34f262e1740d",
+      "result_doc": "b05d70155821da9886a52acf0d2bdf73",
+      "result_label": "0003",
+      "result_sha256": "9f02967a232b56c25cc6b41c143811b7e66f423dd6965aa164d0b0f9d65803ab"
+    },
+    {
+      "role": "french_german",
+      "page": "IMG_1726",
+      "call_doc": "4f546a34dee5c94cc6cb677eccf3562a",
+      "result_doc": "617be20c4d331d0b85ecda4ebd77a89c",
+      "result_label": "0006",
+      "result_sha256": "007433dc70dd1283e11974bbd140dab8382c87fb3495912950eacb05493db478"
+    }
+  ],
+  "run": "80afe3828b3d1f46",
+  "boot": "bf61cc24ba30e9dc629bb1faa1d404d577f70f5413a8503931ab496df57bafaa",
+  "cut": {
+    "trace_at_hex": "db",
+    "trace_count": 219,
+    "last_trace_sha256": "edfc4037a4a3306ebd52c78622e98126ae37eaf1638c39c17fa982b089a8f285",
+    "record_sha256": "e8165332f7af388308d8858d42d4bc14811720e2dc633fc40b40c595b8f0192d"
+  },
+  "rho_clock": "off",
+  "rho_events": 0,
+  "pages": [
+    {
+      "page": "cover",
+      "source_label": "0002",
+      "first_text_at": 15,
+      "page_at": 17,
+      "ingestion_call_at": 19,
+      "ingestion_result_at": 23
+    },
+    {
+      "page": "IMG_1725",
+      "source_label": "0005",
+      "first_text_at": 25,
+      "page_at": 29,
+      "ingestion_call_at": 31,
+      "ingestion_result_at": 35
+    },
+    {
+      "page": "IMG_1726",
+      "source_label": "0008",
+      "first_text_at": 37,
+      "page_at": 41,
+      "ingestion_call_at": 43,
+      "ingestion_result_at": 47
+    },
+    {
+      "page": "IMG_1727",
+      "source_label": "000b",
+      "first_text_at": 49,
+      "page_at": 53,
+      "ingestion_call_at": 55,
+      "ingestion_result_at": 59
+    },
+    {
+      "page": "IMG_1728",
+      "source_label": "000e",
+      "first_text_at": 61,
+      "page_at": 65,
+      "ingestion_call_at": 67,
+      "ingestion_result_at": 71
+    },
+    {
+      "page": "IMG_1729",
+      "source_label": "0011",
+      "first_text_at": 73,
+      "page_at": 77,
+      "ingestion_call_at": 79,
+      "ingestion_result_at": 83
+    },
+    {
+      "page": "IMG_1730",
+      "source_label": "0014",
+      "first_text_at": 85,
+      "page_at": 89,
+      "ingestion_call_at": 91,
+      "ingestion_result_at": 95
+    },
+    {
+      "page": "IMG_1731",
+      "source_label": "0017",
+      "first_text_at": 97,
+      "page_at": 101,
+      "ingestion_call_at": 103,
+      "ingestion_result_at": 107
+    },
+    {
+      "page": "IMG_1732",
+      "source_label": "001a",
+      "first_text_at": 109,
+      "page_at": 113,
+      "ingestion_call_at": 115,
+      "ingestion_result_at": 119
+    }
+  ],
+  "journal_spot_checks": [
+    {
+      "page": "IMG_1725",
+      "check": "German fragment",
+      "passed": true
+    },
+    {
+      "page": "IMG_1726",
+      "check": "German fragment",
+      "passed": true
+    },
+    {
+      "page": "IMG_1730",
+      "check": "Printed attribution and unnamed song",
+      "passed": true
+    },
+    {
+      "page": "IMG_1731",
+      "check": "Printed attribution and unnamed song",
+      "passed": true
+    },
+    {
+      "page": "IMG_1725 + IMG_1726",
+      "check": "Possible continuation spans both pages",
+      "passed": true
+    }
+  ],
+  "role_calls": {
+    "ingestion": 9,
+    "router": 9,
+    "song": 2,
+    "vulgar": 3,
+    "french_german": 2
+  },
+  "overlay_nodes": 45,
+  "overlay_edges": 40,
+  "graphml": {
+    "nodes": 150,
+    "edges": 276
+  }
+}

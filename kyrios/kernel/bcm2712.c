@@ -1,4 +1,4 @@
-/* bcm2712.c: lirvol, Raspberry Pi 5 (BCM2712). The kernel layer's board
+/* bcm2712.c: kyrios, Raspberry Pi 5 (BCM2712). The kernel layer's board
  * support: serial lines, the firmware framebuffer, the hardware counter,
  * and the exception report.
  *
@@ -16,7 +16,7 @@
  *   - Circle (rsta2/circle), read as a reference for the order of the
  *     mailbox framebuffer tags on this board and for the RP1 pin registers.
  *
- * First run on lirvol: 2026-11-18. v0.0.1 booted to its waiting state
+ * First run on kyrios: 2026-11-18. v0.0.1 booted to its waiting state
  * on HDMI (framebuffer 1920 x 1080, header UART set up by the firmware,
  * handed over at EL1). Each step that could stop the processor says what
  * it is about to do first, so the last line on a working surface names
@@ -991,6 +991,12 @@ static int eth_rx_scan(void) {
     return n;
 }
 
+const char *board_nvme_probe(const char **model, u64 *bytes) {
+    (void)model;
+    (void)bytes;
+    return "NVMe probe unavailable in the diagnostic image.";
+}
+
 void board_eth_report(void) {
     u32 mid = 0, ncr = 0, ncfgr = 0, nsr = 0;
     int stale = 0, bmsr, b, gigabit = 0, fast = 0;
@@ -1240,7 +1246,7 @@ void kernel_main(u64 dtb) {
     diag_set(DIAG_PROCESSOR, DIAG_OK, detail);
     diag_set(DIAG_EXEC, DIAG_INITIALIZING, "commissioning");
 
-    con_puts("\nkyrios v0.0.0 kernel on lirvol (BCM2712), EL");
+    con_puts("\nkyrios v0.0.0 kernel on kyrios (BCM2712), EL");
     con_dec(el >> 2);
     con_puts("\ndebug uart: up\n");
 
@@ -1303,7 +1309,7 @@ void kernel_main(u64 dtb) {
     board_eth_report();
     board_store_status();
 
-    diag_set(DIAG_ONYCHOS, DIAG_DEFERRED, "not required for console");
+    diag_set(DIAG_ONYX, DIAG_DEFERRED, "not required for console");
     diag_set(DIAG_EXEC, DIAG_OK, "entering kyrios_main");
     diag_stage("commission_console_ready");
     diag_failing("(none)");

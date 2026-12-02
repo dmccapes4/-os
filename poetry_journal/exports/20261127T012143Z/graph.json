@@ -1,0 +1,989 @@
+{
+  "host": "kyrios.local",
+  "host_key_ed25519": "SHA256:8/u7CtEmTS7Ql8Rd11PaSZgJorAMD7LNO2pymY182lo",
+  "captured_utc": "2026-11-27T01:21:43+00:00",
+  "audit_port": 7038,
+  "cut": {
+    "trace_at_hex": "df",
+    "trace_count": 223,
+    "last_trace_sha256": "3b3dae11514708dcc6e7e2679e4872fd30ca24374c49eff8134bca8dfdbdbb47",
+    "record_sha256": "94522c6769fda876f62fada488a868e9ace8d7c6554641d9847dbcc9d8d41dde"
+  },
+  "verified": {
+    "native_document_hashes": 46,
+    "previous_trace_links": 222,
+    "latest_operator_document_actions": 41,
+    "current_journal_documents": 28,
+    "address_tables_between_identical_record_reads": true
+  },
+  "spaces": {
+    "kyrios": {
+      "address_table_sha256": "f6f4f16a5506a9a527f9fa5182d46d7cd30f569a9411ed532304fa07ad359ecf",
+      "address_table_utf8": "{\"schema\": \"kyrios-addresses-v0.0.1\",\n \"0001\": {\"doc\": \"28f0f360a2c39babfe0afd7399b233a0\", \"kind\": \"space\", \"name\": \"kyrios\", \"address\": \"fd7800\", \"length\": \"7d\", \"hash\": \"eecfabc19d457c0e7485323c43543d73a8e9418e9e9ea646139b5fb8af02f14c\"},\n \"0002\": {\"doc\": \"7549590c7981f8fb5daae4610d1ad4f1\", \"kind\": \"space\", \"name\": \"onyx\", \"address\": \"fd7c00\", \"length\": \"8f\", \"hash\": \"56a9074d86b4827dab3a6ac6e9ab84d4836d56c31b2a1549bf4b8fac824eafce\"},\n \"0003\": {\"doc\": \"82a3a8782883b24a3aa6db6de2da51f4\", \"kind\": \"space\", \"name\": \"hello-kyrios\", \"address\": \"fd8000\", \"length\": \"90\", \"hash\": \"c1b7100b28d645135b0581ea2ee91af59580b35b14a0591e8263b08900174d7b\"},\n \"0004\": {\"doc\": \"3d5fce51ca3d3e779a1e849be6059063\", \"kind\": \"port\", \"name\": \"ports.json\", \"address\": \"fd8800\", \"length\": \"a0\", \"hash\": \"dc4dfdf91c94dab35d8d660ede78a258c21adfa64f977f3138414a50d68151b1\", \"made\": \"1\", \"last\": \"2\"},\n \"0005\": {\"doc\": \"fd6f1e50f31ade2e50726c852c152855\", \"kind\": \"policy\", \"name\": \"policy.jsonl\", \"address\": \"fd9800\", \"length\": \"3d8\", \"hash\": \"cff52b74a543c8dbdc51e5c86d476318dd30a0dc585c753afc8a94a2f0d7dd55\"},\n \"0006\": {\"doc\": \"999e75beeb7c560f0b41ba8862f07cd3\", \"kind\": \"record\", \"name\": \"record.jsonl\", \"address\": \"fe7800\", \"length\": \"15fcd\"}}\n",
+      "documents": {
+        "0001": {
+          "entry": {
+            "doc": "28f0f360a2c39babfe0afd7399b233a0",
+            "kind": "space",
+            "name": "kyrios",
+            "address": "fd7800",
+            "length": "7d",
+            "hash": "eecfabc19d457c0e7485323c43543d73a8e9418e9e9ea646139b5fb8af02f14c"
+          },
+          "content_sha256": "eecfabc19d457c0e7485323c43543d73a8e9418e9e9ea646139b5fb8af02f14c",
+          "content_utf8": "{\"allotment\": {\"address\": \"fc7800\", \"length\": \"800000\"}, \"table\": \"fc7800\", \"limit\": {\"document\": \"400\", \"documents\": \"40\"}}\n"
+        },
+        "0002": {
+          "entry": {
+            "doc": "7549590c7981f8fb5daae4610d1ad4f1",
+            "kind": "space",
+            "name": "onyx",
+            "address": "fd7c00",
+            "length": "8f",
+            "hash": "56a9074d86b4827dab3a6ac6e9ab84d4836d56c31b2a1549bf4b8fac824eafce"
+          },
+          "content_sha256": "56a9074d86b4827dab3a6ac6e9ab84d4836d56c31b2a1549bf4b8fac824eafce",
+          "content_utf8": "{\"port\": \"1b7e\", \"allotment\": {\"address\": \"17c7800\", \"length\": \"100000\"}, \"table\": \"17c7800\", \"limit\": {\"document\": \"400\", \"documents\": \"40\"}}\n"
+        },
+        "0003": {
+          "entry": {
+            "doc": "82a3a8782883b24a3aa6db6de2da51f4",
+            "kind": "space",
+            "name": "hello-kyrios",
+            "address": "fd8000",
+            "length": "90",
+            "hash": "c1b7100b28d645135b0581ea2ee91af59580b35b14a0591e8263b08900174d7b"
+          },
+          "content_sha256": "c1b7100b28d645135b0581ea2ee91af59580b35b14a0591e8263b08900174d7b",
+          "content_utf8": "{\"port\": \"1b7d\", \"allotment\": {\"address\": \"18c7800\", \"length\": \"1000000\"}, \"table\": \"18c7800\", \"limit\": {\"document\": \"400\", \"documents\": \"40\"}}\n"
+        },
+        "0004": {
+          "entry": {
+            "doc": "3d5fce51ca3d3e779a1e849be6059063",
+            "kind": "port",
+            "name": "ports.json",
+            "address": "fd8800",
+            "length": "a0",
+            "hash": "dc4dfdf91c94dab35d8d660ede78a258c21adfa64f977f3138414a50d68151b1",
+            "made": "1",
+            "last": "2"
+          },
+          "content_sha256": "dc4dfdf91c94dab35d8d660ede78a258c21adfa64f977f3138414a50d68151b1",
+          "content_utf8": "{\"schema\": \"kyrios-ports-v0.0.1\",\n \"1b7e\": {\"space\": \"onyx\", \"state\": \"open\", \"since\": \"1\"},\n \"1b7d\": {\"space\": \"hello-kyrios\", \"state\": \"open\", \"since\": \"2\"}}\n"
+        },
+        "0005": {
+          "entry": {
+            "doc": "fd6f1e50f31ade2e50726c852c152855",
+            "kind": "policy",
+            "name": "policy.jsonl",
+            "address": "fd9800",
+            "length": "3d8",
+            "hash": "cff52b74a543c8dbdc51e5c86d476318dd30a0dc585c753afc8a94a2f0d7dd55"
+          },
+          "content_sha256": "cff52b74a543c8dbdc51e5c86d476318dd30a0dc585c753afc8a94a2f0d7dd55",
+          "content_utf8": "{\"schema\": \"kyrios-policy-v0.0.1\", \"fields\": {\"rule\": \"what kind of policy line this is\", \"name\": \"the schedule's name\", \"kinds\": \"the document kinds it applies to\", \"start\": \"weight given to a new document\", \"most\": \"the weight is never raised past this\", \"takes\": \"weight taken at each rho step: for that many steps, take that much; the last entry has no end\", \"add\": \"weight added for each traced use since the last step\", \"step\": \"what makes the schedule's clock step\", \"while_halted\": \"continue or stop\"}, \"numbers\": \"hexadecimal strings; an absent value is an omitted key\", \"update\": {\"rule\": \"schema\", \"fields\": \"fields added, renamed or retired from this line on\"}}\n{\"rule\": \"schedule\", \"name\": \"documents\", \"kinds\": [\"file\"], \"method\": \"accrual\", \"start\": \"64\", \"most\": \"64\", \"takes\": [{\"for\": \"7\"}, {\"for\": \"e\", \"take\": \"2\"}, {\"for\": \"a\", \"take\": \"4\"}, {\"take\": \"8\"}], \"add\": {\"read\": \"4\", \"revise\": \"a\"}, \"step\": {\"clock\": \"seconds\", \"every\": \"a\"}, \"while_halted\": \"stop\"}\n"
+        },
+        "0006": {
+          "entry": {
+            "doc": "999e75beeb7c560f0b41ba8862f07cd3",
+            "kind": "record",
+            "name": "record.jsonl",
+            "address": "fe7800",
+            "length": "15fcd"
+          },
+          "content_sha256": "94522c6769fda876f62fada488a868e9ace8d7c6554641d9847dbcc9d8d41dde",
+          "content_utf8": "{\"schema\": \"kyrios-record-v0.0.1\", \"fields\": {\"at\": \"position in the record, from 1; this line has none\", \"kind\": \"interaction or action\", \"operation\": \"the at of the interaction this trace belongs to\", \"what\": \"what happened\", \"who\": \"operator, onyx or system\", \"port\": \"the port it arrived at\", \"space\": \"the space concerned\", \"doc\": \"the document concerned\", \"label\": \"its label in the space's address table\", \"name\": \"its name, when it is made\", \"address\": \"where its bytes are after this trace\", \"length\": \"how many bytes\", \"hash\": \"SHA-256 of the bytes\", \"was\": \"the hash before a revision\", \"result\": \"done or refused, on an action\", \"reason\": \"why, on a refusal\", \"tags\": \"anything else that categorises the trace\", \"schedule\": \"the decay schedule, on a rho trace\", \"step\": \"the rho step, on a rho trace\", \"flagged\": \"documents whose weight is absent after the step\", \"rho\": \"the rho step of the document's schedule at this trace\", \"ticks\": \"hardware counter\", \"prev\": \"SHA-256 of the previous trace's line without its newline; absent on the first trace\"}, \"numbers\": \"hexadecimal strings; an absent value is an omitted key\", \"update\": {\"what\": \"schema\", \"fields\": \"fields added, renamed or retired from this line on\"}}\n{\"at\": \"1\", \"kind\": \"action\", \"what\": \"assign\", \"who\": \"system\", \"port\": \"1b7e\", \"space\": \"onyx\", \"doc\": \"3d5fce51ca3d3e779a1e849be6059063\", \"label\": \"0004\", \"address\": \"fd8800\", \"length\": \"5d\", \"hash\": \"1cdb8da11c389d28b658ed60b625984d82415af07aefd5ad1286fe203517c71e\", \"result\": \"done\", \"ticks\": \"27c4ea\"}\n{\"at\": \"2\", \"kind\": \"action\", \"what\": \"assign\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"3d5fce51ca3d3e779a1e849be6059063\", \"label\": \"0004\", \"address\": \"fd8800\", \"length\": \"a0\", \"hash\": \"dc4dfdf91c94dab35d8d660ede78a258c21adfa64f977f3138414a50d68151b1\", \"result\": \"done\", \"ticks\": \"282dcd\", \"prev\": \"1076e94408d04c9e863e658d0d71708b6e53b423263134b22e262150372274aa\"}\n{\"at\": \"3\", \"kind\": \"action\", \"what\": \"boot\", \"who\": \"system\", \"result\": \"done\", \"tags\": [\"standalone SD\"], \"ticks\": \"28b310\", \"prev\": \"04580aef5caf6a41ad0d288fe37373f0a6c840895ab2369821ae79232838a69b\"}\n{\"at\": \"4\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"1\", \"ticks\": \"c252d0\", \"prev\": \"c7543f8483122d6295ff7291cb6d2d2f1cd9d719b8e0c33aed2bea7121920573\"}\n{\"at\": \"5\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"2\", \"ticks\": \"15aec92\", \"prev\": \"7f240b3cd437937e30f3be99cc23896cd88fd149bd5b270dfa18d8f7fb5e9354\"}\n{\"at\": \"6\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"3\", \"ticks\": \"1f38030\", \"prev\": \"3c9f1ab030761a7c2b48dfc4a50941bd535107810f81e4bf9b6f69a5c1c40fc8\"}\n{\"at\": \"7\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"4\", \"ticks\": \"28c17b8\", \"prev\": \"39eb480ce96097a2f09e8805703058957b41c7e2f8d36972baebbaf60116a1dd\"}\n{\"at\": \"8\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"5\", \"ticks\": \"324ae63\", \"prev\": \"83b5f8eb0a75526186ff1b9edf51c13ebd0a114d0f9288b6e8445727c3c1c8d6\"}\n{\"at\": \"9\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"6\", \"ticks\": \"3bd45e8\", \"prev\": \"c40d2eb352036243317c16b8851dbe133e1a19d5a020fd90ec6be22a5f0e35bd\"}\n{\"at\": \"a\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"7\", \"ticks\": \"455dc96\", \"prev\": \"432e5cd7701f45aedc490e86621366649259d7dd4acbe6f233d818ba41533694\"}\n{\"at\": \"b\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"8\", \"ticks\": \"4ee712f\", \"prev\": \"1ce69f76316dc34b5be052cda0b05d7869681bafdb1243c18c3382bc57ce9d6c\"}\n{\"at\": \"c\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"9\", \"ticks\": \"58708b5\", \"prev\": \"ede1f7a6c0976698240fc39c1cd5c248fe8d6062e67eecd3a3a8d9b6fe193ab4\"}\n{\"at\": \"d\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"a\", \"ticks\": \"61f9f3d\", \"prev\": \"fbf346369b4f5b25beae989f1d1501835c3bccda744b30797085fd7d0681159a\"}\n{\"at\": \"e\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"b\", \"ticks\": \"6b836f8\", \"prev\": \"1393f86018910d22cdfb1cde7eff483861768fd87b191072763a0073c8feae3b\"}\n{\"at\": \"f\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"c\", \"ticks\": \"750cd81\", \"prev\": \"ffbf738b0c55723aedc4979d6e17f3023887525b43f9684530125d653d9fb788\"}\n{\"at\": \"10\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"d\", \"ticks\": \"7e961e0\", \"prev\": \"f744d74e54b0797bd36327461d926e7a8ee4cd122f7927d44ed7cf2c73e98b2c\"}\n{\"at\": \"11\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"e\", \"ticks\": \"881f964\", \"prev\": \"b7ee1d6902bcfffd12fe255e6745cf3605b890ae80d8423a060c085d2aba5166\"}\n{\"at\": \"12\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"f\", \"ticks\": \"91a8fef\", \"prev\": \"ad4fe34863a35725c1853e0437d26688e921219d94f61690e3c295d25d1f38fc\"}\n{\"at\": \"13\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"10\", \"ticks\": \"9b32816\", \"prev\": \"0fed4baafe907587483b6c7426f3b80b9e2525dd614fc0369f9937934fc412a9\"}\n{\"at\": \"14\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"11\", \"ticks\": \"a4bbea4\", \"prev\": \"42184811dcc5fe6dd1c457e7fd1a0f4aa038d0473c03ae4fc06363e467206ee9\"}\n{\"at\": \"15\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"12\", \"ticks\": \"ae454d9\", \"prev\": \"3ecc7dc06fdb93b05d0a5223eaf444c0b51a32f66fe868bdbd58621d62993ccb\"}\n{\"at\": \"16\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"13\", \"ticks\": \"b7ce8cd\", \"prev\": \"8a5309438bc614f998a0af0ca4bd85628969c5c0bac20c43894d397218d8d2ce\"}\n{\"at\": \"17\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"14\", \"ticks\": \"c157f58\", \"prev\": \"858238e217e1571b524067f31f56b0a9db17bc3be597034bde2fca98d01931c7\"}\n{\"at\": \"18\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"15\", \"ticks\": \"cae174a\", \"prev\": \"c9babf4364989a35d44d27157afb276aecae246bca1c0ba8b0185a4451d20b5e\"}\n{\"at\": \"19\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"16\", \"ticks\": \"d46ad54\", \"prev\": \"acdc200ff1bba74d65de5836d63a14fd619e0bbf19dba9086d71f2e7a531dac6\"}\n{\"at\": \"1a\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"17\", \"ticks\": \"ddf44d9\", \"prev\": \"bdb66e82c6b8a4db4ab4130a540f8d16298ba43cf57cb1e77618dff84616acb4\"}\n{\"at\": \"1b\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"18\", \"ticks\": \"e77db61\", \"prev\": \"9561799664d4b236b78704d3fda11e2c1363ba5152cb65abeac69221d00f67b4\"}\n{\"at\": \"1c\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"19\", \"ticks\": \"f106f00\", \"prev\": \"8dcad51f8f50538c5152e70a77f2101915778fe9a1e2691522f9a011d547ad64\"}\n{\"at\": \"1d\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"1a\", \"ticks\": \"fa9058d\", \"prev\": \"b6ea4bb7b02303e046fe3803b7ef4d8ee3ed82734aa4b014bc89711c5442d277\"}\n{\"at\": \"1e\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"1b\", \"ticks\": \"10419f9a\", \"prev\": \"94c970ca0dd73efbac8b36f43b72428194dee57f5679552bbd8077901a0ab3e4\"}\n{\"at\": \"1f\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"1c\", \"ticks\": \"10da3338\", \"prev\": \"836d73aad6f47bd17eb0b2295c1a93d93d14930e489401b69f8f33057c3f0f52\"}\n{\"at\": \"20\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"1d\", \"ticks\": \"1172cb92\", \"prev\": \"1719a1b10126fd7353cd9dcd2ab847c14c31888036512c5be7cfdb71ffb40803\"}\n{\"at\": \"21\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"1e\", \"ticks\": \"120b631a\", \"prev\": \"9779b3e846ec8b0fbe62f54cc173d4fd3c574928792c6f818ac2f1cd477eac91\"}\n{\"at\": \"22\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"1f\", \"ticks\": \"12a3f87b\", \"prev\": \"842fccc82b4173fd5e16ee8385e0f720999fb9bbb094eafd39bf14fea89dd66c\"}\n{\"at\": \"23\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"20\", \"ticks\": \"133c8ee7\", \"prev\": \"d69f23061aab0dbd744568d22d0334038302c0c94374e1a2bb61378d173778e1\"}\n{\"at\": \"24\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"21\", \"ticks\": \"13d5266c\", \"prev\": \"6797b0b3ebcc4d2fbd11e6b05b4b2f0c6e428ae946fb0a986689153283f8726b\"}\n{\"at\": \"25\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"22\", \"ticks\": \"146dbae3\", \"prev\": \"f43d9e864abf18e8d66a796c5e2a49175ca9f7905ea7ffc94aeabfcd5ef4e374\"}\n{\"at\": \"26\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"23\", \"ticks\": \"15065266\", \"prev\": \"a4d2c93e611332e0b4132635bfa6ac27297c908c30ffac07a290e4d5aebaf9d0\"}\n{\"at\": \"27\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"24\", \"ticks\": \"159ee8ef\", \"prev\": \"5d706b0545a01c18aff0674cb40290c3701c0f96350c317d29e12201861a9246\"}\n{\"at\": \"28\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"25\", \"ticks\": \"16377f62\", \"prev\": \"b027af9a97d8abb2343c99369a2e438b09de352ce95d55204b307f398cc4cf1c\"}\n{\"at\": \"29\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"26\", \"ticks\": \"16d016e8\", \"prev\": \"5dc41bd7ba9e5dbd77cf0728ecae1a0de711988f73ee14716519e0367ad07236\"}\n{\"at\": \"2a\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"27\", \"ticks\": \"1768ab61\", \"prev\": \"37f45963cdba536f0ca49594790fe7d81af21f3654f348b72a7a105c66ff4197\"}\n{\"at\": \"2b\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"28\", \"ticks\": \"180142e8\", \"prev\": \"613089b3caa3c92d535b979811afdcdba376e3397dbeb548130d102c2aa4cd8e\"}\n{\"at\": \"2c\", \"kind\": \"interaction\", \"operation\": \"2c\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"53\", \"ticks\": \"184ef212\", \"prev\": \"c2292b721c0671841cc328be3095eb6135f5617331ce29c7b43bfa3d931ea31e\"}\n{\"at\": \"2d\", \"kind\": \"action\", \"operation\": \"2c\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"b83ff226ebeaa0be0ee2db49fc876a6c\", \"label\": \"0001\", \"name\": \"poetry-journal/cover/text/01\", \"address\": \"18d7800\", \"length\": \"53\", \"hash\": \"7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"28\", \"ticks\": \"184ef228\", \"prev\": \"60d753a021b7e8d5eaf110b4b2597443ab5d6bb5ecd570c9787c9091a995fd30\"}\n{\"at\": \"2e\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"29\", \"ticks\": \"1899d975\", \"prev\": \"50a5b39ae7e54cba1337200b5ebc170a37e18715303e08d1c91a5b5fe023100d\"}\n{\"at\": \"2f\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"2a\", \"ticks\": \"1932704d\", \"prev\": \"76b01c93a39d3153a03cb5007149ae0e8fbab447bdcdd3107ce13348b53e5f9f\"}\n{\"at\": \"30\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"2b\", \"ticks\": \"19cb03e8\", \"prev\": \"ad3eba0f04cea410f5ef9344164c5cfdcfabcd54253213cbc23ba8103b54446f\"}\n{\"at\": \"31\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"2c\", \"ticks\": \"1a639c8d\", \"prev\": \"81519390ff50ccb42c787997b406ebc1dc856047d88f365f6b3942c084f54ae9\"}\n{\"at\": \"32\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"2d\", \"ticks\": \"1afc3413\", \"prev\": \"2514e0a3c4e76d0e886cbbdf37781679c5db9d6b7b09cf6632d033507e1c3ebf\"}\n{\"at\": \"33\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"2e\", \"ticks\": \"1b94caf4\", \"prev\": \"6a4479d2026fc52cc7cb5268e3d2f68adb4523d7b4f83e04a3c51b819af0172b\"}\n{\"at\": \"34\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"2f\", \"ticks\": \"1c2d6158\", \"prev\": \"c12ef55ea469e30dc64311e738eeaf154e983928d7eb1bafb9d8530d4d8f3696\"}\n{\"at\": \"35\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"30\", \"ticks\": \"1cc5f4f4\", \"prev\": \"19ea445111872de8272ecd89c93f540513bef6622875c550a29ae62947b7b7ba\"}\n{\"at\": \"36\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"31\", \"ticks\": \"1d5e8d50\", \"prev\": \"827a0d915fffc48e0c911402fc1979264a4fef35ab9be6c55c1b249e8b922248\"}\n{\"at\": \"37\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"32\", \"ticks\": \"1df7248f\", \"prev\": \"e2a9168a945b089ac69eb999c9a9e8e73f0472d970e70f6e882bbb367aa1e9d2\"}\n{\"at\": \"38\", \"kind\": \"interaction\", \"operation\": \"38\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"10a\", \"ticks\": \"1e136213\", \"prev\": \"8cb694b03771529fb8a9a799ebd056f52e0f0ab62f7a7dbf011c1af706ab233a\"}\n{\"at\": \"39\", \"kind\": \"action\", \"operation\": \"38\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"f7d71da765c9bb0dfd4e09336e5e6723\", \"label\": \"0002\", \"name\": \"poetry-journal/cover\", \"address\": \"18d7853\", \"length\": \"10a\", \"hash\": \"300989fcc42e75dbc0e9ba878c4b658dee5add8a368d528f892d647cfc5d8c55\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"32\", \"ticks\": \"1e13622b\", \"prev\": \"67677cb29d089bd1cd90f8efbd7a17b978773a41b33c1b888076c32e4cc785ab\"}\n{\"at\": \"3a\", \"kind\": \"interaction\", \"operation\": \"3a\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"39b\", \"ticks\": \"1e1f3b07\", \"prev\": \"2ef6267078e8f21ff9e75ec5620abc5adecdb98820b7802104337d21dab8bd08\"}\n{\"at\": \"3b\", \"kind\": \"action\", \"operation\": \"3a\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"feb46919868fe27b88fbe77520c0954c\", \"label\": \"0003\", \"name\": \"poetry-journal/IMG_1725/text/01\", \"address\": \"18d795d\", \"length\": \"39b\", \"hash\": \"025d46ddeeb3cd6bae9ed920db465a2c5135b588c681123fcfaa80979560d71d\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"32\", \"ticks\": \"1e1f3b26\", \"prev\": \"0bb6701b7f8020ffe09dd0188a19130a112b0256d5be698dd53dc7409539abfa\"}\n{\"at\": \"3c\", \"kind\": \"interaction\", \"operation\": \"3c\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"7d\", \"ticks\": \"1e391b5d\", \"prev\": \"0c8296e1ef54218e3b057d83074e46f7baf0975271c78a343e0b8d81fed838da\"}\n{\"at\": \"3d\", \"kind\": \"action\", \"operation\": \"3c\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"a5f5152fd8bb930cd7c856155d5f0dae\", \"label\": \"0004\", \"name\": \"poetry-journal/IMG_1725/text/02\", \"address\": \"18d7cf8\", \"length\": \"7d\", \"hash\": \"b5653d7390f8f3ddf4cbf236f773a1ecf82000a8b16eba917ccbcd87e27019be\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"32\", \"ticks\": \"1e391b70\", \"prev\": \"d127b95d980391a802ef20eaeea035aae39edecadb659062610269bb30805ce4\"}\n{\"at\": \"3e\", \"kind\": \"interaction\", \"operation\": \"3e\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3c0\", \"ticks\": \"1e54ea55\", \"prev\": \"ae87014bea93f9724844dcfbf70d8c3e1ce3b2dae4d2e550557e174261ee3733\"}\n{\"at\": \"3f\", \"kind\": \"action\", \"operation\": \"3e\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"69d71c15b5b2d8d2305204b40ae1fab5\", \"label\": \"0005\", \"name\": \"poetry-journal/IMG_1725/glyph/01\", \"address\": \"18d7d75\", \"length\": \"3c0\", \"hash\": \"57f789269e7dc3f9f2411d29b409e479bc7ccbb45b62c20bcc234df12dcc2b5f\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"32\", \"ticks\": \"1e54ea76\", \"prev\": \"3d560cccc61d4f341f4dbfc7e1f8e147e0d012294a9453cf93a3e06be219b21d\"}\n{\"at\": \"40\", \"kind\": \"interaction\", \"operation\": \"40\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3c0\", \"ticks\": \"1e62c9f5\", \"prev\": \"48bc2fbe1a027331ae5aebdaa97ebab3740387c79cd962f5f58e2fbbf3e6f6b3\"}\n{\"at\": \"41\", \"kind\": \"action\", \"operation\": \"40\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"36e845445b250d56c8b70900a82ea06b\", \"label\": \"0006\", \"name\": \"poetry-journal/IMG_1725/glyph/02\", \"address\": \"18d8135\", \"length\": \"3c0\", \"hash\": \"941fcb20616d45f15e73b7a4f438674e98c23f699a68ca5e245785c4f8d3abd6\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"32\", \"ticks\": \"1e62ca15\", \"prev\": \"30b21bf6dcf64834c544a2af9250529558f6be3aba81272c1beaf245c4ab32b6\"}\n{\"at\": \"42\", \"kind\": \"interaction\", \"operation\": \"42\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3c0\", \"ticks\": \"1e6f3837\", \"prev\": \"d4f6dd912aef483de4d1f2d83ab6eb46ff3bb5304ecfe024047e732dc1069463\"}\n{\"at\": \"43\", \"kind\": \"action\", \"operation\": \"42\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"label\": \"0007\", \"name\": \"poetry-journal/IMG_1725/glyph/03\", \"address\": \"18d84f5\", \"length\": \"3c0\", \"hash\": \"4c4bc53a76254ca3df920e2f9e3a695485b54df1fcee59b7897aafce5cab4efa\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"32\", \"ticks\": \"1e6f3857\", \"prev\": \"145e0bce56ff51c2003f10075212efb1694a0b875b4bf36e9f119b07b4ea9280\"}\n{\"at\": \"44\", \"kind\": \"interaction\", \"operation\": \"44\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"150\", \"ticks\": \"1e7b299b\", \"prev\": \"54bb6f4f19b67e2360b7e7755677efbc62778b41c526cb4f7d4f2f4dcfff358f\"}\n{\"at\": \"45\", \"kind\": \"action\", \"operation\": \"44\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"label\": \"0008\", \"name\": \"poetry-journal/IMG_1725/glyph/04\", \"address\": \"18d88b5\", \"length\": \"150\", \"hash\": \"c33ac085f2a3676b367c90439ebd3caf02c9cf67f9251a56474fe9fa43607484\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"32\", \"ticks\": \"1e7b29b1\", \"prev\": \"7b3bdf69e80e99e957f385d1a9fb1bad03b257d5204b8d1183d4c0fa3bb3a5cf\"}\n{\"at\": \"46\", \"kind\": \"interaction\", \"operation\": \"46\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"29d\", \"ticks\": \"1e877b94\", \"prev\": \"335b63919841b9da6c548a459e8a0208f70ba7d18a500dda4f3e8ca66d0b8846\"}\n{\"at\": \"47\", \"kind\": \"action\", \"operation\": \"46\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"9a83c14dee9eee0aa1c178ad2dac5567\", \"label\": \"0009\", \"name\": \"poetry-journal/IMG_1725\", \"address\": \"18d8a05\", \"length\": \"29d\", \"hash\": \"469c798fdc8b072a16b5ca92801c71d57c8ff26060640e26ce5cc37d38eb3bd7\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"32\", \"ticks\": \"1e877baf\", \"prev\": \"5d8e17c423ca28823cf8262e9be05e38344ba3d1f8eb84f2959e12ed8787487e\"}\n{\"at\": \"48\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"33\", \"ticks\": \"1e8fb80a\", \"prev\": \"452a66b34d7ce70c26aa02e1c4148b22560a57aca092a9d12c13a9711fe88c8f\"}\n{\"at\": \"49\", \"kind\": \"interaction\", \"operation\": \"49\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"382\", \"ticks\": \"1e9662be\", \"prev\": \"ea188945021b997cea40852c2a30cc9c67981dc630bf29a2cf352d04f714f550\"}\n{\"at\": \"4a\", \"kind\": \"action\", \"operation\": \"49\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"label\": \"000a\", \"name\": \"poetry-journal/IMG_1726/text/01\", \"address\": \"18d8ca2\", \"length\": \"382\", \"hash\": \"0f56268c75e546e187a0a572064f0fa5b09c122c49e3e8035cb2cef7bb3cbe40\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1e9662de\", \"prev\": \"468f0d3622518dd73822ab45b2b7bf13618b59d2cfb82d43314c4e165de67c71\"}\n{\"at\": \"4b\", \"kind\": \"interaction\", \"operation\": \"4b\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"384\", \"ticks\": \"1ea179a3\", \"prev\": \"a9df9eb570a12c00d75c42d38ff9a62cbc1362dc89aec4dd2520537bb3c78cec\"}\n{\"at\": \"4c\", \"kind\": \"action\", \"operation\": \"4b\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"b803329225830b0c729557e13ca9784a\", \"label\": \"000b\", \"name\": \"poetry-journal/IMG_1726/text/02\", \"address\": \"18d9024\", \"length\": \"384\", \"hash\": \"7b2c063c82ad434f1f540aaae50a83bc27ec0f9ec387ca69acef01b68b0b97de\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1ea179c3\", \"prev\": \"c4fc2648c25748e22f295e605937c0bbc2395c6d355b7ccbe79e1e4bb63d84be\"}\n{\"at\": \"4d\", \"kind\": \"interaction\", \"operation\": \"4d\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3c0\", \"ticks\": \"1ebc435b\", \"prev\": \"33d75395f33e88f1f36125991d36f11b243f8b113c1ea23978036f7dbf1a7550\"}\n{\"at\": \"4e\", \"kind\": \"action\", \"operation\": \"4d\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"3b488e5da3dce9e1581fab57b35112ce\", \"label\": \"000c\", \"name\": \"poetry-journal/IMG_1726/glyph/01\", \"address\": \"18d93a8\", \"length\": \"3c0\", \"hash\": \"1f9c7adc8dbfc7a6fb5676c4f598d05212b4eb6660924786396a9c75ec636f8e\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1ebc437c\", \"prev\": \"690c1a8ea2b8181ffa6dd9a15bf5a1dcd62574215abaebd2613f9410cbca2c8c\"}\n{\"at\": \"4f\", \"kind\": \"interaction\", \"operation\": \"4f\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3c0\", \"ticks\": \"1ec76bcc\", \"prev\": \"6bbcdf55e0c5efe5869efa004e1f977f2e165d996c2d7b2fd6b43d61ffaf0d0d\"}\n{\"at\": \"50\", \"kind\": \"action\", \"operation\": \"4f\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"2e0459098e433c0527afbe468fe23b99\", \"label\": \"000d\", \"name\": \"poetry-journal/IMG_1726/glyph/02\", \"address\": \"18d9768\", \"length\": \"3c0\", \"hash\": \"58930ed38f28a60cf28393862c82a63c328e79909f63410f5b9615eac207ae0f\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1ec76bec\", \"prev\": \"065ba17ba2684a4245b0a2be4a65fea58d09af7a08c6079eb4f0b9d61aec6b7f\"}\n{\"at\": \"51\", \"kind\": \"interaction\", \"operation\": \"51\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3c0\", \"ticks\": \"1ed451c1\", \"prev\": \"cd334240126bfd9aab93cb1ea05f9d6dcfdcdffa3460faade605da990f2dabaa\"}\n{\"at\": \"52\", \"kind\": \"action\", \"operation\": \"51\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"2991205350285d986575783d2216745c\", \"label\": \"000e\", \"name\": \"poetry-journal/IMG_1726/glyph/03\", \"address\": \"18d9b28\", \"length\": \"3c0\", \"hash\": \"03ecf12358a771f8e62a4fff40bf8d9cd161b2d223356c817e6245fb5fc0959b\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1ed451e1\", \"prev\": \"7facbc4b2076f90e6bad8549a05032d519fa3035c02c705aa114d16b5d258627\"}\n{\"at\": \"53\", \"kind\": \"interaction\", \"operation\": \"53\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3c0\", \"ticks\": \"1ee1d111\", \"prev\": \"75e1404929c64ef58a5c424969c62c4a3fd73eb41f2556cc702601425463f3dc\"}\n{\"at\": \"54\", \"kind\": \"action\", \"operation\": \"53\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"a7c92130c75d886c1466bec28e127025\", \"label\": \"000f\", \"name\": \"poetry-journal/IMG_1726/glyph/04\", \"address\": \"18d9ee8\", \"length\": \"3c0\", \"hash\": \"25d9066bdc5d65445e1cb9a296cef050a8e9763a241e83a05d3b694cd61baf02\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1ee1d132\", \"prev\": \"67819154ce1602a0976fe6d87736850cfdbdafa497b08adf71e3f96dcb3a8184\"}\n{\"at\": \"55\", \"kind\": \"interaction\", \"operation\": \"55\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"88\", \"ticks\": \"1eed3161\", \"prev\": \"1035d8db61c6a125853d7315f784df536985b510d811abd9ef30eae06076fb41\"}\n{\"at\": \"56\", \"kind\": \"action\", \"operation\": \"55\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"d819bcf5610d99ebce32e3e07e15ca80\", \"label\": \"0010\", \"name\": \"poetry-journal/IMG_1726/glyph/05\", \"address\": \"18da2a8\", \"length\": \"88\", \"hash\": \"e7464bc1092cae4b7c7333bb0a888cb913f1fe2c6c0164d2e8d9723e0229fcfc\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1eed3174\", \"prev\": \"5aff252f2781d171ac594981ad545282883508e1f4c7948582e598f7d4986242\"}\n{\"at\": \"57\", \"kind\": \"interaction\", \"operation\": \"57\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"2af\", \"ticks\": \"1ef92090\", \"prev\": \"e36e4a7ec24700fbd028e2928f9e344760f00740ec734002edd0b5642d1e6191\"}\n{\"at\": \"58\", \"kind\": \"action\", \"operation\": \"57\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"e30c1f2f0b1c31d02c49ea506293af78\", \"label\": \"0011\", \"name\": \"poetry-journal/IMG_1726\", \"address\": \"18da330\", \"length\": \"2af\", \"hash\": \"22a894601e98ecf2a1a5e7c2c9477492c65bda2079eb94a012de3e02366fa12a\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1ef920ac\", \"prev\": \"e89565e331b8575f0b1f857514431bf61842caaaf65fe9e1bcdbfccfba94f0fe\"}\n{\"at\": \"59\", \"kind\": \"interaction\", \"operation\": \"59\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3a5\", \"ticks\": \"1f04a8fb\", \"prev\": \"40eebed057480c1433de7a7f7f73d167fb3162890704187e1b81c4b7f353fc56\"}\n{\"at\": \"5a\", \"kind\": \"action\", \"operation\": \"59\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"335d56829de12b0917157b9b6837ba1a\", \"label\": \"0012\", \"name\": \"poetry-journal/IMG_1727/text/01\", \"address\": \"18da5df\", \"length\": \"3a5\", \"hash\": \"edd7b7b42ae7903c695a2081140a9e327226a13165d04747b1f041d8d4beed84\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1f04a91b\", \"prev\": \"504fc4f32825edc53c4fdf9d2b1b6e2fbd18b822aded2774c34c61c5e24a3c63\"}\n{\"at\": \"5b\", \"kind\": \"interaction\", \"operation\": \"5b\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"22d\", \"ticks\": \"1f101193\", \"prev\": \"ce725a6e169a527f2c27a16123df7991fb263688ffde2138aca5efbc4d48ecc3\"}\n{\"at\": \"5c\", \"kind\": \"action\", \"operation\": \"5b\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"2f17f72a7e8e7db31edd194d364074f1\", \"label\": \"0013\", \"name\": \"poetry-journal/IMG_1727/text/02\", \"address\": \"18da984\", \"length\": \"22d\", \"hash\": \"84f6be24cd623bc186cc7d8d3e6a1a7c098ad9d9d6854d3fb06dffa9ea228bc5\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1f1011ac\", \"prev\": \"4e7f69db840a4e00eb6bd40ae4c3c5769b70b7e59060cc195de260b94087d460\"}\n{\"at\": \"5d\", \"kind\": \"interaction\", \"operation\": \"5d\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"119\", \"ticks\": \"1f1bbfb5\", \"prev\": \"6a6797997c4beacf1bcf5b555a3c7c138a489866c6e05563d626f488b5820d16\"}\n{\"at\": \"5e\", \"kind\": \"action\", \"operation\": \"5d\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"4c008ca5e870b0e6c6740260ee9e4351\", \"label\": \"0014\", \"name\": \"poetry-journal/IMG_1727\", \"address\": \"18dabb1\", \"length\": \"119\", \"hash\": \"572c04a31871bc6d0cd99f57cbeaaff7ddfe462124217a23cd8a431a46d5d7a3\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"33\", \"ticks\": \"1f1bbfca\", \"prev\": \"72934ac51c1914628f46ebfd2086e511222e587b6114cefcc4dac58e501ddb41\"}\n{\"at\": \"5f\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"34\", \"ticks\": \"1f284f33\", \"prev\": \"5955be79ae94c8f06d7325b035999ee9b06f3ac64adf07cdd484f18102f66cd2\"}\n{\"at\": \"60\", \"kind\": \"interaction\", \"operation\": \"60\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"398\", \"ticks\": \"1f29ac3d\", \"prev\": \"39dbf3170979fbf3006a37a339f7dd24dc3d75f58ca0ad73093892754bde064e\"}\n{\"at\": \"61\", \"kind\": \"action\", \"operation\": \"60\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"1ba82f0d36ba2462ec251870b4dbd95e\", \"label\": \"0015\", \"name\": \"poetry-journal/IMG_1728/text/01\", \"address\": \"18dacca\", \"length\": \"398\", \"hash\": \"474e07adddb505f273ae218c57e811cbeb0b9c6f069fb984fb2b57665f5338ae\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1f29ac5e\", \"prev\": \"2758a011e4c23e5eeb259d3efc6dab11cb8c6909e520d4b7cf3789aa00d5ed99\"}\n{\"at\": \"62\", \"kind\": \"interaction\", \"operation\": \"62\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"29a\", \"ticks\": \"1f35c0ec\", \"prev\": \"2a20c9e440691718786c5d49553b86f2239249339aa59c2b5175a6e0bc985d3f\"}\n{\"at\": \"63\", \"kind\": \"action\", \"operation\": \"62\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"1fc913d8812ef9551ebf4fe422a8dcac\", \"label\": \"0016\", \"name\": \"poetry-journal/IMG_1728/text/02\", \"address\": \"18db062\", \"length\": \"29a\", \"hash\": \"58f19e4de34e1269dde77bb83bacc63a87575cdccba8d462e5fb4cb23ca69356\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1f35c10a\", \"prev\": \"cb0abb75aa130dac3a351573e175269b0ea3a6c11e22ee470227f4d900aab525\"}\n{\"at\": \"64\", \"kind\": \"interaction\", \"operation\": \"64\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"119\", \"ticks\": \"1f418885\", \"prev\": \"afd17511296b34ee07c79a5c195d3204b01d135dc7803e9a35c88bcb8dc20f0f\"}\n{\"at\": \"65\", \"kind\": \"action\", \"operation\": \"64\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"label\": \"0017\", \"name\": \"poetry-journal/IMG_1728\", \"address\": \"18db2fc\", \"length\": \"119\", \"hash\": \"5c7301317a97ddfd0d8e8c184fe2958b8958b99a7198726493fd460096588175\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1f41889b\", \"prev\": \"019a2d36a27e27a538b7bba8d97463e0688dabd1f5b7d55b7a76745e170971a8\"}\n{\"at\": \"66\", \"kind\": \"interaction\", \"operation\": \"66\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"390\", \"ticks\": \"1f4d3e4a\", \"prev\": \"165a623381d050a2e94d897f29babc5bd54d2238c05f48e7d049c0e4899fd50c\"}\n{\"at\": \"67\", \"kind\": \"action\", \"operation\": \"66\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"0fb91f2ce53f33bf12da8286ce451c4b\", \"label\": \"0018\", \"name\": \"poetry-journal/IMG_1729/text/01\", \"address\": \"18db415\", \"length\": \"390\", \"hash\": \"9f507e4b6ac902f80621ed7ccf9e88def00e846fbd619bc72773c5aa687055d5\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1f4d3e6a\", \"prev\": \"7ed4ffed26846895192b673bbe803a45f21ceb7ed0b993b57320d6f95f247f81\"}\n{\"at\": \"68\", \"kind\": \"interaction\", \"operation\": \"68\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"288\", \"ticks\": \"1f5972bf\", \"prev\": \"26c249386ad60584f3a83c134567f898d174697802b1829c4f47d2c84fd6517f\"}\n{\"at\": \"69\", \"kind\": \"action\", \"operation\": \"68\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"810de24afd645580f9f0612cd11099df\", \"label\": \"0019\", \"name\": \"poetry-journal/IMG_1729/text/02\", \"address\": \"18db7a5\", \"length\": \"288\", \"hash\": \"2e5e81cc331da71933d84f7e9865307265290b426e355c88d150511223f4597d\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1f5972da\", \"prev\": \"860bbb058e9cd4b34fb22e7283045a2e61799b69ad1a02c01f41bd592a37d91c\"}\n{\"at\": \"6a\", \"kind\": \"interaction\", \"operation\": \"6a\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"119\", \"ticks\": \"1f650aec\", \"prev\": \"8c9a88530620e7485efa19797dd295ad173e6e221b6f16054caa81bb6a51506a\"}\n{\"at\": \"6b\", \"kind\": \"action\", \"operation\": \"6a\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"c25723bb555c7ee6d2958d57f3df094b\", \"label\": \"001a\", \"name\": \"poetry-journal/IMG_1729\", \"address\": \"18dba2d\", \"length\": \"119\", \"hash\": \"2b0e1b73f4ef6596b65dc38f1b63bd94b40b008de80acd5b63941cd7f465a9ec\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1f650b02\", \"prev\": \"aab41b4783824f1d2bafac5375d41cf43163ae3f47e96a149a7f38153dd08fc2\"}\n{\"at\": \"6c\", \"kind\": \"interaction\", \"operation\": \"6c\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3a1\", \"ticks\": \"1f70ce50\", \"prev\": \"0221afdfc7082bf964e8b0f4ff0b5650ed6d8df3750cf786177e7ecba1a81540\"}\n{\"at\": \"6d\", \"kind\": \"action\", \"operation\": \"6c\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"3deedcd50868fe892d987d29ac061857\", \"label\": \"001b\", \"name\": \"poetry-journal/IMG_1730/text/01\", \"address\": \"18dbb46\", \"length\": \"3a1\", \"hash\": \"38eb35421b80eedb987543cad1d202492305cb7ae189a293bfa3f4267489a79a\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1f70ce70\", \"prev\": \"e20fb6117efecdfea88448775ede010327876a9b2361c18a08789cc5aafaefcc\"}\n{\"at\": \"6e\", \"kind\": \"interaction\", \"operation\": \"6e\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"75\", \"ticks\": \"1f7c308d\", \"prev\": \"c7c037b619ed7828d561e43448ae47a92cbfe1b4f17e5a683f660b11c84b9984\"}\n{\"at\": \"6f\", \"kind\": \"action\", \"operation\": \"6e\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"dd929d84b1ec03ed03cc6921f566a5f7\", \"label\": \"001c\", \"name\": \"poetry-journal/IMG_1730/text/02\", \"address\": \"18dbee7\", \"length\": \"75\", \"hash\": \"a8dad8dc8735999a0a8f679092e4984a2bef8a689cb07712650e3e8489ffbe33\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1f7c30a0\", \"prev\": \"0b4bbc858d749d16863b609cdc875a3e8a734e21f491c03853bba6f62e6aedee\"}\n{\"at\": \"70\", \"kind\": \"interaction\", \"operation\": \"70\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3c0\", \"ticks\": \"1f893bc7\", \"prev\": \"9090852688bba8d2a3078cbcc59ef6e350312af6d97012cf7ded0ad7d150345c\"}\n{\"at\": \"71\", \"kind\": \"action\", \"operation\": \"70\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"6b36cbeb36e6617b33c812a0e8924704\", \"label\": \"001d\", \"name\": \"poetry-journal/IMG_1730/glyph/01\", \"address\": \"18dbf5c\", \"length\": \"3c0\", \"hash\": \"ed00d86173abaf70a0777ec766855d04a05221803a3c42cf95e04a901e186985\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1f893be7\", \"prev\": \"ef478a9cec0b636040f247499ae5c3f976db440727290ea445062577995c875f\"}\n{\"at\": \"72\", \"kind\": \"interaction\", \"operation\": \"72\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3c0\", \"ticks\": \"1f9446f1\", \"prev\": \"29de9228d059ce42fff78e25787d2bbb3f04373432afc76f72fd62f2ff58c179\"}\n{\"at\": \"73\", \"kind\": \"action\", \"operation\": \"72\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"f4ee18b3ec2053802a65bba77c5e8d57\", \"label\": \"001e\", \"name\": \"poetry-journal/IMG_1730/glyph/02\", \"address\": \"18dc31c\", \"length\": \"3c0\", \"hash\": \"49811b2c95c8dfa3dbcc6858b42e4bc08dd72992a135a8b5353a61a4a22225c3\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1f944713\", \"prev\": \"828820d1b8d19d1d0a17238d347c1ec6b93c9914877402e19b3e99b22402f141\"}\n{\"at\": \"74\", \"kind\": \"interaction\", \"operation\": \"74\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3c0\", \"ticks\": \"1fa17860\", \"prev\": \"89ece54779fad6c38592355370d16f9b10cf5a4036fcc30e80b95fb34d063deb\"}\n{\"at\": \"75\", \"kind\": \"action\", \"operation\": \"74\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"6a1889430928780a7bdcc8e44245c2fd\", \"label\": \"001f\", \"name\": \"poetry-journal/IMG_1730/glyph/03\", \"address\": \"18dc6dc\", \"length\": \"3c0\", \"hash\": \"28624ac6bfcbec007341d88f223f819575d2d31b8fc4190d69139ef56272aa2f\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1fa17882\", \"prev\": \"65b1d6d6667bcde7b53dc0fc8d6835534b8797009a03ee9d2f545fecdc36354d\"}\n{\"at\": \"76\", \"kind\": \"interaction\", \"operation\": \"76\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"2e4\", \"ticks\": \"1fbe8ffe\", \"prev\": \"6c18afa16216351a63376283b503b43bfa44c24209f58782478c977df0eef29c\"}\n{\"at\": \"77\", \"kind\": \"action\", \"operation\": \"76\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"f2031d928ffff5069bf93d3e34a95d20\", \"label\": \"0020\", \"name\": \"poetry-journal/IMG_1730/glyph/04\", \"address\": \"18dca9c\", \"length\": \"2e4\", \"hash\": \"85a70a394b9e1ebf367cbe77a9f59f663ccec8257c8ad2cfb6e5ecee140e8fef\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"34\", \"ticks\": \"1fbe901b\", \"prev\": \"2947e8eaefc9a951b21fd8245b31702fbb8d885ad8c3614d62bebc18d51b96ca\"}\n{\"at\": \"78\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"35\", \"ticks\": \"1fc0e561\", \"prev\": \"e3cf4392547edebf25d70ab83a66d4116af5caae7dd3f9a44963ff03759578ea\"}\n{\"at\": \"79\", \"kind\": \"interaction\", \"operation\": \"79\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"297\", \"ticks\": \"1fc9cb51\", \"prev\": \"9f90cfc562aacf4f5b47185f0bc17d3db7678ac37ae797e77b94f72c9cbbdce3\"}\n{\"at\": \"7a\", \"kind\": \"action\", \"operation\": \"79\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"4fe3933a5f3529a283cbc3b72c8e2264\", \"label\": \"0021\", \"name\": \"poetry-journal/IMG_1730\", \"address\": \"18dcd80\", \"length\": \"297\", \"hash\": \"2ca4d1245a81db95b37bbb496338c560f8e8cac110e602066bb868d69cf94288\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"35\", \"ticks\": \"1fc9cb6e\", \"prev\": \"8cd9ea006b1155bdfe7a9b92adf2165e456634ce70ac68da16cb58d390101ab7\"}\n{\"at\": \"7b\", \"kind\": \"interaction\", \"operation\": \"7b\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"3b2\", \"ticks\": \"1fd5a981\", \"prev\": \"7e3daf31e13c700f1924d17896e1d00e2b51f1cb59f755778d8cc317eed7c131\"}\n{\"at\": \"7c\", \"kind\": \"action\", \"operation\": \"7b\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"f22baa856684ac3ad7d4a600c1c26060\", \"label\": \"0022\", \"name\": \"poetry-journal/IMG_1731/text/01\", \"address\": \"18dd017\", \"length\": \"3b2\", \"hash\": \"07f78f3d159a1c166d05c7e8702cd0e48a7ec529ff30069ba0e017ec59daed02\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"35\", \"ticks\": \"1fd5a9a4\", \"prev\": \"95dc677091f51ba5229a3793fd78bf57cea50943b0ff97f4d520f06d0aa25670\"}\n{\"at\": \"7d\", \"kind\": \"interaction\", \"operation\": \"7d\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"1ac\", \"ticks\": \"1fe2046f\", \"prev\": \"b25a36a84fb1800b362ef11a4bd0430ac07612698f4a7c12a4a7ee791d96f4bc\"}\n{\"at\": \"7e\", \"kind\": \"action\", \"operation\": \"7d\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"2dd99d587ec229476c21ae12521e3135\", \"label\": \"0023\", \"name\": \"poetry-journal/IMG_1731/text/02\", \"address\": \"18dd3c9\", \"length\": \"1ac\", \"hash\": \"0cda2775b1fc8f7008107e8da6d124ac24d9a0108a215310e16b5f0be490ccfe\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"35\", \"ticks\": \"1fe20487\", \"prev\": \"10aff23a229298dc8e1f616fc2ab5e8da59208322fccae2ee1a4fca2601f421f\"}\n{\"at\": \"7f\", \"kind\": \"interaction\", \"operation\": \"7f\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"119\", \"ticks\": \"1fee9fd9\", \"prev\": \"40e5479f73c949affe887b998f2be66564616b734bf848e51bbdb6bebdab7d40\"}\n{\"at\": \"80\", \"kind\": \"action\", \"operation\": \"7f\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"1b9de0ce1473cc98f6d412dc0df38d72\", \"label\": \"0024\", \"name\": \"poetry-journal/IMG_1731\", \"address\": \"18dd575\", \"length\": \"119\", \"hash\": \"89a94ecf647fdecf7b89c2815ea862286b7624032458e4cee2dbc842e185b765\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"35\", \"ticks\": \"1fee9fef\", \"prev\": \"1a5a04199946a57fc6e0ddd5c26bfbeaaec00018a4258a492f155cad9edd2e28\"}\n{\"at\": \"81\", \"kind\": \"interaction\", \"operation\": \"81\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"392\", \"ticks\": \"1ffa7032\", \"prev\": \"b31552f1b65b5ab3789481c91fe35699113396be91368ea1d058f388ca5b3cc2\"}\n{\"at\": \"82\", \"kind\": \"action\", \"operation\": \"81\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"b3ff248b15b0bd8b6eee9a76930de82f\", \"label\": \"0025\", \"name\": \"poetry-journal/IMG_1732/text/01\", \"address\": \"18dd68e\", \"length\": \"392\", \"hash\": \"b33a86170458d10fa2391f0f80740c0cf286bc61df1e41abe5b8ba538dd511b9\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"35\", \"ticks\": \"1ffa7052\", \"prev\": \"5fb8217e70f62bff1c7a6ea38da989fe4708ad87809cc6408f3618acff220a23\"}\n{\"at\": \"83\", \"kind\": \"interaction\", \"operation\": \"83\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"121\", \"ticks\": \"20068682\", \"prev\": \"eb49a190ef4af252a6478189560b9aa29d04dd5c81992a0cbcab514efabf76de\"}\n{\"at\": \"84\", \"kind\": \"action\", \"operation\": \"83\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"1386f42c0d62a404e7e308b817d52e4f\", \"label\": \"0026\", \"name\": \"poetry-journal/IMG_1732/text/02\", \"address\": \"18dda20\", \"length\": \"121\", \"hash\": \"9aa124dda8db13a7b3d0790763d07e77b5a00a6b7887f72daad11a866833d57e\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"35\", \"ticks\": \"20068698\", \"prev\": \"a1eece8271d3a0fb1d6b4db7104a6903a16e55a1ee34a2c919f9e8035e7003bf\"}\n{\"at\": \"85\", \"kind\": \"interaction\", \"operation\": \"85\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"119\", \"ticks\": \"20121e34\", \"prev\": \"ec136b185950e2f9874b8d8277eb020f8b62852fc1b4ef3a03d3e1739f6cc469\"}\n{\"at\": \"86\", \"kind\": \"action\", \"operation\": \"85\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"846d887aa6ed23a6b2aa152bfc35e825\", \"label\": \"0027\", \"name\": \"poetry-journal/IMG_1732\", \"address\": \"18ddb41\", \"length\": \"119\", \"hash\": \"14742e159d5fc4bc9e3becadd7353dcf709316ab8c02537625568f42b5216ba5\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"35\", \"ticks\": \"20121e4b\", \"prev\": \"0f1ad3251a102678e046e888f6a147fb97dcdfe06d736faa4f841a7a0b020bbd\"}\n{\"at\": \"87\", \"kind\": \"interaction\", \"operation\": \"87\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"282\", \"ticks\": \"201fabbf\", \"prev\": \"5a016eab04ad4a899bff33cf8db9d4f6f3dc6a657f4439c64a394c7d3ce609cf\"}\n{\"at\": \"88\", \"kind\": \"action\", \"operation\": \"87\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"fb80f712dcbe4fb6681638d05e6f88ec\", \"label\": \"0028\", \"name\": \"poetry-journal/overstrikes\", \"address\": \"18ddc5a\", \"length\": \"282\", \"hash\": \"b3225c17eebabbf9f9a8b3e4e3e4dbb8466a35ffbfa8501e009d9667ef12a9af\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"35\", \"ticks\": \"201fabdb\", \"prev\": \"2e6472b23f5ceaef93fb7fe23ba4657d09803eef7877d3bd4ec3cf860f83e93a\"}\n{\"at\": \"89\", \"kind\": \"interaction\", \"operation\": \"89\", \"what\": \"create\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"length\": \"2f2\", \"ticks\": \"202be0e6\", \"prev\": \"52a56407b33bcc94a44a19578c61d43fbae6f0f9c6c357c1a1d683bf4c72b116\"}\n{\"at\": \"8a\", \"kind\": \"action\", \"operation\": \"89\", \"what\": \"create\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"fc344d7f37182d668830b1795867fc24\", \"label\": \"0029\", \"name\": \"poetry-journal/index\", \"address\": \"18ddedc\", \"length\": \"2f2\", \"hash\": \"42fe048dc7447df148e5a0039965d5ef5eaaff50b47050949d865360b9c56961\", \"result\": \"done\", \"tags\": [\"file\"], \"rho\": \"35\", \"ticks\": \"202be103\", \"prev\": \"74cea494d7071f49e7d9a8b05c232ec080a2b8da6f13331011506f900c889f49\"}\n{\"at\": \"8b\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"36\", \"ticks\": \"20597cd3\", \"prev\": \"b5ed36c525c6d3d028f3853e957646cb7e1421a699227fc78299ae9085eb586c\"}\n{\"at\": \"8c\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"37\", \"ticks\": \"20f21453\", \"prev\": \"af56c043599397a1424078844c0b8c7b1e1349f9241b54fea4357259d1cb24e1\"}\n{\"at\": \"8d\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"38\", \"ticks\": \"218aab65\", \"prev\": \"06d5e5664213433640bd5c57cb4f1fb1334792cf11cd90e0a3e54f2248563f51\"}\n{\"at\": \"8e\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"39\", \"ticks\": \"22233ee1\", \"prev\": \"c87f08f7e1d690ccf7c768d5b1e7044c9ed18d17001c6dbfc2375171b194b047\"}\n{\"at\": \"8f\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"3a\", \"ticks\": \"22bbd660\", \"prev\": \"d200db48d4dfbc2b11c3ef29bbfecc6d2be9ce0eea83f247c003ef7412d4370e\"}\n{\"at\": \"90\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"3b\", \"ticks\": \"23546c68\", \"prev\": \"d67bf66abb8848f54064fb0e8fd91312985de059cc68bba8ed417c8c73e84be5\"}\n{\"at\": \"91\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"3c\", \"ticks\": \"23ed03d5\", \"prev\": \"1d58a10723fe465309238727e0e5796f7671232997bc5320210beed6ce6f392b\"}\n{\"at\": \"92\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"3d\", \"ticks\": \"24859b2b\", \"prev\": \"7027f965aa99e33ed979a214d7f690d003f2ad990306c149b2e74a94c84e3485\"}\n{\"at\": \"93\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"3e\", \"ticks\": \"251e31f9\", \"prev\": \"a8f9867251144c91f291d58791a3b1be42c5f7b5c181ccfc0f8b6c4056094460\"}\n{\"at\": \"94\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"3f\", \"ticks\": \"25b6c977\", \"prev\": \"d8e11b9ea5cea9dde4a4ef62feeea27171633a60ddde3432889daef202bfa19d\"}\n{\"at\": \"95\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"40\", \"ticks\": \"264f5eb8\", \"prev\": \"87dddc078467aba7b78a17569f847caf7bd5091e7baa67f26b3ffa2ba34c14b9\"}\n{\"at\": \"96\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"41\", \"ticks\": \"26e7f63e\", \"prev\": \"4d1a984be173d4e1a6a25e331c020305587f81838d9756ebda835e767d2967cf\"}\n{\"at\": \"97\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"42\", \"ticks\": \"27808cf3\", \"prev\": \"0a9868ee3e0c6fc2c3f5c042a9e658336f67970dc52b388ed4de0a230959ff13\"}\n{\"at\": \"98\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"43\", \"ticks\": \"281921ce\", \"prev\": \"68b97de1c43c107f264f07e714ec8dfb3261bb17090ca3cab8585c31fc3f8dc3\"}\n{\"at\": \"99\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"44\", \"ticks\": \"28b1b8cf\", \"prev\": \"3b89302f867a5c384f1735cce47b259f32cd4e94d6b51bc89943e3468a15b4dc\"}\n{\"at\": \"9a\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"45\", \"ticks\": \"294a4dde\", \"prev\": \"3db6a5d79f61c0696bd3fe1a2d7adf6466e314818736fc72db3213d3d12df40b\"}\n{\"at\": \"9b\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"46\", \"ticks\": \"29e2e62f\", \"prev\": \"e4d2ca9885d21416beccf7746121b1d0bc34a78c5209b068c00991106f4eba9f\"}\n{\"at\": \"9c\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"47\", \"ticks\": \"2a7b7bcc\", \"prev\": \"78101a1b2e315dff26552eed608575f6206b231e130e25d1fa42dd4c9bf88bb4\"}\n{\"at\": \"9d\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"48\", \"ticks\": \"2b141354\", \"prev\": \"b011f7ebc6cd184f8224310864aae259c51fd15cd674c042cd242f4a32aa70f3\"}\n{\"at\": \"9e\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"49\", \"ticks\": \"2bacaa63\", \"prev\": \"0815374b264225a1ed21214d86232b33f11baa96fb073d073266d26591db9131\"}\n{\"at\": \"9f\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"4a\", \"ticks\": \"2c453de0\", \"prev\": \"e9a925cf0583e959eaef96be559bed5b28c877e0b61eff1d42d29afc57b45d99\"}\n{\"at\": \"a0\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"4b\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\"], \"ticks\": \"2cddd534\", \"prev\": \"9ad77dd7a0996d1ed5c6350ddd36179f3072b45030270e51420d64e7a4446e49\"}\n{\"at\": \"a1\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"4c\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\"], \"ticks\": \"2d766b0b\", \"prev\": \"9dd4d18add68916e529845721d8035e47041d9c0d94cf8b6598663e0b043999c\"}\n{\"at\": \"a2\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"4d\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\"], \"ticks\": \"2e0f0223\", \"prev\": \"96604d9bf871b08da085de8eb63f32b77d1040a07c4af8e196242adaae9614b8\"}\n{\"at\": \"a3\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"4e\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\"], \"ticks\": \"2ea79961\", \"prev\": \"9738f08216619d691601ce322ec9657e9b5f4f4258131dbbeaa4e8c700de691a\"}\n{\"at\": \"a4\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"4f\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\"], \"ticks\": \"2f402e0d\", \"prev\": \"db0aea6fa1fe227b8b933cb6a6245e00499afe6691442635fdebfa2602d7986b\"}\n{\"at\": \"a5\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"50\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\"], \"ticks\": \"2fd8c4b4\", \"prev\": \"a9f05b8c8d1cd81e3da0b4e47c7c467c8cb29f010cd7ffdb114e29682323ef8d\"}\n{\"at\": \"a6\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"51\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\"], \"ticks\": \"30715cd1\", \"prev\": \"50d2625a33444289c0a4de21f331c2ef3ee777063837397fa4f28517c67b2822\"}\n{\"at\": \"a7\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"52\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\"], \"ticks\": \"3109f37d\", \"prev\": \"e87758bb90b92457d561bebf954aae92f450acfa16f79035d1568cdbc51bde14\"}\n{\"at\": \"a8\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"53\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\"], \"ticks\": \"31a28bad\", \"prev\": \"2c6ab1051f971b2d38f57bf873e6254e033cd7f9b43a688bbec200d53b37d5bc\"}\n{\"at\": \"a9\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"54\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\"], \"ticks\": \"323b1e74\", \"prev\": \"126e70189716e63b62e4151682afbeb5b97f148cbfbbf7be485f82ff097108a3\"}\n{\"at\": \"aa\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"55\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"69d71c15b5b2d8d2305204b40ae1fab5\", \"36e845445b250d56c8b70900a82ea06b\", \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"9a83c14dee9eee0aa1c178ad2dac5567\"], \"ticks\": \"32d3b6b4\", \"prev\": \"c529c50125fe7e99f5be8ed8f8e11a74e2f350315c49025f2020dbd5dac3498c\"}\n{\"at\": \"ab\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"56\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"69d71c15b5b2d8d2305204b40ae1fab5\", \"36e845445b250d56c8b70900a82ea06b\", \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"9a83c14dee9eee0aa1c178ad2dac5567\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"3b488e5da3dce9e1581fab57b35112ce\", \"2e0459098e433c0527afbe468fe23b99\", \"2991205350285d986575783d2216745c\", \"a7c92130c75d886c1466bec28e127025\", \"d819bcf5610d99ebce32e3e07e15ca80\", \"e30c1f2f0b1c31d02c49ea506293af78\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\"], \"ticks\": \"336c4d70\", \"prev\": \"3711eca470d1b360a8732051069f4f2e6a158723b8399f5ff87df151eee6e790\"}\n{\"at\": \"ac\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"57\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"69d71c15b5b2d8d2305204b40ae1fab5\", \"36e845445b250d56c8b70900a82ea06b\", \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"9a83c14dee9eee0aa1c178ad2dac5567\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"3b488e5da3dce9e1581fab57b35112ce\", \"2e0459098e433c0527afbe468fe23b99\", \"2991205350285d986575783d2216745c\", \"a7c92130c75d886c1466bec28e127025\", \"d819bcf5610d99ebce32e3e07e15ca80\", \"e30c1f2f0b1c31d02c49ea506293af78\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"6b36cbeb36e6617b33c812a0e8924704\", \"f4ee18b3ec2053802a65bba77c5e8d57\", \"6a1889430928780a7bdcc8e44245c2fd\", \"f2031d928ffff5069bf93d3e34a95d20\"], \"ticks\": \"3404e2b0\", \"prev\": \"502530e52b920cef2fdd9cccdc7de4fd6e61f0e478be801e83697081e6b8a795\"}\n{\"at\": \"ad\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"58\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"69d71c15b5b2d8d2305204b40ae1fab5\", \"36e845445b250d56c8b70900a82ea06b\", \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"9a83c14dee9eee0aa1c178ad2dac5567\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"3b488e5da3dce9e1581fab57b35112ce\", \"2e0459098e433c0527afbe468fe23b99\", \"2991205350285d986575783d2216745c\", \"a7c92130c75d886c1466bec28e127025\", \"d819bcf5610d99ebce32e3e07e15ca80\", \"e30c1f2f0b1c31d02c49ea506293af78\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"6b36cbeb36e6617b33c812a0e8924704\", \"f4ee18b3ec2053802a65bba77c5e8d57\", \"6a1889430928780a7bdcc8e44245c2fd\", \"f2031d928ffff5069bf93d3e34a95d20\", \"4fe3933a5f3529a283cbc3b72c8e2264\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fb80f712dcbe4fb6681638d05e6f88ec\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"349d7af3\", \"prev\": \"affaf1c9a045c6cd53d380f46cfa9edb158c7f6487648f68ce965214fd445071\"}\n{\"at\": \"ae\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"59\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"69d71c15b5b2d8d2305204b40ae1fab5\", \"36e845445b250d56c8b70900a82ea06b\", \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"9a83c14dee9eee0aa1c178ad2dac5567\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"3b488e5da3dce9e1581fab57b35112ce\", \"2e0459098e433c0527afbe468fe23b99\", \"2991205350285d986575783d2216745c\", \"a7c92130c75d886c1466bec28e127025\", \"d819bcf5610d99ebce32e3e07e15ca80\", \"e30c1f2f0b1c31d02c49ea506293af78\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"6b36cbeb36e6617b33c812a0e8924704\", \"f4ee18b3ec2053802a65bba77c5e8d57\", \"6a1889430928780a7bdcc8e44245c2fd\", \"f2031d928ffff5069bf93d3e34a95d20\", \"4fe3933a5f3529a283cbc3b72c8e2264\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fb80f712dcbe4fb6681638d05e6f88ec\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"35361143\", \"prev\": \"8a6d1f1f3011d898f7d87b4e3355b1f8e7a6b5e7115bc62c75343600305521ed\"}\n{\"at\": \"af\", \"kind\": \"interaction\", \"operation\": \"af\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"9a83c14dee9eee0aa1c178ad2dac5567\", \"label\": \"0009\", \"length\": \"1ee\", \"rho\": \"59\", \"ticks\": \"35afc153\", \"prev\": \"8683f713d827e77f4ad52e433021db44e3de88066ebebcbe93be0f6322e35df3\"}\n{\"at\": \"b0\", \"kind\": \"action\", \"operation\": \"af\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"9a83c14dee9eee0aa1c178ad2dac5567\", \"label\": \"0009\", \"address\": \"18de1ce\", \"length\": \"1ee\", \"hash\": \"5dcaf471f3b818f3d901e016bb88c18faca180645209b215ed8281c1cee2c6ef\", \"was\": \"469c798fdc8b072a16b5ca92801c71d57c8ff26060640e26ce5cc37d38eb3bd7\", \"result\": \"done\", \"rho\": \"59\", \"ticks\": \"35afc1a8\", \"prev\": \"ce0fcb65f839d3c0a79ffebacbd9f2a458aad7599dc41e3068b202dc11d1a011\"}\n{\"at\": \"b1\", \"kind\": \"interaction\", \"operation\": \"b1\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"e30c1f2f0b1c31d02c49ea506293af78\", \"label\": \"0011\", \"length\": \"1f2\", \"rho\": \"59\", \"ticks\": \"35c11d71\", \"prev\": \"12323e1d03f21bb615fb4965a1a929c94394cac09113929805d4ce4dafb7edeb\"}\n{\"at\": \"b2\", \"kind\": \"action\", \"operation\": \"b1\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"e30c1f2f0b1c31d02c49ea506293af78\", \"label\": \"0011\", \"address\": \"18de3bc\", \"length\": \"1f2\", \"hash\": \"85d24c7d8de0454e8df7358911f077b76536494e5b5688437188eba104845216\", \"was\": \"22a894601e98ecf2a1a5e7c2c9477492c65bda2079eb94a012de3e02366fa12a\", \"result\": \"done\", \"rho\": \"59\", \"ticks\": \"35c11dbf\", \"prev\": \"2730722061d83e53595880c08a9bf84c2cf45fdb4ea8356b6dbbfac1692dd8a3\"}\n{\"at\": \"b3\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"5a\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"69d71c15b5b2d8d2305204b40ae1fab5\", \"36e845445b250d56c8b70900a82ea06b\", \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"3b488e5da3dce9e1581fab57b35112ce\", \"2e0459098e433c0527afbe468fe23b99\", \"2991205350285d986575783d2216745c\", \"a7c92130c75d886c1466bec28e127025\", \"d819bcf5610d99ebce32e3e07e15ca80\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"6b36cbeb36e6617b33c812a0e8924704\", \"f4ee18b3ec2053802a65bba77c5e8d57\", \"6a1889430928780a7bdcc8e44245c2fd\", \"f2031d928ffff5069bf93d3e34a95d20\", \"4fe3933a5f3529a283cbc3b72c8e2264\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fb80f712dcbe4fb6681638d05e6f88ec\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"35cea91e\", \"prev\": \"aeea8f4853a29ade0c583df9bd8ad5e59f11972068fbc12ff7072a6ff80936d2\"}\n{\"at\": \"b4\", \"kind\": \"interaction\", \"operation\": \"b4\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"4fe3933a5f3529a283cbc3b72c8e2264\", \"label\": \"0021\", \"length\": \"1e8\", \"rho\": \"5a\", \"ticks\": \"35d33844\", \"prev\": \"40c198fa2b3e6715364c5859e16ed9b8bc81e73580d682f6fec5f19f2f6013d8\"}\n{\"at\": \"b5\", \"kind\": \"action\", \"operation\": \"b4\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"4fe3933a5f3529a283cbc3b72c8e2264\", \"label\": \"0021\", \"address\": \"18de5ae\", \"length\": \"1e8\", \"hash\": \"a2129fca75e14f93ea8814da84cda0f57ae82fbacf735aa300a5f4ad84ed2c3a\", \"was\": \"2ca4d1245a81db95b37bbb496338c560f8e8cac110e602066bb868d69cf94288\", \"result\": \"done\", \"rho\": \"5a\", \"ticks\": \"35d33895\", \"prev\": \"a3d39aa154e05b9a74de0fac69029a7a2c76d2c8f78fb8d3e4183a630c80805d\"}\n{\"at\": \"b6\", \"kind\": \"interaction\", \"operation\": \"b6\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"fb80f712dcbe4fb6681638d05e6f88ec\", \"label\": \"0028\", \"length\": \"29c\", \"rho\": \"5a\", \"ticks\": \"35e6bfe8\", \"prev\": \"a55cb69fe3ed06b33ea7e90c4d9a3678aa9e0e75a1fee50665a5d2826d740399\"}\n{\"at\": \"b7\", \"kind\": \"action\", \"operation\": \"b6\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"fb80f712dcbe4fb6681638d05e6f88ec\", \"label\": \"0028\", \"address\": \"18de796\", \"length\": \"29c\", \"hash\": \"2172aa8219af73df7258ffa9b79c9a11dbc7a5940f02683f31b31824014dabce\", \"was\": \"b3225c17eebabbf9f9a8b3e4e3e4dbb8466a35ffbfa8501e009d9667ef12a9af\", \"result\": \"done\", \"rho\": \"5a\", \"ticks\": \"35e6c03b\", \"prev\": \"abc51d319299654b01183944de86fcc8073be36aba8fecfce4357b10bde11e7a\"}\n{\"at\": \"b8\", \"kind\": \"interaction\", \"operation\": \"b8\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"69d71c15b5b2d8d2305204b40ae1fab5\", \"label\": \"0005\", \"length\": \"36\", \"rho\": \"5a\", \"ticks\": \"35f82a6a\", \"prev\": \"3a0dbb966e0465f6381802deac0b1aecc35e79a54c2a2b973caeb481b7a9aaa4\"}\n{\"at\": \"b9\", \"kind\": \"action\", \"operation\": \"b8\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"69d71c15b5b2d8d2305204b40ae1fab5\", \"label\": \"0005\", \"address\": \"18dea32\", \"length\": \"36\", \"hash\": \"cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337\", \"was\": \"57f789269e7dc3f9f2411d29b409e479bc7ccbb45b62c20bcc234df12dcc2b5f\", \"result\": \"done\", \"rho\": \"5a\", \"ticks\": \"35f82ab1\", \"prev\": \"af9e68b17d26e69b5b649f3cbaf293ef93bbee4945792a4beeede36610afed3a\"}\n{\"at\": \"ba\", \"kind\": \"interaction\", \"operation\": \"ba\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"36e845445b250d56c8b70900a82ea06b\", \"label\": \"0006\", \"length\": \"36\", \"rho\": \"5a\", \"ticks\": \"36192cde\", \"prev\": \"871538060eeaf16969efdd4da8ee21224075765b6bf339a41f98b3e833f1b1ee\"}\n{\"at\": \"bb\", \"kind\": \"action\", \"operation\": \"ba\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"36e845445b250d56c8b70900a82ea06b\", \"label\": \"0006\", \"address\": \"18dea68\", \"length\": \"36\", \"hash\": \"cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337\", \"was\": \"941fcb20616d45f15e73b7a4f438674e98c23f699a68ca5e245785c4f8d3abd6\", \"result\": \"done\", \"rho\": \"5a\", \"ticks\": \"36192d28\", \"prev\": \"112d5eec4f8ae5640f81970f8b6895eceb3efc3da91a2d2696726d90c035e172\"}\n{\"at\": \"bc\", \"kind\": \"interaction\", \"operation\": \"bc\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"label\": \"0007\", \"length\": \"36\", \"rho\": \"5a\", \"ticks\": \"362a1558\", \"prev\": \"d1d1ad0bf254299d0f061732f5c7c9e83b83a1f35904ee2bd49ea6792cbb7c15\"}\n{\"at\": \"bd\", \"kind\": \"action\", \"operation\": \"bc\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"label\": \"0007\", \"address\": \"18dea9e\", \"length\": \"36\", \"hash\": \"cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337\", \"was\": \"4c4bc53a76254ca3df920e2f9e3a695485b54df1fcee59b7897aafce5cab4efa\", \"result\": \"done\", \"rho\": \"5a\", \"ticks\": \"362a159f\", \"prev\": \"711cd39b8399b003698756052588b443b107a647baa9701739bffb064379ce19\"}\n{\"at\": \"be\", \"kind\": \"interaction\", \"operation\": \"be\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"label\": \"0008\", \"length\": \"36\", \"rho\": \"5a\", \"ticks\": \"363b8aa1\", \"prev\": \"02a7b773ebe10fa99cea0edf30d89b174bf9b2ad66ee7af2f2dd0f74f71e079f\"}\n{\"at\": \"bf\", \"kind\": \"action\", \"operation\": \"be\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"label\": \"0008\", \"address\": \"18dead4\", \"length\": \"36\", \"hash\": \"cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337\", \"was\": \"c33ac085f2a3676b367c90439ebd3caf02c9cf67f9251a56474fe9fa43607484\", \"result\": \"done\", \"rho\": \"5a\", \"ticks\": \"363b8ae8\", \"prev\": \"88d618d6f01a10d50ad8a76e1de47aa4a4a88c90da977a85762a995e65ff223f\"}\n{\"at\": \"c0\", \"kind\": \"interaction\", \"operation\": \"c0\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"3b488e5da3dce9e1581fab57b35112ce\", \"label\": \"000c\", \"length\": \"36\", \"rho\": \"5a\", \"ticks\": \"364d4e67\", \"prev\": \"d5c89bbd95218daa00e45f6162189f13fe63a597d0e5b2a664c25b4dd9f15233\"}\n{\"at\": \"c1\", \"kind\": \"action\", \"operation\": \"c0\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"3b488e5da3dce9e1581fab57b35112ce\", \"label\": \"000c\", \"address\": \"18deb0a\", \"length\": \"36\", \"hash\": \"9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb\", \"was\": \"1f9c7adc8dbfc7a6fb5676c4f598d05212b4eb6660924786396a9c75ec636f8e\", \"result\": \"done\", \"rho\": \"5a\", \"ticks\": \"364d4eaf\", \"prev\": \"6de6d44b94ec9212e8d311304e0acff537c99b830df56f82bc45618fe51dddc0\"}\n{\"at\": \"c2\", \"kind\": \"interaction\", \"operation\": \"c2\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"2e0459098e433c0527afbe468fe23b99\", \"label\": \"000d\", \"length\": \"36\", \"rho\": \"5a\", \"ticks\": \"365efce2\", \"prev\": \"8094443600158c7fba1ebce41555d3b0a00c6c04cdf6129203d11385f436b250\"}\n{\"at\": \"c3\", \"kind\": \"action\", \"operation\": \"c2\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"2e0459098e433c0527afbe468fe23b99\", \"label\": \"000d\", \"address\": \"18deb40\", \"length\": \"36\", \"hash\": \"9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb\", \"was\": \"58930ed38f28a60cf28393862c82a63c328e79909f63410f5b9615eac207ae0f\", \"result\": \"done\", \"rho\": \"5a\", \"ticks\": \"365efd29\", \"prev\": \"12630cdba6bbfe6f04ab4378498bde56efe66a1204d93f5b9d9f7c997744c3d5\"}\n{\"at\": \"c4\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"5b\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"2991205350285d986575783d2216745c\", \"a7c92130c75d886c1466bec28e127025\", \"d819bcf5610d99ebce32e3e07e15ca80\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"6b36cbeb36e6617b33c812a0e8924704\", \"f4ee18b3ec2053802a65bba77c5e8d57\", \"6a1889430928780a7bdcc8e44245c2fd\", \"f2031d928ffff5069bf93d3e34a95d20\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"36673db3\", \"prev\": \"5eed07154a6013b08bc64cfff28926dc1ed9675f975d1a07d63ccc96354dddaa\"}\n{\"at\": \"c5\", \"kind\": \"interaction\", \"operation\": \"c5\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"2991205350285d986575783d2216745c\", \"label\": \"000e\", \"length\": \"36\", \"rho\": \"5b\", \"ticks\": \"367eb9a0\", \"prev\": \"cb6a5c73cd713c2bb0f8a53e4f85eba284e8939a3db9a0fba6478b2df9d9ed17\"}\n{\"at\": \"c6\", \"kind\": \"action\", \"operation\": \"c5\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"2991205350285d986575783d2216745c\", \"label\": \"000e\", \"address\": \"18deb76\", \"length\": \"36\", \"hash\": \"9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb\", \"was\": \"03ecf12358a771f8e62a4fff40bf8d9cd161b2d223356c817e6245fb5fc0959b\", \"result\": \"done\", \"rho\": \"5b\", \"ticks\": \"367eb9eb\", \"prev\": \"bbc7e533ef8d4e348e6e21ddced2689f475ff3cc4b1e8a45f4090b0b4a4d655c\"}\n{\"at\": \"c7\", \"kind\": \"interaction\", \"operation\": \"c7\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"a7c92130c75d886c1466bec28e127025\", \"label\": \"000f\", \"length\": \"36\", \"rho\": \"5b\", \"ticks\": \"369fe306\", \"prev\": \"8afc78420bebb40ceae0572e557ee47bb466d1432d5605fb9928b8b20d8a3f94\"}\n{\"at\": \"c8\", \"kind\": \"action\", \"operation\": \"c7\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"a7c92130c75d886c1466bec28e127025\", \"label\": \"000f\", \"address\": \"18debac\", \"length\": \"36\", \"hash\": \"9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb\", \"was\": \"25d9066bdc5d65445e1cb9a296cef050a8e9763a241e83a05d3b694cd61baf02\", \"result\": \"done\", \"rho\": \"5b\", \"ticks\": \"369fe34e\", \"prev\": \"9533123fee723b41d5d0cbd9dfa4893adcc5b1f7af4940804d3a2eccfa5d6652\"}\n{\"at\": \"c9\", \"kind\": \"interaction\", \"operation\": \"c9\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"d819bcf5610d99ebce32e3e07e15ca80\", \"label\": \"0010\", \"length\": \"36\", \"rho\": \"5b\", \"ticks\": \"36b12f43\", \"prev\": \"ab14388cf594c83c6735b760a1793bcb456bbda307a6ac87984193858630e78e\"}\n{\"at\": \"ca\", \"kind\": \"action\", \"operation\": \"c9\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"d819bcf5610d99ebce32e3e07e15ca80\", \"label\": \"0010\", \"address\": \"18debe2\", \"length\": \"36\", \"hash\": \"9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb\", \"was\": \"e7464bc1092cae4b7c7333bb0a888cb913f1fe2c6c0164d2e8d9723e0229fcfc\", \"result\": \"done\", \"rho\": \"5b\", \"ticks\": \"36b12f8b\", \"prev\": \"30aeca17698dcc40dde254b778a38d331aef2c60ae34fae458f7675f7387f992\"}\n{\"at\": \"cb\", \"kind\": \"interaction\", \"operation\": \"cb\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"6b36cbeb36e6617b33c812a0e8924704\", \"label\": \"001d\", \"length\": \"36\", \"rho\": \"5b\", \"ticks\": \"36d05c46\", \"prev\": \"6f48be51831af19c3908db86495409adcc94f902c2374f34391d9700d7a3a31c\"}\n{\"at\": \"cc\", \"kind\": \"action\", \"operation\": \"cb\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"6b36cbeb36e6617b33c812a0e8924704\", \"label\": \"001d\", \"address\": \"18dec18\", \"length\": \"36\", \"hash\": \"700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066\", \"was\": \"ed00d86173abaf70a0777ec766855d04a05221803a3c42cf95e04a901e186985\", \"result\": \"done\", \"rho\": \"5b\", \"ticks\": \"36d05c8e\", \"prev\": \"a4c6b50f20460b414c5f29cf24064c7a34232af28bfac5bca7bc263dc8f4adac\"}\n{\"at\": \"cd\", \"kind\": \"interaction\", \"operation\": \"cd\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"f4ee18b3ec2053802a65bba77c5e8d57\", \"label\": \"001e\", \"length\": \"36\", \"rho\": \"5b\", \"ticks\": \"36e080a0\", \"prev\": \"0772dfd3d97be615fff352e1909150bee1f0fd4e05dee5a053341f16696818d5\"}\n{\"at\": \"ce\", \"kind\": \"action\", \"operation\": \"cd\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"f4ee18b3ec2053802a65bba77c5e8d57\", \"label\": \"001e\", \"address\": \"18dec4e\", \"length\": \"36\", \"hash\": \"700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066\", \"was\": \"49811b2c95c8dfa3dbcc6858b42e4bc08dd72992a135a8b5353a61a4a22225c3\", \"result\": \"done\", \"rho\": \"5b\", \"ticks\": \"36e080e9\", \"prev\": \"34f579c6a25e9232c95c02f7ceee55f556d0077ed39edcb78d1750df5bcd5a78\"}\n{\"at\": \"cf\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"5c\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"6a1889430928780a7bdcc8e44245c2fd\", \"f2031d928ffff5069bf93d3e34a95d20\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"36ffd4f9\", \"prev\": \"4d5442fc716a7f119b4316373053c358e40106ff76b05a4a7b61dd553e5725a5\"}\n{\"at\": \"d0\", \"kind\": \"interaction\", \"operation\": \"d0\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"6a1889430928780a7bdcc8e44245c2fd\", \"label\": \"001f\", \"length\": \"36\", \"rho\": \"5c\", \"ticks\": \"37026820\", \"prev\": \"28eea06009d13f09e3fe9f13c984bf0a7fe0605dcedeafe991af02b108f5d13e\"}\n{\"at\": \"d1\", \"kind\": \"action\", \"operation\": \"d0\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"6a1889430928780a7bdcc8e44245c2fd\", \"label\": \"001f\", \"address\": \"18dec84\", \"length\": \"36\", \"hash\": \"700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066\", \"was\": \"28624ac6bfcbec007341d88f223f819575d2d31b8fc4190d69139ef56272aa2f\", \"result\": \"done\", \"rho\": \"5c\", \"ticks\": \"3702686a\", \"prev\": \"80e2050ddb19ca2a6ec07d50e800be2599e5f4d508e97dd5023f4f3559382455\"}\n{\"at\": \"d2\", \"kind\": \"interaction\", \"operation\": \"d2\", \"what\": \"revise\", \"who\": \"operator\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"f2031d928ffff5069bf93d3e34a95d20\", \"label\": \"0020\", \"length\": \"36\", \"rho\": \"5c\", \"ticks\": \"37137580\", \"prev\": \"028e1bc98c144c8140ac14eae5c94a8e9713a0cda90f1b5bb9aa79a2e67e921e\"}\n{\"at\": \"d3\", \"kind\": \"action\", \"operation\": \"d2\", \"what\": \"revise\", \"who\": \"system\", \"port\": \"1b7d\", \"space\": \"hello-kyrios\", \"doc\": \"f2031d928ffff5069bf93d3e34a95d20\", \"label\": \"0020\", \"address\": \"18decba\", \"length\": \"36\", \"hash\": \"700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066\", \"was\": \"85a70a394b9e1ebf367cbe77a9f59f663ccec8257c8ad2cfb6e5ecee140e8fef\", \"result\": \"done\", \"rho\": \"5c\", \"ticks\": \"371375ca\", \"prev\": \"29753c720628662a87a29c3eddb34ca9e23ad771fe249de375ad55e5445c06cd\"}\n{\"at\": \"d4\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"5d\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"37986bbf\", \"prev\": \"7181779f6eb142fbee1de990b9d642ded0532c5b442961c5cf01dfc27e2044a7\"}\n{\"at\": \"d5\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"5e\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"3830ffe0\", \"prev\": \"b8dd07b7926a0d3d653ab2d7172b6f86485edaa352fe9d0dcdab670ef99b950b\"}\n{\"at\": \"d6\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"5f\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"38c9969f\", \"prev\": \"1af893bfb640f5758fce02e4c545cf5aa93338b9e15b5c551e066024ea4f73ee\"}\n{\"at\": \"d7\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"60\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"39622d7c\", \"prev\": \"f9f4fb5f69ed18fd2fe0aa86532e4c132e959680b2cd61facee95feefca0736c\"}\n{\"at\": \"d8\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"61\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"39fac3bc\", \"prev\": \"408fd9af6ad18b12d12697d38f8bf6537e1771374b66302354b9d69614daed0c\"}\n{\"at\": \"d9\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"62\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"3a935a17\", \"prev\": \"837287eb6b4ff81f6e9d9afc493aed141d301e2d508af4001faf236a9107edad\"}\n{\"at\": \"da\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"63\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"3b2bf07b\", \"prev\": \"afcfdc0346f9d6b355ce373336d8a038fe17938a6d41bc21845ed5a604021717\"}\n{\"at\": \"db\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"64\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"3bc486a1\", \"prev\": \"135827e7b3b255f4156f342aa82a1bcef9ff9ea459588d85804e6dba26ec505f\"}\n{\"at\": \"dc\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"65\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"9a83c14dee9eee0aa1c178ad2dac5567\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"e30c1f2f0b1c31d02c49ea506293af78\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"3c5d2090\", \"prev\": \"3276adde9f58652dff59b568cb5fdce4cae5ccab0ebcfb6e4281fca3fa224281\"}\n{\"at\": \"dd\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"66\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"69d71c15b5b2d8d2305204b40ae1fab5\", \"36e845445b250d56c8b70900a82ea06b\", \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"9a83c14dee9eee0aa1c178ad2dac5567\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"3b488e5da3dce9e1581fab57b35112ce\", \"2e0459098e433c0527afbe468fe23b99\", \"e30c1f2f0b1c31d02c49ea506293af78\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"4fe3933a5f3529a283cbc3b72c8e2264\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fb80f712dcbe4fb6681638d05e6f88ec\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"3cf5b524\", \"prev\": \"517807a468852feff091e8392720a49fa8198f0592c89d487a063f4c057eafe6\"}\n{\"at\": \"de\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"67\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"69d71c15b5b2d8d2305204b40ae1fab5\", \"36e845445b250d56c8b70900a82ea06b\", \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"9a83c14dee9eee0aa1c178ad2dac5567\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"3b488e5da3dce9e1581fab57b35112ce\", \"2e0459098e433c0527afbe468fe23b99\", \"2991205350285d986575783d2216745c\", \"a7c92130c75d886c1466bec28e127025\", \"d819bcf5610d99ebce32e3e07e15ca80\", \"e30c1f2f0b1c31d02c49ea506293af78\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"6b36cbeb36e6617b33c812a0e8924704\", \"f4ee18b3ec2053802a65bba77c5e8d57\", \"4fe3933a5f3529a283cbc3b72c8e2264\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fb80f712dcbe4fb6681638d05e6f88ec\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"3d8e4d27\", \"prev\": \"a720aa4547863066c922405bea2badfaefa233ed4f00b8181e6c6cbdfee670de\"}\n{\"at\": \"df\", \"kind\": \"action\", \"what\": \"rho\", \"who\": \"system\", \"result\": \"done\", \"schedule\": \"documents\", \"step\": \"68\", \"flagged\": [\"b83ff226ebeaa0be0ee2db49fc876a6c\", \"f7d71da765c9bb0dfd4e09336e5e6723\", \"feb46919868fe27b88fbe77520c0954c\", \"a5f5152fd8bb930cd7c856155d5f0dae\", \"69d71c15b5b2d8d2305204b40ae1fab5\", \"36e845445b250d56c8b70900a82ea06b\", \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"9a83c14dee9eee0aa1c178ad2dac5567\", \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"b803329225830b0c729557e13ca9784a\", \"3b488e5da3dce9e1581fab57b35112ce\", \"2e0459098e433c0527afbe468fe23b99\", \"2991205350285d986575783d2216745c\", \"a7c92130c75d886c1466bec28e127025\", \"d819bcf5610d99ebce32e3e07e15ca80\", \"e30c1f2f0b1c31d02c49ea506293af78\", \"335d56829de12b0917157b9b6837ba1a\", \"2f17f72a7e8e7db31edd194d364074f1\", \"4c008ca5e870b0e6c6740260ee9e4351\", \"1ba82f0d36ba2462ec251870b4dbd95e\", \"1fc913d8812ef9551ebf4fe422a8dcac\", \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"0fb91f2ce53f33bf12da8286ce451c4b\", \"810de24afd645580f9f0612cd11099df\", \"c25723bb555c7ee6d2958d57f3df094b\", \"3deedcd50868fe892d987d29ac061857\", \"dd929d84b1ec03ed03cc6921f566a5f7\", \"6b36cbeb36e6617b33c812a0e8924704\", \"f4ee18b3ec2053802a65bba77c5e8d57\", \"6a1889430928780a7bdcc8e44245c2fd\", \"f2031d928ffff5069bf93d3e34a95d20\", \"4fe3933a5f3529a283cbc3b72c8e2264\", \"f22baa856684ac3ad7d4a600c1c26060\", \"2dd99d587ec229476c21ae12521e3135\", \"1b9de0ce1473cc98f6d412dc0df38d72\", \"b3ff248b15b0bd8b6eee9a76930de82f\", \"1386f42c0d62a404e7e308b817d52e4f\", \"846d887aa6ed23a6b2aa152bfc35e825\", \"fb80f712dcbe4fb6681638d05e6f88ec\", \"fc344d7f37182d668830b1795867fc24\"], \"ticks\": \"3e26e23f\", \"prev\": \"60803f52445b06f03046a6c3f18aaf095f57b3574e71dab49c7683424cf8059d\"}\n"
+        }
+      }
+    },
+    "onyx": {
+      "address_table_sha256": "918eefbdc75c465ce8bdc6feec0929ccffe5e0a2d3a66264e32048d41a564e31",
+      "address_table_utf8": "{\"schema\": \"kyrios-addresses-v0.0.1\"}\n",
+      "documents": {}
+    },
+    "hello-kyrios": {
+      "address_table_sha256": "4d512aa09da6d365d21ee4c214b553f1b797af7ae19499f64df76bb15abf4f62",
+      "address_table_utf8": "{\"schema\": \"kyrios-addresses-v0.0.1\",\n \"0001\": {\"doc\": \"b83ff226ebeaa0be0ee2db49fc876a6c\", \"kind\": \"file\", \"name\": \"poetry-journal/cover/text/01\", \"address\": \"18d7800\", \"length\": \"53\", \"hash\": \"7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"2d\", \"last\": \"2d\"},\n \"0002\": {\"doc\": \"f7d71da765c9bb0dfd4e09336e5e6723\", \"kind\": \"file\", \"name\": \"poetry-journal/cover\", \"address\": \"18d7853\", \"length\": \"10a\", \"hash\": \"300989fcc42e75dbc0e9ba878c4b658dee5add8a368d528f892d647cfc5d8c55\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"39\", \"last\": \"39\"},\n \"0003\": {\"doc\": \"feb46919868fe27b88fbe77520c0954c\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1725/text/01\", \"address\": \"18d795d\", \"length\": \"39b\", \"hash\": \"025d46ddeeb3cd6bae9ed920db465a2c5135b588c681123fcfaa80979560d71d\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"3b\", \"last\": \"3b\"},\n \"0004\": {\"doc\": \"a5f5152fd8bb930cd7c856155d5f0dae\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1725/text/02\", \"address\": \"18d7cf8\", \"length\": \"7d\", \"hash\": \"b5653d7390f8f3ddf4cbf236f773a1ecf82000a8b16eba917ccbcd87e27019be\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"3d\", \"last\": \"3d\"},\n \"0005\": {\"doc\": \"69d71c15b5b2d8d2305204b40ae1fab5\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1725/glyph/01\", \"address\": \"18dea32\", \"length\": \"36\", \"hash\": \"cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"3f\", \"last\": \"b9\"},\n \"0006\": {\"doc\": \"36e845445b250d56c8b70900a82ea06b\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1725/glyph/02\", \"address\": \"18dea68\", \"length\": \"36\", \"hash\": \"cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"41\", \"last\": \"bb\"},\n \"0007\": {\"doc\": \"11dcb9a9f9fe4734b3b4a12fcf90b43c\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1725/glyph/03\", \"address\": \"18dea9e\", \"length\": \"36\", \"hash\": \"cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"43\", \"last\": \"bd\"},\n \"0008\": {\"doc\": \"9a1eb4fcf1614a70fb5ef69ca0c4e310\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1725/glyph/04\", \"address\": \"18dead4\", \"length\": \"36\", \"hash\": \"cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"45\", \"last\": \"bf\"},\n \"0009\": {\"doc\": \"9a83c14dee9eee0aa1c178ad2dac5567\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1725\", \"address\": \"18de1ce\", \"length\": \"1ee\", \"hash\": \"5dcaf471f3b818f3d901e016bb88c18faca180645209b215ed8281c1cee2c6ef\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"47\", \"last\": \"b0\"},\n \"000a\": {\"doc\": \"3dfb67972a93bdcfcd0bdd14969e2d59\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1726/text/01\", \"address\": \"18d8ca2\", \"length\": \"382\", \"hash\": \"0f56268c75e546e187a0a572064f0fa5b09c122c49e3e8035cb2cef7bb3cbe40\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"4a\", \"last\": \"4a\"},\n \"000b\": {\"doc\": \"b803329225830b0c729557e13ca9784a\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1726/text/02\", \"address\": \"18d9024\", \"length\": \"384\", \"hash\": \"7b2c063c82ad434f1f540aaae50a83bc27ec0f9ec387ca69acef01b68b0b97de\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"4c\", \"last\": \"4c\"},\n \"000c\": {\"doc\": \"3b488e5da3dce9e1581fab57b35112ce\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1726/glyph/01\", \"address\": \"18deb0a\", \"length\": \"36\", \"hash\": \"9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"4e\", \"last\": \"c1\"},\n \"000d\": {\"doc\": \"2e0459098e433c0527afbe468fe23b99\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1726/glyph/02\", \"address\": \"18deb40\", \"length\": \"36\", \"hash\": \"9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"50\", \"last\": \"c3\"},\n \"000e\": {\"doc\": \"2991205350285d986575783d2216745c\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1726/glyph/03\", \"address\": \"18deb76\", \"length\": \"36\", \"hash\": \"9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"52\", \"last\": \"c6\"},\n \"000f\": {\"doc\": \"a7c92130c75d886c1466bec28e127025\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1726/glyph/04\", \"address\": \"18debac\", \"length\": \"36\", \"hash\": \"9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"54\", \"last\": \"c8\"},\n \"0010\": {\"doc\": \"d819bcf5610d99ebce32e3e07e15ca80\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1726/glyph/05\", \"address\": \"18debe2\", \"length\": \"36\", \"hash\": \"9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"56\", \"last\": \"ca\"},\n \"0011\": {\"doc\": \"e30c1f2f0b1c31d02c49ea506293af78\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1726\", \"address\": \"18de3bc\", \"length\": \"1f2\", \"hash\": \"85d24c7d8de0454e8df7358911f077b76536494e5b5688437188eba104845216\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"58\", \"last\": \"b2\"},\n \"0012\": {\"doc\": \"335d56829de12b0917157b9b6837ba1a\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1727/text/01\", \"address\": \"18da5df\", \"length\": \"3a5\", \"hash\": \"edd7b7b42ae7903c695a2081140a9e327226a13165d04747b1f041d8d4beed84\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"5a\", \"last\": \"5a\"},\n \"0013\": {\"doc\": \"2f17f72a7e8e7db31edd194d364074f1\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1727/text/02\", \"address\": \"18da984\", \"length\": \"22d\", \"hash\": \"84f6be24cd623bc186cc7d8d3e6a1a7c098ad9d9d6854d3fb06dffa9ea228bc5\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"5c\", \"last\": \"5c\"},\n \"0014\": {\"doc\": \"4c008ca5e870b0e6c6740260ee9e4351\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1727\", \"address\": \"18dabb1\", \"length\": \"119\", \"hash\": \"572c04a31871bc6d0cd99f57cbeaaff7ddfe462124217a23cd8a431a46d5d7a3\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"5e\", \"last\": \"5e\"},\n \"0015\": {\"doc\": \"1ba82f0d36ba2462ec251870b4dbd95e\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1728/text/01\", \"address\": \"18dacca\", \"length\": \"398\", \"hash\": \"474e07adddb505f273ae218c57e811cbeb0b9c6f069fb984fb2b57665f5338ae\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"61\", \"last\": \"61\"},\n \"0016\": {\"doc\": \"1fc913d8812ef9551ebf4fe422a8dcac\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1728/text/02\", \"address\": \"18db062\", \"length\": \"29a\", \"hash\": \"58f19e4de34e1269dde77bb83bacc63a87575cdccba8d462e5fb4cb23ca69356\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"63\", \"last\": \"63\"},\n \"0017\": {\"doc\": \"ccf5f75f1c4e6ab6d2f82cdc7a561192\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1728\", \"address\": \"18db2fc\", \"length\": \"119\", \"hash\": \"5c7301317a97ddfd0d8e8c184fe2958b8958b99a7198726493fd460096588175\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"65\", \"last\": \"65\"},\n \"0018\": {\"doc\": \"0fb91f2ce53f33bf12da8286ce451c4b\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1729/text/01\", \"address\": \"18db415\", \"length\": \"390\", \"hash\": \"9f507e4b6ac902f80621ed7ccf9e88def00e846fbd619bc72773c5aa687055d5\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"67\", \"last\": \"67\"},\n \"0019\": {\"doc\": \"810de24afd645580f9f0612cd11099df\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1729/text/02\", \"address\": \"18db7a5\", \"length\": \"288\", \"hash\": \"2e5e81cc331da71933d84f7e9865307265290b426e355c88d150511223f4597d\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"69\", \"last\": \"69\"},\n \"001a\": {\"doc\": \"c25723bb555c7ee6d2958d57f3df094b\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1729\", \"address\": \"18dba2d\", \"length\": \"119\", \"hash\": \"2b0e1b73f4ef6596b65dc38f1b63bd94b40b008de80acd5b63941cd7f465a9ec\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"6b\", \"last\": \"6b\"},\n \"001b\": {\"doc\": \"3deedcd50868fe892d987d29ac061857\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1730/text/01\", \"address\": \"18dbb46\", \"length\": \"3a1\", \"hash\": \"38eb35421b80eedb987543cad1d202492305cb7ae189a293bfa3f4267489a79a\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"6d\", \"last\": \"6d\"},\n \"001c\": {\"doc\": \"dd929d84b1ec03ed03cc6921f566a5f7\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1730/text/02\", \"address\": \"18dbee7\", \"length\": \"75\", \"hash\": \"a8dad8dc8735999a0a8f679092e4984a2bef8a689cb07712650e3e8489ffbe33\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"6f\", \"last\": \"6f\"},\n \"001d\": {\"doc\": \"6b36cbeb36e6617b33c812a0e8924704\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1730/glyph/01\", \"address\": \"18dec18\", \"length\": \"36\", \"hash\": \"700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"71\", \"last\": \"cc\"},\n \"001e\": {\"doc\": \"f4ee18b3ec2053802a65bba77c5e8d57\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1730/glyph/02\", \"address\": \"18dec4e\", \"length\": \"36\", \"hash\": \"700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"73\", \"last\": \"ce\"},\n \"001f\": {\"doc\": \"6a1889430928780a7bdcc8e44245c2fd\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1730/glyph/03\", \"address\": \"18dec84\", \"length\": \"36\", \"hash\": \"700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"75\", \"last\": \"d1\"},\n \"0020\": {\"doc\": \"f2031d928ffff5069bf93d3e34a95d20\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1730/glyph/04\", \"address\": \"18decba\", \"length\": \"36\", \"hash\": \"700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"77\", \"last\": \"d3\"},\n \"0021\": {\"doc\": \"4fe3933a5f3529a283cbc3b72c8e2264\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1730\", \"address\": \"18de5ae\", \"length\": \"1e8\", \"hash\": \"a2129fca75e14f93ea8814da84cda0f57ae82fbacf735aa300a5f4ad84ed2c3a\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"7a\", \"last\": \"b5\"},\n \"0022\": {\"doc\": \"f22baa856684ac3ad7d4a600c1c26060\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1731/text/01\", \"address\": \"18dd017\", \"length\": \"3b2\", \"hash\": \"07f78f3d159a1c166d05c7e8702cd0e48a7ec529ff30069ba0e017ec59daed02\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"7c\", \"last\": \"7c\"},\n \"0023\": {\"doc\": \"2dd99d587ec229476c21ae12521e3135\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1731/text/02\", \"address\": \"18dd3c9\", \"length\": \"1ac\", \"hash\": \"0cda2775b1fc8f7008107e8da6d124ac24d9a0108a215310e16b5f0be490ccfe\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"7e\", \"last\": \"7e\"},\n \"0024\": {\"doc\": \"1b9de0ce1473cc98f6d412dc0df38d72\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1731\", \"address\": \"18dd575\", \"length\": \"119\", \"hash\": \"89a94ecf647fdecf7b89c2815ea862286b7624032458e4cee2dbc842e185b765\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"80\", \"last\": \"80\"},\n \"0025\": {\"doc\": \"b3ff248b15b0bd8b6eee9a76930de82f\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1732/text/01\", \"address\": \"18dd68e\", \"length\": \"392\", \"hash\": \"b33a86170458d10fa2391f0f80740c0cf286bc61df1e41abe5b8ba538dd511b9\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"82\", \"last\": \"82\"},\n \"0026\": {\"doc\": \"1386f42c0d62a404e7e308b817d52e4f\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1732/text/02\", \"address\": \"18dda20\", \"length\": \"121\", \"hash\": \"9aa124dda8db13a7b3d0790763d07e77b5a00a6b7887f72daad11a866833d57e\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"84\", \"last\": \"84\"},\n \"0027\": {\"doc\": \"846d887aa6ed23a6b2aa152bfc35e825\", \"kind\": \"file\", \"name\": \"poetry-journal/IMG_1732\", \"address\": \"18ddb41\", \"length\": \"119\", \"hash\": \"14742e159d5fc4bc9e3becadd7353dcf709316ab8c02537625568f42b5216ba5\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"86\", \"last\": \"86\"},\n \"0028\": {\"doc\": \"fb80f712dcbe4fb6681638d05e6f88ec\", \"kind\": \"file\", \"name\": \"poetry-journal/overstrikes\", \"address\": \"18de796\", \"length\": \"29c\", \"hash\": \"2172aa8219af73df7258ffa9b79c9a11dbc7a5940f02683f31b31824014dabce\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"88\", \"last\": \"b7\"},\n \"0029\": {\"doc\": \"fc344d7f37182d668830b1795867fc24\", \"kind\": \"file\", \"name\": \"poetry-journal/index\", \"address\": \"18ddedc\", \"length\": \"2f2\", \"hash\": \"42fe048dc7447df148e5a0039965d5ef5eaaff50b47050949d865360b9c56961\", \"schedule\": \"documents\", \"rho\": \"68\", \"made\": \"8a\", \"last\": \"8a\"}}\n",
+      "documents": {
+        "0001": {
+          "entry": {
+            "doc": "b83ff226ebeaa0be0ee2db49fc876a6c",
+            "kind": "file",
+            "name": "poetry-journal/cover/text/01",
+            "address": "18d7800",
+            "length": "53",
+            "hash": "7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "2d",
+            "last": "2d"
+          },
+          "content_sha256": "7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962",
+          "content_utf8": "The Diary of a Scizophrenic Adolescent\n\nby Faith C. Liu\n\nEdited by Eric E. Roberts\n"
+        },
+        "0002": {
+          "entry": {
+            "doc": "f7d71da765c9bb0dfd4e09336e5e6723",
+            "kind": "file",
+            "name": "poetry-journal/cover",
+            "address": "18d7853",
+            "length": "10a",
+            "hash": "300989fcc42e75dbc0e9ba878c4b658dee5add8a368d528f892d647cfc5d8c55",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "39",
+            "last": "39"
+          },
+          "content_sha256": "300989fcc42e75dbc0e9ba878c4b658dee5add8a368d528f892d647cfc5d8c55",
+          "content_utf8": "{\n  \"source_on_bench\": \"poetry_journal/images/cover.jpg\",\n  \"source_sha256\": \"d672bed6d81abe936cde01bf0611a229dfda87beae4ec3894058e650aac52192\",\n  \"text_sha256\": \"7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962\",\n  \"text_labels\": [\n    \"0001\"\n  ]\n}\n"
+        },
+        "0003": {
+          "entry": {
+            "doc": "feb46919868fe27b88fbe77520c0954c",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1725/text/01",
+            "address": "18d795d",
+            "length": "39b",
+            "hash": "025d46ddeeb3cd6bae9ed920db465a2c5135b588c681123fcfaa80979560d71d",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "3b",
+            "last": "3b"
+          },
+          "content_sha256": "025d46ddeeb3cd6bae9ed920db465a2c5135b588c681123fcfaa80979560d71d",
+          "content_utf8": "DIARY OF A SCHIZOPHRENIC ADOLESCENT\n\nby\n\nFAITH C. LIU\n\nEdited by: Eric E. Roberts\n\nI am sorry that you think that one time on drugs can show a\nperson's whole personality. I would like to wish you good luck\nand to tell you how much I love you and will miss you. I have never\nshown you that I love you in the right way, the right caring way.\nBut I do, and would even have changed for you.\n\nThe phones ringing hurts me, ouch.\n\nYou are so right when you say that words will never express your\ndeepest feelings. What good is craziness when words are so meaning-\nless? Thank you for teaching me that. I hope you will find a\nbeautiful girl who will love you (and perhaps a little less then\nI did?)\n\nOne more thing--the reason I was lacking \"self-control\" was tha⟦edge⟧\nI had a little too much of it last spring. An obvious antithesis--\nnow comes the synthesis. . .\n\nGoodbye. Your eyes are beautiful. Not because it was a mis-\n"
+        },
+        "0004": {
+          "entry": {
+            "doc": "a5f5152fd8bb930cd7c856155d5f0dae",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1725/text/02",
+            "address": "18d7cf8",
+            "length": "7d",
+            "hash": "b5653d7390f8f3ddf4cbf236f773a1ecf82000a8b16eba917ccbcd87e27019be",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "3d",
+            "last": "3d"
+          },
+          "content_sha256": "b5653d7390f8f3ddf4cbf236f773a1ecf82000a8b16eba917ccbcd87e27019be",
+          "content_utf8": "take but because I've done it. Why do the same thing twice? I\ndon't want to fall in love again for a VERY LONG TIME. Ich bin\n"
+        },
+        "0005": {
+          "entry": {
+            "doc": "69d71c15b5b2d8d2305204b40ae1fab5",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1725/glyph/01",
+            "address": "18dea32",
+            "length": "36",
+            "hash": "cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "3f",
+            "last": "b9"
+          },
+          "content_sha256": "cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0009\"\n}\n"
+        },
+        "0006": {
+          "entry": {
+            "doc": "36e845445b250d56c8b70900a82ea06b",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1725/glyph/02",
+            "address": "18dea68",
+            "length": "36",
+            "hash": "cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "41",
+            "last": "bb"
+          },
+          "content_sha256": "cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0009\"\n}\n"
+        },
+        "0007": {
+          "entry": {
+            "doc": "11dcb9a9f9fe4734b3b4a12fcf90b43c",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1725/glyph/03",
+            "address": "18dea9e",
+            "length": "36",
+            "hash": "cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "43",
+            "last": "bd"
+          },
+          "content_sha256": "cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0009\"\n}\n"
+        },
+        "0008": {
+          "entry": {
+            "doc": "9a1eb4fcf1614a70fb5ef69ca0c4e310",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1725/glyph/04",
+            "address": "18dead4",
+            "length": "36",
+            "hash": "cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "45",
+            "last": "bf"
+          },
+          "content_sha256": "cb2b807f1194e18dd5eb1b58c5c61bed0b8443079cad2b64bfa91101ed8fd337",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0009\"\n}\n"
+        },
+        "0009": {
+          "entry": {
+            "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1725",
+            "address": "18de1ce",
+            "length": "1ee",
+            "hash": "5dcaf471f3b818f3d901e016bb88c18faca180645209b215ed8281c1cee2c6ef",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "47",
+            "last": "b0"
+          },
+          "content_sha256": "5dcaf471f3b818f3d901e016bb88c18faca180645209b215ed8281c1cee2c6ef",
+          "content_utf8": "{\n  \"source_on_bench\": \"poetry_journal/images/IMG_1725.jpg\",\n  \"source_sha256\": \"8b8dc054f77337de53cfc89f69096fea96a16c9067ff5a36b7967375dd96a925\",\n  \"text_sha256\": \"9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb\",\n  \"text_labels\": [\n    \"0003\",\n    \"0004\"\n  ],\n  \"overstrike_review\": {\n    \"line\": 7,\n    \"location\": \"Opening E in the editor credit\",\n    \"status\": \"open\",\n    \"rotate_ccw_degrees\": 90,\n    \"crop_xywh\": [\n      340,\n      402,\n      34,\n      39\n    ]\n  }\n}\n"
+        },
+        "000a": {
+          "entry": {
+            "doc": "3dfb67972a93bdcfcd0bdd14969e2d59",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1726/text/01",
+            "address": "18d8ca2",
+            "length": "382",
+            "hash": "0f56268c75e546e187a0a572064f0fa5b09c122c49e3e8035cb2cef7bb3cbe40",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "4a",
+            "last": "4a"
+          },
+          "content_sha256": "0f56268c75e546e187a0a572064f0fa5b09c122c49e3e8035cb2cef7bb3cbe40",
+          "content_utf8": "müde. I feel I've done it quite thoroughly.\n\nIf Jon says he didn't love me--say I never thought he did.\nDear Tye; You poor child, how could you ever think anyone would\nexpect you to take her under your \"wing?\"! Your sweet little \"wings\"\nare so weak that you can't even fly (not that you try.) Dependence\nis such a game when one has lived with oneself long enough. I have\nmy own wings, and if after flying to great heights, they sometimes\nget a little tired it is because I am human, not \"crazy.\"\n\nI have thought a great deal about craziness this week, and have\nlearned some important things. Craziness is an excuse for not being\nable to explain, or having the confidence in herself, to explain\nthings properly to oneself. This can be applied to both the \"crazy\"\nperson and the person who perceives her as crazy. We both have used\nlabels. Then too, there is the atmosphere created when the \"crazy\"\n"
+        },
+        "000b": {
+          "entry": {
+            "doc": "b803329225830b0c729557e13ca9784a",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1726/text/02",
+            "address": "18d9024",
+            "length": "384",
+            "hash": "7b2c063c82ad434f1f540aaae50a83bc27ec0f9ec387ca69acef01b68b0b97de",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "4c",
+            "last": "4c"
+          },
+          "content_sha256": "7b2c063c82ad434f1f540aaae50a83bc27ec0f9ec387ca69acef01b68b0b97de",
+          "content_utf8": "person doesn't have the patience to explain things to the other--\nwhen she hasn't told herself, how can she tell anyone else? Schiz-\nophrenia is an excuse for not bothering to see where the parts connec⟦edge⟧\nCraziness is also an excuse for people⟦unclear character⟧who think they cannot handle\ntheir own intelligence and want to find a way to STOP learning (by\ngiving themselves some space, or like planting a seed in one season,\nand reaping the harvest on another. Neither state is more real then\nthe other. They are just different aspects.⟦ink mark⟧)\n\nMy dear Steve; Is there room for one more in your house? I find I\nam not ready to narrow myself to the extent that would be necessary\nif I went to Indiana. If not, do you have any other ideas on housing⟦edge⟧\nif I can't get a dorm or Co-op?\n\nAlso, do you know ⟦crossed out: you know⟧ of a good voice teacher in the bay\narea?\n"
+        },
+        "000c": {
+          "entry": {
+            "doc": "3b488e5da3dce9e1581fab57b35112ce",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1726/glyph/01",
+            "address": "18deb0a",
+            "length": "36",
+            "hash": "9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "4e",
+            "last": "c1"
+          },
+          "content_sha256": "9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0011\"\n}\n"
+        },
+        "000d": {
+          "entry": {
+            "doc": "2e0459098e433c0527afbe468fe23b99",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1726/glyph/02",
+            "address": "18deb40",
+            "length": "36",
+            "hash": "9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "50",
+            "last": "c3"
+          },
+          "content_sha256": "9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0011\"\n}\n"
+        },
+        "000e": {
+          "entry": {
+            "doc": "2991205350285d986575783d2216745c",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1726/glyph/03",
+            "address": "18deb76",
+            "length": "36",
+            "hash": "9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "52",
+            "last": "c6"
+          },
+          "content_sha256": "9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0011\"\n}\n"
+        },
+        "000f": {
+          "entry": {
+            "doc": "a7c92130c75d886c1466bec28e127025",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1726/glyph/04",
+            "address": "18debac",
+            "length": "36",
+            "hash": "9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "54",
+            "last": "c8"
+          },
+          "content_sha256": "9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0011\"\n}\n"
+        },
+        "0010": {
+          "entry": {
+            "doc": "d819bcf5610d99ebce32e3e07e15ca80",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1726/glyph/05",
+            "address": "18debe2",
+            "length": "36",
+            "hash": "9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "56",
+            "last": "ca"
+          },
+          "content_sha256": "9a7f82e9880383523cf1807a5b14bff3fd720753824fccf9601cf39f509760fb",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0011\"\n}\n"
+        },
+        "0011": {
+          "entry": {
+            "doc": "e30c1f2f0b1c31d02c49ea506293af78",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1726",
+            "address": "18de3bc",
+            "length": "1f2",
+            "hash": "85d24c7d8de0454e8df7358911f077b76536494e5b5688437188eba104845216",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "58",
+            "last": "b2"
+          },
+          "content_sha256": "85d24c7d8de0454e8df7358911f077b76536494e5b5688437188eba104845216",
+          "content_utf8": "{\n  \"source_on_bench\": \"poetry_journal/images/IMG_1726.jpg\",\n  \"source_sha256\": \"8f31277ffa6d9db4b65b18c79f2cec211887ef6330c8d0883c8ff14062db8eaf\",\n  \"text_sha256\": \"47e6774c9d7c8cdeb307258a1517971d27a63ac461af30a62ee4fd1aad017134\",\n  \"text_labels\": [\n    \"000a\",\n    \"000b\"\n  ],\n  \"overstrike_review\": {\n    \"line\": 20,\n    \"location\": \"Faint mark between people and who\",\n    \"status\": \"open\",\n    \"rotate_ccw_degrees\": 90,\n    \"crop_xywh\": [\n      658,\n      976,\n      53,\n      35\n    ]\n  }\n}\n"
+        },
+        "0012": {
+          "entry": {
+            "doc": "335d56829de12b0917157b9b6837ba1a",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1727/text/01",
+            "address": "18da5df",
+            "length": "3a5",
+            "hash": "edd7b7b42ae7903c695a2081140a9e327226a13165d04747b1f041d8d4beed84",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "5a",
+            "last": "5a"
+          },
+          "content_sha256": "edd7b7b42ae7903c695a2081140a9e327226a13165d04747b1f041d8d4beed84",
+          "content_utf8": "I am beginning to see very much what you mean about the big\npicture. Philosophy and music are such rich people's luxuries.\nThinking, as we know it, is such a rich person's luxury. If music-\nians have such good ears, why can't they hear the cries of pain and\nhunger? And then I think that even these thoughts are but another\nfacet of my intellectuality. . . of course.\n\nThe last paper. Tye, Tye, Tye; I won't pretend. I am still\ndeeply hurt at my rejected love. What a pity. It was one or the\nother. It happened the other way with Chris.\n\nBut don't whine in public.\n\nI still hurt. I hurt, I hurt. Guilt? I hope I haven't screwed\nhim up, poor thing. I need a psychiatrist.\n\nI am crazy. Definition: cannot handle my own problems.\n\nGuilt is real because it is not yours entirely. Rejection hurts.\nThat hurts anyway. My pane is 2-faced. I really want to know what\nTye said about me. I know. Don't be so mean. Yes, I know that all\nready.\n\n"
+        },
+        "0013": {
+          "entry": {
+            "doc": "2f17f72a7e8e7db31edd194d364074f1",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1727/text/02",
+            "address": "18da984",
+            "length": "22d",
+            "hash": "84f6be24cd623bc186cc7d8d3e6a1a7c098ad9d9d6854d3fb06dffa9ea228bc5",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "5c",
+            "last": "5c"
+          },
+          "content_sha256": "84f6be24cd623bc186cc7d8d3e6a1a7c098ad9d9d6854d3fb06dffa9ea228bc5",
+          "content_utf8": "It's for me OWN GOOD. It's for my own good. Might come in\nhandy. That's one kind of advice I don't want to hear. I don't\neven want to hear it. Tye will get over it. I don't give a flying\nfuck about Jon.\n\nI do hurt, and hurt, and hurt.\n\nLoneliness. What drives a person insane? Guilt. Ouch. You\nhave to be cool when you talk to Jon. No whining.\n\nI want to have it, not show much, then leave, leave, leave and\ncry, cry, cry. And then forget about it.\n\nThe cafe reminds me too much of loneliness.\n\nI love you, Tye. No I don't. I love him as I love all humans,\n"
+        },
+        "0014": {
+          "entry": {
+            "doc": "4c008ca5e870b0e6c6740260ee9e4351",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1727",
+            "address": "18dabb1",
+            "length": "119",
+            "hash": "572c04a31871bc6d0cd99f57cbeaaff7ddfe462124217a23cd8a431a46d5d7a3",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "5e",
+            "last": "5e"
+          },
+          "content_sha256": "572c04a31871bc6d0cd99f57cbeaaff7ddfe462124217a23cd8a431a46d5d7a3",
+          "content_utf8": "{\n  \"source_on_bench\": \"poetry_journal/images/IMG_1727.jpg\",\n  \"source_sha256\": \"5849c5b0137c4573c474e25cf7e3f7255ccb51ba1614b7a605de0496ff7c2b80\",\n  \"text_sha256\": \"04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92\",\n  \"text_labels\": [\n    \"0012\",\n    \"0013\"\n  ]\n}\n"
+        },
+        "0015": {
+          "entry": {
+            "doc": "1ba82f0d36ba2462ec251870b4dbd95e",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1728/text/01",
+            "address": "18dacca",
+            "length": "398",
+            "hash": "474e07adddb505f273ae218c57e811cbeb0b9c6f069fb984fb2b57665f5338ae",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "61",
+            "last": "61"
+          },
+          "content_sha256": "474e07adddb505f273ae218c57e811cbeb0b9c6f069fb984fb2b57665f5338ae",
+          "content_utf8": "I love him as I love all suffering humans.\nJan. 31, I have given him a gift of intensity, which he can take or\nleave. And it has matured me.\n\nAlison and Jerry touch me deeply. I hope I can live with them.\n\nI find, yes, there are real people in the world, and you are one\nof them. Michelle. Andrea, Alison. Andrea's felt crazy, too. I\nlove Andrea so much. I love Alison, too. I want to live with her.\n\nLet me say that if he forgets me it never would have worked,\nanyway? She's not afraid to be emotional, and she's not overt,\neither.\n\nMarch 30, 1982:\n\nHi Steve, well hi;\n\nPardon the quality of coming analysis(?); it was most important\nin finding door and/or waiting rooms (fuck your metaphors! cries the\nmouse, \"They're lies and illusions, all of them!\" \"Certainly they\nare,\" he replies in a clear voice, \"But don't breath from your\nstomach, do you comprendes?\"\n\nHow are you? Cynicism is the truest, most grinding pain\n\n"
+        },
+        "0016": {
+          "entry": {
+            "doc": "1fc913d8812ef9551ebf4fe422a8dcac",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1728/text/02",
+            "address": "18db062",
+            "length": "29a",
+            "hash": "58f19e4de34e1269dde77bb83bacc63a87575cdccba8d462e5fb4cb23ca69356",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "63",
+            "last": "63"
+          },
+          "content_sha256": "58f19e4de34e1269dde77bb83bacc63a87575cdccba8d462e5fb4cb23ca69356",
+          "content_utf8": "This graph is not accurate, for it implies that two things I no\nlonger agree with: that to get from one extreme to the other you\nhave to go through cynicism, or what I sometimes falsely labelled\nRESTING (how silly--retreating is a better word for it.\" Resting\nis emptying yourself so you have room to be filled again--how silly\nwhen you can keep on filling yourself anew--and why wait for others\nto do it for you, when to be complete you must do it for others? Why\nbe scared of making others react? You will probably sweep them off\nof their feet with your natural brilliance of being in touch with\nlife, if not, you can cry and taste death. At least you don't leave\n"
+        },
+        "0017": {
+          "entry": {
+            "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1728",
+            "address": "18db2fc",
+            "length": "119",
+            "hash": "5c7301317a97ddfd0d8e8c184fe2958b8958b99a7198726493fd460096588175",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "65",
+            "last": "65"
+          },
+          "content_sha256": "5c7301317a97ddfd0d8e8c184fe2958b8958b99a7198726493fd460096588175",
+          "content_utf8": "{\n  \"source_on_bench\": \"poetry_journal/images/IMG_1728.jpg\",\n  \"source_sha256\": \"e5a96e90d743682ff0d23c64b345debd85f6fc8ee917b272cb83b74b3f46bfff\",\n  \"text_sha256\": \"f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010\",\n  \"text_labels\": [\n    \"0015\",\n    \"0016\"\n  ]\n}\n"
+        },
+        "0018": {
+          "entry": {
+            "doc": "0fb91f2ce53f33bf12da8286ce451c4b",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1729/text/01",
+            "address": "18db415",
+            "length": "390",
+            "hash": "9f507e4b6ac902f80621ed7ccf9e88def00e846fbd619bc72773c5aa687055d5",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "67",
+            "last": "67"
+          },
+          "content_sha256": "9f507e4b6ac902f80621ed7ccf9e88def00e846fbd619bc72773c5aa687055d5",
+          "content_utf8": "your side--nothing is as bad as RETREATING ), and that the two\nextremes are opposite, antithetical extremes. How Nietzschean.\nThey can only be opposite if there is anything between them, if it\nis possible to compromise between them. Heavens no. They are extremes\ntogether. Why be anything but extreme?\n\nRetreating from living hurts. Retreating from yourself hurts,\nbecause you no longer have company.\n\nI bought Women in Love today. I read the foreword ( his foreword⟦edge⟧\nin Children's Lit and I started crying because it was everything I\nhad been thinking of...\n\nYes, decisions are subjective, but objective knowledge can lead\nyou to a door. Although the door will open of its own accord, you\ncannot go through it if you don't know where it is. Sometimes when\nyou have found a door it takes a moment for it to open, or shall I\nsay, there is a waiting room inside, and then another door.The waiti⟦edge⟧\n"
+        },
+        "0019": {
+          "entry": {
+            "doc": "810de24afd645580f9f0612cd11099df",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1729/text/02",
+            "address": "18db7a5",
+            "length": "288",
+            "hash": "2e5e81cc331da71933d84f7e9865307265290b426e355c88d150511223f4597d",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "69",
+            "last": "69"
+          },
+          "content_sha256": "2e5e81cc331da71933d84f7e9865307265290b426e355c88d150511223f4597d",
+          "content_utf8": "room between the objective and the subjective. Infinite doors, let u⟦edge⟧\nburn them all? I think there is one waiting room more important than\nall the others--on the other side are matches!\n\nI understand so well now what you said about emptiness and\nsustaining yourself. Emptiness comes from running away from ones\nown fullness. I see growth as digging more and more space, rather\nthen pasting on new things. But our infinite minds, world, life\nexpand INTO cavern wall.\n\nBut it's not so slow as digging, and certainly not as much\nwork. It is much more work trying not to expand, a grueling task\nat which many people spend their lives toiling.\n"
+        },
+        "001a": {
+          "entry": {
+            "doc": "c25723bb555c7ee6d2958d57f3df094b",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1729",
+            "address": "18dba2d",
+            "length": "119",
+            "hash": "2b0e1b73f4ef6596b65dc38f1b63bd94b40b008de80acd5b63941cd7f465a9ec",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "6b",
+            "last": "6b"
+          },
+          "content_sha256": "2b0e1b73f4ef6596b65dc38f1b63bd94b40b008de80acd5b63941cd7f465a9ec",
+          "content_utf8": "{\n  \"source_on_bench\": \"poetry_journal/images/IMG_1729.jpg\",\n  \"source_sha256\": \"298ded2bbfa8378137c30f10f27efdec86ece5778d50562805bf04df7cac53c5\",\n  \"text_sha256\": \"18c646c35ba136a3932960463a32f7ade24752f2d2317a241f1b3af1a3def73b\",\n  \"text_labels\": [\n    \"0018\",\n    \"0019\"\n  ]\n}\n"
+        },
+        "001b": {
+          "entry": {
+            "doc": "3deedcd50868fe892d987d29ac061857",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1730/text/01",
+            "address": "18dbb46",
+            "length": "3a1",
+            "hash": "38eb35421b80eedb987543cad1d202492305cb7ae189a293bfa3f4267489a79a",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "6d",
+            "last": "6d"
+          },
+          "content_sha256": "38eb35421b80eedb987543cad1d202492305cb7ae189a293bfa3f4267489a79a",
+          "content_utf8": "⟦Crossed-out passage begins⟧\nBut it's not so slow as digging, and certainly not as much as\nwork. It is much more work trying not to expand, a grueling task\nat which many people spend their life toiling.\n⟦Crossed-out passage ends⟧\n\nHave you read \"The World\" by Henry Vaughan?\n\nFuck this.\n\nI love rain.\n\nGoodbye.\n\n⟦Song quotation omitted, seven lines⟧\n    --Bruce Springsteen\n\nI love water, and sleep, and my own beautiful room and my bed.\nI love the wind blowing softly about, and the rain on the eaves\nabout my window. I love my cat, and my mother. The wind cries\nsometimes, and the sky weeps for hours.\n\nBy the way, this is why I don't write letters to most people.\n\nStop.\n\nIt's so boring to write a regular one and I don't want to give\nanything of myself to people who don't understand.\n\nIt is an awful thing to give oneself to someone or something\n(an illusion) and have it wretched up in your face in withered or\n"
+        },
+        "001c": {
+          "entry": {
+            "doc": "dd929d84b1ec03ed03cc6921f566a5f7",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1730/text/02",
+            "address": "18dbee7",
+            "length": "75",
+            "hash": "a8dad8dc8735999a0a8f679092e4984a2bef8a689cb07712650e3e8489ffbe33",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "6f",
+            "last": "6f"
+          },
+          "content_sha256": "a8dad8dc8735999a0a8f679092e4984a2bef8a689cb07712650e3e8489ffbe33",
+          "content_utf8": "moldy colors of misunderstanding.\n\nPlease understand.\n\nNot all my puzzles, necessarily, but just me in some way. you\n"
+        },
+        "001d": {
+          "entry": {
+            "doc": "6b36cbeb36e6617b33c812a0e8924704",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1730/glyph/01",
+            "address": "18dec18",
+            "length": "36",
+            "hash": "700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "71",
+            "last": "cc"
+          },
+          "content_sha256": "700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0021\"\n}\n"
+        },
+        "001e": {
+          "entry": {
+            "doc": "f4ee18b3ec2053802a65bba77c5e8d57",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1730/glyph/02",
+            "address": "18dec4e",
+            "length": "36",
+            "hash": "700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "73",
+            "last": "ce"
+          },
+          "content_sha256": "700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0021\"\n}\n"
+        },
+        "001f": {
+          "entry": {
+            "doc": "6a1889430928780a7bdcc8e44245c2fd",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1730/glyph/03",
+            "address": "18dec84",
+            "length": "36",
+            "hash": "700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "75",
+            "last": "d1"
+          },
+          "content_sha256": "700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0021\"\n}\n"
+        },
+        "0020": {
+          "entry": {
+            "doc": "f2031d928ffff5069bf93d3e34a95d20",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1730/glyph/04",
+            "address": "18decba",
+            "length": "36",
+            "hash": "700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "77",
+            "last": "d3"
+          },
+          "content_sha256": "700788d04e412dd6917892697e0eac7c3a36ad2ce65f0e76a93e356f5e16f066",
+          "content_utf8": "{\n  \"status\": \"retired\",\n  \"ocr_page_label\": \"0021\"\n}\n"
+        },
+        "0021": {
+          "entry": {
+            "doc": "4fe3933a5f3529a283cbc3b72c8e2264",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1730",
+            "address": "18de5ae",
+            "length": "1e8",
+            "hash": "a2129fca75e14f93ea8814da84cda0f57ae82fbacf735aa300a5f4ad84ed2c3a",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "7a",
+            "last": "b5"
+          },
+          "content_sha256": "a2129fca75e14f93ea8814da84cda0f57ae82fbacf735aa300a5f4ad84ed2c3a",
+          "content_utf8": "{\n  \"source_on_bench\": \"poetry_journal/images/IMG_1730.jpg\",\n  \"source_sha256\": \"e36704194a5fd5ea164a68801e631f97daee07040f7945f70e7d38103d6dff40\",\n  \"text_sha256\": \"81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa\",\n  \"text_labels\": [\n    \"001b\",\n    \"001c\"\n  ],\n  \"overstrike_review\": {\n    \"line\": 36,\n    \"location\": \"First letter of puzzles\",\n    \"status\": \"open\",\n    \"rotate_ccw_degrees\": 0,\n    \"crop_xywh\": [\n      303,\n      1510,\n      42,\n      43\n    ]\n  }\n}\n"
+        },
+        "0022": {
+          "entry": {
+            "doc": "f22baa856684ac3ad7d4a600c1c26060",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1731/text/01",
+            "address": "18dd017",
+            "length": "3b2",
+            "hash": "07f78f3d159a1c166d05c7e8702cd0e48a7ec529ff30069ba0e017ec59daed02",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "7c",
+            "last": "7c"
+          },
+          "content_sha256": "07f78f3d159a1c166d05c7e8702cd0e48a7ec529ff30069ba0e017ec59daed02",
+          "content_utf8": "page 7.\n\nforget whom you can trust. Insecurity is so odd--it's like not\nwanting to let go of an illusion.\n\nLove is what you have for the people who rule the earth with\nyou--and for those who could? Those who hate is totally odd, be-\ncause it comes from disappointment, which comes from expectations.\nLies,silly promises to yourself which are just curtains, curtains,\ncurtains. How totally odd that the desire to keep illusions is so\nstrong. At least you can cry and taste death. Death. I don't\nwant to die. Have you ever seen \"Last Tango in Paris?\" Crazy, she\nchose not to be, she was afraid.\n\nO demt sea yuz\nO utmtq hyub be\n    it USUAL\n\n⟦Song quotation omitted, four lines⟧\n    ⟦Handwritten attribution⟧ -Cat Stevens\n\nPlease understand that my paranoia comes from years of illusions\nand shallow friendships. I now have a few very real, beautiful\nfriends (besides myself) that I can count on one hand, perhaps on\none finger, who knows?\n\n"
+        },
+        "0023": {
+          "entry": {
+            "doc": "2dd99d587ec229476c21ae12521e3135",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1731/text/02",
+            "address": "18dd3c9",
+            "length": "1ac",
+            "hash": "0cda2775b1fc8f7008107e8da6d124ac24d9a0108a215310e16b5f0be490ccfe",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "7e",
+            "last": "7e"
+          },
+          "content_sha256": "0cda2775b1fc8f7008107e8da6d124ac24d9a0108a215310e16b5f0be490ccfe",
+          "content_utf8": "But certainly one forgets. The reason I am so paranoid is that\nI have always felt very deeply connected with you and I.\n\nWouldn't want to lose your friendship. But how self-defeating\nit would be not to try to trust someone I loved!\n\nYes, I am odd, and full, now, anyway, and plan to continue being\nso. I love myself tremendously. I can be brilliant beautiful, for\nthose I trust, and for myself in the company of those who don't\n"
+        },
+        "0024": {
+          "entry": {
+            "doc": "1b9de0ce1473cc98f6d412dc0df38d72",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1731",
+            "address": "18dd575",
+            "length": "119",
+            "hash": "89a94ecf647fdecf7b89c2815ea862286b7624032458e4cee2dbc842e185b765",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "80",
+            "last": "80"
+          },
+          "content_sha256": "89a94ecf647fdecf7b89c2815ea862286b7624032458e4cee2dbc842e185b765",
+          "content_utf8": "{\n  \"source_on_bench\": \"poetry_journal/images/IMG_1731.jpg\",\n  \"source_sha256\": \"a4b5c7a8406e1d2a023113e76187f9b0c46a053d9e073249b0aaadfabf4ff82f\",\n  \"text_sha256\": \"9eba2c469fc51dc20a65fb955f8ac74bb69ada574e7ce439908f61ef2ff15e41\",\n  \"text_labels\": [\n    \"0022\",\n    \"0023\"\n  ]\n}\n"
+        },
+        "0025": {
+          "entry": {
+            "doc": "b3ff248b15b0bd8b6eee9a76930de82f",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1732/text/01",
+            "address": "18dd68e",
+            "length": "392",
+            "hash": "b33a86170458d10fa2391f0f80740c0cf286bc61df1e41abe5b8ba538dd511b9",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "82",
+            "last": "82"
+          },
+          "content_sha256": "b33a86170458d10fa2391f0f80740c0cf286bc61df1e41abe5b8ba538dd511b9",
+          "content_utf8": "matter--one last expectation? That we are alike.\n\nA steady downpour of long, unsurprised morning.\n\n    Dark water explodes\n    In a thundercrash of rage\n    As the sea kisses\n    Its passive victim\n    with a cold mouth.\n\n    Tears, like breakers,\n    Burst onto my cheeks,\n    My skin made a sheath of white sand,\n    My eyes like cold depths of frenzy.\n\nIt's really not such a slow process as digging, or as much as\nwork. It is work not to expand, and many people work hard all their\nlives.\n\nMy dear, I did not know how much I could get into 17th Century\nReligious Poetry. Have you read \"The World,\" by Henry Vaughan?\nWhat a trip--'I saw eternity yesterday (the other night) like a great\nRing of pure and endless light, all calm, as it was bright. And\nround beneath it, Time in hours, days and years, driven by the sphere⟦edge⟧\nLike a vast shadow moved. In which the world and all her train was\nhurled. . .\n\n"
+        },
+        "0026": {
+          "entry": {
+            "doc": "1386f42c0d62a404e7e308b817d52e4f",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1732/text/02",
+            "address": "18dda20",
+            "length": "121",
+            "hash": "9aa124dda8db13a7b3d0790763d07e77b5a00a6b7887f72daad11a866833d57e",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "84",
+            "last": "84"
+          },
+          "content_sha256": "9aa124dda8db13a7b3d0790763d07e77b5a00a6b7887f72daad11a866833d57e",
+          "content_utf8": "    . . .The fearful miser on a heap of dust\n    Sate pining all his life there, and did scare trust\n    His own hands with dust,\n    Yet would not place one peace above, but lives\n    In fear of thieves.\n    Thousands there were as frantic as myself\n    And hugg'd each one his self. . .\n"
+        },
+        "0027": {
+          "entry": {
+            "doc": "846d887aa6ed23a6b2aa152bfc35e825",
+            "kind": "file",
+            "name": "poetry-journal/IMG_1732",
+            "address": "18ddb41",
+            "length": "119",
+            "hash": "14742e159d5fc4bc9e3becadd7353dcf709316ab8c02537625568f42b5216ba5",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "86",
+            "last": "86"
+          },
+          "content_sha256": "14742e159d5fc4bc9e3becadd7353dcf709316ab8c02537625568f42b5216ba5",
+          "content_utf8": "{\n  \"source_on_bench\": \"poetry_journal/images/IMG_1732.jpg\",\n  \"source_sha256\": \"4e6de0eecdff9640cc950c9d985f7fda71948e53528580ef54690272da3e8e40\",\n  \"text_sha256\": \"3ecf9d039ee02a64204a5a5e32e05407b3c0aae76c28f86b47b726fe2f5fd43d\",\n  \"text_labels\": [\n    \"0025\",\n    \"0026\"\n  ]\n}\n"
+        },
+        "0028": {
+          "entry": {
+            "doc": "fb80f712dcbe4fb6681638d05e6f88ec",
+            "kind": "file",
+            "name": "poetry-journal/overstrikes",
+            "address": "18de796",
+            "length": "29c",
+            "hash": "2172aa8219af73df7258ffa9b79c9a11dbc7a5940f02683f31b31824014dabce",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "88",
+            "last": "b7"
+          },
+          "content_sha256": "2172aa8219af73df7258ffa9b79c9a11dbc7a5940f02683f31b31824014dabce",
+          "content_utf8": "{\n  \"status\": \"open\",\n  \"arbiter\": \"journal operator\",\n  \"instruction\": \"Use the source photograph on the bench to decide the reading. Preserve the transcription and record any ruling separately.\",\n  \"typing_order\": \"undetermined\",\n  \"cases\": [\n    {\n      \"image\": \"IMG_1725.jpg\",\n      \"page_label\": \"0009\",\n      \"line\": 7,\n      \"location\": \"Opening E in the editor credit\"\n    },\n    {\n      \"image\": \"IMG_1726.jpg\",\n      \"page_label\": \"0011\",\n      \"line\": 20,\n      \"location\": \"Faint mark between people and who\"\n    },\n    {\n      \"image\": \"IMG_1730.jpg\",\n      \"page_label\": \"0021\",\n      \"line\": 36,\n      \"location\": \"First letter of puzzles\"\n    }\n  ]\n}\n"
+        },
+        "0029": {
+          "entry": {
+            "doc": "fc344d7f37182d668830b1795867fc24",
+            "kind": "file",
+            "name": "poetry-journal/index",
+            "address": "18ddedc",
+            "length": "2f2",
+            "hash": "42fe048dc7447df148e5a0039965d5ef5eaaff50b47050949d865360b9c56961",
+            "schedule": "documents",
+            "rho": "68",
+            "made": "8a",
+            "last": "8a"
+          },
+          "content_sha256": "42fe048dc7447df148e5a0039965d5ef5eaaff50b47050949d865360b9c56961",
+          "content_utf8": "{\n  \"collection\": \"Poetry journal\",\n  \"space\": \"hello-kyrios\",\n  \"pages\": [\n    {\n      \"image\": \"cover.jpg\",\n      \"page_label\": \"0002\"\n    },\n    {\n      \"image\": \"IMG_1725.jpg\",\n      \"page_label\": \"0009\"\n    },\n    {\n      \"image\": \"IMG_1726.jpg\",\n      \"page_label\": \"0011\"\n    },\n    {\n      \"image\": \"IMG_1727.jpg\",\n      \"page_label\": \"0014\"\n    },\n    {\n      \"image\": \"IMG_1728.jpg\",\n      \"page_label\": \"0017\"\n    },\n    {\n      \"image\": \"IMG_1729.jpg\",\n      \"page_label\": \"001a\"\n    },\n    {\n      \"image\": \"IMG_1730.jpg\",\n      \"page_label\": \"0021\"\n    },\n    {\n      \"image\": \"IMG_1731.jpg\",\n      \"page_label\": \"0024\"\n    },\n    {\n      \"image\": \"IMG_1732.jpg\",\n      \"page_label\": \"0027\"\n    }\n  ],\n  \"overstrike_review_label\": \"0028\"\n}\n"
+        }
+      }
+    }
+  },
+  "journal": {
+    "space": "hello-kyrios",
+    "catalog_label": "0029",
+    "overstrike_review_label": "0028",
+    "references": [
+      {
+        "from": "0029",
+        "field": "pages[].page_label",
+        "to": "0002"
+      },
+      {
+        "from": "0002",
+        "field": "text_labels[]",
+        "to": "0001"
+      },
+      {
+        "from": "0029",
+        "field": "pages[].page_label",
+        "to": "0009"
+      },
+      {
+        "from": "0009",
+        "field": "text_labels[]",
+        "to": "0003"
+      },
+      {
+        "from": "0009",
+        "field": "text_labels[]",
+        "to": "0004"
+      },
+      {
+        "from": "0029",
+        "field": "pages[].page_label",
+        "to": "0011"
+      },
+      {
+        "from": "0011",
+        "field": "text_labels[]",
+        "to": "000a"
+      },
+      {
+        "from": "0011",
+        "field": "text_labels[]",
+        "to": "000b"
+      },
+      {
+        "from": "0029",
+        "field": "pages[].page_label",
+        "to": "0014"
+      },
+      {
+        "from": "0014",
+        "field": "text_labels[]",
+        "to": "0012"
+      },
+      {
+        "from": "0014",
+        "field": "text_labels[]",
+        "to": "0013"
+      },
+      {
+        "from": "0029",
+        "field": "pages[].page_label",
+        "to": "0017"
+      },
+      {
+        "from": "0017",
+        "field": "text_labels[]",
+        "to": "0015"
+      },
+      {
+        "from": "0017",
+        "field": "text_labels[]",
+        "to": "0016"
+      },
+      {
+        "from": "0029",
+        "field": "pages[].page_label",
+        "to": "001a"
+      },
+      {
+        "from": "001a",
+        "field": "text_labels[]",
+        "to": "0018"
+      },
+      {
+        "from": "001a",
+        "field": "text_labels[]",
+        "to": "0019"
+      },
+      {
+        "from": "0029",
+        "field": "pages[].page_label",
+        "to": "0021"
+      },
+      {
+        "from": "0021",
+        "field": "text_labels[]",
+        "to": "001b"
+      },
+      {
+        "from": "0021",
+        "field": "text_labels[]",
+        "to": "001c"
+      },
+      {
+        "from": "0029",
+        "field": "pages[].page_label",
+        "to": "0024"
+      },
+      {
+        "from": "0024",
+        "field": "text_labels[]",
+        "to": "0022"
+      },
+      {
+        "from": "0024",
+        "field": "text_labels[]",
+        "to": "0023"
+      },
+      {
+        "from": "0029",
+        "field": "pages[].page_label",
+        "to": "0027"
+      },
+      {
+        "from": "0027",
+        "field": "text_labels[]",
+        "to": "0025"
+      },
+      {
+        "from": "0027",
+        "field": "text_labels[]",
+        "to": "0026"
+      },
+      {
+        "from": "0029",
+        "field": "overstrike_review_label",
+        "to": "0028"
+      },
+      {
+        "from": "0028",
+        "field": "cases[].page_label",
+        "to": "0009"
+      },
+      {
+        "from": "0028",
+        "field": "cases[].page_label",
+        "to": "0011"
+      },
+      {
+        "from": "0028",
+        "field": "cases[].page_label",
+        "to": "0021"
+      },
+      {
+        "from": "0005",
+        "field": "ocr_page_label",
+        "to": "0009"
+      },
+      {
+        "from": "0006",
+        "field": "ocr_page_label",
+        "to": "0009"
+      },
+      {
+        "from": "0007",
+        "field": "ocr_page_label",
+        "to": "0009"
+      },
+      {
+        "from": "0008",
+        "field": "ocr_page_label",
+        "to": "0009"
+      },
+      {
+        "from": "000c",
+        "field": "ocr_page_label",
+        "to": "0011"
+      },
+      {
+        "from": "000d",
+        "field": "ocr_page_label",
+        "to": "0011"
+      },
+      {
+        "from": "000e",
+        "field": "ocr_page_label",
+        "to": "0011"
+      },
+      {
+        "from": "000f",
+        "field": "ocr_page_label",
+        "to": "0011"
+      },
+      {
+        "from": "0010",
+        "field": "ocr_page_label",
+        "to": "0011"
+      },
+      {
+        "from": "001d",
+        "field": "ocr_page_label",
+        "to": "0021"
+      },
+      {
+        "from": "001e",
+        "field": "ocr_page_label",
+        "to": "0021"
+      },
+      {
+        "from": "001f",
+        "field": "ocr_page_label",
+        "to": "0021"
+      },
+      {
+        "from": "0020",
+        "field": "ocr_page_label",
+        "to": "0021"
+      }
+    ]
+  }
+}

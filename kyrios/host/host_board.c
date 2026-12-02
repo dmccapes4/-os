@@ -58,6 +58,11 @@ u8 *board_memory(u64 *length) {
 void board_pin_write(int pin, int value) { (void)pin; (void)value; }
 
 void board_eth_report(void) { con_puts("ethernet: the bench board has no Ethernet controller.\n"); }
+const char *board_nvme_probe(const char **model, u64 *bytes) {
+    (void)model;
+    (void)bytes;
+    return "NVMe probe unavailable on the bench board.";
+}
 void board_eth_poll(void) { }
 
 void board_idle(void) { }

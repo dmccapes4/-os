@@ -1,0 +1,230 @@
+{
+  "transport": "host",
+  "admission_policy_sha256": "154805fda0b9749ad963072d557e0f66b561f38c3e86c4537a11ca168fe06141",
+  "ports": {
+    "ingestion": {
+      "space": "tool-ingestion",
+      "port": 7040
+    },
+    "router": {
+      "space": "tool-router",
+      "port": 7041
+    },
+    "song": {
+      "space": "tool-song",
+      "port": 7042
+    },
+    "vulgar": {
+      "space": "tool-vulgar",
+      "port": 7043
+    },
+    "french_german": {
+      "space": "tool-french-german",
+      "port": 7044
+    }
+  },
+  "created_documents": 75,
+  "reused_documents": 0,
+  "calls": [
+    {
+      "role": "ingestion",
+      "page": "cover",
+      "call_doc": "1f0669fe541981fe3cb74a54d179bcd1",
+      "result_doc": "6c543398e4240af9d65d44233608b3f5",
+      "result_label": "0003",
+      "result_sha256": "2c9f4cf2d8c061a50ead7ae6783594eeb1ee450828feeab094f8d9e49645bc5b"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1725",
+      "call_doc": "ffac45863306a1482274148664cea960",
+      "result_doc": "0517e1cfb16f0a89f4bcdff87a954cc3",
+      "result_label": "0006",
+      "result_sha256": "84f009621926da66d9acea73066de8d7bfabcdcd0827d506932ab9c7aba659cc"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1726",
+      "call_doc": "cbbb0f69fc980d2fa881d374ae790acc",
+      "result_doc": "a001d08ef396e18eebfef09082eedcc6",
+      "result_label": "0009",
+      "result_sha256": "73999699b2b8cdcf97b194281d6b75c67ca66beabc7a42cea3b5cd35459e7175"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1727",
+      "call_doc": "3e0b988677bcbbe3b564181c33462c3f",
+      "result_doc": "0eefbc5addf828fb18343e0ca5fb0bd5",
+      "result_label": "000c",
+      "result_sha256": "89faea7f68dd557e3695504796fc2b6c0267cad80bae905b03be2d41c7a15bcd"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1728",
+      "call_doc": "8b1a043655de0a8ea97f9c504e861f24",
+      "result_doc": "b81d8cc4d878c7addeae4b8302af8754",
+      "result_label": "000f",
+      "result_sha256": "c17686d43d1f706f20624851bad92b6b4ba89642c62cb46c0b96a3c9864e7b93"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1729",
+      "call_doc": "cc8aa0abc6a2db23ffdee65782544bee",
+      "result_doc": "d7c22a19de7c79cb42f577a576e55b39",
+      "result_label": "0012",
+      "result_sha256": "f4a1c41e943af1908a5d89be60d5fc6dae4c122fbcd6f3490d4c7e7e2927faac"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1730",
+      "call_doc": "44360026a80ebfe5288a6093ab606bb8",
+      "result_doc": "7bbb975a1cde27f625d1815784614bfd",
+      "result_label": "0015",
+      "result_sha256": "83182dca7ffa240407a671146e8c35f30a32c297ee51af00c48dc717250e015d"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1731",
+      "call_doc": "c52b4fb1ea6ef5d748b1e8b25009d895",
+      "result_doc": "cb30bd941da79b14c9fba02b02b13213",
+      "result_label": "0018",
+      "result_sha256": "66cfe3e26986849611c72251dc7366c785f0b444d910ec2333cd8134523d538b"
+    },
+    {
+      "role": "ingestion",
+      "page": "IMG_1732",
+      "call_doc": "b5ffeaedfb51e480fd507bb5abdc2696",
+      "result_doc": "ef2dac3e12b63772b5a38ef70c7b3e68",
+      "result_label": "001b",
+      "result_sha256": "967b40b3206bc98868b5c66100b9f0afdf14c45871b27ea26a350685639cfd45"
+    },
+    {
+      "role": "router",
+      "page": "cover",
+      "call_doc": "22be729bdf65bdc42b070e9d90654c7b",
+      "result_doc": "600f2b922e0b22666e1c67250763ab13",
+      "result_label": "0003",
+      "result_sha256": "f984bd16731c6e4440329f4665d3a7fde403c4cd7f0801c51cbf89a96c676dcf"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1725",
+      "call_doc": "dbaa06208c52d5a0493041458ef9c1fd",
+      "result_doc": "6df243b260748409c2b3fcb95e1f3544",
+      "result_label": "0006",
+      "result_sha256": "bfbc71b27bb5532aac4b478408a72d89d64fc2719bc1c7221d84f0101e4c1403"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1726",
+      "call_doc": "7e136d6a91c874d704582afd92c29be7",
+      "result_doc": "febdf73311344f137bdca88bb0beebe3",
+      "result_label": "0009",
+      "result_sha256": "3a53465ef09ba3fd7828c798002ced6d087efe689986ba5959fe89b3a00f5249"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1727",
+      "call_doc": "fd5e1ffe2efd57a2064d9cb50faa1c5c",
+      "result_doc": "a108fe06f07edf7f9bbcfddbf0233980",
+      "result_label": "000c",
+      "result_sha256": "80be77a53233abcb222b824a893efeb4564430cf188c6b32ba13587bf6c92014"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1728",
+      "call_doc": "658ba6ff624173d32c0785de6f32cdec",
+      "result_doc": "45754a86a9a2fec3fb745301ef6b3006",
+      "result_label": "000f",
+      "result_sha256": "78bcc9c9c6141fabf8d60aaebab75e5936724945eae682dade0f2d54c1f5434b"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1729",
+      "call_doc": "17d415d09857da2ed5e6a384178a1286",
+      "result_doc": "1a47724362ee6e408a4c4851f522728d",
+      "result_label": "0012",
+      "result_sha256": "f984bd16731c6e4440329f4665d3a7fde403c4cd7f0801c51cbf89a96c676dcf"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1730",
+      "call_doc": "a283ca47ba18f11c3886f39f331fd865",
+      "result_doc": "3af70d03c16eeac30f0cea401d2fb8cf",
+      "result_label": "0015",
+      "result_sha256": "952b6ae467ef336f619d9c12158f1535419d9eaf673a042dfedec5cc452b8992"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1731",
+      "call_doc": "a0843ec2a11c7d09293ea5fcf4edfca2",
+      "result_doc": "b0049e6228850aa088922a39d9c17616",
+      "result_label": "0018",
+      "result_sha256": "a600ee9cbcd59db6d9ccd9500c3950c319850f44dea00a48bdb9579a490a63f0"
+    },
+    {
+      "role": "router",
+      "page": "IMG_1732",
+      "call_doc": "09250405ef658396ceaecc09a7b1c656",
+      "result_doc": "011713973d20794bd04fe2a454efbc85",
+      "result_label": "001b",
+      "result_sha256": "f984bd16731c6e4440329f4665d3a7fde403c4cd7f0801c51cbf89a96c676dcf"
+    },
+    {
+      "role": "song",
+      "page": "IMG_1730",
+      "call_doc": "0248210c81a6cc27857fdc82e49cb49f",
+      "result_doc": "3854921f81a1c4eb97a5508655dedac1",
+      "result_label": "0003",
+      "result_sha256": "7452a5f930316f8364139b2053e99973124bfbefe325beb8addcacdcef95c78c"
+    },
+    {
+      "role": "song",
+      "page": "IMG_1731",
+      "call_doc": "3766a9e02d50b409811f8a7a7faeba9c",
+      "result_doc": "eeb5a594dc63d9c41ca71164a420617d",
+      "result_label": "0006",
+      "result_sha256": "a471099544f08933affb8da9e9146464dda2829bde6ea40bcf7ba4e82fe6c20b"
+    },
+    {
+      "role": "vulgar",
+      "page": "IMG_1727",
+      "call_doc": "6bd5476b0a3d80ec6540586e6f71361d",
+      "result_doc": "8a05fe2f4c5d42941572f33fff36eada",
+      "result_label": "0003",
+      "result_sha256": "46566eb19750108383b9f52a941073bb5efbc50991803744e460582c0ef60f2a"
+    },
+    {
+      "role": "vulgar",
+      "page": "IMG_1728",
+      "call_doc": "abf516b2674dfa48bea4b6fbfe6f229d",
+      "result_doc": "bff11432d713ab7c8149a5ccc0f05abd",
+      "result_label": "0006",
+      "result_sha256": "27fdf04ffc14908c6c749154e64134bca02e3459da37dcf56924aa8e594b4888"
+    },
+    {
+      "role": "vulgar",
+      "page": "IMG_1730",
+      "call_doc": "ab6aa16af3558eb651d458008982ce37",
+      "result_doc": "04ec7c0cc340a12429a530d69cae3aac",
+      "result_label": "0009",
+      "result_sha256": "fb52bdf59574b82b0efd2f3197ace66a46247300f4872b71ecba00da693539dc"
+    },
+    {
+      "role": "french_german",
+      "page": "IMG_1725",
+      "call_doc": "b2b8f0c8169cea34e44de9cdfddabeba",
+      "result_doc": "bb19ede4c90c57566b655cd09c0bc273",
+      "result_label": "0003",
+      "result_sha256": "9f02967a232b56c25cc6b41c143811b7e66f423dd6965aa164d0b0f9d65803ab"
+    },
+    {
+      "role": "french_german",
+      "page": "IMG_1726",
+      "call_doc": "d1f8b954e79de1d88f1da6ad44db4c83",
+      "result_doc": "0ad5f5e069dd5a6970a2c43b8cb8a861",
+      "result_label": "0006",
+      "result_sha256": "007433dc70dd1283e11974bbd140dab8382c87fb3495912950eacb05493db478"
+    }
+  ]
+}

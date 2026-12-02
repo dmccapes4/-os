@@ -1,8 +1,7 @@
-/* interact.c: the interface and the order of checks (section 8).
+/* The console protocol is specified in docs/KYRIOS.md.
  *
- * The interface here is a serial line (chosen here; the
- * specification's first interface is a port over Ethernet, and there is
- * no Ethernet driver yet). A request is one line of text:
+ * The local keyboard, serial console, and SSH sessions share this parser.
+ * A request is one line of text:
  *
  *     <port> <request> ...
  *
@@ -11,31 +10,26 @@
  *
  * At a port assigned to an operator's space:
  *     create <name> <content>      content is the rest of the line, as sent
+ *     create-after <doc-id> <name> <content>
  *     read <label>
  *     revise <label> <content>
  *     list
  *
- * At the port of onychos:
+ * At the port of onyx:
  *     boot | halt | resume         traced
  *     record [from]                the record, from a position
  *     table <space>                a space's address table
  *     read <space> <label>         a document's bytes
  *     clew <space> <label>         every trace that names the document
  *     eth                          the Ethernet controller's status
- *   The last five write nothing: no trace, no weight, no change to any
- *   table (section 3.5). `eth` is a development addition: it is
- *   answered in every state, including before boot, so a board that
- *   shows nothing on a screen can still be asked about its Ethernet
- *   port from the serial keyboard.
+ *     nvme                         probe the NVMe namespace, read-only
+ *   Inspection adds no trace or decay weight. Ethernet status remains
+ *   available at the local, serial and SSH consoles while halted.
  *
- * This interface is compiled into kyrios here. As stated since, it
- * belongs to a terminal program, the first application, in a space port
- * kyrios opens at boot (specification sections 8.7 and 9.5).
+ * The standalone image compiles the terminal into kyrios.
  *
- * Every other line that arrives is one operation: the interaction's
- * trace, then the action's trace with done or refused. There are no keys
- * in this build. `who` is taken from the port the line names, which checks
- * nothing.
+ * Other nonempty requests record the interaction and its outcome. The
+ * graph derives the role from the port. SSH accepts any username.
  */
 #include "kyrios.h"
 
@@ -43,7 +37,7 @@ enum kstate kstate;
 
 static const char *const known[] = {
     "create", "read", "revise", "remove", "list", "link", "start", "stop",
-    "point", "decide", "boot", "halt", "resume", 0
+    "point", "decide", "boot", "halt", "resume", "open-tool", "create-after", 0
 };
 
 static const char *known_word(const char *w, u64 n) {
@@ -73,7 +67,7 @@ static const char *content_at(const char *p, const char *end, u64 *n) {
     return p;
 }
 
-static int name_ok(const char *w, u64 n) {
+int kyrios_name_ok(const char *w, u64 n) {
     u64 i;
     if (n < 1 || n > K_NAME) return 0;
     for (i = 0; i < n; i++) {
@@ -85,12 +79,39 @@ static int name_ok(const char *w, u64 n) {
     return 1;
 }
 
+static int hex_octet(const char *s, u8 *out) {
+    u8 hi, lo;
+    char h = s[0], l = s[1];
+    if      (h >= '0' && h <= '9') hi = (u8)(h - '0');
+    else if (h >= 'a' && h <= 'f') hi = (u8)(h - 'a' + 10);
+    else if (h >= 'A' && h <= 'F') hi = (u8)(h - 'A' + 10);
+    else return 0;
+    if      (l >= '0' && l <= '9') lo = (u8)(l - '0');
+    else if (l >= 'a' && l <= 'f') lo = (u8)(l - 'a' + 10);
+    else if (l >= 'A' && l <= 'F') lo = (u8)(l - 'A' + 10);
+    else return 0;
+    *out = (u8)((hi << 4) | lo);
+    return 1;
+}
+
+static struct kdoc *prerequisite(const char *hex, u64 n) {
+    u8 id[16];
+    if (n != sizeof id * 2) return 0;
+    for (u64 i = 0; i < sizeof id; i++) {
+        if (!hex_octet(hex + 2*i, &id[i])) return 0;
+    }
+    for (int s = 0; s < kspace_count; s++)
+        for (u64 i = 0; i < kspaces[s].count; i++)
+            if (!memcmp(kspaces[s].docs[i].id, id, sizeof id)) return &kspaces[s].docs[i];
+    return 0;
+}
+
 static void say(const char *s) {
     con_puts(s);
     con_putc('\n');
 }
 
-/* ---- onychos reads: nothing is written -------------------------------- */
+/* ---- onyx reads: nothing is written -------------------------------- */
 
 static struct kdoc *named_document(const char **p, const char *end, struct kspace **spp) {
     const char *w;
@@ -107,7 +128,7 @@ static struct kdoc *named_document(const char **p, const char *end, struct kspac
     return d;
 }
 
-static int onychos_read(const char *w, u64 n, const char *p, const char *end) {
+static int onyx_read(const char *w, u64 n, const char *p, const char *end) {
     struct kspace *sp;
     struct kdoc *d;
     const char *a;
@@ -137,6 +158,20 @@ static int onychos_read(const char *w, u64 n, const char *p, const char *end) {
     }
     if (kstreqn(w, n, "eth")) {
         board_eth_report();
+        return 1;
+    }
+    if (kstreqn(w, n, "nvme")) {
+        if (next_word(&p, end, &a, &an)) { say("? usage: 7038 nvme"); return 1; }
+        const char *model;
+        u64 bytes;
+        const char *status = board_nvme_probe(&model, &bytes);
+        if (status) { say(status); return 1; }
+        con_puts("NVMe model: ");
+        for (; *model; ++model)
+            con_putc(*model >= ' ' && *model <= '~' ? *model : '?');
+        con_puts("\nNamespace capacity: ");
+        con_dec(bytes);
+        con_puts(" bytes\nGraph storage: RAM (cleared on reboot)\n");
         return 1;
     }
     if (kstreqn(w, n, "clew")) {
@@ -180,7 +215,7 @@ static void operation(const char *line, u64 n, u64 arrived) {
     struct kdoc *d = 0;
     const char *what;
     u8 line_hash[32], was[32], *room;
-    int onychos;
+    int onyx;
 
     if (!next_word(&p, end, &w, &wn)) return;           /* nothing arrived */
 
@@ -204,13 +239,13 @@ static void operation(const char *line, u64 n, u64 arrived) {
         return;
     }
     sp = space_by_port(port);
-    onychos = (sp == &kspaces[SP_ONYCHOS]);
+    onyx = (sp == &kspaces[SP_ONYX]);
 
-    /* 2. The request word. A read by onychos is answered here and leaves
+    /* 2. The request word. A read by onyx is answered here and leaves
      *    nothing behind. */
     what = 0;
     if (next_word(&p, end, &w, &wn)) {
-        if (onychos && arrived == n && onychos_read(w, wn, p, end)) return;
+        if (onyx && arrived == n && onyx_read(w, wn, p, end)) return;
         what = known_word(w, wn);
     }
 
@@ -225,7 +260,7 @@ static void operation(const char *line, u64 n, u64 arrived) {
     }
     if (sp) {
         in.space = act.space = sp;
-        in.who = onychos ? "onychos" : "operator";
+        in.who = onyx ? "onyx" : "operator";
     }
 
 /* REFUSE writes both traces of a refused operation. REFUSE_ACTION writes
@@ -233,12 +268,12 @@ static void operation(const char *line, u64 n, u64 arrived) {
 #define REFUSE(why) do { record_append(&in); act.reason = (why); record_append(&act); return; } while (0)
 #define REFUSE_ACTION(why) do { act.reason = (why); record_append(&act); return; } while (0)
 
-    /* 3. Checks that do not depend on the request (section 8.2). */
+    /* 3. Check the line length and port assignment. */
     if (arrived > n) REFUSE("line too long");
     if (!sp) REFUSE("port not assigned");
 
-    /* 4. The port of onychos: boot, halt, resume. */
-    if (onychos) {
+    /* 4. The port of onyx: boot, halt, resume. */
+    if (onyx) {
         if (!what) REFUSE("unknown request");
         if (kstreq(what, "boot")) {
             if (kstate != KS_WAITING) REFUSE("already started");
@@ -246,7 +281,7 @@ static void operation(const char *line, u64 n, u64 arrived) {
         } else if (kstreq(what, "halt")) {
             if (kstate != KS_RUNNING) REFUSE("not running");
             kstate = KS_HALTED;
-            act.tag = "onychos";
+            act.tag = "onyx";
         } else if (kstreq(what, "resume")) {
             if (kstate != KS_HALTED) REFUSE("not halted");
             kstate = KS_RUNNING;
@@ -259,20 +294,52 @@ static void operation(const char *line, u64 n, u64 arrived) {
         return;
     }
 
-    /* 5. An operator's port. Nothing is taken until onychos has started
-     *    kyrios, and nothing while it is halted. */
+    /* 5. The operator's port accepts work while the graph is running.
+     *    Standalone startup enters that state during kyrios_init(). */
     if (kstate == KS_WAITING) REFUSE("not started");
     if (kstate == KS_HALTED) REFUSE("halted");
     if (!what) REFUSE("unknown request");
 
-    if (kstreq(what, "create")) {
+    if (kstreq(what, "open-tool")) {
+        const char *name, *extra, *reason = 0;
+        u64 nn, xn;
+        struct kspace *tool;
+        if (sp != &kspaces[SP_HELLO]) REFUSE("operator only");
+        if (!next_word(&p, end, &name, &nn) || next_word(&p, end, &extra, &xn))
+            REFUSE("one tool space required");
+        record_append(&in);
+        tool = open_tool_space(name, nn, &reason);
+        if (!tool) REFUSE_ACTION(reason);
+        if (!tool->since) {
+            tool->since = record_next();
+            ports_render();
+            act.what = "assign";
+        }
+        act.port = tool->port;
+        act.space = tool;
+        act.doc = kdoc_ports;
+        act.where = 1;
+        act.result = "done";
+        record_append(&act);
+        con_puts("{\"space\":\""); con_puts(tool->name);
+        con_puts("\",\"port\":"); con_dec(tool->port); con_puts("}\n");
+        return;
+    }
+
+    if (kstreq(what, "create") || kstreq(what, "create-after")) {
         const char *name;
         u64 nn;
+        if (kstreq(what, "create-after")) {
+            in.what = act.what = "create";
+            in.tag = "create-after";
+            if (!next_word(&p, end, &w, &wn) || !(act.after = prerequisite(w, wn)))
+                REFUSE("missing prerequisite");
+        }
         int have = next_word(&p, end, &name, &nn);
         content = content_at(p, end, &clen);
         in.length = clen;
         record_append(&in);
-        if (!have || !name_ok(name, nn)) REFUSE_ACTION("name");
+        if (!have || !kyrios_name_ok(name, nn)) REFUSE_ACTION("name");
         if (doc_by_name(sp, "file", name, nn)) REFUSE_ACTION("name exists");
         if (clen < 1) REFUSE_ACTION("no content");
         if (sp->count >= K_DOCS) REFUSE_ACTION("table full");
@@ -332,54 +399,61 @@ static void operation(const char *line, u64 n, u64 arrived) {
         con_write((const char *)sp->base, sp->table_length);
         return;
     }
-    if (kstreq(what, "boot") || kstreq(what, "halt") || kstreq(what, "resume")) REFUSE_ACTION("onychos only");
+    if (kstreq(what, "boot") || kstreq(what, "halt") || kstreq(what, "resume")) REFUSE_ACTION("onyx only");
     REFUSE_ACTION("not in v0.0.0");
 #undef REFUSE
 #undef REFUSE_ACTION
 }
 
 void kyrios_line(const char *line, u64 n) {
-    operation(line, n, n);
+    operation(line, n > K_LINE ? K_LINE : n, n);
 }
 
 /* ---- the main loop ----------------------------------------------------- */
 
-static char line[K_LINE];
-static u64  line_n;             /* bytes kept */
-static u64  line_arrived;       /* bytes that arrived, kept or not */
-static int  after_cr;
-static u64  next_second, second;
+static struct kline local_line;
+static u64 next_second, second;
 
-static void take_byte(int c) {
-    if (c == '\n' && after_cr) { after_cr = 0; return; }
-    after_cr = (c == '\r');
-
+void kyrios_input(struct kline *line, int c) {
+    if (console_navigation(line, c)) return;
+    if (c == '\n' && line->after_cr) { line->after_cr = 0; return; }
+    line->after_cr = (c == '\r');
     if (c == '\r' || c == '\n') {
         con_putc('\n');
-        if (line_arrived) operation(line, line_n, line_arrived);
-        line_n = 0;
-        line_arrived = 0;
+        if (!console_submit(line) && line->arrived) operation(line->text, line->kept, line->arrived);
+        line->kept = line->arrived = 0;
+        console_prompt(line);
         return;
     }
     if (c == 8 || c == 127) {
-        if (line_n && line_n == line_arrived) {
-            line_n--;
-            line_arrived--;
+        if (line->arrived) {
+            if (line->kept == line->arrived) line->kept--;
+            line->arrived--;
             con_puts("\b \b");
         }
         return;
     }
-    if (c < 0x20 && c != '\t') return;          /* not text */
-    line_arrived++;
-    if (line_n < K_LINE) line[line_n++] = (char)c;
-    con_putc((char)c);                          /* echo */
+    if (c < 0x20 && c != '\t') return;
+    line->arrived++;
+    if (line->kept < K_LINE) line->text[line->kept++] = (char)c;
+    con_putc((char)c);
+}
+
+void kyrios_open_console(void) {
+    console_page(&local_line);
+    kyrios_redraw_prompt();
+}
+
+void kyrios_redraw_prompt(void) {
+    console_prompt(&local_line);
+    con_write(local_line.text, local_line.kept);
 }
 
 void kyrios_turn(void) {
     int c = con_getc();
     u64 now = board_counter();
 
-    if (c >= 0) take_byte(c);
+    if (c >= 0) kyrios_input(&local_line, c);
     board_eth_poll();
 
     if (!second) {

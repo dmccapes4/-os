@@ -1,0 +1,14 @@
+{
+  "card_uuid": "F615-3D6A",
+  "host_key": "SHA256:8/u7CtEmTS7Ql8Rd11PaSZgJorAMD7LNO2pymY182lo",
+  "kernel": "kyrios-seq-2df9f02053cd.img",
+  "kernel_sha256": "2df9f02053cd94f4fbb566ee8a8ad56effd6b18f65b5ea0b1816b8c5010b3998",
+  "config_sha256": "6a7167f00df5346c1eafab5b5b9b09f6fd04aabb09dd7d05beb1f833b5954687",
+  "rollback_kernel": "kyrios-standalone.img",
+  "rollback_kernel_sha256": "6018a113f93701c3f6d31950ca008d6b22889d47a12bcccf95d8acf4475670da",
+  "rollback_config": "kyrios-tools/sequential-2df9f02053cd/previous-config.txt",
+  "rollback_config_sha256": "876916cd3bdba73bc7f1e2da023cd66ba83bc024377d54f4ca0d7683d1591eb9",
+  "bench_run": "a9d2a7b7eb6df37b",
+  "bench_boot": "5828f94a0f3e7f539291b0fdf9b107f37efa5ab4c957686e4ab2bd689d0d3a76",
+  "physical_boot_verified": false
+}

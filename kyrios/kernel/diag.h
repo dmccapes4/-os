@@ -26,7 +26,7 @@ enum diag_id {
     DIAG_USB,
     DIAG_ETHERNET,
     DIAG_STORE,
-    DIAG_ONYCHOS,
+    DIAG_ONYX,
     DIAG_COUNT
 };
 

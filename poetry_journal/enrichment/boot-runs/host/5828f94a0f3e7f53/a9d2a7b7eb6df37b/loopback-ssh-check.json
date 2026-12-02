@@ -1,0 +1,46 @@
+{
+  "transport": "pinned OpenSSH to native firmware on loopback",
+  "model_results": "reused from the live bench run",
+  "run": "a9d2a7b7eb6df37b",
+  "calls": 25,
+  "pages": 9,
+  "rho_events": 0,
+  "graphml": {
+    "nodes": 150,
+    "edges": 275
+  },
+  "spot_checks": [
+    {
+      "page": "IMG_1725",
+      "check": "German fragment",
+      "passed": true
+    },
+    {
+      "page": "IMG_1726",
+      "check": "German fragment",
+      "passed": true
+    },
+    {
+      "page": "IMG_1730",
+      "check": "Printed attribution and unnamed song",
+      "passed": true
+    },
+    {
+      "page": "IMG_1731",
+      "check": "Printed attribution and unnamed song",
+      "passed": true
+    },
+    {
+      "page": "IMG_1725 + IMG_1726",
+      "check": "Possible continuation spans both pages",
+      "passed": true
+    }
+  ],
+  "fixture_sha256": "812345f28cd23536687bd4ed24ff44c355418993ca9ff873ba55746ec553588b",
+  "cut": {
+    "trace_at_hex": "db",
+    "trace_count": 219,
+    "last_trace_sha256": "e1a9c407258c23005feb1f0709ecea62eada1ad77ad215e1623308e33361c66d",
+    "record_sha256": "7f26899ea3bb58297eef5da88d33a6f553a9707d71cd5c25c1c73d0715e4d77a"
+  }
+}

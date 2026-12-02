@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""check_epistemic_frames.py: bench verifier for KYRIOS_TECHNICAL_SPECIFICATION §6.9
-and ONYCHOS_TECHNICAL_SPECIFICATION §5.3 / §6.1.
+"""Bench checks for the measurement and assumption rules in docs/ONYX.md.
 
 Verifies:
   1. Bounded frame validity (`frame_valid` vs `unframed`):
@@ -24,7 +23,7 @@ import sys
 
 
 def surplus_triplet(with_count, thom):
-    """Compute surplus triplet (§2.2) for integer counts 0 <= with_count <= thom, thom >= 1."""
+    """Compute the surplus triplet for integer counts 0 <= with_count <= thom, thom >= 1."""
     if not isinstance(thom, int) or thom < 1:
         raise ValueError("frame (thom) must be a finite integer >= 1")
     if not isinstance(with_count, int) or not (0 <= with_count <= thom):
@@ -40,7 +39,7 @@ def surplus_triplet(with_count, thom):
 
 
 def validate_frame(claim):
-    """Return (is_valid, reasons) for a quantitative claim's bounded frame (§6.9.1)."""
+    """Return (is_valid, reasons) for a quantitative claim's bounded frame."""
     reasons = []
     frame = claim.get("frame")
     if not isinstance(frame, dict):

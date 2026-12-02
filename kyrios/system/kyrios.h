@@ -1,13 +1,10 @@
 /* kyrios.h: kyrios v0.0.0 (development).
  *
- * Basis: docs/KYRIOS_TECHNICAL_SPECIFICATION_v0.0.1.md. Section numbers
- * in comments refer to it. Where this build had to choose something the
- * specification leaves open, the comment says "chosen here".
+ * docs/KYRIOS.md describes the standalone image and its graph interfaces.
  *
- * Values. Counts start at 1. An absent value is an omitted key in the
- * tables and the record. Inside this code an absent count is held as 0,
- * which is never written out. There are no negatives and no division.
- * Numbers are hexadecimal in the tables and the record.
+ * Labels and trace positions start at 1. The store uses 0 internally for
+ * an absent weight and omits that field from the rendered entry. The
+ * current tables encode addresses, digests and counters in hexadecimal.
  */
 #ifndef KYRIOS_H
 #define KYRIOS_H
@@ -20,12 +17,12 @@
 #define K_DOCS          64          /* documents per space */
 #define K_NAME          96          /* longest name */
 #define K_LINE          1024        /* longest request line */
-#define K_TRACE         4096        /* longest trace line */
+#define K_TRACE         (1024UL + 36UL * K_DOCS * K_SPACES) /* rho can name every flagged document */
 #define K_TABLE         0x10000UL   /* room for a space's address table */
 #define K_RECORD_LINES  32768UL     /* traces the record index can hold */
 #define K_ROWS          64          /* rows in a schedule's take table */
 
-/* ---- decay (section 7) ----------------------------------------------- */
+/* ---- decay ----------------------------------------------------------- */
 
 enum kuse { KU_READ = 0, KU_REVISE, KU_COUNT };      /* columns of the add array */
 
@@ -45,7 +42,7 @@ struct ksched {
     struct kwalk seconds;           /* seconds inside the current step */
 };
 
-/* ---- documents and spaces (sections 3 and 5) ------------------------- */
+/* ---- documents and spaces -------------------------------------------- */
 
 struct kdoc {
     int  used;
@@ -77,9 +74,12 @@ struct kspace {
     struct kdoc docs[K_DOCS];
 };
 
-enum { SP_KYRIOS = 0, SP_ONYCHOS, SP_HELLO, K_SPACES };
+enum { SP_KYRIOS = 0, SP_ONYX, SP_HELLO, K_BOOT_SPACES, K_TOOL_SPACES = 5,
+       K_SPACES = K_BOOT_SPACES + K_TOOL_SPACES };
 
 extern struct kspace kspaces[K_SPACES];
+extern int kspace_count;
+struct kspace *open_tool_space(const char *name, u64 length, const char **reason);
 
 void         store_init(u8 *memory, u64 length);
 struct kdoc *doc_new(struct kspace *sp, const char *kind, const char *name, u64 name_length);
@@ -92,7 +92,7 @@ void         table_render(struct kspace *sp);
 void         ports_render(void);
 extern struct kdoc *kdoc_ports, *kdoc_record;
 
-/* ---- the record (section 4) ------------------------------------------ */
+/* ---- the record ------------------------------------------------------ */
 
 struct ktrace {
     const char *kind;               /* interaction or action */
@@ -102,6 +102,7 @@ struct ktrace {
     u64  port;
     struct kspace *space;
     struct kdoc *doc;
+    struct kdoc *after;             /* document required for a conditional create */
     int  named;                     /* include the document's name */
     int  where;                     /* include the document's address, length and hash */
     u64  length;                    /* a length when the document's is not included */
@@ -147,10 +148,27 @@ void j_bytes(struct kbuf *b, int *first, const char *key, const u8 *p, u64 n);
 enum kstate { KS_WAITING = 1, KS_RUNNING, KS_HALTED };
 extern enum kstate kstate;
 
-#define PORT_ONYCHOS 7038UL         /* chosen here */
-#define PORT_HELLO   7037UL         /* spaces/hello-kyrios.md */
+#define PORT_ONYX 7038UL         /* graph audit and control */
+#define PORT_HELLO   7037UL         /* operator space */
 
+struct kline {
+    char text[K_LINE];
+    u64 kept, arrived;
+    int after_cr;
+    int page, field, escape;
+    u64 offset, label;
+    char target[K_NAME + 1];
+    u8 original_hash[32];
+};
+int kyrios_name_ok(const char *name, u64 length);
+void console_page(struct kline *line);
+int console_navigation(struct kline *line, int c);
+void console_prompt(const struct kline *line);
+int console_submit(struct kline *line);
+void kyrios_open_console(void);
+void kyrios_input(struct kline *line, int c);
 int  kyrios_init(void);             /* 1 when kyrios is ready */
+void kyrios_redraw_prompt(void);
 void kyrios_turn(void);             /* one turn of the main loop */
 void kyrios_line(const char *line, u64 n);
 void kyrios_main(void);

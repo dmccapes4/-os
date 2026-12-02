@@ -1,4 +1,4 @@
-/* record.c: record.jsonl (section 4).
+/* record.jsonl is the graph's trace record.
  *
  * The first line is the metadata object. Every line after it is a trace.
  * A trace is written once and not changed. Each trace is also written to
@@ -8,8 +8,8 @@
  * port, space, doc, label, name, address, length, hash, was, result,
  * reason, tags, schedule, step, flagged, rho, ticks, prev.
  *
- * Not in v0.0.1: the boot count (nothing is stored to disk yet, so it
- * cannot be known) and eviction of the record.
+ * Each standalone boot starts a fresh record in RAM. A durable boot
+ * count and trace eviction require persistent graph storage.
  */
 #include "kyrios.h"
 
@@ -19,10 +19,11 @@ static const char metadata[] =
     "\"kind\": \"interaction or action\", "
     "\"operation\": \"the at of the interaction this trace belongs to\", "
     "\"what\": \"what happened\", "
-    "\"who\": \"operator, onychos or system\", "
+    "\"who\": \"operator, onyx or system\", "
     "\"port\": \"the port it arrived at\", "
     "\"space\": \"the space concerned\", "
     "\"doc\": \"the document concerned\", "
+    "\"after\": \"document whose presence was required for creation\", "
     "\"label\": \"its label in the space's address table\", "
     "\"name\": \"its name, when it is made\", "
     "\"address\": \"where its bytes are after this trace\", "
@@ -79,7 +80,7 @@ const char *record_line(u64 at, u64 *length) {
 
 static int space_number(struct kdoc *d) {
     int i;
-    for (i = 0; i < K_SPACES; i++)
+    for (i = 0; i < kspace_count; i++)
         if (d >= kspaces[i].docs && d < kspaces[i].docs + K_DOCS) return i + 1;
     return 0;
 }
@@ -109,6 +110,7 @@ u64 record_append(struct ktrace *t) {
     if (t->space) j_str(&b, &first, "space", t->space->name);
     if (d) {
         j_bytes(&b, &first, "doc", d->id, 16);
+        if (t->after) j_bytes(&b, &first, "after", t->after->id, 16);
         j_label(&b, &first, "label", d->label);
         if (t->named) j_str(&b, &first, "name", d->name);
     }
@@ -133,7 +135,7 @@ u64 record_append(struct ktrace *t) {
         int any = 0;
         j_str(&b, &first, "schedule", t->sched->name);
         j_hex(&b, &first, "step", t->sched->step);
-        for (i = 0; i < K_SPACES; i++) {
+        for (i = 0; i < kspace_count; i++) {
             for (k = 0; k < kspaces[i].count; k++) {
                 struct kdoc *f = &kspaces[i].docs[k];
                 if (f->sched != t->sched || f->weight) continue;

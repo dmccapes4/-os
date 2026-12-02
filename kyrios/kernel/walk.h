@@ -1,5 +1,4 @@
-/* walk.h: the walk. A declared scope and separate steps, in place of the
- * for loop. See docs/KYRIOS_TECHNICAL_SPECIFICATION_v0.0.1.md, section 2.3.
+/* A walk has an inclusive scope and an optional current position.
  *
  *     x in [1..10]      kwalk_in(&x, 1, 10)      x is absent
  *     x.next            kwalk_next(&x, 1)        1

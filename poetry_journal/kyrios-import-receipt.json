@@ -1,0 +1,207 @@
+{
+  "verified_utc": "2026-11-27T01:21:15.086181+00:00",
+  "host": "kyrios.local",
+  "space": "hello-kyrios",
+  "catalog_label": "0029",
+  "review_label": "0028",
+  "text_bytes_verified": 11188,
+  "source_pages": [
+    {
+      "image": "cover.jpg",
+      "page_label": "0002",
+      "source_sha256": "d672bed6d81abe936cde01bf0611a229dfda87beae4ec3894058e650aac52192",
+      "text_sha256": "7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962"
+    },
+    {
+      "image": "IMG_1725.jpg",
+      "page_label": "0009",
+      "source_sha256": "8b8dc054f77337de53cfc89f69096fea96a16c9067ff5a36b7967375dd96a925",
+      "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb"
+    },
+    {
+      "image": "IMG_1726.jpg",
+      "page_label": "0011",
+      "source_sha256": "8f31277ffa6d9db4b65b18c79f2cec211887ef6330c8d0883c8ff14062db8eaf",
+      "text_sha256": "47e6774c9d7c8cdeb307258a1517971d27a63ac461af30a62ee4fd1aad017134"
+    },
+    {
+      "image": "IMG_1727.jpg",
+      "page_label": "0014",
+      "source_sha256": "5849c5b0137c4573c474e25cf7e3f7255ccb51ba1614b7a605de0496ff7c2b80",
+      "text_sha256": "04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92"
+    },
+    {
+      "image": "IMG_1728.jpg",
+      "page_label": "0017",
+      "source_sha256": "e5a96e90d743682ff0d23c64b345debd85f6fc8ee917b272cb83b74b3f46bfff",
+      "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010"
+    },
+    {
+      "image": "IMG_1729.jpg",
+      "page_label": "001a",
+      "source_sha256": "298ded2bbfa8378137c30f10f27efdec86ece5778d50562805bf04df7cac53c5",
+      "text_sha256": "18c646c35ba136a3932960463a32f7ade24752f2d2317a241f1b3af1a3def73b"
+    },
+    {
+      "image": "IMG_1730.jpg",
+      "page_label": "0021",
+      "source_sha256": "e36704194a5fd5ea164a68801e631f97daee07040f7945f70e7d38103d6dff40",
+      "text_sha256": "81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa"
+    },
+    {
+      "image": "IMG_1731.jpg",
+      "page_label": "0024",
+      "source_sha256": "a4b5c7a8406e1d2a023113e76187f9b0c46a053d9e073249b0aaadfabf4ff82f",
+      "text_sha256": "9eba2c469fc51dc20a65fb955f8ac74bb69ada574e7ce439908f61ef2ff15e41"
+    },
+    {
+      "image": "IMG_1732.jpg",
+      "page_label": "0027",
+      "source_sha256": "4e6de0eecdff9640cc950c9d985f7fda71948e53528580ef54690272da3e8e40",
+      "text_sha256": "3ecf9d039ee02a64204a5a5e32e05407b3c0aae76c28f86b47b726fe2f5fd43d"
+    }
+  ],
+  "open_readings": 3,
+  "documents": {
+    "poetry-journal/cover/text/01": {
+      "label": "0001",
+      "doc": "b83ff226ebeaa0be0ee2db49fc876a6c",
+      "sha256": "7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962"
+    },
+    "poetry-journal/cover": {
+      "label": "0002",
+      "doc": "f7d71da765c9bb0dfd4e09336e5e6723",
+      "sha256": "300989fcc42e75dbc0e9ba878c4b658dee5add8a368d528f892d647cfc5d8c55"
+    },
+    "poetry-journal/IMG_1725/text/01": {
+      "label": "0003",
+      "doc": "feb46919868fe27b88fbe77520c0954c",
+      "sha256": "025d46ddeeb3cd6bae9ed920db465a2c5135b588c681123fcfaa80979560d71d"
+    },
+    "poetry-journal/IMG_1725/text/02": {
+      "label": "0004",
+      "doc": "a5f5152fd8bb930cd7c856155d5f0dae",
+      "sha256": "b5653d7390f8f3ddf4cbf236f773a1ecf82000a8b16eba917ccbcd87e27019be"
+    },
+    "poetry-journal/IMG_1725": {
+      "label": "0009",
+      "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+      "sha256": "5dcaf471f3b818f3d901e016bb88c18faca180645209b215ed8281c1cee2c6ef"
+    },
+    "poetry-journal/IMG_1726/text/01": {
+      "label": "000a",
+      "doc": "3dfb67972a93bdcfcd0bdd14969e2d59",
+      "sha256": "0f56268c75e546e187a0a572064f0fa5b09c122c49e3e8035cb2cef7bb3cbe40"
+    },
+    "poetry-journal/IMG_1726/text/02": {
+      "label": "000b",
+      "doc": "b803329225830b0c729557e13ca9784a",
+      "sha256": "7b2c063c82ad434f1f540aaae50a83bc27ec0f9ec387ca69acef01b68b0b97de"
+    },
+    "poetry-journal/IMG_1726": {
+      "label": "0011",
+      "doc": "e30c1f2f0b1c31d02c49ea506293af78",
+      "sha256": "85d24c7d8de0454e8df7358911f077b76536494e5b5688437188eba104845216"
+    },
+    "poetry-journal/IMG_1727/text/01": {
+      "label": "0012",
+      "doc": "335d56829de12b0917157b9b6837ba1a",
+      "sha256": "edd7b7b42ae7903c695a2081140a9e327226a13165d04747b1f041d8d4beed84"
+    },
+    "poetry-journal/IMG_1727/text/02": {
+      "label": "0013",
+      "doc": "2f17f72a7e8e7db31edd194d364074f1",
+      "sha256": "84f6be24cd623bc186cc7d8d3e6a1a7c098ad9d9d6854d3fb06dffa9ea228bc5"
+    },
+    "poetry-journal/IMG_1727": {
+      "label": "0014",
+      "doc": "4c008ca5e870b0e6c6740260ee9e4351",
+      "sha256": "572c04a31871bc6d0cd99f57cbeaaff7ddfe462124217a23cd8a431a46d5d7a3"
+    },
+    "poetry-journal/IMG_1728/text/01": {
+      "label": "0015",
+      "doc": "1ba82f0d36ba2462ec251870b4dbd95e",
+      "sha256": "474e07adddb505f273ae218c57e811cbeb0b9c6f069fb984fb2b57665f5338ae"
+    },
+    "poetry-journal/IMG_1728/text/02": {
+      "label": "0016",
+      "doc": "1fc913d8812ef9551ebf4fe422a8dcac",
+      "sha256": "58f19e4de34e1269dde77bb83bacc63a87575cdccba8d462e5fb4cb23ca69356"
+    },
+    "poetry-journal/IMG_1728": {
+      "label": "0017",
+      "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "sha256": "5c7301317a97ddfd0d8e8c184fe2958b8958b99a7198726493fd460096588175"
+    },
+    "poetry-journal/IMG_1729/text/01": {
+      "label": "0018",
+      "doc": "0fb91f2ce53f33bf12da8286ce451c4b",
+      "sha256": "9f507e4b6ac902f80621ed7ccf9e88def00e846fbd619bc72773c5aa687055d5"
+    },
+    "poetry-journal/IMG_1729/text/02": {
+      "label": "0019",
+      "doc": "810de24afd645580f9f0612cd11099df",
+      "sha256": "2e5e81cc331da71933d84f7e9865307265290b426e355c88d150511223f4597d"
+    },
+    "poetry-journal/IMG_1729": {
+      "label": "001a",
+      "doc": "c25723bb555c7ee6d2958d57f3df094b",
+      "sha256": "2b0e1b73f4ef6596b65dc38f1b63bd94b40b008de80acd5b63941cd7f465a9ec"
+    },
+    "poetry-journal/IMG_1730/text/01": {
+      "label": "001b",
+      "doc": "3deedcd50868fe892d987d29ac061857",
+      "sha256": "38eb35421b80eedb987543cad1d202492305cb7ae189a293bfa3f4267489a79a"
+    },
+    "poetry-journal/IMG_1730/text/02": {
+      "label": "001c",
+      "doc": "dd929d84b1ec03ed03cc6921f566a5f7",
+      "sha256": "a8dad8dc8735999a0a8f679092e4984a2bef8a689cb07712650e3e8489ffbe33"
+    },
+    "poetry-journal/IMG_1730": {
+      "label": "0021",
+      "doc": "4fe3933a5f3529a283cbc3b72c8e2264",
+      "sha256": "a2129fca75e14f93ea8814da84cda0f57ae82fbacf735aa300a5f4ad84ed2c3a"
+    },
+    "poetry-journal/IMG_1731/text/01": {
+      "label": "0022",
+      "doc": "f22baa856684ac3ad7d4a600c1c26060",
+      "sha256": "07f78f3d159a1c166d05c7e8702cd0e48a7ec529ff30069ba0e017ec59daed02"
+    },
+    "poetry-journal/IMG_1731/text/02": {
+      "label": "0023",
+      "doc": "2dd99d587ec229476c21ae12521e3135",
+      "sha256": "0cda2775b1fc8f7008107e8da6d124ac24d9a0108a215310e16b5f0be490ccfe"
+    },
+    "poetry-journal/IMG_1731": {
+      "label": "0024",
+      "doc": "1b9de0ce1473cc98f6d412dc0df38d72",
+      "sha256": "89a94ecf647fdecf7b89c2815ea862286b7624032458e4cee2dbc842e185b765"
+    },
+    "poetry-journal/IMG_1732/text/01": {
+      "label": "0025",
+      "doc": "b3ff248b15b0bd8b6eee9a76930de82f",
+      "sha256": "b33a86170458d10fa2391f0f80740c0cf286bc61df1e41abe5b8ba538dd511b9"
+    },
+    "poetry-journal/IMG_1732/text/02": {
+      "label": "0026",
+      "doc": "1386f42c0d62a404e7e308b817d52e4f",
+      "sha256": "9aa124dda8db13a7b3d0790763d07e77b5a00a6b7887f72daad11a866833d57e"
+    },
+    "poetry-journal/IMG_1732": {
+      "label": "0027",
+      "doc": "846d887aa6ed23a6b2aa152bfc35e825",
+      "sha256": "14742e159d5fc4bc9e3becadd7353dcf709316ab8c02537625568f42b5216ba5"
+    },
+    "poetry-journal/overstrikes": {
+      "label": "0028",
+      "doc": "fb80f712dcbe4fb6681638d05e6f88ec",
+      "sha256": "2172aa8219af73df7258ffa9b79c9a11dbc7a5940f02683f31b31824014dabce"
+    },
+    "poetry-journal/index": {
+      "label": "0029",
+      "doc": "fc344d7f37182d668830b1795867fc24",
+      "sha256": "42fe048dc7447df148e5a0039965d5ef5eaaff50b47050949d865360b9c56961"
+    }
+  }
+}

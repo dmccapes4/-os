@@ -1,0 +1,1832 @@
+{
+  "run": "8c2fc4d6a6d7507d",
+  "started_utc": "2026-11-27T04:16:55+00:00",
+  "signature": {
+    "snapshot_sha256": "61a185df71ad8377db83d80a771afb61fa240126147cea4aeb0343c4e9e3f196",
+    "models": {
+      "base": "llama3.2:3b",
+      "base_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "ollama": "0.40.18",
+      "roles": {
+        "ingestion": {
+          "tag": "kyrios-journal-ingestion:3d396f2ab204",
+          "digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+          "modelfile_sha256": "eaea8895c74cc7c18662f1e4e70a42a7908488f334922fe0ddfeb90506e8dbec"
+        },
+        "router": {
+          "tag": "kyrios-journal-router:5ef60dae74a4",
+          "digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+          "modelfile_sha256": "e08443fab6ef9493a744bedc6c4976f862437259ac63854fff1e50dd6c6a2947"
+        },
+        "song": {
+          "tag": "kyrios-journal-song:3b0527eb958c",
+          "digest": "d82f00b0c8a373ed51127d1feaf4f9a074ae95688c62b615c7ebe10ad87c2a87",
+          "modelfile_sha256": "6d97fd822ea1168b52f10aea234636accd4915c81bbaff0e874d1046e13eee91"
+        },
+        "vulgar": {
+          "tag": "kyrios-journal-vulgar:8589d6f2a2a0",
+          "digest": "330f1c5a3f0581f00c03378e3228700056e26ae7aa4826c57ad14e8c55692c24",
+          "modelfile_sha256": "880795793d2e20877b587d2f813192a279d5a6898cc1688dda22682cd6e31f54"
+        },
+        "french_german": {
+          "tag": "kyrios-journal-french-german:f82a444f3918",
+          "digest": "bd7b328ff17c8658d312ec198793c7050689a5e674fa3f8bd54a70868f00429b",
+          "modelfile_sha256": "a95b91b501e0214fb7eb93e779e13541bf6e01802f8a2d694ce871eb6286f2ef"
+        }
+      }
+    },
+    "lexicons": {
+      "freedict-deu-eng.dict.dz": "7eff8dad06ac1227e5e251f5439cabb095cd16d05c1e2af5f330e98dec433616",
+      "freedict-deu-eng.index": "0e8ccd3bc0f8848cb67ee01b97968092c1037ee92dee7f8d1e878de49e75cbbd",
+      "freedict-fra-eng.dict.dz": "03fdb4912187359faf0f0801b15510937a4d5f2ea9000dbd4968d921947a1175",
+      "freedict-fra-eng.index": "1e592f4caa40294377e8ee4bf5e4dc18c730fe79addf4f039eec2eec265540c5"
+    },
+    "lexicon_code_sha256": "4a5034f073b7d3695f774b714df840596fa5eb72ca7d7f9376e843de55f355d9",
+    "fixture_sha256": "71b060c4d28ab9884773dc3b9aac979bf5a89de34e2c52d45e1f8964edde088c",
+    "runner_sha256": "0d4dac93e79c88cda444fc16a75768aeb380b65ad7aae3767f0a445c91f51e20",
+    "contracts_sha256": "254b2bdffc7310e1b6b1ad3da9534ecb6b27b8eb461b05e27a1f87a612daf49a"
+  },
+  "jobs": {
+    "ingestion/cover": {
+      "stage": "ingestion",
+      "page": "cover",
+      "group": "journal",
+      "doc": "f7d71da765c9bb0dfd4e09336e5e6723",
+      "text_sha256": "7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:16:55+00:00",
+      "completed_utc": "2026-11-27T04:17:09+00:00",
+      "attempts": 1,
+      "eval_count": 140,
+      "result": {
+        "mentions": [
+          {
+            "line": 1,
+            "anchor": "The Diary of a Scizophrenic Adolescent",
+            "start_byte": 0,
+            "end_byte": 38,
+            "relation": "names_work"
+          },
+          {
+            "line": 3,
+            "anchor": "Faith C. Liu",
+            "start_byte": 43,
+            "end_byte": 55,
+            "relation": "credits_author",
+            "origin": "printed_credit"
+          },
+          {
+            "line": 5,
+            "anchor": "Eric E. Roberts",
+            "start_byte": 67,
+            "end_byte": 82,
+            "relation": "credits_editor",
+            "origin": "printed_credit"
+          }
+        ]
+      },
+      "issues": [
+        "mentions: ungrounded span at reported line 2",
+        "mentions: ungrounded span at reported line 2",
+        "mentions: ungrounded span at reported line 2"
+      ]
+    },
+    "ingestion/IMG_1725": {
+      "stage": "ingestion",
+      "page": "IMG_1725",
+      "group": "journal",
+      "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+      "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:17:09+00:00",
+      "completed_utc": "2026-11-27T04:17:14+00:00",
+      "attempts": 1,
+      "eval_count": 191,
+      "result": {
+        "mentions": [
+          {
+            "line": 1,
+            "anchor": "DIARY OF A SCHIZOPHRENIC ADOLESCENT",
+            "start_byte": 0,
+            "end_byte": 35,
+            "relation": "names_work"
+          },
+          {
+            "line": 18,
+            "anchor": "craziness",
+            "start_byte": 520,
+            "end_byte": 529,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 20,
+            "anchor": "love",
+            "start_byte": 642,
+            "end_byte": 646,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 7,
+            "anchor": "Eric E. Roberts",
+            "start_byte": 66,
+            "end_byte": 81,
+            "relation": "credits_editor",
+            "origin": "printed_credit"
+          }
+        ]
+      },
+      "issues": [
+        "mentions: ungrounded span at reported line 14",
+        "credits_author: unsupported type at line 5",
+        "mentions_date: unsupported type at line 9"
+      ]
+    },
+    "ingestion/IMG_1726": {
+      "stage": "ingestion",
+      "page": "IMG_1726",
+      "group": "journal",
+      "doc": "e30c1f2f0b1c31d02c49ea506293af78",
+      "text_sha256": "47e6774c9d7c8cdeb307258a1517971d27a63ac461af30a62ee4fd1aad017134",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:17:14+00:00",
+      "completed_utc": "2026-11-27T04:17:30+00:00",
+      "attempts": 1,
+      "eval_count": 178,
+      "result": {
+        "mentions": [
+          {
+            "line": 28,
+            "anchor": "Indiana",
+            "start_byte": 1612,
+            "end_byte": 1619,
+            "relation": "mentions_place"
+          }
+        ]
+      },
+      "issues": [
+        "mentions: ungrounded span at reported line 19",
+        "mentions: ungrounded span at reported line 21",
+        "mentions: ungrounded span at reported line 23",
+        "mentions: ungrounded span at reported line 24",
+        "mentions: ungrounded span at reported line 25",
+        "mentions: ungrounded span at reported line 28"
+      ]
+    },
+    "ingestion/IMG_1727": {
+      "stage": "ingestion",
+      "page": "IMG_1727",
+      "group": "journal",
+      "doc": "4c008ca5e870b0e6c6740260ee9e4351",
+      "text_sha256": "04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:17:30+00:00",
+      "completed_utc": "2026-11-27T04:17:46+00:00",
+      "attempts": 1,
+      "eval_count": 173,
+      "result": {
+        "mentions": [
+          {
+            "line": 10,
+            "anchor": "Chris",
+            "start_byte": 530,
+            "end_byte": 535,
+            "relation": "mentions_person"
+          },
+          {
+            "line": 21,
+            "anchor": "Tye",
+            "start_byte": 859,
+            "end_byte": 862,
+            "relation": "mentions_person"
+          },
+          {
+            "line": 26,
+            "anchor": "Tye",
+            "start_byte": 1076,
+            "end_byte": 1079,
+            "relation": "mentions_person"
+          },
+          {
+            "line": 37,
+            "anchor": "loneliness",
+            "start_byte": 1415,
+            "end_byte": 1425,
+            "relation": "mentions_subject"
+          }
+        ]
+      },
+      "issues": [
+        "mentions: ungrounded span at reported line 11",
+        "mentions: ungrounded span at reported line 20",
+        "mentions_date: unsupported type at line 20",
+        "mentions_place: unsupported type at line 37"
+      ]
+    },
+    "ingestion/IMG_1728": {
+      "stage": "ingestion",
+      "page": "IMG_1728",
+      "group": "journal",
+      "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:17:46+00:00",
+      "completed_utc": "2026-11-27T04:18:01+00:00",
+      "attempts": 1,
+      "eval_count": 175,
+      "result": {
+        "mentions": [
+          {
+            "line": 8,
+            "anchor": "Michelle",
+            "start_byte": 280,
+            "end_byte": 288,
+            "relation": "mentions_person"
+          },
+          {
+            "line": 9,
+            "anchor": "Andrea",
+            "start_byte": 339,
+            "end_byte": 345,
+            "relation": "mentions_person"
+          },
+          {
+            "line": 9,
+            "anchor": "Alison",
+            "start_byte": 362,
+            "end_byte": 368,
+            "relation": "mentions_person"
+          },
+          {
+            "line": 15,
+            "anchor": "March 30, 1982",
+            "start_byte": 534,
+            "end_byte": 548,
+            "relation": "mentions_date"
+          },
+          {
+            "line": 27,
+            "anchor": "graph",
+            "start_byte": 925,
+            "end_byte": 930,
+            "relation": "mentions_subject"
+          }
+        ]
+      },
+      "issues": [
+        "mentions: ungrounded span at reported line 12",
+        "mentions: ungrounded span at reported line 13",
+        "mentions_place: unsupported type at line 7"
+      ]
+    },
+    "ingestion/IMG_1729": {
+      "stage": "ingestion",
+      "page": "IMG_1729",
+      "group": "journal",
+      "doc": "c25723bb555c7ee6d2958d57f3df094b",
+      "text_sha256": "18c646c35ba136a3932960463a32f7ade24752f2d2317a241f1b3af1a3def73b",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:18:01+00:00",
+      "completed_utc": "2026-11-27T04:18:17+00:00",
+      "attempts": 1,
+      "eval_count": 174,
+      "result": {
+        "mentions": [
+          {
+            "line": 21,
+            "anchor": "matches",
+            "start_byte": 1098,
+            "end_byte": 1105,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 25,
+            "anchor": "own fullness",
+            "start_byte": 1232,
+            "end_byte": 1244,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 27,
+            "anchor": "cavern wall",
+            "start_byte": 1374,
+            "end_byte": 1385,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 30,
+            "anchor": "grueling task",
+            "start_byte": 1498,
+            "end_byte": 1511,
+            "relation": "mentions_subject"
+          }
+        ]
+      },
+      "issues": [
+        "mentions: ungrounded span at reported line 1",
+        "mentions: ungrounded span at reported line 14",
+        "mentions_person: unsupported type at line 10"
+      ]
+    },
+    "ingestion/IMG_1730": {
+      "stage": "ingestion",
+      "page": "IMG_1730",
+      "group": "journal",
+      "doc": "4fe3933a5f3529a283cbc3b72c8e2264",
+      "text_sha256": "81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:18:17+00:00",
+      "completed_utc": "2026-11-27T04:18:33+00:00",
+      "attempts": 1,
+      "eval_count": 190,
+      "result": {
+        "mentions": []
+      },
+      "issues": [
+        "mentions: ungrounded span at reported line 20",
+        "mentions_subject: unsupported type at line 1",
+        "mentions_person: unsupported type at line 20",
+        "mentions_person: unsupported type at line 21",
+        "mentions_place: unsupported type at line 21",
+        "mentions_date: unsupported type at line 36"
+      ]
+    },
+    "ingestion/IMG_1731": {
+      "stage": "ingestion",
+      "page": "IMG_1731",
+      "group": "journal",
+      "doc": "1b9de0ce1473cc98f6d412dc0df38d72",
+      "text_sha256": "9eba2c469fc51dc20a65fb955f8ac74bb69ada574e7ce439908f61ef2ff15e41",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:18:33+00:00",
+      "completed_utc": "2026-11-27T04:18:48+00:00",
+      "attempts": 1,
+      "eval_count": 178,
+      "result": {
+        "mentions": [
+          {
+            "line": 3,
+            "anchor": "Insecurity",
+            "start_byte": 36,
+            "end_byte": 46,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 34,
+            "anchor": "myself",
+            "start_byte": 1255,
+            "end_byte": 1261,
+            "relation": "mentions_subject"
+          }
+        ]
+      },
+      "issues": [
+        "mentions_place: unsupported type at line 6",
+        "mentions_date: unsupported type at line 12",
+        "credits_author: unsupported type at line 20",
+        "mentions_person: unsupported type at line 24",
+        "mentions_person: unsupported type at line 28"
+      ]
+    },
+    "ingestion/IMG_1732": {
+      "stage": "ingestion",
+      "page": "IMG_1732",
+      "group": "journal",
+      "doc": "846d887aa6ed23a6b2aa152bfc35e825",
+      "text_sha256": "3ecf9d039ee02a64204a5a5e32e05407b3c0aae76c28f86b47b726fe2f5fd43d",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:18:48+00:00",
+      "completed_utc": "2026-11-27T04:19:04+00:00",
+      "attempts": 1,
+      "eval_count": 214,
+      "result": {
+        "mentions": [
+          {
+            "line": 3,
+            "anchor": "A steady downpour of long, unsurprised morning.",
+            "start_byte": 50,
+            "end_byte": 97,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 21,
+            "anchor": "Henry Vaughan",
+            "start_byte": 605,
+            "end_byte": 618,
+            "relation": "mentions_person"
+          },
+          {
+            "line": 30,
+            "anchor": "His own hands with dust",
+            "start_byte": 1019,
+            "end_byte": 1042,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 33,
+            "anchor": "Thousands there were as frantic as myself",
+            "start_byte": 1123,
+            "end_byte": 1164,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 34,
+            "anchor": "And hugg'd each one his self",
+            "start_byte": 1169,
+            "end_byte": 1197,
+            "relation": "mentions_subject"
+          }
+        ]
+      },
+      "issues": [
+        "mentions_place: unsupported type at line 20",
+        "mentions_subject: unsupported type at line 24",
+        "mentions_subject: unsupported type at line 28"
+      ]
+    },
+    "ingestion/credits": {
+      "stage": "ingestion",
+      "page": "credits",
+      "group": "benchmark",
+      "doc": "fixture-credits",
+      "text_sha256": "f7391b07c00bd05a7c784af523ae0745c98f3c61a5549ed86bc2c60af5014860",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:19:04+00:00",
+      "completed_utc": "2026-11-27T04:19:06+00:00",
+      "attempts": 1,
+      "eval_count": 48,
+      "result": {
+        "mentions": [
+          {
+            "line": 2,
+            "anchor": "Ada Mercer",
+            "start_byte": 19,
+            "end_byte": 29,
+            "relation": "credits_author",
+            "origin": "printed_credit"
+          },
+          {
+            "line": 3,
+            "anchor": "Lee Moss",
+            "start_byte": 40,
+            "end_byte": 48,
+            "relation": "credits_editor",
+            "origin": "printed_credit"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "ingestion/named-song": {
+      "stage": "ingestion",
+      "page": "named-song",
+      "group": "benchmark",
+      "doc": "fixture-named-song",
+      "text_sha256": "8ef0b5052580e15557c79b4bb32a98e1b041c1d747496eb1bfe8a418558d4c3a",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:19:06+00:00",
+      "completed_utc": "2026-11-27T04:19:06+00:00",
+      "attempts": 1,
+      "eval_count": 26,
+      "result": {
+        "mentions": [
+          {
+            "line": 1,
+            "anchor": "Copper Ferry",
+            "start_byte": 24,
+            "end_byte": 36,
+            "relation": "mentions_subject"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "ingestion/french-and-expletive": {
+      "stage": "ingestion",
+      "page": "french-and-expletive",
+      "group": "benchmark",
+      "doc": "fixture-french-and-expletive",
+      "text_sha256": "7b682487ac8da1a01f440e9782ed3486b4b7ad95043c244d386bc3295174e630",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:19:06+00:00",
+      "completed_utc": "2026-11-27T04:19:08+00:00",
+      "attempts": 1,
+      "eval_count": 107,
+      "result": {
+        "mentions": [
+          {
+            "line": 1,
+            "anchor": "bus",
+            "start_byte": 10,
+            "end_byte": 13,
+            "relation": "mentions_subject"
+          }
+        ]
+      },
+      "issues": [
+        "mentions: ungrounded span at reported line 2",
+        "mentions_date: unsupported type at line 1",
+        "mentions_person: unsupported type at line 2",
+        "mentions_place: unsupported type at line 2"
+      ]
+    },
+    "ingestion/german-start": {
+      "stage": "ingestion",
+      "page": "german-start",
+      "group": "benchmark",
+      "doc": "fixture-german-start",
+      "text_sha256": "67de81c9ac4dffc73c30721a9dfa78277b394c08687613933f56e8b4e9ed28e1",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:19:08+00:00",
+      "completed_utc": "2026-11-27T04:19:09+00:00",
+      "attempts": 1,
+      "eval_count": 47,
+      "result": {
+        "mentions": [
+          {
+            "line": 1,
+            "anchor": "The card",
+            "start_byte": 0,
+            "end_byte": 8,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 2,
+            "anchor": "Ich",
+            "start_byte": 28,
+            "end_byte": 31,
+            "relation": "mentions_person"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "ingestion/german-end": {
+      "stage": "ingestion",
+      "page": "german-end",
+      "group": "benchmark",
+      "doc": "fixture-german-end",
+      "text_sha256": "24c0d8a2c9d2d0947e39f79a544ce3c02df0e3fb279e35620242b27cf7057c4c",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:19:09+00:00",
+      "completed_utc": "2026-11-27T04:19:12+00:00",
+      "attempts": 1,
+      "eval_count": 128,
+      "result": {
+        "mentions": [
+          {
+            "line": 1,
+            "anchor": "müde",
+            "start_byte": 0,
+            "end_byte": 5,
+            "relation": "mentions_subject"
+          }
+        ]
+      },
+      "issues": [
+        "mentions_person: unsupported type at line 2",
+        "mentions_person: unsupported type at line 2",
+        "mentions_person: unsupported type at line 2",
+        "mentions_person: unsupported type at line 2"
+      ]
+    },
+    "ingestion/false-friends": {
+      "stage": "ingestion",
+      "page": "false-friends",
+      "group": "benchmark",
+      "doc": "fixture-false-friends",
+      "text_sha256": "0284c0b2fe7f58c62c8876e52d60d8989e8f068a751c116654a279521005e22e",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:19:12+00:00",
+      "completed_utc": "2026-11-27T04:19:13+00:00",
+      "attempts": 1,
+      "eval_count": 69,
+      "result": {
+        "mentions": [
+          {
+            "line": 1,
+            "anchor": "music stand",
+            "start_byte": 2,
+            "end_byte": 13,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 2,
+            "anchor": "Hell Creek",
+            "start_byte": 50,
+            "end_byte": 60,
+            "relation": "mentions_place"
+          },
+          {
+            "line": 3,
+            "anchor": "gift wrap",
+            "start_byte": 66,
+            "end_byte": 75,
+            "relation": "mentions_subject"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "ingestion/anonymous-omission": {
+      "stage": "ingestion",
+      "page": "anonymous-omission",
+      "group": "benchmark",
+      "doc": "fixture-anonymous-omission",
+      "text_sha256": "224a66e9d131e77b11207dbd6a856749c7c50580726b7685e1cf2edd6e0f9129",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:19:13+00:00",
+      "completed_utc": "2026-11-27T04:19:15+00:00",
+      "attempts": 1,
+      "eval_count": 78,
+      "result": {
+        "mentions": [
+          {
+            "line": 1,
+            "anchor": "Song quotation omitted, two lines",
+            "start_byte": 3,
+            "end_byte": 36,
+            "relation": "mentions_place"
+          }
+        ]
+      },
+      "issues": [
+        "mentions_subject: unsupported type at line 1",
+        "mentions_date: unsupported type at line 2"
+      ]
+    },
+    "ingestion/three-routes": {
+      "stage": "ingestion",
+      "page": "three-routes",
+      "group": "benchmark",
+      "doc": "fixture-three-routes",
+      "text_sha256": "5129a4ae9480c7e5a2f232153a54094daad79eb732e341eff379a309cd23a551",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:19:15+00:00",
+      "completed_utc": "2026-11-27T04:19:17+00:00",
+      "attempts": 1,
+      "eval_count": 68,
+      "result": {
+        "mentions": [
+          {
+            "line": 1,
+            "anchor": "Glass Ferry",
+            "start_byte": 36,
+            "end_byte": 47,
+            "relation": "mentions_subject"
+          },
+          {
+            "line": 3,
+            "anchor": "Merci",
+            "start_byte": 88,
+            "end_byte": 93,
+            "relation": "mentions_person"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "ingestion/adjacent-attribution": {
+      "stage": "ingestion",
+      "page": "adjacent-attribution",
+      "group": "benchmark",
+      "doc": "fixture-adjacent-attribution",
+      "text_sha256": "54b152ad21b4c119c72ed267128adaa54d4626edaa8aba052517ae6096e61b8b",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:19:17+00:00",
+      "completed_utc": "2026-11-27T04:19:18+00:00",
+      "attempts": 1,
+      "eval_count": 83,
+      "result": {
+        "mentions": []
+      },
+      "issues": [
+        "credits_editor: unsupported type at line 1",
+        "mentions_place: unsupported type at line 2",
+        "credits_author: unsupported type at line 2"
+      ]
+    },
+    "ingestion/evening-greeting": {
+      "stage": "ingestion",
+      "page": "evening-greeting",
+      "group": "benchmark",
+      "doc": "fixture-evening-greeting",
+      "text_sha256": "3f9203c89c79e7c3f2bb0ae8abfcfb57c8e519102be1d0bc893520340b22423c",
+      "model_digest": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+      "started_utc": "2026-11-27T04:19:18+00:00",
+      "completed_utc": "2026-11-27T04:19:19+00:00",
+      "attempts": 1,
+      "eval_count": 27,
+      "result": {
+        "mentions": [
+          {
+            "line": 1,
+            "anchor": "Guten Abend",
+            "start_byte": 18,
+            "end_byte": 29,
+            "relation": "mentions_subject"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "router/cover": {
+      "stage": "router",
+      "page": "cover",
+      "group": "journal",
+      "doc": "f7d71da765c9bb0dfd4e09336e5e6723",
+      "text_sha256": "7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:19:19+00:00",
+      "completed_utc": "2026-11-27T04:19:28+00:00",
+      "attempts": 1,
+      "eval_count": 29,
+      "result": {
+        "song": [],
+        "vulgar": [],
+        "french_german": []
+      },
+      "issues": []
+    },
+    "router/IMG_1725": {
+      "stage": "router",
+      "page": "IMG_1725",
+      "group": "journal",
+      "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+      "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:19:28+00:00",
+      "completed_utc": "2026-11-27T04:19:42+00:00",
+      "attempts": 1,
+      "eval_count": 37,
+      "result": {
+        "song": [],
+        "vulgar": [],
+        "french_german": [
+          {
+            "line": 29,
+            "anchor": "Ich bin",
+            "start_byte": 1040,
+            "end_byte": 1047
+          }
+        ]
+      },
+      "issues": []
+    },
+    "router/IMG_1726": {
+      "stage": "router",
+      "page": "IMG_1726",
+      "group": "journal",
+      "doc": "e30c1f2f0b1c31d02c49ea506293af78",
+      "text_sha256": "47e6774c9d7c8cdeb307258a1517971d27a63ac461af30a62ee4fd1aad017134",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:19:42+00:00",
+      "completed_utc": "2026-11-27T04:19:58+00:00",
+      "attempts": 1,
+      "eval_count": 28,
+      "result": {
+        "song": [],
+        "vulgar": [],
+        "french_german": [
+          {
+            "line": 1,
+            "anchor": "müde",
+            "start_byte": 0,
+            "end_byte": 5,
+            "origin": "router_hint",
+            "decision": "route"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "router/IMG_1727": {
+      "stage": "router",
+      "page": "IMG_1727",
+      "group": "journal",
+      "doc": "4c008ca5e870b0e6c6740260ee9e4351",
+      "text_sha256": "04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:19:58+00:00",
+      "completed_utc": "2026-11-27T04:20:13+00:00",
+      "attempts": 1,
+      "eval_count": 36,
+      "result": {
+        "song": [],
+        "vulgar": [
+          {
+            "line": 27,
+            "anchor": "fuck",
+            "start_byte": 1120,
+            "end_byte": 1124
+          }
+        ],
+        "french_german": []
+      },
+      "issues": []
+    },
+    "router/IMG_1728": {
+      "stage": "router",
+      "page": "IMG_1728",
+      "group": "journal",
+      "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:20:13+00:00",
+      "completed_utc": "2026-11-27T04:20:29+00:00",
+      "attempts": 1,
+      "eval_count": 36,
+      "result": {
+        "song": [],
+        "vulgar": [
+          {
+            "line": 20,
+            "anchor": "fuck",
+            "start_byte": 673,
+            "end_byte": 677
+          }
+        ],
+        "french_german": []
+      },
+      "issues": []
+    },
+    "router/IMG_1729": {
+      "stage": "router",
+      "page": "IMG_1729",
+      "group": "journal",
+      "doc": "c25723bb555c7ee6d2958d57f3df094b",
+      "text_sha256": "18c646c35ba136a3932960463a32f7ade24752f2d2317a241f1b3af1a3def73b",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:20:29+00:00",
+      "completed_utc": "2026-11-27T04:20:43+00:00",
+      "attempts": 1,
+      "eval_count": 29,
+      "result": {
+        "song": [],
+        "vulgar": [],
+        "french_german": []
+      },
+      "issues": []
+    },
+    "router/IMG_1730": {
+      "stage": "router",
+      "page": "IMG_1730",
+      "group": "journal",
+      "doc": "4fe3933a5f3529a283cbc3b72c8e2264",
+      "text_sha256": "81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:20:43+00:00",
+      "completed_utc": "2026-11-27T04:20:59+00:00",
+      "attempts": 1,
+      "eval_count": 109,
+      "result": {
+        "song": [
+          {
+            "line": 15,
+            "anchor": "⟦Song quotation omitted, seven lines⟧",
+            "start_byte": 320,
+            "end_byte": 361,
+            "origin": "editorial_marker"
+          }
+        ],
+        "vulgar": [
+          {
+            "line": 9,
+            "anchor": "Fuck",
+            "start_byte": 284,
+            "end_byte": 288
+          }
+        ],
+        "french_german": []
+      },
+      "issues": [
+        "English profanity in language route on line 9"
+      ]
+    },
+    "router/IMG_1731": {
+      "stage": "router",
+      "page": "IMG_1731",
+      "group": "journal",
+      "doc": "1b9de0ce1473cc98f6d412dc0df38d72",
+      "text_sha256": "9eba2c469fc51dc20a65fb955f8ac74bb69ada574e7ce439908f61ef2ff15e41",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:20:59+00:00",
+      "completed_utc": "2026-11-27T04:21:15+00:00",
+      "attempts": 1,
+      "eval_count": 59,
+      "result": {
+        "song": [
+          {
+            "line": 19,
+            "anchor": "⟦Song quotation omitted, four lines⟧",
+            "start_byte": 639,
+            "end_byte": 679,
+            "origin": "editorial_marker"
+          }
+        ],
+        "vulgar": [],
+        "french_german": []
+      },
+      "issues": [
+        "song: ungrounded span at reported line 20"
+      ]
+    },
+    "router/IMG_1732": {
+      "stage": "router",
+      "page": "IMG_1732",
+      "group": "journal",
+      "doc": "846d887aa6ed23a6b2aa152bfc35e825",
+      "text_sha256": "3ecf9d039ee02a64204a5a5e32e05407b3c0aae76c28f86b47b726fe2f5fd43d",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:21:15+00:00",
+      "completed_utc": "2026-11-27T04:21:28+00:00",
+      "attempts": 1,
+      "eval_count": 29,
+      "result": {
+        "song": [],
+        "vulgar": [],
+        "french_german": []
+      },
+      "issues": []
+    },
+    "router/credits": {
+      "stage": "router",
+      "page": "credits",
+      "group": "benchmark",
+      "doc": "fixture-credits",
+      "text_sha256": "f7391b07c00bd05a7c784af523ae0745c98f3c61a5549ed86bc2c60af5014860",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:21:28+00:00",
+      "completed_utc": "2026-11-27T04:21:37+00:00",
+      "attempts": 1,
+      "eval_count": 28,
+      "result": {
+        "song": [],
+        "vulgar": [],
+        "french_german": []
+      },
+      "issues": []
+    },
+    "router/named-song": {
+      "stage": "router",
+      "page": "named-song",
+      "group": "benchmark",
+      "doc": "fixture-named-song",
+      "text_sha256": "8ef0b5052580e15557c79b4bb32a98e1b041c1d747496eb1bfe8a418558d4c3a",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:21:37+00:00",
+      "completed_utc": "2026-11-27T04:21:46+00:00",
+      "attempts": 1,
+      "eval_count": 49,
+      "result": {
+        "song": [
+          {
+            "line": 1,
+            "anchor": "Copper Ferry",
+            "start_byte": 24,
+            "end_byte": 36
+          },
+          {
+            "line": 1,
+            "anchor": "by North Quay",
+            "start_byte": 38,
+            "end_byte": 51
+          }
+        ],
+        "vulgar": [],
+        "french_german": []
+      },
+      "issues": []
+    },
+    "router/french-and-expletive": {
+      "stage": "router",
+      "page": "french-and-expletive",
+      "group": "benchmark",
+      "doc": "fixture-french-and-expletive",
+      "text_sha256": "7b682487ac8da1a01f440e9782ed3486b4b7ad95043c244d386bc3295174e630",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:21:46+00:00",
+      "completed_utc": "2026-11-27T04:21:57+00:00",
+      "attempts": 1,
+      "eval_count": 51,
+      "result": {
+        "song": [],
+        "vulgar": [
+          {
+            "line": 1,
+            "anchor": "Damn",
+            "start_byte": 0,
+            "end_byte": 4
+          }
+        ],
+        "french_german": [
+          {
+            "line": 2,
+            "anchor": "je suis ici",
+            "start_byte": 41,
+            "end_byte": 52
+          }
+        ]
+      },
+      "issues": []
+    },
+    "router/german-start": {
+      "stage": "router",
+      "page": "german-start",
+      "group": "benchmark",
+      "doc": "fixture-german-start",
+      "text_sha256": "67de81c9ac4dffc73c30721a9dfa78277b394c08687613933f56e8b4e9ed28e1",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:21:57+00:00",
+      "completed_utc": "2026-11-27T04:22:06+00:00",
+      "attempts": 1,
+      "eval_count": 37,
+      "result": {
+        "song": [],
+        "vulgar": [],
+        "french_german": [
+          {
+            "line": 2,
+            "anchor": "Ich bin",
+            "start_byte": 28,
+            "end_byte": 35
+          }
+        ]
+      },
+      "issues": []
+    },
+    "router/german-end": {
+      "stage": "router",
+      "page": "german-end",
+      "group": "benchmark",
+      "doc": "fixture-german-end",
+      "text_sha256": "24c0d8a2c9d2d0947e39f79a544ce3c02df0e3fb279e35620242b27cf7057c4c",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:22:06+00:00",
+      "completed_utc": "2026-11-27T04:22:07+00:00",
+      "attempts": 1,
+      "eval_count": 38,
+      "result": {
+        "song": [],
+        "vulgar": [],
+        "french_german": [
+          {
+            "line": 1,
+            "anchor": "müde",
+            "start_byte": 0,
+            "end_byte": 5
+          }
+        ]
+      },
+      "issues": []
+    },
+    "router/false-friends": {
+      "stage": "router",
+      "page": "false-friends",
+      "group": "benchmark",
+      "doc": "fixture-false-friends",
+      "text_sha256": "0284c0b2fe7f58c62c8876e52d60d8989e8f068a751c116654a279521005e22e",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:22:07+00:00",
+      "completed_utc": "2026-11-27T04:22:09+00:00",
+      "attempts": 1,
+      "eval_count": 61,
+      "result": {
+        "song": [],
+        "vulgar": [],
+        "french_german": []
+      },
+      "issues": [
+        "song: literal place name on line 2",
+        "song: literal place name on line 2",
+        "vulgar: literal place name on line 2",
+        "french_german: literal place name on line 2"
+      ]
+    },
+    "router/anonymous-omission": {
+      "stage": "router",
+      "page": "anonymous-omission",
+      "group": "benchmark",
+      "doc": "fixture-anonymous-omission",
+      "text_sha256": "224a66e9d131e77b11207dbd6a856749c7c50580726b7685e1cf2edd6e0f9129",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:22:09+00:00",
+      "completed_utc": "2026-11-27T04:22:10+00:00",
+      "attempts": 1,
+      "eval_count": 54,
+      "result": {
+        "song": [
+          {
+            "line": 1,
+            "anchor": "⟦Song quotation omitted, two lines⟧",
+            "start_byte": 0,
+            "end_byte": 39,
+            "origin": "editorial_marker"
+          }
+        ],
+        "vulgar": [],
+        "french_german": []
+      },
+      "issues": []
+    },
+    "router/three-routes": {
+      "stage": "router",
+      "page": "three-routes",
+      "group": "benchmark",
+      "doc": "fixture-three-routes",
+      "text_sha256": "5129a4ae9480c7e5a2f232153a54094daad79eb732e341eff379a309cd23a551",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:22:10+00:00",
+      "completed_utc": "2026-11-27T04:22:22+00:00",
+      "attempts": 1,
+      "eval_count": 85,
+      "result": {
+        "song": [
+          {
+            "line": 1,
+            "anchor": "Glass Ferry",
+            "start_byte": 36,
+            "end_byte": 47
+          },
+          {
+            "line": 1,
+            "anchor": "by Mira Vale",
+            "start_byte": 49,
+            "end_byte": 61
+          }
+        ],
+        "vulgar": [
+          {
+            "line": 2,
+            "anchor": "Shit",
+            "start_byte": 63,
+            "end_byte": 67
+          },
+          {
+            "line": 2,
+            "anchor": "lost",
+            "start_byte": 71,
+            "end_byte": 75
+          }
+        ],
+        "french_german": [
+          {
+            "line": 3,
+            "anchor": "Merci beaucoup",
+            "start_byte": 88,
+            "end_byte": 102
+          }
+        ]
+      },
+      "issues": []
+    },
+    "router/adjacent-attribution": {
+      "stage": "router",
+      "page": "adjacent-attribution",
+      "group": "benchmark",
+      "doc": "fixture-adjacent-attribution",
+      "text_sha256": "54b152ad21b4c119c72ed267128adaa54d4626edaa8aba052517ae6096e61b8b",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:22:22+00:00",
+      "completed_utc": "2026-11-27T04:22:32+00:00",
+      "attempts": 1,
+      "eval_count": 62,
+      "result": {
+        "song": [
+          {
+            "line": 1,
+            "anchor": "⟦Song quotation omitted, three lines⟧",
+            "start_byte": 0,
+            "end_byte": 41,
+            "origin": "editorial_marker"
+          }
+        ],
+        "vulgar": [],
+        "french_german": []
+      },
+      "issues": []
+    },
+    "router/evening-greeting": {
+      "stage": "router",
+      "page": "evening-greeting",
+      "group": "benchmark",
+      "doc": "fixture-evening-greeting",
+      "text_sha256": "3f9203c89c79e7c3f2bb0ae8abfcfb57c8e519102be1d0bc893520340b22423c",
+      "model_digest": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+      "started_utc": "2026-11-27T04:22:32+00:00",
+      "completed_utc": "2026-11-27T04:22:43+00:00",
+      "attempts": 1,
+      "eval_count": 39,
+      "result": {
+        "song": [],
+        "vulgar": [],
+        "french_german": [
+          {
+            "line": 1,
+            "anchor": "Guten Abend",
+            "start_byte": 18,
+            "end_byte": 29
+          }
+        ]
+      },
+      "issues": []
+    },
+    "song/IMG_1730": {
+      "stage": "song",
+      "page": "IMG_1730",
+      "group": "journal",
+      "doc": "4fe3933a5f3529a283cbc3b72c8e2264",
+      "text_sha256": "81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa",
+      "model_digest": "d82f00b0c8a373ed51127d1feaf4f9a074ae95688c62b615c7ebe10ad87c2a87",
+      "started_utc": "2026-11-27T04:22:43+00:00",
+      "completed_utc": "2026-11-27T04:22:53+00:00",
+      "attempts": 1,
+      "eval_count": 34,
+      "result": [
+        {
+          "status": "supported",
+          "kind": "omitted_quotation",
+          "title": "The World",
+          "artist": "Bruce Springsteen",
+          "evidence": {
+            "line": 15,
+            "anchor": "⟦Song quotation omitted, seven lines⟧",
+            "start_byte": 320,
+            "end_byte": 361,
+            "origin": "editorial_marker"
+          },
+          "title_evidence": {
+            "line": 7,
+            "anchor": "The World",
+            "start_byte": 254,
+            "end_byte": 263
+          },
+          "artist_evidence": {
+            "line": 16,
+            "anchor": "Bruce Springsteen",
+            "start_byte": 368,
+            "end_byte": 385
+          }
+        }
+      ],
+      "issues": []
+    },
+    "song/IMG_1731": {
+      "stage": "song",
+      "page": "IMG_1731",
+      "group": "journal",
+      "doc": "1b9de0ce1473cc98f6d412dc0df38d72",
+      "text_sha256": "9eba2c469fc51dc20a65fb955f8ac74bb69ada574e7ce439908f61ef2ff15e41",
+      "model_digest": "d82f00b0c8a373ed51127d1feaf4f9a074ae95688c62b615c7ebe10ad87c2a87",
+      "started_utc": "2026-11-27T04:22:53+00:00",
+      "completed_utc": "2026-11-27T04:23:04+00:00",
+      "attempts": 1,
+      "eval_count": 29,
+      "result": [
+        {
+          "status": "supported",
+          "kind": "omitted_quotation",
+          "title": "",
+          "artist": "Cat Stevens",
+          "evidence": {
+            "line": 19,
+            "anchor": "⟦Song quotation omitted, four lines⟧",
+            "start_byte": 639,
+            "end_byte": 679,
+            "origin": "editorial_marker"
+          },
+          "artist_evidence": {
+            "line": 20,
+            "anchor": "Cat Stevens",
+            "start_byte": 715,
+            "end_byte": 726
+          }
+        }
+      ],
+      "issues": []
+    },
+    "song/named-song": {
+      "stage": "song",
+      "page": "named-song",
+      "group": "benchmark",
+      "doc": "fixture-named-song",
+      "text_sha256": "8ef0b5052580e15557c79b4bb32a98e1b041c1d747496eb1bfe8a418558d4c3a",
+      "model_digest": "d82f00b0c8a373ed51127d1feaf4f9a074ae95688c62b615c7ebe10ad87c2a87",
+      "started_utc": "2026-11-27T04:23:04+00:00",
+      "completed_utc": "2026-11-27T04:23:11+00:00",
+      "attempts": 1,
+      "eval_count": 45,
+      "result": [
+        {
+          "status": "supported",
+          "kind": "title",
+          "title": "Copper Ferry",
+          "artist": "North Quay",
+          "evidence": {
+            "line": 1,
+            "anchor": "Copper Ferry",
+            "start_byte": 24,
+            "end_byte": 36
+          },
+          "title_evidence": {
+            "line": 1,
+            "anchor": "Copper Ferry",
+            "start_byte": 24,
+            "end_byte": 36
+          },
+          "artist_evidence": {
+            "line": 1,
+            "anchor": "North Quay",
+            "start_byte": 41,
+            "end_byte": 51
+          }
+        },
+        {
+          "status": "review",
+          "kind": "attribution",
+          "title": "",
+          "artist": "North Quay",
+          "evidence": {
+            "line": 1,
+            "anchor": "by North Quay",
+            "start_byte": 38,
+            "end_byte": 51
+          },
+          "artist_evidence": {
+            "line": 1,
+            "anchor": "North Quay",
+            "start_byte": 41,
+            "end_byte": 51
+          }
+        }
+      ],
+      "issues": []
+    },
+    "song/anonymous-omission": {
+      "stage": "song",
+      "page": "anonymous-omission",
+      "group": "benchmark",
+      "doc": "fixture-anonymous-omission",
+      "text_sha256": "224a66e9d131e77b11207dbd6a856749c7c50580726b7685e1cf2edd6e0f9129",
+      "model_digest": "d82f00b0c8a373ed51127d1feaf4f9a074ae95688c62b615c7ebe10ad87c2a87",
+      "started_utc": "2026-11-27T04:23:11+00:00",
+      "completed_utc": "2026-11-27T04:23:17+00:00",
+      "attempts": 1,
+      "eval_count": 29,
+      "result": [
+        {
+          "status": "supported",
+          "kind": "omitted_quotation",
+          "title": "",
+          "artist": "",
+          "evidence": {
+            "line": 1,
+            "anchor": "⟦Song quotation omitted, two lines⟧",
+            "start_byte": 0,
+            "end_byte": 39,
+            "origin": "editorial_marker"
+          }
+        }
+      ],
+      "issues": []
+    },
+    "song/three-routes": {
+      "stage": "song",
+      "page": "three-routes",
+      "group": "benchmark",
+      "doc": "fixture-three-routes",
+      "text_sha256": "5129a4ae9480c7e5a2f232153a54094daad79eb732e341eff379a309cd23a551",
+      "model_digest": "d82f00b0c8a373ed51127d1feaf4f9a074ae95688c62b615c7ebe10ad87c2a87",
+      "started_utc": "2026-11-27T04:23:17+00:00",
+      "completed_utc": "2026-11-27T04:23:18+00:00",
+      "attempts": 1,
+      "eval_count": 44,
+      "result": [
+        {
+          "status": "supported",
+          "kind": "title",
+          "title": "Glass Ferry",
+          "artist": "Mira Vale",
+          "evidence": {
+            "line": 1,
+            "anchor": "Glass Ferry",
+            "start_byte": 36,
+            "end_byte": 47
+          },
+          "title_evidence": {
+            "line": 1,
+            "anchor": "Glass Ferry",
+            "start_byte": 36,
+            "end_byte": 47
+          },
+          "artist_evidence": {
+            "line": 1,
+            "anchor": "Mira Vale",
+            "start_byte": 52,
+            "end_byte": 61
+          }
+        },
+        {
+          "status": "review",
+          "kind": "attribution",
+          "title": "",
+          "artist": "Mira Vale",
+          "evidence": {
+            "line": 1,
+            "anchor": "by Mira Vale",
+            "start_byte": 49,
+            "end_byte": 61
+          },
+          "artist_evidence": {
+            "line": 1,
+            "anchor": "Mira Vale",
+            "start_byte": 52,
+            "end_byte": 61
+          }
+        }
+      ],
+      "issues": []
+    },
+    "song/adjacent-attribution": {
+      "stage": "song",
+      "page": "adjacent-attribution",
+      "group": "benchmark",
+      "doc": "fixture-adjacent-attribution",
+      "text_sha256": "54b152ad21b4c119c72ed267128adaa54d4626edaa8aba052517ae6096e61b8b",
+      "model_digest": "d82f00b0c8a373ed51127d1feaf4f9a074ae95688c62b615c7ebe10ad87c2a87",
+      "started_utc": "2026-11-27T04:23:18+00:00",
+      "completed_utc": "2026-11-27T04:23:19+00:00",
+      "attempts": 1,
+      "eval_count": 29,
+      "result": [
+        {
+          "status": "supported",
+          "kind": "omitted_quotation",
+          "title": "",
+          "artist": "Morgan Reed",
+          "evidence": {
+            "line": 1,
+            "anchor": "⟦Song quotation omitted, three lines⟧",
+            "start_byte": 0,
+            "end_byte": 41,
+            "origin": "editorial_marker"
+          },
+          "artist_evidence": {
+            "line": 2,
+            "anchor": "Morgan Reed",
+            "start_byte": 75,
+            "end_byte": 86
+          }
+        }
+      ],
+      "issues": []
+    },
+    "vulgar/IMG_1727": {
+      "stage": "vulgar",
+      "page": "IMG_1727",
+      "group": "journal",
+      "doc": "4c008ca5e870b0e6c6740260ee9e4351",
+      "text_sha256": "04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92",
+      "model_digest": "330f1c5a3f0581f00c03378e3228700056e26ae7aa4826c57ad14e8c55692c24",
+      "started_utc": "2026-11-27T04:23:19+00:00",
+      "completed_utc": "2026-11-27T04:23:31+00:00",
+      "attempts": 1,
+      "eval_count": 29,
+      "result": [
+        {
+          "status": "supported",
+          "use": "expletive",
+          "gloss": "outburst of frustration",
+          "evidence": {
+            "line": 27,
+            "anchor": "fuck",
+            "start_byte": 1120,
+            "end_byte": 1124
+          }
+        }
+      ],
+      "issues": []
+    },
+    "vulgar/IMG_1728": {
+      "stage": "vulgar",
+      "page": "IMG_1728",
+      "group": "journal",
+      "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010",
+      "model_digest": "330f1c5a3f0581f00c03378e3228700056e26ae7aa4826c57ad14e8c55692c24",
+      "started_utc": "2026-11-27T04:23:31+00:00",
+      "completed_utc": "2026-11-27T04:23:43+00:00",
+      "attempts": 1,
+      "eval_count": 29,
+      "result": [
+        {
+          "status": "supported",
+          "use": "expletive",
+          "gloss": "outburst of frustration",
+          "evidence": {
+            "line": 20,
+            "anchor": "fuck",
+            "start_byte": 673,
+            "end_byte": 677
+          }
+        }
+      ],
+      "issues": []
+    },
+    "vulgar/IMG_1730": {
+      "stage": "vulgar",
+      "page": "IMG_1730",
+      "group": "journal",
+      "doc": "4fe3933a5f3529a283cbc3b72c8e2264",
+      "text_sha256": "81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa",
+      "model_digest": "330f1c5a3f0581f00c03378e3228700056e26ae7aa4826c57ad14e8c55692c24",
+      "started_utc": "2026-11-27T04:23:43+00:00",
+      "completed_utc": "2026-11-27T04:23:53+00:00",
+      "attempts": 1,
+      "eval_count": 29,
+      "result": [
+        {
+          "status": "supported",
+          "use": "expletive",
+          "gloss": "outburst of frustration",
+          "evidence": {
+            "line": 9,
+            "anchor": "Fuck",
+            "start_byte": 284,
+            "end_byte": 288
+          }
+        }
+      ],
+      "issues": []
+    },
+    "vulgar/french-and-expletive": {
+      "stage": "vulgar",
+      "page": "french-and-expletive",
+      "group": "benchmark",
+      "doc": "fixture-french-and-expletive",
+      "text_sha256": "7b682487ac8da1a01f440e9782ed3486b4b7ad95043c244d386bc3295174e630",
+      "model_digest": "330f1c5a3f0581f00c03378e3228700056e26ae7aa4826c57ad14e8c55692c24",
+      "started_utc": "2026-11-27T04:23:53+00:00",
+      "completed_utc": "2026-11-27T04:23:53+00:00",
+      "attempts": 1,
+      "eval_count": 31,
+      "result": [
+        {
+          "status": "supported",
+          "use": "expletive",
+          "gloss": "strong expression of frustration or anger",
+          "evidence": {
+            "line": 1,
+            "anchor": "Damn",
+            "start_byte": 0,
+            "end_byte": 4
+          }
+        }
+      ],
+      "issues": []
+    },
+    "vulgar/three-routes": {
+      "stage": "vulgar",
+      "page": "three-routes",
+      "group": "benchmark",
+      "doc": "fixture-three-routes",
+      "text_sha256": "5129a4ae9480c7e5a2f232153a54094daad79eb732e341eff379a309cd23a551",
+      "model_digest": "330f1c5a3f0581f00c03378e3228700056e26ae7aa4826c57ad14e8c55692c24",
+      "started_utc": "2026-11-27T04:23:53+00:00",
+      "completed_utc": "2026-11-27T04:23:55+00:00",
+      "attempts": 1,
+      "eval_count": 65,
+      "result": [
+        {
+          "status": "supported",
+          "use": "expletive",
+          "gloss": "outburst of frustration or anger, using profanity to express strong emotions.",
+          "evidence": {
+            "line": 2,
+            "anchor": "Shit",
+            "start_byte": 63,
+            "end_byte": 67
+          }
+        },
+        {
+          "status": "dismissed",
+          "use": "dismissal",
+          "gloss": "dismissal of a lost item, in this case, a ticket.",
+          "evidence": {
+            "line": 2,
+            "anchor": "lost",
+            "start_byte": 71,
+            "end_byte": 75
+          }
+        }
+      ],
+      "issues": []
+    },
+    "french_german/IMG_1725": {
+      "stage": "french_german",
+      "page": "IMG_1725",
+      "group": "journal",
+      "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+      "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+      "model_digest": "bd7b328ff17c8658d312ec198793c7050689a5e674fa3f8bd54a70868f00429b",
+      "started_utc": "2026-11-27T04:23:55+00:00",
+      "completed_utc": "2026-11-27T04:24:02+00:00",
+      "attempts": 1,
+      "eval_count": 30,
+      "result": [
+        {
+          "status": "supported",
+          "language": "German",
+          "form": "phrase",
+          "translation": "I am",
+          "evidence": {
+            "line": 29,
+            "anchor": "Ich bin",
+            "start_byte": 1040,
+            "end_byte": 1047
+          }
+        }
+      ],
+      "issues": []
+    },
+    "french_german/IMG_1726": {
+      "stage": "french_german",
+      "page": "IMG_1726",
+      "group": "journal",
+      "doc": "e30c1f2f0b1c31d02c49ea506293af78",
+      "text_sha256": "47e6774c9d7c8cdeb307258a1517971d27a63ac461af30a62ee4fd1aad017134",
+      "model_digest": "bd7b328ff17c8658d312ec198793c7050689a5e674fa3f8bd54a70868f00429b",
+      "started_utc": "2026-11-27T04:24:02+00:00",
+      "completed_utc": "2026-11-27T04:24:03+00:00",
+      "attempts": 1,
+      "eval_count": 30,
+      "result": [
+        {
+          "status": "supported",
+          "language": "German",
+          "form": "phrase",
+          "translation": "tired",
+          "evidence": {
+            "line": 1,
+            "anchor": "müde",
+            "start_byte": 0,
+            "end_byte": 5,
+            "origin": "router_hint",
+            "decision": "route"
+          }
+        }
+      ],
+      "issues": [],
+      "previous_fragment": {
+        "line": 29,
+        "anchor": "Ich bin",
+        "start_byte": 1040,
+        "end_byte": 1047,
+        "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+        "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb"
+      }
+    },
+    "french_german/french-and-expletive": {
+      "stage": "french_german",
+      "page": "french-and-expletive",
+      "group": "benchmark",
+      "doc": "fixture-french-and-expletive",
+      "text_sha256": "7b682487ac8da1a01f440e9782ed3486b4b7ad95043c244d386bc3295174e630",
+      "model_digest": "bd7b328ff17c8658d312ec198793c7050689a5e674fa3f8bd54a70868f00429b",
+      "started_utc": "2026-11-27T04:24:03+00:00",
+      "completed_utc": "2026-11-27T04:24:09+00:00",
+      "attempts": 1,
+      "eval_count": 31,
+      "result": [
+        {
+          "status": "supported",
+          "language": "French",
+          "form": "phrase",
+          "translation": "I am here",
+          "evidence": {
+            "line": 2,
+            "anchor": "je suis ici",
+            "start_byte": 41,
+            "end_byte": 52
+          }
+        }
+      ],
+      "issues": []
+    },
+    "french_german/german-start": {
+      "stage": "french_german",
+      "page": "german-start",
+      "group": "benchmark",
+      "doc": "fixture-german-start",
+      "text_sha256": "67de81c9ac4dffc73c30721a9dfa78277b394c08687613933f56e8b4e9ed28e1",
+      "model_digest": "bd7b328ff17c8658d312ec198793c7050689a5e674fa3f8bd54a70868f00429b",
+      "started_utc": "2026-11-27T04:24:09+00:00",
+      "completed_utc": "2026-11-27T04:24:10+00:00",
+      "attempts": 1,
+      "eval_count": 30,
+      "result": [
+        {
+          "status": "supported",
+          "language": "German",
+          "form": "phrase",
+          "translation": "I am",
+          "evidence": {
+            "line": 2,
+            "anchor": "Ich bin",
+            "start_byte": 28,
+            "end_byte": 35
+          }
+        }
+      ],
+      "issues": []
+    },
+    "french_german/german-end": {
+      "stage": "french_german",
+      "page": "german-end",
+      "group": "benchmark",
+      "doc": "fixture-german-end",
+      "text_sha256": "24c0d8a2c9d2d0947e39f79a544ce3c02df0e3fb279e35620242b27cf7057c4c",
+      "model_digest": "bd7b328ff17c8658d312ec198793c7050689a5e674fa3f8bd54a70868f00429b",
+      "started_utc": "2026-11-27T04:24:10+00:00",
+      "completed_utc": "2026-11-27T04:24:11+00:00",
+      "attempts": 1,
+      "eval_count": 30,
+      "result": [
+        {
+          "status": "supported",
+          "language": "German",
+          "form": "phrase",
+          "translation": "tired",
+          "evidence": {
+            "line": 1,
+            "anchor": "müde",
+            "start_byte": 0,
+            "end_byte": 5
+          }
+        }
+      ],
+      "issues": [],
+      "previous_fragment": {
+        "line": 2,
+        "anchor": "Ich bin",
+        "start_byte": 28,
+        "end_byte": 35,
+        "doc": "fixture-german-start",
+        "text_sha256": "67de81c9ac4dffc73c30721a9dfa78277b394c08687613933f56e8b4e9ed28e1"
+      }
+    },
+    "french_german/three-routes": {
+      "stage": "french_german",
+      "page": "three-routes",
+      "group": "benchmark",
+      "doc": "fixture-three-routes",
+      "text_sha256": "5129a4ae9480c7e5a2f232153a54094daad79eb732e341eff379a309cd23a551",
+      "model_digest": "bd7b328ff17c8658d312ec198793c7050689a5e674fa3f8bd54a70868f00429b",
+      "started_utc": "2026-11-27T04:24:11+00:00",
+      "completed_utc": "2026-11-27T04:24:17+00:00",
+      "attempts": 1,
+      "eval_count": 32,
+      "result": [
+        {
+          "status": "supported",
+          "language": "French",
+          "form": "phrase",
+          "translation": "thank you very much",
+          "evidence": {
+            "line": 3,
+            "anchor": "Merci beaucoup",
+            "start_byte": 88,
+            "end_byte": 102
+          }
+        }
+      ],
+      "issues": []
+    },
+    "french_german/evening-greeting": {
+      "stage": "french_german",
+      "page": "evening-greeting",
+      "group": "benchmark",
+      "doc": "fixture-evening-greeting",
+      "text_sha256": "3f9203c89c79e7c3f2bb0ae8abfcfb57c8e519102be1d0bc893520340b22423c",
+      "model_digest": "bd7b328ff17c8658d312ec198793c7050689a5e674fa3f8bd54a70868f00429b",
+      "started_utc": "2026-11-27T04:24:17+00:00",
+      "completed_utc": "2026-11-27T04:24:18+00:00",
+      "attempts": 1,
+      "eval_count": 31,
+      "result": [
+        {
+          "status": "supported",
+          "language": "German",
+          "form": "phrase",
+          "translation": "Good evening!",
+          "evidence": {
+            "line": 1,
+            "anchor": "Guten Abend",
+            "start_byte": 18,
+            "end_byte": 29
+          }
+        }
+      ],
+      "issues": []
+    }
+  }
+}

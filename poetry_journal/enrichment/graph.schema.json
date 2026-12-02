@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "kyrios journal enrichment overlay",
+  "type": "object",
+  "properties": {
+    "schema_version": {"const":1},
+    "run": {"type":"string","minLength":1},
+    "source_snapshot_sha256": {"$ref":"#/$defs/digest"},
+    "model_digests": {
+      "type": "object",
+      "properties": {
+        "ingestion": {"$ref":"#/$defs/digest"},
+        "router": {"$ref":"#/$defs/digest"},
+        "song": {"$ref":"#/$defs/digest"},
+        "vulgar": {"$ref":"#/$defs/digest"},
+        "french_german": {"$ref":"#/$defs/digest"}
+      },
+      "required": ["ingestion","router","song","vulgar","french_german"],
+      "additionalProperties": false
+    },
+    "nodes": {"type":"array","items":{"$ref":"#/$defs/node"}},
+    "edges": {"type":"array","items":{"$ref":"#/$defs/edge"}}
+  },
+  "required": ["schema_version","run","source_snapshot_sha256","model_digests","nodes","edges"],
+  "additionalProperties": false,
+  "$defs": {
+    "digest": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "node": {
+      "type": "object",
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "kind": {"enum":["page","mention","song_reading","vulgar_reading","language_reading","ocr_review"]},
+        "label": {"type":"string","minLength":1},
+        "attributes": {"type":"object"}
+      },
+      "required": ["id","kind","label","attributes"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"properties":{"kind":{"const":"page"}}},
+          "then": {
+            "properties": {
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "document_id": {"type":"string","minLength":1},
+                  "text_sha256": {"$ref":"#/$defs/digest"},
+                  "space": {"type":"string","minLength":1},
+                  "native_label": {"type":"string"},
+                  "photo_sha256": {"$ref":"#/$defs/digest"}
+                },
+                "required": ["document_id","text_sha256","space"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties":{"kind":{"const":"mention"}}},
+          "then": {
+            "properties": {
+              "attributes": {
+                "type": "object",
+                "properties": {"type":{"enum":["person","work","place","date","subject"]}},
+                "required": ["type"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties":{"kind":{"const":"song_reading"}}},
+          "then": {
+            "properties": {
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "status": {"enum":["supported","review","dismissed"]},
+                  "kind": {"enum":["title","attribution","omitted_quotation","reference","unknown"]},
+                  "title": {"type":"string"},
+                  "artist": {"type":"string"}
+                },
+                "required": ["status","kind","title","artist"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties":{"kind":{"const":"vulgar_reading"}}},
+          "then": {
+            "properties": {
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "status": {"enum":["supported","review","dismissed"]},
+                  "use": {"enum":["expletive","intensifier","insult","literal","dismissal","other"]},
+                  "gloss": {"type":"string"}
+                },
+                "required": ["status","use","gloss"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties":{"kind":{"const":"language_reading"}}},
+          "then": {
+            "properties": {
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "status": {"enum":["supported","review","dismissed"]},
+                  "language": {"enum":["French","German","undetermined"]},
+                  "form": {"enum":["word","fragment","phrase","unclear"]},
+                  "translation": {"type":"string"}
+                },
+                "required": ["status","language","form","translation"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties":{"kind":{"const":"ocr_review"}}},
+          "then": {
+            "properties": {
+              "attributes": {
+                "type": "object",
+                "properties": {
+                  "line": {"type":"integer","minimum":1},
+                  "location": {"type":"string","minLength":1},
+                  "status": {"const":"open"}
+                },
+                "required": ["line","location","status"],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "doc": {"type":"string","minLength":1},
+        "text_sha256": {"$ref":"#/$defs/digest"},
+        "line": {"type":"integer","minimum":1},
+        "start_byte": {"type":"integer","minimum":0},
+        "end_byte": {"type":"integer","minimum":1},
+        "anchor": {"type":"string","minLength":1}
+      },
+      "required": ["doc","text_sha256","line","start_byte","end_byte","anchor"],
+      "additionalProperties": false
+    },
+    "edge": {
+      "type": "object",
+      "properties": {
+        "id": {"type":"string","minLength":1},
+        "from": {"type":"string","minLength":1},
+        "to": {"type":"string","minLength":1},
+        "relation": {
+          "enum": [
+            "credits_author",
+            "credits_editor",
+            "names_work",
+            "mentions_person",
+            "mentions_place",
+            "mentions_date",
+            "mentions_subject",
+            "examines_song",
+            "examines_vulgar_usage",
+            "decodes_language",
+            "requires_operator_reading",
+            "possible_continuation"
+          ]
+        },
+        "role": {"enum":["ingestion","router","song","vulgar","french_german","source","adjacency"]},
+        "status": {"enum":["proposed","open","dismissed"]},
+        "evidence": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/evidence"}}
+      },
+      "required": ["id","from","to","relation","role","status","evidence"],
+      "additionalProperties": false
+    }
+  }
+}

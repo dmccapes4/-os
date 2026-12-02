@@ -1,0 +1,36 @@
+{
+  "run": "8c2fc4d6a6d7507d",
+  "kernel_file": "kyrios-tools-58e1a374a02c.img",
+  "kernel_sha256": "58e1a374a02c48c802bb3a365cca9c3e3b21a3cc51e236f47d78d091560137a6",
+  "active_kernel": "kyrios-standalone.img",
+  "active_kernel_sha256": "6018a113f93701c3f6d31950ca008d6b22889d47a12bcccf95d8acf4475670da",
+  "active_config_sha256": "876916cd3bdba73bc7f1e2da023cd66ba83bc024377d54f4ca0d7683d1591eb9",
+  "candidate_config_sha256": "c1024d42acea676a06a5816f5b75154899944fbfe343bdfa6434f7365cebf57d",
+  "overlay_sha256": "1fd2d46feb76ce210dd891dc57007d2805a31dfeb90d3901fbb2cd337218b201",
+  "benchmark_passed": 44,
+  "benchmark_total": 44,
+  "host_calls": 25,
+  "host_ports": {
+    "ingestion": {
+      "space": "tool-ingestion",
+      "port": 7040
+    },
+    "router": {
+      "space": "tool-router",
+      "port": 7041
+    },
+    "song": {
+      "space": "tool-song",
+      "port": 7042
+    },
+    "vulgar": {
+      "space": "tool-vulgar",
+      "port": 7043
+    },
+    "french_german": {
+      "space": "tool-french-german",
+      "port": 7044
+    }
+  },
+  "card_directory": "/media/lucifer-chains/bootfs/kyrios-tools/8c2fc4d6a6d7507d"
+}

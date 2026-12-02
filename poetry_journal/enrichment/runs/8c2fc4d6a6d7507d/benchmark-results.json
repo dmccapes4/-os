@@ -1,0 +1,558 @@
+{
+  "fixtures": 10,
+  "passed": 44,
+  "total": 44,
+  "route_confusion": {
+    "song": {
+      "tp": 4,
+      "tn": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "vulgar": {
+      "tp": 2,
+      "tn": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "french_german": {
+      "tp": 5,
+      "tn": 5,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "checks": [
+    {
+      "case": "credits",
+      "check": "route/song",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "credits",
+      "check": "route/vulgar",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "credits",
+      "check": "route/french_german",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "credits",
+      "check": "credits_author",
+      "passed": true,
+      "expected": "Ada Mercer",
+      "observed": [
+        "Ada Mercer"
+      ]
+    },
+    {
+      "case": "credits",
+      "check": "credits_editor",
+      "passed": true,
+      "expected": "Lee Moss",
+      "observed": [
+        "Lee Moss"
+      ]
+    },
+    {
+      "case": "named-song",
+      "check": "route/song",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "named-song",
+      "check": "decode/song",
+      "passed": true,
+      "expected": {
+        "title": "Copper Ferry",
+        "artist": "North Quay",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "title": "Copper Ferry",
+          "artist": "North Quay",
+          "status": "supported"
+        },
+        {
+          "title": "",
+          "artist": "North Quay",
+          "status": "review"
+        }
+      ]
+    },
+    {
+      "case": "named-song",
+      "check": "route/vulgar",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "named-song",
+      "check": "route/french_german",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "french-and-expletive",
+      "check": "route/song",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "french-and-expletive",
+      "check": "route/vulgar",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "french-and-expletive",
+      "check": "decode/vulgar",
+      "passed": true,
+      "expected": {
+        "anchor": "Damn",
+        "use": "expletive",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "anchor": "Damn",
+          "use": "expletive",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "case": "french-and-expletive",
+      "check": "route/french_german",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "french-and-expletive",
+      "check": "decode/french_german",
+      "passed": true,
+      "expected": {
+        "anchor": "je suis ici",
+        "language": "French",
+        "translation": "I am here",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "anchor": "je suis ici",
+          "language": "French",
+          "translation": "I am here",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "case": "german-start",
+      "check": "route/song",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "german-start",
+      "check": "route/vulgar",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "german-start",
+      "check": "route/french_german",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "german-start",
+      "check": "decode/french_german",
+      "passed": true,
+      "expected": {
+        "anchor": "Ich bin",
+        "language": "German",
+        "translation": "I am",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "anchor": "Ich bin",
+          "language": "German",
+          "translation": "I am",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "case": "german-end",
+      "check": "route/song",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "german-end",
+      "check": "route/vulgar",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "german-end",
+      "check": "route/french_german",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "german-end",
+      "check": "decode/french_german",
+      "passed": true,
+      "expected": {
+        "anchor": "müde",
+        "language": "German",
+        "translation": "tired",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "anchor": "müde",
+          "language": "German",
+          "translation": "tired",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "case": "false-friends",
+      "check": "route/song",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "false-friends",
+      "check": "route/vulgar",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "false-friends",
+      "check": "route/french_german",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "anonymous-omission",
+      "check": "route/song",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "anonymous-omission",
+      "check": "decode/song",
+      "passed": true,
+      "expected": {
+        "title": "",
+        "artist": "",
+        "kind": "omitted_quotation",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "title": "",
+          "artist": "",
+          "kind": "omitted_quotation",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "case": "anonymous-omission",
+      "check": "route/vulgar",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "anonymous-omission",
+      "check": "route/french_german",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "three-routes",
+      "check": "route/song",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "three-routes",
+      "check": "decode/song",
+      "passed": true,
+      "expected": {
+        "title": "Glass Ferry",
+        "artist": "Mira Vale",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "title": "Glass Ferry",
+          "artist": "Mira Vale",
+          "status": "supported"
+        },
+        {
+          "title": "",
+          "artist": "Mira Vale",
+          "status": "review"
+        }
+      ]
+    },
+    {
+      "case": "three-routes",
+      "check": "route/vulgar",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "three-routes",
+      "check": "decode/vulgar",
+      "passed": true,
+      "expected": {
+        "anchor": "Shit",
+        "use": "expletive",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "anchor": "Shit",
+          "use": "expletive",
+          "status": "supported"
+        },
+        {
+          "anchor": "lost",
+          "use": "dismissal",
+          "status": "dismissed"
+        }
+      ]
+    },
+    {
+      "case": "three-routes",
+      "check": "route/french_german",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "three-routes",
+      "check": "decode/french_german",
+      "passed": true,
+      "expected": {
+        "anchor": "Merci beaucoup",
+        "language": "French",
+        "translation": "thank you very much",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "anchor": "Merci beaucoup",
+          "language": "French",
+          "translation": "thank you very much",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "case": "adjacent-attribution",
+      "check": "route/song",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "adjacent-attribution",
+      "check": "decode/song",
+      "passed": true,
+      "expected": {
+        "title": "",
+        "artist": "Morgan Reed",
+        "kind": "omitted_quotation",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "title": "",
+          "artist": "Morgan Reed",
+          "kind": "omitted_quotation",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "case": "adjacent-attribution",
+      "check": "route/vulgar",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "adjacent-attribution",
+      "check": "route/french_german",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "evening-greeting",
+      "check": "route/song",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "evening-greeting",
+      "check": "route/vulgar",
+      "passed": true,
+      "expected": false,
+      "observed": false
+    },
+    {
+      "case": "evening-greeting",
+      "check": "route/french_german",
+      "passed": true,
+      "expected": true,
+      "observed": true
+    },
+    {
+      "case": "evening-greeting",
+      "check": "decode/french_german",
+      "passed": true,
+      "expected": {
+        "anchor": "Guten Abend",
+        "language": "German",
+        "translation": "good evening",
+        "status": "supported"
+      },
+      "observed": [
+        {
+          "anchor": "Guten Abend",
+          "language": "German",
+          "translation": "Good evening!",
+          "status": "supported"
+        }
+      ]
+    },
+    {
+      "case": "german-boundary",
+      "check": "line-evidence",
+      "passed": true,
+      "expected": [
+        "fixture-german-start",
+        "fixture-german-end"
+      ],
+      "observed": [
+        [
+          "fixture-german-start",
+          "fixture-german-end"
+        ]
+      ]
+    }
+  ],
+  "run": "8c2fc4d6a6d7507d",
+  "graph_schema": "passed",
+  "stage_order": [
+    "ingestion",
+    "router",
+    "song",
+    "vulgar",
+    "french_german"
+  ],
+  "schema_sha256": "257daba36f9848da4b5724c201f1eb4f0bd70e41cd8337ba98ed52aae3b1e1fa",
+  "scorer_sha256": "0824d4c7b978b6bd84e00236cb68de340f8c47440df1aeb6e27f8da0c859b3ea",
+  "admission_policy_sha256": "154805fda0b9749ad963072d557e0f66b561f38c3e86c4537a11ca168fe06141",
+  "rejected_bibliographic_fields": [
+    {
+      "page": "IMG_1730",
+      "field": "title",
+      "value": "The World",
+      "proposed_line": 7,
+      "cue_line": 15,
+      "reason": "No local title-bearing music credit"
+    }
+  ],
+  "invalid_cases_rejected": [
+    "dangling target",
+    "duplicate identity",
+    "bad byte range",
+    "wrong source hash",
+    "unknown edge type"
+  ],
+  "journal_spot_checks": [
+    {
+      "page": "IMG_1725",
+      "check": "German fragment",
+      "passed": true
+    },
+    {
+      "page": "IMG_1726",
+      "check": "German fragment",
+      "passed": true
+    },
+    {
+      "page": "IMG_1730",
+      "check": "Printed attribution and unnamed song",
+      "passed": true
+    },
+    {
+      "page": "IMG_1731",
+      "check": "Printed attribution and unnamed song",
+      "passed": true
+    },
+    {
+      "page": "IMG_1725 + IMG_1726",
+      "check": "Possible continuation spans both pages",
+      "passed": true
+    }
+  ],
+  "journal_graph": {
+    "nodes": 45,
+    "edges": 39,
+    "open_source_readings": 3
+  },
+  "journal_calls": {
+    "ingestion": 9,
+    "router": 9,
+    "song": 2,
+    "vulgar": 3,
+    "french_german": 2
+  },
+  "graphml": {
+    "nodes": 83,
+    "edges": 129
+  }
+}

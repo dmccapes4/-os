@@ -76,24 +76,13 @@ int main(int argc, char **argv) {
     /* ---- power-on --------------------------------------------------- */
     CHECK(kyrios_init() == 1);
     memory = board_memory(&memory_length);
-    CHECK(record_count() == 2);                         /* two ports assigned */
-    CHECK(has(latest(), "\"what\": \"assign\""));
-    CHECK(has(latest(), "\"port\": \"1b7d\""));
-    CHECK(kstate == KS_WAITING);
-    CHECK(kspaces[SP_KYRIOS].base == memory);           /* the one place to start */
-    CHECK(memory[0] == '{');
-
-    /* ---- nothing is taken before onychos starts kyrios -------------- */
-    o = send("7037 create early too soon");
-    CHECK(has(o, "\"result\": \"refused\"") && has(o, "\"reason\": \"not started\""));
-    CHECK(record_count() == 4);                         /* refused, and traced */
-    CHECK(hello->count == 0);
-
-    o = send("7037 boot");
-    CHECK(has(o, "\"reason\": \"not started\""));
-    o = send("7038 boot");
-    CHECK(has(o, "\"what\": \"boot\"") && has(o, "\"result\": \"done\"") && has(o, "\"who\": \"onychos\""));
+    CHECK(record_count() == 3); /* two port assignments and the local boot */
+    CHECK(has(latest(), "\"what\": \"boot\""));
+    CHECK(has(latest(), "\"who\": \"system\""));
+    CHECK(has(latest(), "standalone SD"));
     CHECK(kstate == KS_RUNNING);
+    CHECK(kspaces[SP_KYRIOS].base == memory);
+    CHECK(memory[0] == '{');
     o = send("7038 boot");
     CHECK(has(o, "\"reason\": \"already started\""));
 
@@ -157,7 +146,7 @@ int main(int argc, char **argv) {
     o = send("7037 remove 0001");
     CHECK(has(o, "\"reason\": \"not in v0.0.0\""));
     o = send("7037 halt");
-    CHECK(has(o, "\"reason\": \"onychos only\"") && kstate == KS_RUNNING);
+    CHECK(has(o, "\"reason\": \"onyx only\"") && kstate == KS_RUNNING);
     o = send("7038 create x y");
     CHECK(has(o, "\"reason\": \"not in v0.0.0\""));
     o = send("7038 frobnicate");
@@ -174,7 +163,7 @@ int main(int argc, char **argv) {
         CHECK(hello->count == 2);
     }
 
-    /* ---- onychos reads and nothing changes --------------------------- */
+    /* ---- onyx reads and nothing changes --------------------------- */
     copy = malloc(memory_length);
     memcpy(copy, memory, memory_length);
     before = record_count();
@@ -192,7 +181,7 @@ int main(int argc, char **argv) {
     o = send("7038 read hello-kyrios 0001");
     CHECK(has(o, "second text\n"));
     o = send("7038 read kyrios 0004");
-    CHECK(has(o, "kyrios-ports-v0.0.1") && has(o, "\"1b7e\": {\"space\": \"onychos\""));
+    CHECK(has(o, "kyrios-ports-v0.0.1") && has(o, "\"1b7e\": {\"space\": \"onyx\""));
     o = send("7038 read kyrios 0005");
     CHECK(has(o, "\"rule\": \"schedule\"") && has(o, "\"takes\": [{\"for\": \"7\"}, {\"for\": \"e\", \"take\": \"2\"}"));
     o = send("7038 clew hello-kyrios 0001");
@@ -201,6 +190,10 @@ int main(int argc, char **argv) {
     CHECK(n == 9);      /* create 1, two reads 4, revise 2, the refused revise 2 */
     o = send("7038 eth");
     CHECK(has(o, "ethernet:"));
+    o = send("7038 nvme");
+    CHECK(has(o, "NVMe probe unavailable on the bench board."));
+    o = send("7038 nvme write");
+    CHECK(has(o, "? usage: 7038 nvme"));
     o = send("7038 read nowhere 0001");
     CHECK(has(o, "? no such space"));
     o = send("7038 read hello-kyrios 0040");
@@ -292,7 +285,7 @@ int main(int argc, char **argv) {
     CHECK(ksched_documents.step == n && record_count() == before);     /* rho stops with the system */
     o = send("7037 create late while halted");
     CHECK(has(o, "\"reason\": \"halted\""));
-    o = send("7038 read hello-kyrios 0002");            /* onychos still reads */
+    o = send("7038 read hello-kyrios 0002");            /* onyx still reads */
     CHECK(has(o, "  two leading spaces kept"));
     o = send("7038 halt");
     CHECK(has(o, "\"reason\": \"not running\""));
@@ -315,7 +308,7 @@ int main(int argc, char **argv) {
     CHECK(hello->table_length < K_TABLE - 1);
     o = send("7037 read 0040");
     CHECK(has(o, "content of document 64"));
-    CHECK(kspaces[SP_ONYCHOS].count == 0 && kspaces[SP_KYRIOS].count == 6);
+    CHECK(kspaces[SP_ONYX].count == 0 && kspaces[SP_KYRIOS].count == 6);
 
     /* ---- what was left in memory ---------------------------------------- */
     if (dir) {

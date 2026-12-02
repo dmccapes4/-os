@@ -1,4 +1,4 @@
-/* start.S: entry from the firmware on lirvol (Raspberry Pi 5, BCM2712).
+/* start.S: entry from the firmware on kyrios (Raspberry Pi 5, BCM2712).
  *
  * The bootloader in the EEPROM loads the image at 0x80000 and enters at
  * _start with the address of the device tree in x0. Entry is expected at

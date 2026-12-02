@@ -1,0 +1,13 @@
+{
+  "run": "a9d2a7b7eb6df37b",
+  "interrupted_after": "IMG_1726",
+  "pages": 9,
+  "calls": 25,
+  "later_pages_at_interruption": 0,
+  "repeated_inferences": 0,
+  "repeat_added_documents": 0,
+  "repeat_changed_record": false,
+  "stale_admission_refused": true,
+  "preload_refused": true,
+  "native_library_sha256": "d8abc2ef2bf47eacea255578ac9ca6b864f3d1cfa0beb94f5b08efd744c7ba05"
+}

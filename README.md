@@ -1,61 +1,44 @@
-# κύριos
+# `_cur.os::onyx-ox)` technical specification
 
-**An operating system that manages documents and processes, deployed to Raspberry Pis.**
+_System architecture · 26 November 2026_
 
-The name is **κύριos** (*kýrios* — of the authority; a breath away from "curious" to an English ear). The naming logic is the operator's: what is queried is *of the authority* (κυρίου, the genitive) — put to the OS, which is itself the ultimate authority over its documents and processes.
+`_cur.os::onyx-ox)` has two machines. **kyrios** runs the bare-metal operating system that holds the intelligence graph. **onyx** runs Kali Linux at a terminal and connects to kyrios by Ethernet. The first working system is kyrios booting independently from SD. In the full system, onyx supplies the boot image and audits what kyrios does from startup.
 
-> Velora is the language. κύριος is the OS that manages Velora documents and processes. The authority and the tongue are not the same word.
+| Machine | Owns | Interface |
+| --- | --- | --- |
+| kyrios | Current graph, document addressing, port assignments, policy and trace record | Local keyboard and HDMI. The same graph console is available over SSH. |
+| onyx | Boot provenance, independent observations and the reports drawn from them | Kali terminal for the operator, wired connection to kyrios, and the boot and observation interfaces qualified for the paired system |
 
-## Authority, authorship, and the port (the name, stated plainly)
+The standalone image is built with `make -C kyrios` and staged with `kyrios/stage_card.sh`. The distribution-imaging scripts in `tools/` belong to earlier bench experiments and Kali provisioning. [kyrios technical specification](docs/KYRIOS.md) · [onyx technical specification](docs/ONYX.md)
 
-- **Authority is a collection of works.** Legal authorities are a collection of legal texts; an OS's authority is its collection of governing documents, policies, and traces. Jurisdiction is established through the **lineage** of those texts — which is why this repo is append-only: a correction is a new work in the lineage, never an edit to an old one. The unit of jurisdiction as applied to a particular case is a **clew**: the thread of works pulled to that case, the way deeds pulled to a title make the title clear.
-- **κύριos is "of the authority," not a personified Lord.** Modern morphology lends the word the masculine and calls it *Lord*; the operative sense here is the older one — authority itself. A legal authority is the collection of all legal doctrine authored into the authority. Jusisdiction is the ordered combination of laws that establish what is currently legal. The area over which an authority may enforce its laws is one aspect of the law found through the jurisdiction of the authority. I define a clew as the slice of jurisdiction which applies directly to a specific case. κύριos makes clews super easy to navigate.
-- **An operating system is a port authority. That is not cute.** It literally manages ports granting access to hardware. Only a kernel actually *has* authority in this sense, because it owns access to the software and the hardware: every grant and every refusal passes through it. Daemons serve the kernel and the kernel serves the daemons — service is reciprocal; worship is not part of the design.
-- **Do not confuse authority with authorship.** A king is vested with *authorship* — the making of works. Authors author documents and policies; the kernel grants or refuses access to them. Authorship does not grant access, and access does not author anything. κύριος holds the first kind of power (the port, the grant, the trace of both) and must never quietly claim the second.
+## The graph and its authors
 
-## The four decisions (everything else follows from these)
+The intelligence graph consists of the knowledge graph and the trace record. kyrios locates documents by address and byte length. A space groups addresses into a bounded memory allotment reached through its assigned port. Spaces and their ports organize access to the graph. The design calls for typed edges between documents and applications that execute inside their allotted spaces.
 
-1. **Spaces with a port and key.** Content lives in named spaces. Nothing reads or writes a space except through its port, under its key. Every arrival at a port is receipted.
-2. **Set access to hardware.** Which process may touch which device, file, or space is set in advance as capability — grants *and refusals* both legible, both traced.
-3. **Processes are documents.** The programs that process documents are themselves documents (Velora programs): readable, versioned, on the same shelf as what they process. "Why did this change?" is answered by opening the process document.
-4. **Everything leaves a trace.** Append-only. A correction is a new trace laid over the old, never an edit. `created_at` does not get overwritten.
+An **interaction** is a request from an operator or job. An **action** is what kyrios does. An **operation** joins an interaction to the actions it caused, including a refusal and its reason. A **trace** records an event. A document’s **clew** is the set of traces naming it, in record order. Together those traces let an operator reconstruct what happened to the document.
 
-## Foundations (decided, on record)
+kyrios and its operators author graph changes. onyx reads the graph without adding an observation to its history or increasing a document’s weight. It can combine those reads with evidence from the wire or the processor. Its condensed reports are the audit receipts. If an operator acts on a report, kyrios records the resulting operation. The report ledger lives on onyx.
 
-| Layer | Decision | Source |
-|---|---|---|
-| Dev host | Debian 12 **Bookworm** amd64 (netinst ISO is host installer only — never an SD image) | `docs/reports/REPORT_LINUX_DISTRO_VELORA_OS_20261114.md` §7 |
-| Target base | Debian 12 **Bookworm** arm64 — Buildroot (default) or debootstrap-arm64 + Pi firmware/boot | Composer's stack summary, adopted in the same report |
-| Inspection | Current Kali snapshot, live USB — inspect without tripping kernel updates on the inspected system | operator, 2026-11-14 |
-| Fidelity rule | Bookworm builds Bookworm (glibc 2.36 target; a Trixie host's 2.41 binaries refuse to load) | distro report §7 |
+## Boot and operating states
 
-## The fleet (from `raspberry_pi_images/CATALOG.md`)
+| Stage | Boot source | Behavior | Evidence |
+| --- | --- | --- | --- |
+| Standalone bring-up | The Pi 5 firmware loads the kyrios kernel from SD. | kyrios initializes the graph and accepts local input. Ethernet starts independently. Anyone who can reach the SSH listener can use the console. | Demonstrated on the Pi 5 on 26 November 2026. A wired keyboard worked, SSH advertised on Ethernet, and a guest session read the graph’s address table and its boot trace. |
+| Full provenance | onyx supplies the identified kyrios image and controls its start. | kyrios opens its terminal and audit interfaces under supervision. Loss of onyx or of the required link halts graph operations. | Design target. Acceptance requires an observed onyx-originated boot through the first graph operation and an observed halt on loss of supervision. |
 
-- **Pi 5 + NVMe** — primary node; NVMe takes ledger churn.
-- **Pi + touchscreen** — supervisor / face.
-- **Pico** — hardware watchdog (RUN/EN pins).
-- **e-Paper** — zero-power status face.
-- First application mapped: a CVE space (see `../reports/REPORT_KYRIOS_CVE_20261115.md`, moved out of this repo 2026-11-17) — provenance at stream speed: what changed, when, on whose authority, what did it say before.
+The standalone boot is usable with onyx disconnected. A guest SSH login, a matching SD image digest and kyrios’s own boot trace each establish something about that boot. Independent evidence that onyx supplied and started the image belongs to the second stage.
 
-## Layout of this repo
+## State and provenance
 
-```text
-docs/        design documents, decisions, dated records
-spaces/      space definitions (name, port, key policy, access set)
-processors/  processor-documents (Velora programs that process documents)
-fleet/       per-node configuration for the Pi fleet
-build/       image build machinery (Buildroot configs / debootstrap stages)
-ledger/      trace format and ledger tooling — append-only, always
-```
+kyrios holds the current state. A document’s policy and its `rho` decay schedule determine whether it stays there. Durable storage has a separate purpose. A cold start must recover retained documents, their address mappings and the associated record. The demonstrated standalone image holds the graph in RAM. Its SD card already stores boot files and the card’s SSH identity.
 
-## Status
+Eviction moves selected content or record history to the destination prescribed by policy. Provenance must survive the move so an operator can identify and check the evicted bytes. onyx can recommend eviction. kyrios or its operator decides under policy. When onyx carries out a trace eviction, the paired design calls for kyrios to be halted during the transfer.
 
-**Bones, 2026-11-15.** Decisions and architecture on record; no image built yet. The development bench is a Debian Victus gaming laptop (see `HANDOFF.md`). Access model note, corrected on the operator's instruction: Debian 12 does not grant root to everyone; OS accounts and permissions are enforced as on any Debian host. The residual physical risk is offline reading of unencrypted removable media — a LUKS/keys-off-card question, not an OS-access flaw.
+## Acceptance evidence
 
-## Standing rules for anyone (human or agent) working here
+| Capability | Observation that establishes it |
+| --- | --- |
+| Durable graph state | Create and revise a document, capture its identity, content hash and clew, then cold-boot kyrios. Read back the same final bytes and history. Check recovery after an interrupted write before relying on it for graph storage. |
+| onyx-controlled boot | From the Kali terminal, identify the chosen image, observe its delivery and start, and correlate the first kyrios boot trace with external evidence. Read the graph through the audit port, then exercise loss of supervision and observe the resulting state. |
 
-- Traces are append-only. Never edit a receipt to make it agree with a later one.
-- A denied access leaves as clear a trace as a granted one. No silent refusals.
-- No host `sudo` from agents. When root is required, hand the operator a script.
-- Python in a project venv (`.venv/`), dependencies in `requirements.txt`. No system pip.
-- No agentic loops without the three conditions written down first (deterministic step, schema-constrained output, measurement in the same round).
+The storage format, boot transport, and means of detecting a live supervisor remain engineering decisions. The existing standalone image supplies a known kernel and a working console against which those decisions can be tested.

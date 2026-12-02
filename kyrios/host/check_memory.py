@@ -23,9 +23,8 @@ Checked:
      followed by its action; each refusal has a reason.
   5. `made` and `last` in the tables are the first and latest traces that
      name the document.
-  6. The weights in the tables, and the `flagged` list of every rho
-     trace, are recomputed from the record and the policy alone
-     (specification section 7.3) and agree.
+  6. Recomputing the weights from the record and policy reproduces the
+     address tables and the `flagged` list of every rho trace.
 """
 import hashlib
 import json
@@ -117,7 +116,7 @@ def main():
         if e["name"] == "kyrios":
             check(t == root, "the space kyrios does not point back at the first table")
         tables[e["name"]] = t
-    check(sorted(spaces) == ["hello-kyrios", "kyrios", "onychos"], f"spaces: {sorted(spaces)}")
+    check(sorted(spaces) == ["hello-kyrios", "kyrios", "onyx"], f"spaces: {sorted(spaces)}")
 
     # Allotments do not overlap.
     spans = sorted((int(s["allotment"]["address"], 16), int(s["allotment"]["length"], 16)) for s in spaces.values())

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "credits", "lines": ["Harbor Notebook", "By Ada Mercer", "Edited by Lee Moss"],
+    "routes": [], "credits": {"credits_author": "Ada Mercer", "credits_editor": "Lee Moss"}
+  },
+  {
+    "id": "named-song", "lines": ["I listened to the song \"Copper Ferry\" by North Quay."],
+    "routes": ["song"], "song": {"title": "Copper Ferry", "artist": "North Quay"}
+  },
+  {
+    "id": "french-and-expletive", "lines": ["Damn, the bus left early.", "The note said: je suis ici."],
+    "routes": ["vulgar", "french_german"], "vulgar": {"anchor": "Damn", "use": "expletive"},
+    "french_german": {"anchor": "je suis ici", "language": "French", "translation": "I am here"}
+  },
+  {
+    "id": "german-start", "lines": ["The card ends mid-sentence.", "Ich bin"],
+    "routes": ["french_german"],
+    "french_german": {"anchor": "Ich bin", "language": "German", "translation": "I am"}
+  },
+  {
+    "id": "german-end", "lines": ["müde.", "I set the card down."],
+    "routes": ["french_german"],
+    "french_german": {"anchor": "müde", "language": "German", "translation": "tired"}
+  },
+  {
+    "id": "false-friends", "lines": ["A music stand held the meeting agenda.", "We crossed Hell Creek.", "The gift wrap was blue."],
+    "routes": []
+  },
+  {
+    "id": "anonymous-omission", "lines": ["⟦Song quotation omitted, two lines⟧", "⟦unclear character⟧"],
+    "routes": ["song"], "song": {"title": "", "artist": "", "kind": "omitted_quotation"}
+  },
+  {
+    "id": "three-routes", "lines": ["The concert program lists the song \"Glass Ferry\" by Mira Vale.", "Shit, I lost the ticket.", "Merci beaucoup."],
+    "routes": ["song", "vulgar", "french_german"], "song": {"title": "Glass Ferry", "artist": "Mira Vale"},
+    "vulgar": {"anchor": "Shit", "use": "expletive"},
+    "french_german": {"anchor": "Merci beaucoup", "language": "French", "translation": "thank you very much"}
+  },
+  {
+    "id": "adjacent-attribution", "lines": ["⟦Song quotation omitted, three lines⟧", "⟦Handwritten attribution⟧ –Morgan Reed"],
+    "routes": ["song"], "song": {"title": "", "artist": "Morgan Reed", "kind": "omitted_quotation"}
+  },
+  {
+    "id": "evening-greeting", "lines": ["Her greeting was \"Guten Abend.\""],
+    "routes": ["french_german"],
+    "french_german": {"anchor": "Guten Abend", "language": "German", "translation": "good evening"}
+  }
+]

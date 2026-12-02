@@ -1,5 +1,5 @@
 /* board.h: what the kernel layer provides to kyrios on any board.
- * kernel/bcm2712.c provides it on lirvol; host/host_board.c provides it
+ * kernel/bcm2712.c provides it on kyrios; host/host_board.c provides it
  * on the bench so the same system code can be tested there. */
 #ifndef KYRIOS_BOARD_H
 #define KYRIOS_BOARD_H
@@ -23,13 +23,17 @@ u64 board_counter_hz(void);
 /* The memory kyrios lays its spaces out in. */
 u8 *board_memory(u64 *length);
 
-/* Drive one board pin to a value (0 or 1) as a GPIO output. On lirvol
+/* Drive one board pin to a value (0 or 1) as a GPIO output. On kyrios
  * the pin is an RP1 GPIO number. */
 void board_pin_write(int pin, int value);
 
 /* Bring the Ethernet up (PHY out of reset, queues on) and print its
  * status. One test frame is sent on the first call. */
 void board_eth_report(void);
+
+/* Returns a status message while probing or on failure. On success,
+ * returns NULL and fills in the model string and namespace size. */
+const char *board_nvme_probe(const char **model, u64 *bytes);
 
 /* Print and return to the controller any Ethernet frames that have
  * arrived. Called once per turn of the main loop. */

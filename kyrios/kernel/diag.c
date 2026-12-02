@@ -31,7 +31,7 @@ static const char *labels[DIAG_COUNT] = {
     "USB",
     "Ethernet",
     "Document store",
-    "onychos",
+    "onyx",
 };
 
 const char *diag_state_word(enum diag_state st) {
@@ -79,8 +79,8 @@ void diag_init(void) {
     }
     rows[DIAG_PROCESSOR].st = DIAG_DETECTING;
     rows[DIAG_EXEC].st = DIAG_INITIALIZING;
-    rows[DIAG_ONYCHOS].st = DIAG_DEFERRED;
-    copy_cap(rows[DIAG_ONYCHOS].detail, DETAIL_CAP, "deferred");
+    rows[DIAG_ONYX].st = DIAG_DEFERRED;
+    copy_cap(rows[DIAG_ONYX].detail, DETAIL_CAP, "deferred");
     last_stage[0] = 0;
     failing_op[0] = 0;
     copy_cap(last_stage, STAGE_CAP, "diag_init");
@@ -158,7 +158,7 @@ void diag_refresh(void) {
 
     diag_hdmi_clear();
 
-    hdmi_line("kyrios :: lirvol");
+    hdmi_line("kyrios :: kyrios");
     hdmi_line("BOARD COMMISSIONING CONSOLE");
     hdmi_line("Boot image v0.0.0");
     hdmi_line("--------------------------------");

@@ -14,7 +14,7 @@ static int self_check(void) {
     sha256_of("abc", 3, out);
     if (memcmp(out, abc, 32)) { con_puts("self-check: SHA-256 is wrong\n"); ok = 0; }
 
-    /* The example of section 2.3. */
+    /* Exercise the declared walk's bounds, restart and redeclaration. */
     kwalk_in(&x, 1, 10);
     if (x.place != K_ABSENT) ok = 0;
     if (kwalk_back(&x, 1) != K_NOT_PLACED) ok = 0;
@@ -71,12 +71,13 @@ int kyrios_init(void) {
     }
     kstate = KS_WAITING;
     decay_init();
+    if (!ksched_documents.every) con_puts("rho clock off\n");
     store_init(memory, length);
     diag_set(DIAG_STORE, DIAG_OK, "spaces+record in RAM");
     diag_stage("store_init");
 
     /* The ports are assigned. Each assignment is traced. */
-    for (i = 1; i < K_SPACES; i++) {
+    for (i = 1; i < kspace_count; i++) {
         struct ktrace t;
         memset(&t, 0, sizeof t);
         kspaces[i].since = record_next();
@@ -92,24 +93,33 @@ int kyrios_init(void) {
         record_append(&t);
     }
 
+    struct ktrace boot = {0};
+    boot.kind = "action";
+    boot.what = "boot";
+    boot.who = "system";
+    boot.tag = "standalone SD";
+    boot.result = "done";
+    kstate = KS_RUNNING;
+    record_append(&boot);
+
     con_puts("\nmemory at ");
     con_hex((u64)memory);
     con_puts("  length ");
     con_hex(length);
     con_puts("  (hexadecimal)\n");
-    for (i = 0; i < K_SPACES; i++) show_space(&kspaces[i]);
+    for (i = 0; i < kspace_count; i++) show_space(&kspaces[i]);
     con_puts("  the first table is at ");
     con_hex((u64)kspaces[SP_KYRIOS].base);
     con_puts("; the record is at ");
     con_hex((u64)kdoc_record->address);
-    con_puts("\n\nkyrios takes no interaction until onychos starts it.\n"
+    con_puts("\n\nkyrios ready (standalone SD).\n"
              "A request is one line: <port> <request>\n  ");
-    con_dec(PORT_ONYCHOS);
+    con_dec(PORT_ONYX);
     con_puts(" boot | halt | resume\n  ");
-    con_dec(PORT_ONYCHOS);
+    con_dec(PORT_ONYX);
     con_puts(" record [from] | table <space> | read <space> <label> | clew <space> <label> | eth\n  ");
     con_dec(PORT_HELLO);
-    con_puts(" create <name> <content> | read <label> | revise <label> <content> | list\n\n");
+    con_puts(" create <name> <content> | read <label> | revise <label> <content> | list | open-tool <space>\n\n");
     return 1;
 }
 

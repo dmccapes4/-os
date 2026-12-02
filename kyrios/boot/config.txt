@@ -1,34 +1,25 @@
-# kyrios v0.0.0 on lirvol (development build) (Raspberry Pi 5, BCM2712).
-# The bootloader in the board's EEPROM reads this file, loads the image
-# named here at 0x80000 and starts it. No Linux is involved.
-#
-# Commissioning merge 2026-11-24: preserve diagnostic UART, do not enable
-# SWD pin mux, do not auto-update EEPROM. kernel= and load address kept.
+# kyrios standalone on Raspberry Pi 5
 
 [pi5]
 arm_64bit=1
-kernel=kyrios-v0.0.0.img
+kernel=kyrios-standalone.img
+initial_turbo=0
+cmdline=kyrios-cmdline.txt
 kernel_address=0x80000
 
-# The image is not Linux. Skip the check that looks for a compatible one.
+# Load the bare-metal kernel.
 os_check=0
 
-# Diagnostic UART: early firmware console + RP1 header UART left running.
+# Firmware console and the Pi 5 debug UART.
 enable_uart=1
 uart_2ndstage=1
-enable_rp1_uart=1
-pciex4_reset=0
-
-# Boot artifact hashes. SWD on GPIO 22-27 (Alt4); UART pins 14/15 unaffected.
-# GPIO 25 (SWCLK) is shared with the 52Pi HAT IR receiver — no conflict without
-# the IR overlay, but SWD reliability may vary if the IR circuit is active.
-sha256=1
-enable_jtag_gpio=1
 
 # Do not rewrite board EEPROM from this card.
 bootloader_update=0
 
-# HDMI: a 32-bit framebuffer from the firmware.
+# HDMI: 32-bit framebuffer. Force hotplug so the display initialises even
+# if the monitor does not assert hotplug before firmware starts.
+hdmi_force_hotplug=1
 disable_overscan=1
 framebuffer_depth=32
 framebuffer_ignore_alpha=1

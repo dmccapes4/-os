@@ -1,0 +1,5 @@
+File name:           ethernet.pcapng
+Number of packets:   16 k
+File size:           3,742 kB
+Earliest packet time: 2026-11-28 11:12:50.150155734
+Latest packet time:   2026-11-28 11:17:02.519051153

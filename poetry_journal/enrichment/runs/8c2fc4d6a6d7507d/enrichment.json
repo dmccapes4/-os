@@ -1,0 +1,1162 @@
+{
+  "schema_version": 1,
+  "run": "8c2fc4d6a6d7507d",
+  "source_snapshot_sha256": "61a185df71ad8377db83d80a771afb61fa240126147cea4aeb0343c4e9e3f196",
+  "model_digests": {
+    "ingestion": "1b804ade743932f78e714d5365baba47530114eaa4ff82b1730065bea539789c",
+    "router": "ae1934faaa91012f1f22085c17c91565a3aa344a8e9b963fb15e7197e126af51",
+    "song": "d82f00b0c8a373ed51127d1feaf4f9a074ae95688c62b615c7ebe10ad87c2a87",
+    "vulgar": "330f1c5a3f0581f00c03378e3228700056e26ae7aa4826c57ad14e8c55692c24",
+    "french_german": "bd7b328ff17c8658d312ec198793c7050689a5e674fa3f8bd54a70868f00429b"
+  },
+  "nodes": [
+    {
+      "id": "nf7d71da765c9bb0dfd4e09336e5e6723",
+      "kind": "page",
+      "label": "cover",
+      "attributes": {
+        "document_id": "f7d71da765c9bb0dfd4e09336e5e6723",
+        "text_sha256": "7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962",
+        "space": "hello-kyrios",
+        "native_label": "0002",
+        "photo_sha256": "d672bed6d81abe936cde01bf0611a229dfda87beae4ec3894058e650aac52192"
+      }
+    },
+    {
+      "id": "e24371a248cdc08e333379efc5f4559ae",
+      "kind": "mention",
+      "label": "The Diary of a Scizophrenic Adolescent",
+      "attributes": {
+        "type": "work"
+      }
+    },
+    {
+      "id": "e335ca3444780ca6adb4af611a712a183",
+      "kind": "mention",
+      "label": "Faith C. Liu",
+      "attributes": {
+        "type": "person"
+      }
+    },
+    {
+      "id": "e3c6808ff7a00accac1eb3e157c2549a2",
+      "kind": "mention",
+      "label": "Eric E. Roberts",
+      "attributes": {
+        "type": "person"
+      }
+    },
+    {
+      "id": "n9a83c14dee9eee0aa1c178ad2dac5567",
+      "kind": "page",
+      "label": "IMG_1725",
+      "attributes": {
+        "document_id": "9a83c14dee9eee0aa1c178ad2dac5567",
+        "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+        "space": "hello-kyrios",
+        "native_label": "0009",
+        "photo_sha256": "8b8dc054f77337de53cfc89f69096fea96a16c9067ff5a36b7967375dd96a925"
+      }
+    },
+    {
+      "id": "e36a94ca2738bdae95ab85bdd80d0add1",
+      "kind": "mention",
+      "label": "DIARY OF A SCHIZOPHRENIC ADOLESCENT",
+      "attributes": {
+        "type": "work"
+      }
+    },
+    {
+      "id": "edb3cdd29b96e46e187300c268989a4a0",
+      "kind": "mention",
+      "label": "craziness",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "e6a69658d73131b5c4043a343eb2f6fc8",
+      "kind": "mention",
+      "label": "love",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "oada068d8a4940504c874959bde2f5f09",
+      "kind": "ocr_review",
+      "label": "Opening E in the editor credit",
+      "attributes": {
+        "line": 7,
+        "location": "Opening E in the editor credit",
+        "status": "open"
+      }
+    },
+    {
+      "id": "a30da8b1e4fd813c9d707842dd543a28b",
+      "kind": "language_reading",
+      "label": "Ich bin",
+      "attributes": {
+        "status": "supported",
+        "language": "German",
+        "form": "phrase",
+        "translation": "I am"
+      }
+    },
+    {
+      "id": "ne30c1f2f0b1c31d02c49ea506293af78",
+      "kind": "page",
+      "label": "IMG_1726",
+      "attributes": {
+        "document_id": "e30c1f2f0b1c31d02c49ea506293af78",
+        "text_sha256": "47e6774c9d7c8cdeb307258a1517971d27a63ac461af30a62ee4fd1aad017134",
+        "space": "hello-kyrios",
+        "native_label": "0011",
+        "photo_sha256": "8f31277ffa6d9db4b65b18c79f2cec211887ef6330c8d0883c8ff14062db8eaf"
+      }
+    },
+    {
+      "id": "ecc464ba27f9ef18a3b9efb5ad653a3e4",
+      "kind": "mention",
+      "label": "Indiana",
+      "attributes": {
+        "type": "place"
+      }
+    },
+    {
+      "id": "of6112b19432f46e2251d4f042ca87fb7",
+      "kind": "ocr_review",
+      "label": "Faint mark between people and who",
+      "attributes": {
+        "line": 20,
+        "location": "Faint mark between people and who",
+        "status": "open"
+      }
+    },
+    {
+      "id": "aee48472e7afeb3b2dac56d382724e931",
+      "kind": "language_reading",
+      "label": "müde",
+      "attributes": {
+        "status": "supported",
+        "language": "German",
+        "form": "phrase",
+        "translation": "tired"
+      }
+    },
+    {
+      "id": "n4c008ca5e870b0e6c6740260ee9e4351",
+      "kind": "page",
+      "label": "IMG_1727",
+      "attributes": {
+        "document_id": "4c008ca5e870b0e6c6740260ee9e4351",
+        "text_sha256": "04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92",
+        "space": "hello-kyrios",
+        "native_label": "0014",
+        "photo_sha256": "5849c5b0137c4573c474e25cf7e3f7255ccb51ba1614b7a605de0496ff7c2b80"
+      }
+    },
+    {
+      "id": "e18f01e8cfe5ffd2046e23cbcda13eb52",
+      "kind": "mention",
+      "label": "Chris",
+      "attributes": {
+        "type": "person"
+      }
+    },
+    {
+      "id": "ec273de987e670f4543951a41ca107956",
+      "kind": "mention",
+      "label": "Tye",
+      "attributes": {
+        "type": "person"
+      }
+    },
+    {
+      "id": "e58854805fc994de2b4b9f156f342e779",
+      "kind": "mention",
+      "label": "loneliness",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "adcedb15f6e1f716097f9a2bccd24e567",
+      "kind": "vulgar_reading",
+      "label": "fuck",
+      "attributes": {
+        "status": "supported",
+        "use": "expletive",
+        "gloss": "outburst of frustration"
+      }
+    },
+    {
+      "id": "nccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "kind": "page",
+      "label": "IMG_1728",
+      "attributes": {
+        "document_id": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+        "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010",
+        "space": "hello-kyrios",
+        "native_label": "0017",
+        "photo_sha256": "e5a96e90d743682ff0d23c64b345debd85f6fc8ee917b272cb83b74b3f46bfff"
+      }
+    },
+    {
+      "id": "e683f4573e592d8643d87db1b7fcb8f2c",
+      "kind": "mention",
+      "label": "Michelle",
+      "attributes": {
+        "type": "person"
+      }
+    },
+    {
+      "id": "e58803404462c8a43394c1271a35e4267",
+      "kind": "mention",
+      "label": "Andrea",
+      "attributes": {
+        "type": "person"
+      }
+    },
+    {
+      "id": "e3be9e1a17cda4c6bcd34d1c3eb420bce",
+      "kind": "mention",
+      "label": "Alison",
+      "attributes": {
+        "type": "person"
+      }
+    },
+    {
+      "id": "e69c9ddd8f623b1de0cd1bd2d1c1fa32c",
+      "kind": "mention",
+      "label": "March 30, 1982",
+      "attributes": {
+        "type": "date"
+      }
+    },
+    {
+      "id": "e6c3cd18a482e63cbde2836a01b46a702",
+      "kind": "mention",
+      "label": "graph",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "a69afd44338f5f98165dbcf0a83beb875",
+      "kind": "vulgar_reading",
+      "label": "fuck",
+      "attributes": {
+        "status": "supported",
+        "use": "expletive",
+        "gloss": "outburst of frustration"
+      }
+    },
+    {
+      "id": "nc25723bb555c7ee6d2958d57f3df094b",
+      "kind": "page",
+      "label": "IMG_1729",
+      "attributes": {
+        "document_id": "c25723bb555c7ee6d2958d57f3df094b",
+        "text_sha256": "18c646c35ba136a3932960463a32f7ade24752f2d2317a241f1b3af1a3def73b",
+        "space": "hello-kyrios",
+        "native_label": "001a",
+        "photo_sha256": "298ded2bbfa8378137c30f10f27efdec86ece5778d50562805bf04df7cac53c5"
+      }
+    },
+    {
+      "id": "ed803059f94f9c658bce2f66e22c6bd64",
+      "kind": "mention",
+      "label": "matches",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "edd9d062398baba2ce0e7a41ba1bf108f",
+      "kind": "mention",
+      "label": "own fullness",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "e3f190f2bc462479f58172a8b17d5a707",
+      "kind": "mention",
+      "label": "cavern wall",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "ea0f0d7577130698d6d9b245ea097ad52",
+      "kind": "mention",
+      "label": "grueling task",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "n4fe3933a5f3529a283cbc3b72c8e2264",
+      "kind": "page",
+      "label": "IMG_1730",
+      "attributes": {
+        "document_id": "4fe3933a5f3529a283cbc3b72c8e2264",
+        "text_sha256": "81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa",
+        "space": "hello-kyrios",
+        "native_label": "0021",
+        "photo_sha256": "e36704194a5fd5ea164a68801e631f97daee07040f7945f70e7d38103d6dff40"
+      }
+    },
+    {
+      "id": "of88a8dab67dddeb6c98307894218b329",
+      "kind": "ocr_review",
+      "label": "First letter of puzzles",
+      "attributes": {
+        "line": 36,
+        "location": "First letter of puzzles",
+        "status": "open"
+      }
+    },
+    {
+      "id": "ad5e0c592e1d25f5650ac8981c92f0c1b",
+      "kind": "song_reading",
+      "label": "⟦Song quotation omitted, seven lines⟧",
+      "attributes": {
+        "status": "supported",
+        "kind": "omitted_quotation",
+        "title": "",
+        "artist": "Bruce Springsteen"
+      }
+    },
+    {
+      "id": "ab1f896fa8da68677796598e5394e62e3",
+      "kind": "vulgar_reading",
+      "label": "Fuck",
+      "attributes": {
+        "status": "supported",
+        "use": "expletive",
+        "gloss": "outburst of frustration"
+      }
+    },
+    {
+      "id": "n1b9de0ce1473cc98f6d412dc0df38d72",
+      "kind": "page",
+      "label": "IMG_1731",
+      "attributes": {
+        "document_id": "1b9de0ce1473cc98f6d412dc0df38d72",
+        "text_sha256": "9eba2c469fc51dc20a65fb955f8ac74bb69ada574e7ce439908f61ef2ff15e41",
+        "space": "hello-kyrios",
+        "native_label": "0024",
+        "photo_sha256": "a4b5c7a8406e1d2a023113e76187f9b0c46a053d9e073249b0aaadfabf4ff82f"
+      }
+    },
+    {
+      "id": "e5d3ad478e280a6330f5c854491dc8839",
+      "kind": "mention",
+      "label": "Insecurity",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "edb7eec0f779f7d1b697cf748a7898cdc",
+      "kind": "mention",
+      "label": "myself",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "a263ad0e6866700a09b579acc1f1ba411",
+      "kind": "song_reading",
+      "label": "⟦Song quotation omitted, four lines⟧",
+      "attributes": {
+        "status": "supported",
+        "kind": "omitted_quotation",
+        "title": "",
+        "artist": "Cat Stevens"
+      }
+    },
+    {
+      "id": "n846d887aa6ed23a6b2aa152bfc35e825",
+      "kind": "page",
+      "label": "IMG_1732",
+      "attributes": {
+        "document_id": "846d887aa6ed23a6b2aa152bfc35e825",
+        "text_sha256": "3ecf9d039ee02a64204a5a5e32e05407b3c0aae76c28f86b47b726fe2f5fd43d",
+        "space": "hello-kyrios",
+        "native_label": "0027",
+        "photo_sha256": "4e6de0eecdff9640cc950c9d985f7fda71948e53528580ef54690272da3e8e40"
+      }
+    },
+    {
+      "id": "e8a4c97938246a590d571a31829e4f02c",
+      "kind": "mention",
+      "label": "A steady downpour of long, unsurprised morning.",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "ef71c716985a98acf87439c8b10444708",
+      "kind": "mention",
+      "label": "Henry Vaughan",
+      "attributes": {
+        "type": "person"
+      }
+    },
+    {
+      "id": "ea57bdf61fd51e9e96f156e3878c8f3a0",
+      "kind": "mention",
+      "label": "His own hands with dust",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "ea5ff883bdb88a0b732e2169e0cad3615",
+      "kind": "mention",
+      "label": "Thousands there were as frantic as myself",
+      "attributes": {
+        "type": "subject"
+      }
+    },
+    {
+      "id": "ec48bf3933715053f163b74e7b657b8c4",
+      "kind": "mention",
+      "label": "And hugg'd each one his self",
+      "attributes": {
+        "type": "subject"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "z88ef20c03fbfe0b32e53435667d64993",
+      "from": "nf7d71da765c9bb0dfd4e09336e5e6723",
+      "to": "e24371a248cdc08e333379efc5f4559ae",
+      "relation": "names_work",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "f7d71da765c9bb0dfd4e09336e5e6723",
+          "text_sha256": "7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962",
+          "line": 1,
+          "start_byte": 0,
+          "end_byte": 38,
+          "anchor": "The Diary of a Scizophrenic Adolescent"
+        }
+      ]
+    },
+    {
+      "id": "zb5d0925a8660ca5718ef7d7a56c7a873",
+      "from": "nf7d71da765c9bb0dfd4e09336e5e6723",
+      "to": "e335ca3444780ca6adb4af611a712a183",
+      "relation": "credits_author",
+      "role": "source",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "f7d71da765c9bb0dfd4e09336e5e6723",
+          "text_sha256": "7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962",
+          "line": 3,
+          "start_byte": 43,
+          "end_byte": 55,
+          "anchor": "Faith C. Liu"
+        }
+      ]
+    },
+    {
+      "id": "zc79c55eb0203166ab1c0c731c5f35401",
+      "from": "nf7d71da765c9bb0dfd4e09336e5e6723",
+      "to": "e3c6808ff7a00accac1eb3e157c2549a2",
+      "relation": "credits_editor",
+      "role": "source",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "f7d71da765c9bb0dfd4e09336e5e6723",
+          "text_sha256": "7571a711c1ba4e6d013c5575b105b3c67b744b8b5fe98a852f59241a40334962",
+          "line": 5,
+          "start_byte": 67,
+          "end_byte": 82,
+          "anchor": "Eric E. Roberts"
+        }
+      ]
+    },
+    {
+      "id": "ze7be87288b803e03f339d4aa974cc09a",
+      "from": "n9a83c14dee9eee0aa1c178ad2dac5567",
+      "to": "e36a94ca2738bdae95ab85bdd80d0add1",
+      "relation": "names_work",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+          "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+          "line": 1,
+          "start_byte": 0,
+          "end_byte": 35,
+          "anchor": "DIARY OF A SCHIZOPHRENIC ADOLESCENT"
+        }
+      ]
+    },
+    {
+      "id": "z8c4340aebcf19f8805ed4e392ae85764",
+      "from": "n9a83c14dee9eee0aa1c178ad2dac5567",
+      "to": "edb3cdd29b96e46e187300c268989a4a0",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+          "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+          "line": 18,
+          "start_byte": 520,
+          "end_byte": 529,
+          "anchor": "craziness"
+        }
+      ]
+    },
+    {
+      "id": "z6930c718b408f7abd8fc0c2dedcfd00a",
+      "from": "n9a83c14dee9eee0aa1c178ad2dac5567",
+      "to": "e6a69658d73131b5c4043a343eb2f6fc8",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+          "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+          "line": 20,
+          "start_byte": 642,
+          "end_byte": 646,
+          "anchor": "love"
+        }
+      ]
+    },
+    {
+      "id": "z95f32a63c2b219753e06fb8f4b037202",
+      "from": "n9a83c14dee9eee0aa1c178ad2dac5567",
+      "to": "e3c6808ff7a00accac1eb3e157c2549a2",
+      "relation": "credits_editor",
+      "role": "source",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+          "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+          "line": 7,
+          "start_byte": 66,
+          "end_byte": 81,
+          "anchor": "Eric E. Roberts"
+        }
+      ]
+    },
+    {
+      "id": "z8cea5602deed4db5bc69b3b7ceab8f42",
+      "from": "n9a83c14dee9eee0aa1c178ad2dac5567",
+      "to": "oada068d8a4940504c874959bde2f5f09",
+      "relation": "requires_operator_reading",
+      "role": "source",
+      "status": "open",
+      "evidence": [
+        {
+          "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+          "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+          "line": 7,
+          "start_byte": 55,
+          "end_byte": 81,
+          "anchor": "Edited by: Eric E. Roberts"
+        }
+      ]
+    },
+    {
+      "id": "za2ed39b0ed3c9b4779885a8438f21310",
+      "from": "n9a83c14dee9eee0aa1c178ad2dac5567",
+      "to": "a30da8b1e4fd813c9d707842dd543a28b",
+      "relation": "decodes_language",
+      "role": "french_german",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+          "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+          "line": 29,
+          "start_byte": 1040,
+          "end_byte": 1047,
+          "anchor": "Ich bin"
+        }
+      ]
+    },
+    {
+      "id": "z0d68bf3b0af26ef71896b23f6c03fbbb",
+      "from": "ne30c1f2f0b1c31d02c49ea506293af78",
+      "to": "ecc464ba27f9ef18a3b9efb5ad653a3e4",
+      "relation": "mentions_place",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "e30c1f2f0b1c31d02c49ea506293af78",
+          "text_sha256": "47e6774c9d7c8cdeb307258a1517971d27a63ac461af30a62ee4fd1aad017134",
+          "line": 28,
+          "start_byte": 1612,
+          "end_byte": 1619,
+          "anchor": "Indiana"
+        }
+      ]
+    },
+    {
+      "id": "zd5b54986c2b420ad91ea6968b406b7fa",
+      "from": "ne30c1f2f0b1c31d02c49ea506293af78",
+      "to": "of6112b19432f46e2251d4f042ca87fb7",
+      "relation": "requires_operator_reading",
+      "role": "source",
+      "status": "open",
+      "evidence": [
+        {
+          "doc": "e30c1f2f0b1c31d02c49ea506293af78",
+          "text_sha256": "47e6774c9d7c8cdeb307258a1517971d27a63ac461af30a62ee4fd1aad017134",
+          "line": 20,
+          "start_byte": 1111,
+          "end_byte": 1200,
+          "anchor": "Craziness is also an excuse for people⟦unclear character⟧who think they cannot handle"
+        }
+      ]
+    },
+    {
+      "id": "z53c8f4bf9c611c6418f34dfe0dca71f5",
+      "from": "ne30c1f2f0b1c31d02c49ea506293af78",
+      "to": "aee48472e7afeb3b2dac56d382724e931",
+      "relation": "decodes_language",
+      "role": "french_german",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "e30c1f2f0b1c31d02c49ea506293af78",
+          "text_sha256": "47e6774c9d7c8cdeb307258a1517971d27a63ac461af30a62ee4fd1aad017134",
+          "line": 1,
+          "start_byte": 0,
+          "end_byte": 5,
+          "anchor": "müde"
+        }
+      ]
+    },
+    {
+      "id": "zba0a965e6d773ee720b978bd5e4c990e",
+      "from": "n4c008ca5e870b0e6c6740260ee9e4351",
+      "to": "e18f01e8cfe5ffd2046e23cbcda13eb52",
+      "relation": "mentions_person",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "4c008ca5e870b0e6c6740260ee9e4351",
+          "text_sha256": "04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92",
+          "line": 10,
+          "start_byte": 530,
+          "end_byte": 535,
+          "anchor": "Chris"
+        }
+      ]
+    },
+    {
+      "id": "z4745ce1d9f18a7cb4570514e355b0326",
+      "from": "n4c008ca5e870b0e6c6740260ee9e4351",
+      "to": "ec273de987e670f4543951a41ca107956",
+      "relation": "mentions_person",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "4c008ca5e870b0e6c6740260ee9e4351",
+          "text_sha256": "04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92",
+          "line": 21,
+          "start_byte": 859,
+          "end_byte": 862,
+          "anchor": "Tye"
+        }
+      ]
+    },
+    {
+      "id": "z6f63a7be5929dec6e666e59836023651",
+      "from": "n4c008ca5e870b0e6c6740260ee9e4351",
+      "to": "ec273de987e670f4543951a41ca107956",
+      "relation": "mentions_person",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "4c008ca5e870b0e6c6740260ee9e4351",
+          "text_sha256": "04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92",
+          "line": 26,
+          "start_byte": 1076,
+          "end_byte": 1079,
+          "anchor": "Tye"
+        }
+      ]
+    },
+    {
+      "id": "z26bb2c38f0e2af804ba641f10e78251b",
+      "from": "n4c008ca5e870b0e6c6740260ee9e4351",
+      "to": "e58854805fc994de2b4b9f156f342e779",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "4c008ca5e870b0e6c6740260ee9e4351",
+          "text_sha256": "04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92",
+          "line": 37,
+          "start_byte": 1415,
+          "end_byte": 1425,
+          "anchor": "loneliness"
+        }
+      ]
+    },
+    {
+      "id": "zdeda9387cc0a4be59b1040a385c892f9",
+      "from": "n4c008ca5e870b0e6c6740260ee9e4351",
+      "to": "adcedb15f6e1f716097f9a2bccd24e567",
+      "relation": "examines_vulgar_usage",
+      "role": "vulgar",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "4c008ca5e870b0e6c6740260ee9e4351",
+          "text_sha256": "04646267e18cf9e7782e84db3011c4d48a146b0a4cf0ca47425b245ef935af92",
+          "line": 27,
+          "start_byte": 1120,
+          "end_byte": 1124,
+          "anchor": "fuck"
+        }
+      ]
+    },
+    {
+      "id": "zc009eb915a7f9ab34dcafa477dc71236",
+      "from": "nccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "to": "e683f4573e592d8643d87db1b7fcb8f2c",
+      "relation": "mentions_person",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+          "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010",
+          "line": 8,
+          "start_byte": 280,
+          "end_byte": 288,
+          "anchor": "Michelle"
+        }
+      ]
+    },
+    {
+      "id": "z0e0ac49086bab99d82a155769a559a43",
+      "from": "nccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "to": "e58803404462c8a43394c1271a35e4267",
+      "relation": "mentions_person",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+          "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010",
+          "line": 9,
+          "start_byte": 339,
+          "end_byte": 345,
+          "anchor": "Andrea"
+        }
+      ]
+    },
+    {
+      "id": "zed0f32a5dff022c5c187742afbe29ad1",
+      "from": "nccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "to": "e3be9e1a17cda4c6bcd34d1c3eb420bce",
+      "relation": "mentions_person",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+          "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010",
+          "line": 9,
+          "start_byte": 362,
+          "end_byte": 368,
+          "anchor": "Alison"
+        }
+      ]
+    },
+    {
+      "id": "z9b556c7bb2d851596b4b7b58795f4065",
+      "from": "nccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "to": "e69c9ddd8f623b1de0cd1bd2d1c1fa32c",
+      "relation": "mentions_date",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+          "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010",
+          "line": 15,
+          "start_byte": 534,
+          "end_byte": 548,
+          "anchor": "March 30, 1982"
+        }
+      ]
+    },
+    {
+      "id": "z3dfd23c116be652f5bc432e240770d1d",
+      "from": "nccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "to": "e6c3cd18a482e63cbde2836a01b46a702",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+          "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010",
+          "line": 27,
+          "start_byte": 925,
+          "end_byte": 930,
+          "anchor": "graph"
+        }
+      ]
+    },
+    {
+      "id": "z9fda82a5c7efd26015619abfa8194855",
+      "from": "nccf5f75f1c4e6ab6d2f82cdc7a561192",
+      "to": "a69afd44338f5f98165dbcf0a83beb875",
+      "relation": "examines_vulgar_usage",
+      "role": "vulgar",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "ccf5f75f1c4e6ab6d2f82cdc7a561192",
+          "text_sha256": "f5eafad47c00d85352697bc1880a8d90c7fb60ac6a203870a853942dc51aa010",
+          "line": 20,
+          "start_byte": 673,
+          "end_byte": 677,
+          "anchor": "fuck"
+        }
+      ]
+    },
+    {
+      "id": "z5265127233552100a584d405577eb990",
+      "from": "nc25723bb555c7ee6d2958d57f3df094b",
+      "to": "ed803059f94f9c658bce2f66e22c6bd64",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "c25723bb555c7ee6d2958d57f3df094b",
+          "text_sha256": "18c646c35ba136a3932960463a32f7ade24752f2d2317a241f1b3af1a3def73b",
+          "line": 21,
+          "start_byte": 1098,
+          "end_byte": 1105,
+          "anchor": "matches"
+        }
+      ]
+    },
+    {
+      "id": "zedcf9e3ffbd0b706daa0b68ddaa62fe6",
+      "from": "nc25723bb555c7ee6d2958d57f3df094b",
+      "to": "edd9d062398baba2ce0e7a41ba1bf108f",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "c25723bb555c7ee6d2958d57f3df094b",
+          "text_sha256": "18c646c35ba136a3932960463a32f7ade24752f2d2317a241f1b3af1a3def73b",
+          "line": 25,
+          "start_byte": 1232,
+          "end_byte": 1244,
+          "anchor": "own fullness"
+        }
+      ]
+    },
+    {
+      "id": "z7fe7b2dfed3bbb63caf54e9a9004b8c0",
+      "from": "nc25723bb555c7ee6d2958d57f3df094b",
+      "to": "e3f190f2bc462479f58172a8b17d5a707",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "c25723bb555c7ee6d2958d57f3df094b",
+          "text_sha256": "18c646c35ba136a3932960463a32f7ade24752f2d2317a241f1b3af1a3def73b",
+          "line": 27,
+          "start_byte": 1374,
+          "end_byte": 1385,
+          "anchor": "cavern wall"
+        }
+      ]
+    },
+    {
+      "id": "z3a9bbaf878902bc4b085474819c34c27",
+      "from": "nc25723bb555c7ee6d2958d57f3df094b",
+      "to": "ea0f0d7577130698d6d9b245ea097ad52",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "c25723bb555c7ee6d2958d57f3df094b",
+          "text_sha256": "18c646c35ba136a3932960463a32f7ade24752f2d2317a241f1b3af1a3def73b",
+          "line": 30,
+          "start_byte": 1498,
+          "end_byte": 1511,
+          "anchor": "grueling task"
+        }
+      ]
+    },
+    {
+      "id": "zf8906b2f308e8610c070fd72946fb962",
+      "from": "n4fe3933a5f3529a283cbc3b72c8e2264",
+      "to": "of88a8dab67dddeb6c98307894218b329",
+      "relation": "requires_operator_reading",
+      "role": "source",
+      "status": "open",
+      "evidence": [
+        {
+          "doc": "4fe3933a5f3529a283cbc3b72c8e2264",
+          "text_sha256": "81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa",
+          "line": 36,
+          "start_byte": 984,
+          "end_byte": 1045,
+          "anchor": "Not all my puzzles, necessarily, but just me in some way. you"
+        }
+      ]
+    },
+    {
+      "id": "z14ac4d11c143b833ab8d0cf8451bfd5f",
+      "from": "n4fe3933a5f3529a283cbc3b72c8e2264",
+      "to": "ad5e0c592e1d25f5650ac8981c92f0c1b",
+      "relation": "examines_song",
+      "role": "song",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "4fe3933a5f3529a283cbc3b72c8e2264",
+          "text_sha256": "81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa",
+          "line": 15,
+          "start_byte": 320,
+          "end_byte": 361,
+          "anchor": "⟦Song quotation omitted, seven lines⟧"
+        },
+        {
+          "doc": "4fe3933a5f3529a283cbc3b72c8e2264",
+          "text_sha256": "81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa",
+          "line": 16,
+          "start_byte": 368,
+          "end_byte": 385,
+          "anchor": "Bruce Springsteen"
+        }
+      ]
+    },
+    {
+      "id": "z1a5840b4e33dd2d630d516319c064c35",
+      "from": "n4fe3933a5f3529a283cbc3b72c8e2264",
+      "to": "ab1f896fa8da68677796598e5394e62e3",
+      "relation": "examines_vulgar_usage",
+      "role": "vulgar",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "4fe3933a5f3529a283cbc3b72c8e2264",
+          "text_sha256": "81b42415e92f6f226960169247a11e1f918aa80af6c349fc3b4300ac70128baa",
+          "line": 9,
+          "start_byte": 284,
+          "end_byte": 288,
+          "anchor": "Fuck"
+        }
+      ]
+    },
+    {
+      "id": "z29700b2af7f2b35d673405f0175c24e5",
+      "from": "n1b9de0ce1473cc98f6d412dc0df38d72",
+      "to": "e5d3ad478e280a6330f5c854491dc8839",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "1b9de0ce1473cc98f6d412dc0df38d72",
+          "text_sha256": "9eba2c469fc51dc20a65fb955f8ac74bb69ada574e7ce439908f61ef2ff15e41",
+          "line": 3,
+          "start_byte": 36,
+          "end_byte": 46,
+          "anchor": "Insecurity"
+        }
+      ]
+    },
+    {
+      "id": "zba64113c706b093e51b7c7b810a533a9",
+      "from": "n1b9de0ce1473cc98f6d412dc0df38d72",
+      "to": "edb7eec0f779f7d1b697cf748a7898cdc",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "1b9de0ce1473cc98f6d412dc0df38d72",
+          "text_sha256": "9eba2c469fc51dc20a65fb955f8ac74bb69ada574e7ce439908f61ef2ff15e41",
+          "line": 34,
+          "start_byte": 1255,
+          "end_byte": 1261,
+          "anchor": "myself"
+        }
+      ]
+    },
+    {
+      "id": "z7e804c3b33cde866422732ef5821d906",
+      "from": "n1b9de0ce1473cc98f6d412dc0df38d72",
+      "to": "a263ad0e6866700a09b579acc1f1ba411",
+      "relation": "examines_song",
+      "role": "song",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "1b9de0ce1473cc98f6d412dc0df38d72",
+          "text_sha256": "9eba2c469fc51dc20a65fb955f8ac74bb69ada574e7ce439908f61ef2ff15e41",
+          "line": 19,
+          "start_byte": 639,
+          "end_byte": 679,
+          "anchor": "⟦Song quotation omitted, four lines⟧"
+        },
+        {
+          "doc": "1b9de0ce1473cc98f6d412dc0df38d72",
+          "text_sha256": "9eba2c469fc51dc20a65fb955f8ac74bb69ada574e7ce439908f61ef2ff15e41",
+          "line": 20,
+          "start_byte": 715,
+          "end_byte": 726,
+          "anchor": "Cat Stevens"
+        }
+      ]
+    },
+    {
+      "id": "z15b08eff35768c50a9e0082747d13237",
+      "from": "n846d887aa6ed23a6b2aa152bfc35e825",
+      "to": "e8a4c97938246a590d571a31829e4f02c",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "846d887aa6ed23a6b2aa152bfc35e825",
+          "text_sha256": "3ecf9d039ee02a64204a5a5e32e05407b3c0aae76c28f86b47b726fe2f5fd43d",
+          "line": 3,
+          "start_byte": 50,
+          "end_byte": 97,
+          "anchor": "A steady downpour of long, unsurprised morning."
+        }
+      ]
+    },
+    {
+      "id": "zebe02b6b80aae9b71518f0018c171201",
+      "from": "n846d887aa6ed23a6b2aa152bfc35e825",
+      "to": "ef71c716985a98acf87439c8b10444708",
+      "relation": "mentions_person",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "846d887aa6ed23a6b2aa152bfc35e825",
+          "text_sha256": "3ecf9d039ee02a64204a5a5e32e05407b3c0aae76c28f86b47b726fe2f5fd43d",
+          "line": 21,
+          "start_byte": 605,
+          "end_byte": 618,
+          "anchor": "Henry Vaughan"
+        }
+      ]
+    },
+    {
+      "id": "z15f62df02d52518277c2ec95c027d143",
+      "from": "n846d887aa6ed23a6b2aa152bfc35e825",
+      "to": "ea57bdf61fd51e9e96f156e3878c8f3a0",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "846d887aa6ed23a6b2aa152bfc35e825",
+          "text_sha256": "3ecf9d039ee02a64204a5a5e32e05407b3c0aae76c28f86b47b726fe2f5fd43d",
+          "line": 30,
+          "start_byte": 1019,
+          "end_byte": 1042,
+          "anchor": "His own hands with dust"
+        }
+      ]
+    },
+    {
+      "id": "z660f50f0e95ca32bf41988b9d36a7673",
+      "from": "n846d887aa6ed23a6b2aa152bfc35e825",
+      "to": "ea5ff883bdb88a0b732e2169e0cad3615",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "846d887aa6ed23a6b2aa152bfc35e825",
+          "text_sha256": "3ecf9d039ee02a64204a5a5e32e05407b3c0aae76c28f86b47b726fe2f5fd43d",
+          "line": 33,
+          "start_byte": 1123,
+          "end_byte": 1164,
+          "anchor": "Thousands there were as frantic as myself"
+        }
+      ]
+    },
+    {
+      "id": "z90f87367e969b7bb79c0a49840dbfc0f",
+      "from": "n846d887aa6ed23a6b2aa152bfc35e825",
+      "to": "ec48bf3933715053f163b74e7b657b8c4",
+      "relation": "mentions_subject",
+      "role": "ingestion",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "846d887aa6ed23a6b2aa152bfc35e825",
+          "text_sha256": "3ecf9d039ee02a64204a5a5e32e05407b3c0aae76c28f86b47b726fe2f5fd43d",
+          "line": 34,
+          "start_byte": 1169,
+          "end_byte": 1197,
+          "anchor": "And hugg'd each one his self"
+        }
+      ]
+    },
+    {
+      "id": "z72a42047ce71e5fec885f245d4257251",
+      "from": "a30da8b1e4fd813c9d707842dd543a28b",
+      "to": "aee48472e7afeb3b2dac56d382724e931",
+      "relation": "possible_continuation",
+      "role": "adjacency",
+      "status": "proposed",
+      "evidence": [
+        {
+          "doc": "9a83c14dee9eee0aa1c178ad2dac5567",
+          "text_sha256": "9c52041e115681babb2057ecaf29ea28e32e4aeeb77514435bcf9c6d99eb60fb",
+          "line": 29,
+          "start_byte": 1040,
+          "end_byte": 1047,
+          "anchor": "Ich bin"
+        },
+        {
+          "doc": "e30c1f2f0b1c31d02c49ea506293af78",
+          "text_sha256": "47e6774c9d7c8cdeb307258a1517971d27a63ac461af30a62ee4fd1aad017134",
+          "line": 1,
+          "start_byte": 0,
+          "end_byte": 5,
+          "anchor": "müde"
+        }
+      ]
+    }
+  ]
+}

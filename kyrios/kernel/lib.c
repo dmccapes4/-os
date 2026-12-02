@@ -1,7 +1,7 @@
 /* lib.c: see lib.h. */
 #include "lib.h"
 
-#ifndef KYRIOS_HOST
+#if !defined(KYRIOS_HOST) && !defined(KYRIOS_PI5)
 /* The compiler may emit calls to these even in a freestanding build.
  * Byte loops only: with the MMU off, data accesses must stay aligned. */
 void *memcpy(void *dst, const void *src, u64 n) {
