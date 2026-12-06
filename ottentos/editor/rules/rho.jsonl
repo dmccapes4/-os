@@ -1,0 +1,5 @@
+{"letter": "rho", "case": "lower", "base": "ρ", "glyph": "ρ", "cp": "U+03C1", "onset": "none", "cadence": "none", "iota_sub": false, "series": "bare", "allowed_positions": ["any"], "cue": "r", "label": "rho, bare"}
+{"letter": "rho", "case": "lower", "base": "ρ", "glyph": "ῥ", "cp": "U+1FE5", "onset": "rough", "cadence": "none", "iota_sub": false, "series": "series2_onset", "allowed_positions": ["initial"], "cue": "rh", "label": "rho, rough (word-initial)"}
+{"letter": "rho", "case": "lower", "base": "ρ", "glyph": "ῤ", "cp": "U+1FE4", "onset": "smooth", "cadence": "none", "iota_sub": false, "series": "series2_onset", "allowed_positions": ["medial_rho"], "cue": "r", "label": "rho, smooth (medial geminate ῤῥ)"}
+{"letter": "rho", "case": "upper", "base": "Ρ", "glyph": "Ρ", "cp": "U+03A1", "onset": "none", "cadence": "none", "iota_sub": false, "series": "bare", "allowed_positions": ["any"], "cue": "R", "label": "RHO, bare"}
+{"letter": "rho", "case": "upper", "base": "Ρ", "glyph": "Ῥ", "cp": "U+1FEC", "onset": "rough", "cadence": "none", "iota_sub": false, "series": "series2_onset", "allowed_positions": ["initial"], "cue": "RH", "label": "RHO, rough (word-initial)"}
