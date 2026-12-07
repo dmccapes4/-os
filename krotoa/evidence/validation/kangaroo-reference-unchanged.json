@@ -1,0 +1,32 @@
+[
+  {
+    "source": "/home/dylanmccapes/dev/star_learning/kangaroo_park/device_build/linux/artifacts/kernel.config",
+    "sha256": "c1c761df6b363023caf892eb1bbebbc2745f2241174f48efb46e121a98ba2efa",
+    "unchanged": true
+  },
+  {
+    "source": "/home/dylanmccapes/dev/star_learning/kangaroo_park/device_build/linux/artifacts/sm6225-motorola-fogona-icnl9916c.dtb",
+    "sha256": "dbd6a9b74949ac496b04cd31a71a8334c77949711fbdbd2d2fc6e5596b20340e",
+    "unchanged": true
+  },
+  {
+    "source": "/home/dylanmccapes/dev/star_learning/kangaroo_park/device_build/linux/artifacts/u-boot-fogona-kangaroo.bin",
+    "sha256": "95631335ddbe2ab541e99835faafa6def41277c78fd78c11441d781a89893e96",
+    "unchanged": true
+  },
+  {
+    "source": "/home/dylanmccapes/dev/star_learning/kangaroo_park/device_build/linux/artifacts/uboot.config",
+    "sha256": "98a47c947755dd1a9abde37e0023f54d37702a032b3ada198cebb9d4886a4a36",
+    "unchanged": true
+  },
+  {
+    "source": "/home/dylanmccapes/dev/star_learning/kangaroo_park/device_build/linux/artifacts/vmlinuz.gz",
+    "sha256": "d5493030ca05cb7e0da0cfb5f4b5e72baae64f17d3e584900193ee726c54ed0e",
+    "unchanged": true
+  },
+  {
+    "source": "/home/dylanmccapes/dev/star_learning/kangaroo_park/device_build/linux/artifacts/sm6225-motorola-fogona-icnl9916c-rt9426a.dtb",
+    "sha256": "8704ac29db2a33c2abc548e233f35888cb380f4e325b2558aa1b06a23c5bc7c4",
+    "unchanged": true
+  }
+]

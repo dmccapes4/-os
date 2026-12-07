@@ -1,0 +1,27 @@
+#!/bin/busybox sh
+# RAM-only maintenance. Deliberately does not mount any phone storage.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /proc /sys /run /tmp
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /run
+mount -t tmpfs tmpfs /tmp
+exec </dev/console >/dev/console 2>&1
+echo 'KROTOA RESCUE — storage is not mounted; this system lives in RAM.'
+cat /etc/krotoa-build-id
+/usr/local/sbin/krotoa-usb || echo 'USB setup failed; see kernel log.'
+mkdir -p /run/sshd /var/empty /var/log
+if /usr/bin/ssh-keygen -A; then
+    /usr/sbin/sshd -f /etc/ssh/sshd_config -E /tmp/sshd.log
+    /usr/bin/ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+fi
+echo 'USB: 172.16.43.1. Root login accepts only the operator public key.'
+echo 'Local USB serial console also available; poweroff -f exits RAM rescue.'
+while :; do
+    if [ -c /dev/ttyGS0 ]; then
+        setsid cttyhack sh -i </dev/ttyGS0 >/dev/ttyGS0 2>&1
+    fi
+    sleep 1
+done

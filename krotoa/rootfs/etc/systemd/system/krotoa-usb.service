@@ -1,0 +1,13 @@
+[Unit]
+Description=Krotoa USB maintenance connection
+After=systemd-udevd.service local-fs.target
+Before=ssh.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/krotoa-usb
+RemainAfterExit=yes
+TimeoutStartSec=50
+
+[Install]
+WantedBy=multi-user.target

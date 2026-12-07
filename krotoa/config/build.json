@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "target_serial": "ZL8324ZNRK",
+  "device": "fogona",
+  "builder_image": "sha256:59a360cc39b4ca586e4d1ff59ace5bd204ba9dc7d2323516b2dcbc9a9f1842cc",
+  "distribution": "bookworm",
+  "architecture": "arm64",
+  "mirror": "https://deb.debian.org/debian",
+  "rootfs_bytes": 4294967296,
+  "base_release": "base-20261207-r2",
+  "rescue_release": "rescue-20261207",
+  "kernel_release": "7.3.0-rc4-kangaroo-fogona+",
+  "kernel_provenance": "Recovered verified binary baseline; complete additional hardware patch source is not yet reproduced.",
+  "packages": ["busybox-static", "udev", "systemd-sysv", "dbus", "libpam-systemd", "openssh-server", "iproute2", "iputils-ping", "kmod", "ca-certificates", "e2fsprogs", "python3-minimal", "wpasupplicant"],
+  "usb_device_address": "172.16.43.1/24",
+  "usb_host_address": "172.16.43.2/24",
+  "hardware_tested_on_krotoa": false
+}

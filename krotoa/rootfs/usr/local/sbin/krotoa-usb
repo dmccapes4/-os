@@ -1,0 +1,40 @@
+#!/bin/sh
+# Shared by rescue and installed userspace; local USB serial and network only.
+set -eu
+mountpoint -q /sys/kernel/config || mount -t configfs configfs /sys/kernel/config
+G=/sys/kernel/config/usb_gadget/krotoa
+mkdir -p "$G"
+if [ -n "$(cat "$G/UDC")" ]; then
+    ip link set usb0 up
+    ip address replace 172.16.43.1/24 dev usb0
+    exit 0
+fi
+printf '0x1d6b\n' > "$G/idVendor"
+printf '0x0104\n' > "$G/idProduct"
+printf '0x0200\n' > "$G/bcdUSB"
+mkdir -p "$G/strings/0x409"
+serial=$(tr -d '\000\n' < /proc/device-tree/serial-number 2>/dev/null || true)
+if [ -z "$serial" ]; then serial=krotoa-maintenance; fi
+printf '%s\n' "$serial" > "$G/strings/0x409/serialnumber"
+printf 'Krotoa\n' > "$G/strings/0x409/manufacturer"
+printf 'fogona Linux maintenance\n' > "$G/strings/0x409/product"
+mkdir -p "$G/configs/c.1/strings/0x409"
+printf 'Serial and USB network\n' > "$G/configs/c.1/strings/0x409/configuration"
+printf '250\n' > "$G/configs/c.1/MaxPower"
+mkdir -p "$G/functions/acm.usb0" "$G/functions/ncm.usb0"
+printf '02:4b:52:43:00:01\n' > "$G/functions/ncm.usb0/dev_addr"
+printf '02:4b:52:43:00:02\n' > "$G/functions/ncm.usb0/host_addr"
+test -e "$G/configs/c.1/acm.usb0" || ln -s "$G/functions/acm.usb0" "$G/configs/c.1/acm.usb0"
+test -e "$G/configs/c.1/ncm.usb0" || ln -s "$G/functions/ncm.usb0" "$G/configs/c.1/ncm.usb0"
+attempt=0
+while :; do
+    set -- /sys/class/udc/*
+    if [ "$#" = 1 ] && [ -e "$1" ]; then udc=${1##*/}; break; fi
+    attempt=$((attempt+1))
+    [ "$attempt" -lt 45 ] || { echo 'Expected exactly one USB device controller' >&2; exit 1; }
+    sleep 1
+done
+printf '%s\n' "$udc" > "$G/UDC"
+ip link set usb0 up
+ip address replace 172.16.43.1/24 dev usb0
+printf 'KROTOA_USB_READY 172.16.43.1 serial=%s\n' "$serial"

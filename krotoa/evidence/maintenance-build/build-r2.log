@@ -1,0 +1,32 @@
+  GEN     Makefile
+scripts/kconfig/conf  --olddefconfig Kconfig
+#
+# configuration written to .config
+#
+  GEN     Makefile
+scripts/kconfig/conf  --syncconfig Kconfig
+  CFG     u-boot.cfg
+  GEN     include/autoconf.mk.dep
+  GEN     include/autoconf.mk
+  GEN     Makefile
+  ENVC    include/generated/env.txt
+  Using /work/build/u-boot as source for U-Boot
+  ENVP    include/generated/env.in
+  ENVT    include/generated/environment.h
+  LDS     u-boot.lds
+  CC      env/common.o
+  AR      env/built-in.a
+  LD      u-boot
+  OBJCOPY u-boot.srec
+  OBJCOPY u-boot-nodtb.bin
+  RELOC   u-boot-nodtb.bin
+  SYM     u-boot.sym
+  DTC     dts/upstream/src/arm64/qcom/sm6225-motorola-fogona.dtb
+/work/build/u-boot/dts/upstream/src/arm64/qcom/sm6115.dtsi:932.37-934.8: ERROR (phandle_references): /soc@0/phy@1615000/ports/port@1/endpoint: Reference to non-existent node or label "usb_dwc3_ss"
+
+ERROR: Input tree has errors, aborting (use -f to force output)
+Check /work/build/uboot-maintenance/dts/upstream/src/arm64/qcom/.sm6225-motorola-fogona.dtb.pre.tmp for errors
+make[3]: *** [/work/build/u-boot/scripts/Makefile.lib:476: dts/upstream/src/arm64/qcom/sm6225-motorola-fogona.dtb] Error 1
+make[2]: *** [/work/build/u-boot/dts/Makefile:64: arch-dtbs] Error 2
+make[1]: *** [/work/build/u-boot/Makefile:1442: dts/dt.dtb] Error 2
+make: *** [Makefile:189: __sub-make] Error 2

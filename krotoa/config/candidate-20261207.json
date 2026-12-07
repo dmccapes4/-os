@@ -1,0 +1,187 @@
+{
+  "created_utc": "2026-12-07T23:05:46.823536+00:00",
+  "status": "local_candidates_not_installed_or_hardware_tested",
+  "phone_serial": "ZL8324ZNRK",
+  "manifests": {
+    "artifacts/maintenance/manifest.json": {
+      "sha256": "6281df88eb30665d3f9f960ae3e655dce9eed01773387e295a0fd5972e2aec58",
+      "contents": {
+        "status": "packaged_candidate_not_hardware_tested",
+        "source_commit": "99097812a028c5fd47cf76326b091e0123f603c1",
+        "original_text_offset": 18446744071562067968,
+        "automatic_disk_boot": false,
+        "fastboot_flash_compiled_in": false,
+        "files": {
+          "boot-fogona-maintenance.img": {
+            "bytes": 1478656,
+            "sha256": "4f65da86ab761b8cc1d874dc2601b194578b0851609543255daf370646ee72e4"
+          },
+          "control.dtb": {
+            "bytes": 59192,
+            "sha256": "f5db1306bb3e0aeaee7ffc1e434c60937df930dd6bba8a5171360f018dba517b"
+          },
+          "dummy-ramdisk": {
+            "bytes": 4096,
+            "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+          },
+          "u-boot-fogona-maintenance.bin": {
+            "bytes": 1467960,
+            "sha256": "66e572758144a569ce2aff6c5268fe5e58b7f1142eb86338134115064a55cf0c"
+          },
+          "uboot.config": {
+            "bytes": 51690,
+            "sha256": "3dfbd2901fb264ab440d0b8a7d733100369f0fff0b8fc500a48f3ecadfd1a8be"
+          }
+        }
+      }
+    },
+    "artifacts/base-20261207/manifest.json": {
+      "sha256": "32c0868a83b1ac02df126c120e169dc772f09f209ccf87f9a2062bd5ef3885f8",
+      "contents": {
+        "status": "candidate_not_installed_or_hardware_tested",
+        "original_seed_recovered": false,
+        "rootfs_bytes": 4294967296,
+        "builder_image": "sha256:59a360cc39b4ca586e4d1ff59ace5bd204ba9dc7d2323516b2dcbc9a9f1842cc",
+        "kernel_provenance": "Recovered verified binary baseline; complete additional hardware patch source is not yet reproduced.",
+        "charging_gate": "bq25890_charger automatic loading held until gauge identity is verified",
+        "normal_disk_bootloader_provided": false,
+        "operator_public_key_sha256": "7b093caacbed75f42dfb65c7c3b2859bcadf3a481f590092999fb5d0ff5755dc",
+        "packages_sha256": "26ddde65b70ca010db022b205fcb8c3d0b12d3dcfcfa772ac1c8395cb154e126",
+        "reference_inputs_sha256": "7125de03da01f64ad8e82d1de3d2f79cf3ccac290b428fca4fc98baa00409725",
+        "hardware_inputs_sha256": "67a2292f2ab8c2f433ed45fe0c6e268cfbeda1b9e9d4c09a1c1d3d14f18a658f",
+        "files": {
+          "krotoa-bookworm-4g.ext4": {
+            "bytes": 4294967296,
+            "sha256": "80c1d5b62379d4aaa3ca0fb3392708fcc0a922da564eb0504e089ace9f8ddc42"
+          },
+          "krotoa-bookworm-4g.sparse.img": {
+            "bytes": 486803208,
+            "sha256": "cb02d6296e14ca74d3d840221dd859ebad9d55131d50ad932ee37a88ced094b4"
+          }
+        }
+      }
+    },
+    "artifacts/rescue-20261207/manifest.json": {
+      "sha256": "1e61dd1c6db6b4d128ec202416a9984559b4daba8d9534e0b2c4130a785f6cff",
+      "contents": {
+        "status": "candidate_not_hardware_tested",
+        "storage_mounted_at_boot": false,
+        "charger_modules_loaded": false,
+        "kernel_provenance": "Verified recovered binary; not a new kernel source build",
+        "elf_files": [
+          "/bin/busybox",
+          "/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "/lib/aarch64-linux-gnu/libaudit.so.1",
+          "/lib/aarch64-linux-gnu/libc.so.6",
+          "/lib/aarch64-linux-gnu/libcap-ng.so.0",
+          "/lib/aarch64-linux-gnu/libcap.so.2",
+          "/lib/aarch64-linux-gnu/libcom_err.so.2",
+          "/lib/aarch64-linux-gnu/libcrypt.so.1",
+          "/lib/aarch64-linux-gnu/libcrypto.so.3",
+          "/lib/aarch64-linux-gnu/libgcrypt.so.20",
+          "/lib/aarch64-linux-gnu/libgpg-error.so.0",
+          "/lib/aarch64-linux-gnu/libgssapi_krb5.so.2",
+          "/lib/aarch64-linux-gnu/libk5crypto.so.3",
+          "/lib/aarch64-linux-gnu/libkeyutils.so.1",
+          "/lib/aarch64-linux-gnu/libkrb5.so.3",
+          "/lib/aarch64-linux-gnu/libkrb5support.so.0",
+          "/lib/aarch64-linux-gnu/liblz4.so.1",
+          "/lib/aarch64-linux-gnu/liblzma.so.5",
+          "/lib/aarch64-linux-gnu/libnsl.so.2",
+          "/lib/aarch64-linux-gnu/libpam.so.0",
+          "/lib/aarch64-linux-gnu/libpcre2-8.so.0",
+          "/lib/aarch64-linux-gnu/libresolv.so.2",
+          "/lib/aarch64-linux-gnu/libselinux.so.1",
+          "/lib/aarch64-linux-gnu/libsystemd.so.0",
+          "/lib/aarch64-linux-gnu/libtirpc.so.3",
+          "/lib/aarch64-linux-gnu/libwrap.so.0",
+          "/lib/aarch64-linux-gnu/libz.so.1",
+          "/lib/aarch64-linux-gnu/libzstd.so.1",
+          "/lib/ld-linux-aarch64.so.1",
+          "/usr/bin/ssh-keygen",
+          "/usr/lib/openssh/sftp-server",
+          "/usr/sbin/sshd"
+        ],
+        "files": {
+          "fogona.dtb": {
+            "bytes": 74273,
+            "sha256": "8704ac29db2a33c2abc548e233f35888cb380f4e325b2558aa1b06a23c5bc7c4"
+          },
+          "kernel.gz": {
+            "bytes": 14777899,
+            "sha256": "d5493030ca05cb7e0da0cfb5f4b5e72baae64f17d3e584900193ee726c54ed0e"
+          },
+          "krotoa-rescue.itb": {
+            "bytes": 22021045,
+            "sha256": "f23c6fb45ca437de76b03d1365f2df5be03c0cc6d37ccb8c582eb3bd60e3d740"
+          },
+          "rescue-initramfs.cpio.gz": {
+            "bytes": 7167568,
+            "sha256": "4bb939faa075baff0e4b5e9a576565a5cf780b8a4eaeb7733da495222e9a5476"
+          },
+          "rescue.its": {
+            "bytes": 1021,
+            "sha256": "b04d9375abeffde6c84c59661b2f5a82b6562567b9f6b789a137cc97bcd51ad4"
+          }
+        }
+      }
+    }
+  },
+  "source_files": {
+    "tools/build_base.sh": "d371669341bea9eecc493eace3c941d08067971d2e182095287c09554108bf49",
+    "tools/build_maintenance.sh": "96bd19c7b8294fd9dd68f7264d78f5c0bc46e128e445be6ee413ec8b03a01c04",
+    "tools/build_rescue.py": "f9cb12c93ee1f20d07118f017cec1678f157e143ccb7bf28972609788f284230",
+    "tools/finalize_base.py": "5e04c05df4200f032c5cfeed885f475ceafdfba3405fb22e6bc0f03deb146347",
+    "tools/import_hardware.py": "2c401c0721eda2efe01d15082d0e846baff209ac3ea63d8e209847cc790f04d0",
+    "tools/package_maintenance.py": "434c1a79b26abe785458916651ca34dc4cfeb11079880ea748a01ce5e05003d1",
+    "tools/probe_phone.py": "15e7073c4db53beadd7da4ea5263441eced50e57a8c7467092c00a258dc88ff9",
+    "tools/validate_artifacts.py": "de2832371a03413f3275353484a0620c4ed51b374dec69f426678813196858b6",
+    "tools/validate_userspace.sh": "87cd844f0d736fedef3e2f073c257a4deb7c6dd22ec59299270bc50b2fc7bf26",
+    "config/build.json": "14936f242a6da6400e49862625490d6a085d70b3f8b987eb2c804d7f9b173acd",
+    "config/hardware_inputs.json": "67a2292f2ab8c2f433ed45fe0c6e268cfbeda1b9e9d4c09a1c1d3d14f18a658f",
+    "config/maintenance.env": "4e40f7d6fd26b502ba5e9e1324ef5c5563253f112dcbe4a055692551cfaafc4c",
+    "config/reference_inputs.json": "7125de03da01f64ad8e82d1de3d2f79cf3ccac290b428fca4fc98baa00409725",
+    "config/uboot-usb.dtsi": "5eca01b48b14db3d4e2ab0061229872b08b5a3e52c3090d9662330bbb6b41869",
+    "rootfs/etc/modprobe.d/krotoa-bringup.conf": "9651026366120ebd9b616b9ce5ffee31c7211a56cca69f6ce8ad84b28e0cce83",
+    "rootfs/etc/ssh/sshd_config.d/00-krotoa.conf": "74957d15769fe284ecf92b21b201033b9d217189e6206af570f1f5c5c1c3fc47",
+    "rootfs/etc/systemd/logind.conf.d/krotoa.conf": "445a7752e3d8cbe22941dbec475484ba36346ccbf054020b7911512c4206da44",
+    "rootfs/etc/systemd/system/krotoa-ssh-keys.service": "cff954db25104940c9bea8bb8ef79a8b1a4351773f06d71a35cd98132cedec27",
+    "rootfs/etc/systemd/system/krotoa-usb.service": "f2fc35b27a8739fd53ff87a9a907bd39f7702c41584c1eab0c80a73b9ab0c333",
+    "rootfs/etc/systemd/system/ssh.service.d/krotoa.conf": "d4a669e88b6a8ee80bea817e088278c7e820bfbccb647f02779515cb754c8ac9",
+    "rootfs/usr/local/sbin/krotoa-usb": "ba87d8b3d57b7e5e32f0eaeb2b10b7d290b513886d8d73b166c498c1ca950887",
+    "rescue/init": "142457a8c322a6966cbe8ecb4bd32f2b1563a5c5b9a50f08043979dc631fbbdb"
+  },
+  "local_validation": {
+    "artifact_hashes": "pass",
+    "fit_component_extraction": "pass",
+    "sparse_ext4_byte_roundtrip": "pass",
+    "ext4_check": "pass",
+    "machine_identity_cleared": "pass",
+    "hardware_tested": false,
+    "checked_files": [
+      "artifacts/maintenance/boot-fogona-maintenance.img",
+      "artifacts/maintenance/control.dtb",
+      "artifacts/maintenance/dummy-ramdisk",
+      "artifacts/maintenance/u-boot-fogona-maintenance.bin",
+      "artifacts/maintenance/uboot.config",
+      "artifacts/base-20261207/krotoa-bookworm-4g.ext4",
+      "artifacts/base-20261207/krotoa-bookworm-4g.sparse.img",
+      "artifacts/rescue-20261207/fogona.dtb",
+      "artifacts/rescue-20261207/kernel.gz",
+      "artifacts/rescue-20261207/krotoa-rescue.itb",
+      "artifacts/rescue-20261207/rescue-initramfs.cpio.gz",
+      "artifacts/rescue-20261207/rescue.its"
+    ],
+    "sparse_chunks": 120
+  },
+  "arm64_ssh_test": "passed_under_emulation",
+  "device_writes": false,
+  "remaining": [
+    "USB enumeration and target inventory",
+    "RAM boot of maintenance and rescue",
+    "Partition and hardware identification",
+    "Charging, buttons, display/touch, Wi-Fi, repeated boot validation",
+    "Normal disk boot configuration and installation",
+    "Rabbit Hole interactive client"
+  ]
+}

@@ -1,0 +1,5 @@
+Server listening on 127.0.0.1 port 2222.
+Accepted publickey for root from 127.0.0.1 port 53360 ssh2: ED25519 SHA256:R9VGTz5OtQ91T0ncT2dnZHu04DfOwtE7XZ/dd1SSG84
+Received disconnect from 127.0.0.1 port 53360:11: disconnected by user
+Disconnected from user root 127.0.0.1 port 53360
+Received signal 15; terminating.

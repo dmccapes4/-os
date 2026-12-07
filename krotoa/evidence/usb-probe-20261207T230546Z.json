@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-12-07T23:05:46.847181+00:00",
+  "host": "heuristic-friction",
+  "target_serial": "ZL8324ZNRK",
+  "device_writes": false,
+  "fastboot_devices": {
+    "argv": [
+      "fastboot",
+      "devices",
+      "-l"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "usb_devices": {
+    "argv": [
+      "lsusb"
+    ],
+    "returncode": 0,
+    "stdout": "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 001 Device 002: ID 174c:2074 ASMedia Technology Inc. ASM1074 High-Speed hub\nBus 001 Device 005: ID 26ce:01a2 ASRock LED Controller\nBus 001 Device 034: ID 0bda:0811 Realtek Semiconductor Corp. Realtek 8812AU/8821AU 802.11ac WLAN Adapter [USB Wireless Dual-Band Adapter 2.4/5Ghz]\nBus 001 Device 054: ID 05e3:0608 Genesys Logic, Inc. Hub\nBus 001 Device 055: ID 046d:c534 Logitech, Inc. Unifying Receiver\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 002 Device 002: ID 174c:3074 ASMedia Technology Inc. ASM1074 SuperSpeed hub\n",
+    "stderr": ""
+  },
+  "status": "target_absent_or_ambiguous_no_queries_sent"
+}

@@ -1,0 +1,61 @@
+e2fsck 1.47.4 (6-Mar-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+KROTOA_ROOT: 11855/262144 files (0.1% non-contiguous), 155361/1048576 blocks
+{
+  "status": "candidate_not_installed_or_hardware_tested",
+  "original_seed_recovered": false,
+  "rootfs_bytes": 4294967296,
+  "builder_image": "sha256:59a360cc39b4ca586e4d1ff59ace5bd204ba9dc7d2323516b2dcbc9a9f1842cc",
+  "kernel_provenance": "Recovered verified binary baseline; complete additional hardware patch source is not yet reproduced.",
+  "charging_gate": "bq25890_charger automatic loading held until gauge identity is verified",
+  "normal_disk_bootloader_provided": false,
+  "operator_public_key_sha256": "7b093caacbed75f42dfb65c7c3b2859bcadf3a481f590092999fb5d0ff5755dc",
+  "packages_sha256": "156b9620b4f8eb71598ea872a8b87c683ffc4f6e9d48b332abad6e879185d91b",
+  "reference_inputs_sha256": "7125de03da01f64ad8e82d1de3d2f79cf3ccac290b428fca4fc98baa00409725",
+  "hardware_inputs_sha256": "67a2292f2ab8c2f433ed45fe0c6e268cfbeda1b9e9d4c09a1c1d3d14f18a658f",
+  "files": {
+    "krotoa-bookworm-4g.ext4": {
+      "bytes": 4294967296,
+      "sha256": "fbf785026c8ad844731a3d541c624a2eae707b65e048443330a49da02594b33a"
+    },
+    "krotoa-bookworm-4g.sparse.img": {
+      "bytes": 488580872,
+      "sha256": "931e5b4ac77fdc1b474644de376927fba1a231cc434a6f30e28d06e98909fbc4"
+    }
+  }
+}
+34327 blocks
+e2fsck 1.47.4 (6-Mar-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+KROTOA_ROOT: 11855/262144 files (0.1% non-contiguous), 155361/1048576 blocks
+{
+  "artifact_hashes": "pass",
+  "fit_component_extraction": "pass",
+  "sparse_ext4_byte_roundtrip": "pass",
+  "ext4_check": "pass",
+  "machine_identity_cleared": "pass",
+  "hardware_tested": false,
+  "checked_files": [
+    "artifacts/maintenance/boot-fogona-maintenance.img",
+    "artifacts/maintenance/control.dtb",
+    "artifacts/maintenance/dummy-ramdisk",
+    "artifacts/maintenance/u-boot-fogona-maintenance.bin",
+    "artifacts/maintenance/uboot.config",
+    "artifacts/base-20261207-r2/krotoa-bookworm-4g.ext4",
+    "artifacts/base-20261207-r2/krotoa-bookworm-4g.sparse.img",
+    "artifacts/rescue-20261207/fogona.dtb",
+    "artifacts/rescue-20261207/kernel.gz",
+    "artifacts/rescue-20261207/krotoa-rescue.itb",
+    "artifacts/rescue-20261207/rescue-initramfs.cpio.gz",
+    "artifacts/rescue-20261207/rescue.its"
+  ],
+  "sparse_chunks": 120
+}

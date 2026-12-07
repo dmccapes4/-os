@@ -1,0 +1,73 @@
+e2fsck 1.47.4 (6-Mar-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+KROTOA_ROOT: 11752/262144 files (0.1% non-contiguous), 154933/1048576 blocks
+{
+  "status": "candidate_not_installed_or_hardware_tested",
+  "original_seed_recovered": false,
+  "rootfs_bytes": 4294967296,
+  "builder_image": "sha256:59a360cc39b4ca586e4d1ff59ace5bd204ba9dc7d2323516b2dcbc9a9f1842cc",
+  "kernel_provenance": "Recovered verified binary baseline; complete additional hardware patch source is not yet reproduced.",
+  "charging_gate": "bq25890_charger automatic loading held until gauge identity is verified",
+  "normal_disk_bootloader_provided": false,
+  "operator_public_key_sha256": "7b093caacbed75f42dfb65c7c3b2859bcadf3a481f590092999fb5d0ff5755dc",
+  "packages_sha256": "26ddde65b70ca010db022b205fcb8c3d0b12d3dcfcfa772ac1c8395cb154e126",
+  "reference_inputs_sha256": "7125de03da01f64ad8e82d1de3d2f79cf3ccac290b428fca4fc98baa00409725",
+  "hardware_inputs_sha256": "67a2292f2ab8c2f433ed45fe0c6e268cfbeda1b9e9d4c09a1c1d3d14f18a658f",
+  "files": {
+    "krotoa-bookworm-4g.ext4": {
+      "bytes": 4294967296,
+      "sha256": "80c1d5b62379d4aaa3ca0fb3392708fcc0a922da564eb0504e089ace9f8ddc42"
+    },
+    "krotoa-bookworm-4g.sparse.img": {
+      "bytes": 486803208,
+      "sha256": "cb02d6296e14ca74d3d840221dd859ebad9d55131d50ad932ee37a88ced094b4"
+    }
+  }
+}
+34327 blocks
+FIT description: Krotoa RAM-only rescue; pending hardware validation
+Created:         Mon Dec  7 23:01:05 2026
+ Image 0 (kernel)
+  Description:  Verified fogona kernel
+  Created:      Mon Dec  7 23:01:05 2026
+  Type:         Kernel Image
+  Compression:  gzip compressed
+  Data Size:    14777899 Bytes = 14431.54 KiB = 14.09 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: unavailable
+  Entry Point:  unavailable
+  Hash algo:    sha256
+  Hash value:   d5493030ca05cb7e0da0cfb5f4b5e72baae64f17d3e584900193ee726c54ed0e
+ Image 1 (fdt)
+  Description:  ChipOne / RT9426A candidate board tree
+  Created:      Mon Dec  7 23:01:05 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    74273 Bytes = 72.53 KiB = 0.07 MiB
+  Architecture: AArch64
+  Hash algo:    sha256
+  Hash value:   8704ac29db2a33c2abc548e233f35888cb380f4e325b2558aa1b06a23c5bc7c4
+ Image 2 (ramdisk)
+  Description:  RAM rescue; gzip unpacked by Linux
+  Created:      Mon Dec  7 23:01:05 2026
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    7167568 Bytes = 6999.58 KiB = 6.84 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: unavailable
+  Entry Point:  unavailable
+  Hash algo:    sha256
+  Hash value:   4bb939faa075baff0e4b5e9a576565a5cf780b8a4eaeb7733da495222e9a5476
+ Default Configuration: 'rescue'
+ Configuration 0 (rescue)
+  Description:  unavailable
+  Kernel:       kernel
+  Init Ramdisk: ramdisk
+  FDT:          fdt
+Rescue FIT: 22,021,045 bytes; NOT PHONE TESTED

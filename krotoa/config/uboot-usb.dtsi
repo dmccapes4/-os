@@ -1,0 +1,17 @@
+/* U-Boot control tree only. Re-express the recorded USB2 workaround in source.
+ * Candidate pending physical Krotoa verification; not a Linux DTB patch. */
+&usb {
+    qcom,select-utmi-as-pipe-clk;
+};
+&usb_dwc3 {
+    /delete-property/ snps,usb3_lpm_capable;
+    /delete-property/ snps,parkmode-disable-ss-quirk;
+    /delete-property/ usb-role-switch;
+    dr_mode = "peripheral";
+    maximum-speed = "high-speed";
+    /delete-node/ ports;
+};
+/* Remove the disabled USB3 PHY's reciprocal link as well. */
+&usb_qmpphy {
+    /delete-node/ ports;
+};
