@@ -87,6 +87,9 @@ class MatrixValidator:
     def is_composable_base(self, ch: str) -> bool:
         return ch in self._by_base
 
+    def record_for_glyph(self, glyph: str) -> RuleRecord | None:
+        return self._by_glyph.get(glyph)
+
     def bare_record(self, base: str) -> RuleRecord | None:
         return self._by_tuple.get((base, "none", "none", False))
 

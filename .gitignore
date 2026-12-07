@@ -9,3 +9,10 @@ __pycache__/
 _build/
 gadget/cache/
 tools/pylibs/
+krotoa/
+ottentos/krotoa/
+tools/herrij/
+ottentos/tools/herrij/
+ottentos/editor/data/
+ottentos/editor/selfcheck_*.png
+!ottentos/editor/selfcheck_preview.png

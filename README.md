@@ -1,6 +1,6 @@
 # `_cur.os::onyx-ox)`
 
-Bare-metal ARM64 intelligence-graph operating system (`kyrios`), audit supervisor (`onyx`), graph-enrichment pipeline (`poetry_journal`), polytonic Greek keypad editor (`ottentos`), and handheld Linux target configuration (`gadget`).
+Bare-metal ARM64 intelligence-graph operating system (`kyrios`), audit supervisor (`onyx`), graph-enrichment pipeline (`poetry_journal`), polytonic Greek keypad editor & study workbench (`ottentos`), crystal-less RP2350 BLE voltmeter (`pico2w-meter`), and handheld Linux target configuration (`gadget`).
 
 ## System overview
 
@@ -9,7 +9,8 @@ Bare-metal ARM64 intelligence-graph operating system (`kyrios`), audit superviso
 | **kyrios** (`lirvol`, Raspberry Pi 5) | Bare-metal ARM64 kernel and intelligence-graph port authority. Owns document spaces, port assignments, `rho` decay policy, and the hash-chained trace record (`record.jsonl`). Accessible via local HDMI + USB keyboard, UART, and `wolfSSH` over Ethernet. | [`kyrios/`](kyrios/README.md) · [`docs/KYRIOS.md`](docs/KYRIOS.md) |
 | **onyx** (`valseir`, Raspberry Pi / Kali Linux) | Audit machine and planned boot-source supervisor connected to `kyrios` over direct Ethernet, UART, and SWD. Reads `kyrios` via audit port `7038` without adding interaction traces or decay weight. | [`docs/ONYX.md`](docs/ONYX.md) · [`fleet/`](fleet/README.md) · [`tools/`](tools/README.md) |
 | **poetry_journal** (bench → `kyrios`) | OCR ingestion, five-role local Llama 3.2 enrichment pipeline, native tool-port bridge (`7040`–`7044`), and verified host/SSH run exports. | [`poetry_journal/`](poetry_journal/README.md) |
-| **ottentos** (desktop / peripheral bench) | Standalone SDL2 (`pygame`) polytonic Greek editor and JSONL rule tables implementing the 3×3 Onset × Cadence keypad matrix. | [`ottentos/`](ottentos/README.md) · [`ottentos/BREATH_CADENCE_MATRIX.md`](ottentos/BREATH_CADENCE_MATRIX.md) |
+| **ottentos** (desktop / peripheral bench) | Standalone SDL2 (`pygame`) polytonic Greek editor, 3×3 Onset × Cadence JSONL phonotactic engine, spoken 15-accent tutorial, and Logeion / MorphGNT / local-LLM study workbench. | [`ottentos/`](ottentos/README.md) · [`ottentos/BREATH_CADENCE_MATRIX.md`](ottentos/BREATH_CADENCE_MATRIX.md) |
+| **pico2w-meter** (`herrij`, Pico 2 W `RP2350`) | Freestanding `ROSC`-clocked BLE 5.2 / `UART0` 3-channel ADC voltmeter whose internal ring oscillator is disciplined in Q28 fixed-point against `CYW43439` `37.4 MHz` BLE connection events. | [`pico2w-meter/`](pico2w-meter/README.md) |
 | **gadget** (RetroFlag GPi Case 2W, Pi Zero 2 W) | Boot overlay configuration (`vc4-kms-dpi-generic`, GPIO 26 shutdown) and minimal on-device systemd services for Raspberry Pi OS Lite arm64. | [`gadget/`](gadget/README.md) |
 
 ## Repository layout
@@ -18,7 +19,8 @@ Bare-metal ARM64 intelligence-graph operating system (`kyrios`), audit superviso
 docs/            Explicit interface & contract specifications (KYRIOS.md, ONYX.md)
 kyrios/          Standalone Pi 5 bare-metal OS (C graph core, ARM64 kernel, Circle/wolfSSH BSP, host test suite)
 poetry_journal/  Journal OCR corpus, kyrios loader, Llama 3.2 tool-space enrichment, and verified graph exports
-ottentos/        Polytonic Greek Pygame editor, JSONL phonotactic rules, and Breath x Cadence matrix spec
+ottentos/        Polytonic Greek Pygame editor, JSONL phonotactic rules, audio/lexicon workbench, and matrix spec
+pico2w-meter/    RP2350 crystal-less ROSC BLE 5.2 voltmeter & BLE connection-interval clock discipline firmware
 gadget/          GPi Case 2W (Pi Zero 2 W) DPI boot overlay and on-device safe-shutdown / sync scripts
 fleet/           Hardware debug configurations (OpenOCD BCM2712 SWD config for DAP-Link V2)
 tools/           Bench provisioning, network bridge, serial, and SD utility scripts
