@@ -1,44 +1,63 @@
-# `_cur.os::onyx-ox)` technical specification
+# `_cur.os::onyx-ox)`
 
-_System architecture · 26 November 2026_
+Bare-metal ARM64 intelligence-graph operating system (`kyrios`), audit supervisor (`onyx`), graph-enrichment pipeline (`poetry_journal`), polytonic Greek keypad editor (`ottentos`), and handheld Linux target configuration (`gadget`).
 
-`_cur.os::onyx-ox)` has two machines. **kyrios** runs the bare-metal operating system that holds the intelligence graph. **onyx** runs Kali Linux at a terminal and connects to kyrios by Ethernet. The first working system is kyrios booting independently from SD. In the full system, onyx supplies the boot image and audits what kyrios does from startup.
+## System overview
 
-| Machine | Owns | Interface |
+| Subsystem | Role | Code & Specs |
 | --- | --- | --- |
-| kyrios | Current graph, document addressing, port assignments, policy and trace record | Local keyboard and HDMI. The same graph console is available over SSH. |
-| onyx | Boot provenance, independent observations and the reports drawn from them | Kali terminal for the operator, wired connection to kyrios, and the boot and observation interfaces qualified for the paired system |
+| **kyrios** (`lirvol`, Raspberry Pi 5) | Bare-metal ARM64 kernel and intelligence-graph port authority. Owns document spaces, port assignments, `rho` decay policy, and the hash-chained trace record (`record.jsonl`). Accessible via local HDMI + USB keyboard, UART, and `wolfSSH` over Ethernet. | [`kyrios/`](kyrios/README.md) · [`docs/KYRIOS.md`](docs/KYRIOS.md) |
+| **onyx** (`valseir`, Raspberry Pi / Kali Linux) | Audit machine and planned boot-source supervisor connected to `kyrios` over direct Ethernet, UART, and SWD. Reads `kyrios` via audit port `7038` without adding interaction traces or decay weight. | [`docs/ONYX.md`](docs/ONYX.md) · [`fleet/`](fleet/README.md) · [`tools/`](tools/README.md) |
+| **poetry_journal** (bench → `kyrios`) | OCR ingestion, five-role local Llama 3.2 enrichment pipeline, native tool-port bridge (`7040`–`7044`), and verified host/SSH run exports. | [`poetry_journal/`](poetry_journal/README.md) |
+| **ottentos** (desktop / peripheral bench) | Standalone SDL2 (`pygame`) polytonic Greek editor and JSONL rule tables implementing the 3×3 Onset × Cadence keypad matrix. | [`ottentos/`](ottentos/README.md) · [`ottentos/BREATH_CADENCE_MATRIX.md`](ottentos/BREATH_CADENCE_MATRIX.md) |
+| **gadget** (RetroFlag GPi Case 2W, Pi Zero 2 W) | Boot overlay configuration (`vc4-kms-dpi-generic`, GPIO 26 shutdown) and minimal on-device systemd services for Raspberry Pi OS Lite arm64. | [`gadget/`](gadget/README.md) |
 
-The standalone image is built with `make -C kyrios` and staged with `kyrios/stage_card.sh`. The distribution-imaging scripts in `tools/` belong to earlier bench experiments and Kali provisioning. [kyrios technical specification](docs/KYRIOS.md) · [onyx technical specification](docs/ONYX.md)
+## Repository layout
 
-## The graph and its authors
+```text
+docs/            Explicit interface & contract specifications (KYRIOS.md, ONYX.md)
+kyrios/          Standalone Pi 5 bare-metal OS (C graph core, ARM64 kernel, Circle/wolfSSH BSP, host test suite)
+poetry_journal/  Journal OCR corpus, kyrios loader, Llama 3.2 tool-space enrichment, and verified graph exports
+ottentos/        Polytonic Greek Pygame editor, JSONL phonotactic rules, and Breath x Cadence matrix spec
+gadget/          GPi Case 2W (Pi Zero 2 W) DPI boot overlay and on-device safe-shutdown / sync scripts
+fleet/           Hardware debug configurations (OpenOCD BCM2712 SWD config for DAP-Link V2)
+tools/           Bench provisioning, network bridge, serial, and SD utility scripts
+kernel/          Earlier Rung B0/B1 BCM2711 bare-metal UART prototype (superseded on Pi 5 by kyrios/)
+runtime/         Earlier Rung 2 Python TCP port/arrival prototype (superseded by kyrios/system/)
+ledger/          Standalone Python JSONL receipt validator from early prototype rungs
+processes/       Early proof-of-concept processor wrapper script (hello-kyrios.sh)
+spaces/          Early JSON space manifest prototype (hello-kyrios.json)
+build/           Pinned Buildroot configuration fragments from earlier Linux-hosted bring-up experiments
+```
 
-The intelligence graph consists of the knowledge graph and the trace record. kyrios locates documents by address and byte length. A space groups addresses into a bounded memory allotment reached through its assigned port. Spaces and their ports organize access to the graph. The design calls for typed edges between documents and applications that execute inside their allotted spaces.
+Non-code documents — design essays, gameplans, hardware teardowns, milestone reports, reflections, and historical audits — live outside this repository under `~/dev/docs/` and `~/dev/evictions/-os/`.
 
-An **interaction** is a request from an operator or job. An **action** is what kyrios does. An **operation** joins an interaction to the actions it caused, including a refusal and its reason. A **trace** records an event. A document’s **clew** is the set of traces naming it, in record order. Together those traces let an operator reconstruct what happened to the document.
+## Quickstart: build, test, and stage `kyrios`
 
-kyrios and its operators author graph changes. onyx reads the graph without adding an observation to its history or increasing a document’s weight. It can combine those reads with evidence from the wire or the processor. Its condensed reports are the audit receipts. If an operator acts on a report, kyrios records the resulting operation. The report ledger lives on onyx.
+Run from the repository root using the project virtual environment (`.venv/`):
 
-## Boot and operating states
+```sh
+# Build the standalone Pi 5 SD kernel image (kyrios/_build/standalone/kyrios-standalone.img)
+make -C kyrios
 
-| Stage | Boot source | Behavior | Evidence |
-| --- | --- | --- | --- |
-| Standalone bring-up | The Pi 5 firmware loads the kyrios kernel from SD. | kyrios initializes the graph and accepts local input. Ethernet starts independently. Anyone who can reach the SSH listener can use the console. | Demonstrated on the Pi 5 on 26 November 2026. A wired keyboard worked, SSH advertised on Ethernet, and a guest session read the graph’s address table and its boot trace. |
-| Full provenance | onyx supplies the identified kyrios image and controls its start. | kyrios opens its terminal and audit interfaces under supervision. Loss of onyx or of the required link halts graph operations. | Design target. Acceptance requires an observed onyx-originated boot through the first graph operation and an observed halt on loss of supervision. |
+# Run the host C + Python graph, memory, decay, epistemic-frame, and SSH regression suites
+make -C kyrios check check-ssh
 
-The standalone boot is usable with onyx disconnected. A guest SSH login, a matching SD image digest and kyrios’s own boot trace each establish something about that boot. Independent evidence that onyx supplied and started the image belongs to the second stage.
+# Stage and verify a mounted FAT boot partition with an Ed25519 public key
+./kyrios/stage_card.sh /path/to/mounted/boot-partition "$HOME/.ssh/id_ed25519.pub"
+./kyrios/stage_card.sh --verify /path/to/mounted/boot-partition "$HOME/.ssh/id_ed25519.pub"
+```
 
-## State and provenance
+## Graph concepts
 
-kyrios holds the current state. A document’s policy and its `rho` decay schedule determine whether it stays there. Durable storage has a separate purpose. A cold start must recover retained documents, their address mappings and the associated record. The demonstrated standalone image holds the graph in RAM. Its SD card already stores boot files and the card’s SSH identity.
+- **Spaces & ports:** Memory is partitioned into bounded spaces (`kyrios`, `onyx`, `hello-kyrios`, and on-demand `tool-*` spaces) addressed through decimal port numbers (`7037` operator, `7038` audit, `7040`–`7044` tool spaces).
+- **Operations & traces:** An **interaction** is a request arriving at a port; an **action** is `kyrios`'s `done` or `refused` outcome. Every trace after the first chains the SHA-256 digest (`prev`) of the preceding trace line in `record.jsonl`.
+- **Clews:** A document's **clew** (`7038 clew <space> <label>`) is the ordered slice of traces naming that document.
+- **Zero-perturbation audit:** Inspection reads on port `7038` (`record`, `table`, `read`, `clew`, `eth`) write no trace and add no `rho` decay weight.
 
-Eviction moves selected content or record history to the destination prescribed by policy. Provenance must survive the move so an operator can identify and check the evicted bytes. onyx can recommend eviction. kyrios or its operator decides under policy. When onyx carries out a trace eviction, the paired design calls for kyrios to be halted during the transfer.
+## Standing engineering rules
 
-## Acceptance evidence
-
-| Capability | Observation that establishes it |
-| --- | --- |
-| Durable graph state | Create and revise a document, capture its identity, content hash and clew, then cold-boot kyrios. Read back the same final bytes and history. Check recovery after an interrupted write before relying on it for graph storage. |
-| onyx-controlled boot | From the Kali terminal, identify the chosen image, observe its delivery and start, and correlate the first kyrios boot trace with external evidence. Read the graph through the audit port, then exercise loss of supervision and observe the resulting state. |
-
-The storage format, boot transport, and means of detecting a live supervisor remain engineering decisions. The existing standalone image supplies a known kernel and a working console against which those decisions can be tested.
+- **Append-only history:** Never edit a trace or receipt in place; corrections are new entries in the lineage. Grants and refusals are both traced with explicit reasons.
+- **No agent `sudo`:** Agents never invoke `sudo` on the host. When root privileges are required (mounting/flashing removable media), provide a self-contained script for the operator to inspect and run.
+- **Isolated Python:** All Python dependencies and invocations run inside project `.venv/` environments (`kyrios/host/requirements.txt`, `poetry_journal/enrichment/requirements.txt`); never use system `pip`.
+- **Hardware evidence:** Do not declare target functionality operational without physical hardware verification. Preserve UART and SWD (`DAP-Link V2`) observability, and do not modify Pi 5 boot EEPROM.

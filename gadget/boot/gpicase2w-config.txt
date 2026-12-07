@@ -1,0 +1,13 @@
+# GPi Case 2W — append to /boot/firmware/config.txt
+# Uses standard Bookworm overlays only (no dpi-pizero-gpicase, no FKMS).
+# Source: trya/gpi-case-overlays, verified working on Pi OS Bookworm arm64.
+
+# DPI display: 640x480, RGB666 padhi (skips GPIO 10,11,18,19,26,27)
+dtoverlay=vc4-kms-dpi-generic
+dtparam=hactive=640,hfp=41,hsync=40,hbp=41
+dtparam=vactive=480,vfp=18,vsync=9,vbp=18
+dtparam=clock-frequency=24000000,rgb666-padhi
+dtparam=width-mm=60,height-mm=45
+
+# Safe shutdown: GPIO 26 power switch -> KEY_POWER -> systemd poweroff
+dtoverlay=gpio-shutdown,gpio_pin=26

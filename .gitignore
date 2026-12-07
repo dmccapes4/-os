@@ -1,8 +1,11 @@
 .venv/
 __pycache__/
 .pytest_cache/
+*.pyc
 *.img
+*.img.xz
 *.iso
+*.xz
 _build/
-# Vendored PDF deps for tools/gen_howto_pdf.py (platform .so; install locally)
+gadget/cache/
 tools/pylibs/
