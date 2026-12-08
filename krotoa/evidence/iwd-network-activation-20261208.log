@@ -1,0 +1,33 @@
+boot: 72 exact module files verified
+crypto: 6 exact module files verified
+wifi: 10 exact module files verified
+sysinit.target: Found ordering cycle on systemd-timesyncd.service/start
+sysinit.target: Found dependency on krotoa-modules.service/start
+sysinit.target: Found dependency on sysinit.target/start
+sysinit.target: Job systemd-timesyncd.service/start deleted to break ordering cycle starting with sysinit.target/start
+sysinit.target: Found ordering cycle on systemd-timesyncd.service/start
+sysinit.target: Found dependency on krotoa-modules.service/start
+sysinit.target: Found dependency on sysinit.target/start
+sysinit.target: Job systemd-timesyncd.service/start deleted to break ordering cycle starting with sysinit.target/start
+sysinit.target: Found ordering cycle on systemd-timesyncd.service/start
+sysinit.target: Found dependency on krotoa-modules.service/start
+sysinit.target: Found dependency on sysinit.target/start
+sysinit.target: Job systemd-timesyncd.service/start deleted to break ordering cycle starting with sysinit.target/start
+Synchronizing state of iwd.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable iwd
+Created symlink /etc/systemd/system/multi-user.target.wants/krotoa-modules.service → /etc/systemd/system/krotoa-modules.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/iwd.service → /lib/systemd/system/iwd.service.
+DEVICE  TYPE      STATE                   CONNECTION 
+lo      loopback  connected (externally)  lo         
+usb0    ethernet  unmanaged               --         
+Id=krotoa-radio.service
+ActiveState=active
+SubState=running
+
+Id=iwd.service
+ActiveState=active
+SubState=running
+
+Id=NetworkManager.service
+ActiveState=active
+SubState=running

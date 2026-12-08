@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-12-08T17:25:48.517798+00:00",
+  "serial": "ZL8324ZNRK",
+  "boot_id": "23f34e85-aef5-475f-8a6f-fe0f89d3f8a2",
+  "kernel": "7.3.0-rc4-kangaroo-fogona+",
+  "boot_image_replaced": false,
+  "supersedes": "evidence/network-final-verification-20261208.json (iwd conffile choice was pending there; now configured)",
+  "packages": [
+    "iwd installed 2.3-1+deb12u1",
+    "kmod installed 30+20221128-1",
+    "libell0 installed 0.56-3",
+    "nano installed 7.2-1+deb12u1",
+    "network-manager installed 1.42.4-1+deb12u1",
+    "sudo installed 1.9.13p3-1+deb12u4",
+    "wpasupplicant not-installed"
+  ],
+  "package_audit": "clean",
+  "module_manifest_sha256": "2199f015fed9dab635e708a1e8431639889fd88b22db60cd07a564ed15cc903f",
+  "loaded_modules_match_explicit_manifest": true,
+  "loaded_module_count": 84,
+  "module_helper_disabled": true,
+  "generic_udev_loading_disabled": true,
+  "modprobe_command_absent": true,
+  "services": [
+    "active",
+    "active",
+    "active",
+    "active",
+    "active",
+    "active"
+  ],
+  "failed_services": [],
+  "network": "DEVICE              TYPE      STATE                   CONNECTION  \nwlan0               wifi      connected               krotoa-home \nlo                  loopback  connected (externally)  lo          \n/net/connman/iwd/0  wifi-p2p  disconnected            --          \nqrtr0               gsm       unavailable             --          \nusb0                ethernet  unmanaged               --",
+  "root_visible_entries": [],
+  "archive": "/var/backups/krotoa/root-builds-20261208",
+  "archived_entries": 37,
+  "profile": "/etc/NetworkManager/system-connections/krotoa-home.nmconnection",
+  "credentials_exported": false,
+  "physical_display_tested_this_turn": false,
+  "remaining_limits": [
+    "No long-term Wi-Fi stability test",
+    "No accelerated rendering/codec workload, Bluetooth pairing, audio, cellular or suspend qualification",
+    "WPS and EAP-MSCHAPv2 need additional kernel support",
+    "Existing PLL/RCG and Wi-Fi scan warnings remain",
+    "Original R4 image is historical and does not include these changes"
+  ]
+}

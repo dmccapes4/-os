@@ -1,0 +1,130 @@
+{
+  "serial": "ZL8324ZNRK",
+  "partitions": {
+    "modem": "29bbd4e7-572e-2d54-95f1-1b907ed49173",
+    "bluetooth": "43cf940a-7433-5903-560f-6dcf77c8b4dd"
+  },
+  "files": [
+    {
+      "source": "/mnt/krotoa-stock/bluetooth/image/apbtfw11.tlv",
+      "destination": "/lib/firmware/qca/apbtfw11.tlv",
+      "sha256": "c7c3d29da3bb141e81528f8dad9d283c56262c9e7a272249633d59946474876a",
+      "bytes": 226988
+    },
+    {
+      "source": "/mnt/krotoa-stock/bluetooth/image/apnv11.bin",
+      "destination": "/lib/firmware/qca/apnv11.bin",
+      "sha256": "ee8ffd472c29f3b1e6878dfef84a372769f05a2ba6e4092723bf19cfda32ce02",
+      "bytes": 5002
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/venus.mbn",
+      "destination": "/lib/firmware/venus.mbn",
+      "sha256": "1243282a8b61537fea14fbcd5d2474553af0e2a1dc4086fa2c47db29910b7bdd",
+      "bytes": 1852900
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/ipa_fws.b00",
+      "destination": "/lib/firmware/ipa_fws.b00",
+      "sha256": "98b58a660a6a24e1a5c7b13febebe1f1c644641e5604d151eb8c41b9e0a0c670",
+      "bytes": 212
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/ipa_fws.b01",
+      "destination": "/lib/firmware/ipa_fws.b01",
+      "sha256": "6a08c5fa60ba31123a8f39b413727a53ea1c8714ab9f9ae60cb3839610e75c92",
+      "bytes": 6808
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/ipa_fws.b02",
+      "destination": "/lib/firmware/ipa_fws.b02",
+      "sha256": "159347985417da967000ab4215e0bfd6ccb650f2129fb02a1fca836f62b9795d",
+      "bytes": 12040
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/ipa_fws.b03",
+      "destination": "/lib/firmware/ipa_fws.b03",
+      "sha256": "14024088f436ebd24b097cb113b2177e12c939efdac0211d560c7cc498611507",
+      "bytes": 128
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/ipa_fws.b04",
+      "destination": "/lib/firmware/ipa_fws.b04",
+      "sha256": "8d572c4b4dee9572d90ab90137ec030331856bbfd8bf2e6ee315da4a5bab3373",
+      "bytes": 320
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/ipa_fws.mdt",
+      "destination": "/lib/firmware/ipa_fws.mdt",
+      "sha256": "ad699e5a8d453940e256f99991056a60d89ea9f69ade5199a5b0a9a1e00ff42c",
+      "bytes": 7020
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.b00",
+      "destination": "/lib/firmware/cdsp.b00",
+      "sha256": "192d84b77a33cd27b07cef3ce6b494a7e872ee31c132ef34ab12172475c3f26f",
+      "bytes": 468
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.b01",
+      "destination": "/lib/firmware/cdsp.b01",
+      "sha256": "7a316badda89d7672ace8205c99c66240c01ca912db1a5aa683db3bf70c69a3f",
+      "bytes": 7192
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.b02",
+      "destination": "/lib/firmware/cdsp.b02",
+      "sha256": "f3a0cbeabc8e35dbcb24f7130f6666b49e0fbd7bbe8190122b7ec516af6a1ad6",
+      "bytes": 235672
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.b03",
+      "destination": "/lib/firmware/cdsp.b03",
+      "sha256": "b7b0d20d24be2d161e0dba4d33f92e9657d5da403d6d54a455e8eabb0671aa6e",
+      "bytes": 106620
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.b04",
+      "destination": "/lib/firmware/cdsp.b04",
+      "sha256": "c033f0d945067c205ea3527cce361fcad5eb7a7a9f32c5759f7c5a638861b776",
+      "bytes": 1100
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.b05",
+      "destination": "/lib/firmware/cdsp.b05",
+      "sha256": "ac1c627a3a394c014042d5538f1d4d8b1cfac2fd834be6c01a510f53b8991999",
+      "bytes": 2153308
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.b06",
+      "destination": "/lib/firmware/cdsp.b06",
+      "sha256": "bf93c8d1846a1e356c62659792bb68b7d6b7dcfb0b76389ba9c24aa7d74e9701",
+      "bytes": 23392
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.b08",
+      "destination": "/lib/firmware/cdsp.b08",
+      "sha256": "ebe91315422211162e2253ef397ab9faccf87a429622d45ea6e749f108cc5fd9",
+      "bytes": 611192
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.b09",
+      "destination": "/lib/firmware/cdsp.b09",
+      "sha256": "8d605a13faa19f2110829c9b40520879560da45605b90054c558cffabbf2e15c",
+      "bytes": 2592
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.b11",
+      "destination": "/lib/firmware/cdsp.b11",
+      "sha256": "ec51ff6ef58b3ed1a4fe2047df6c0f332ff09c1965ce9764a8dcb03fa5f8ef16",
+      "bytes": 58900
+    },
+    {
+      "source": "/mnt/krotoa-stock/modem/image/cdsp.mdt",
+      "destination": "/lib/firmware/cdsp.mdt",
+      "sha256": "f527c2f9eea891377c5600c13ddd5fd89e7e7bffe11e71363d84296a8278dcd4",
+      "bytes": 7660
+    }
+  ],
+  "qualification": "Copied and hash verified; driver initialization not yet tested."
+}

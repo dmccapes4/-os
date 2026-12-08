@@ -1,0 +1,61 @@
+/lib/firmware/krotoa/modem.b00: OK
+/lib/firmware/krotoa/modem.b01: OK
+/lib/firmware/krotoa/modem.b02: OK
+/lib/firmware/krotoa/modem.b03: OK
+/lib/firmware/krotoa/modem.b04: OK
+/lib/firmware/krotoa/modem.b05: OK
+/lib/firmware/krotoa/modem.b06: OK
+/lib/firmware/krotoa/modem.b07: OK
+/lib/firmware/krotoa/modem.b08: OK
+/lib/firmware/krotoa/modem.b09: OK
+/lib/firmware/krotoa/modem.b10: OK
+/lib/firmware/krotoa/modem.b11: OK
+/lib/firmware/krotoa/modem.b12: OK
+/lib/firmware/krotoa/modem.b14: OK
+/lib/firmware/krotoa/modem.b15: OK
+/lib/firmware/krotoa/modem.b16: OK
+/lib/firmware/krotoa/modem.b17: OK
+/lib/firmware/krotoa/modem.b18: OK
+/lib/firmware/krotoa/modem.b19: OK
+/lib/firmware/krotoa/modem.b22: OK
+/lib/firmware/krotoa/modem.b23: OK
+/lib/firmware/krotoa/modem.b24: OK
+/lib/firmware/krotoa/modem.b25: OK
+/lib/firmware/krotoa/modem.b26: OK
+/lib/firmware/krotoa/modem.b27: OK
+/lib/firmware/krotoa/modem.b28: OK
+/lib/firmware/krotoa/modem.b29: OK
+/lib/firmware/krotoa/modem.mdt: OK
+/lib/firmware/krotoa/wlanmdsp.mbn: OK
+/lib/firmware/ath10k/WCN3990/hw1.0/board-snoc-c800000.wifi.bin: OK
+/lib/firmware/ath10k/WCN3990/hw1.0/firmware-5.bin: OK
+/usr/local/libexec/krotoa/rmtfs: OK
+/usr/local/libexec/krotoa/tqftpserv: OK
+Removed "/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service".
+Removed "/etc/systemd/system/multi-user.target.wants/systemd-networkd.service".
+Removed "/etc/systemd/system/dbus-org.freedesktop.network1.service".
+Removed "/etc/systemd/system/sockets.target.wants/systemd-networkd.socket".
+Removed "/etc/systemd/system/sysinit.target.wants/systemd-network-generator.service".
+N
+
+0
+N
+N
+Y
+-1
+Y
+N
+Y
+d968af44-efea-4958-bd6a-45f640dfaf3f
+warm
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+total 44
+drwx------  5 root root  4096 Dec  8 17:18 .
+drwxrwxr-x 18 root root  4096 Dec  8 17:15 ..
+-rw-------  1 root root 13210 Dec  8 16:04 .bash_history
+-rw-r--r--  1 root root   571 Apr 10  2021 .bashrc
+drwxr-xr-x  3 root root  4096 Dec  8 14:30 .local
+-rw-r--r--  1 root root   161 Jul  9  2019 .profile
+drwx------  2 root root  4096 Dec  7 23:00 .ssh
+drwx------  2 root root  4096 Dec  8 10:12 .w3m

@@ -1,0 +1,24 @@
+cfa3c56d2d773bcdbf4c3c6a9c97207af286f2ab0d51e79eb5ab5c517898c994  /lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/algif_hash.ko
+29b1344736f01f58a49463599d899e7536be8baf954dfc72ee9d404bce227651  /lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/algif_skcipher.ko
+ActiveState=active
+SubState=running
+Dec 08 17:11:27 krotoa iwd[4185]:         CONFIG_CRYPTO_DES3_EDE_X86_64
+Dec 08 17:11:27 krotoa iwd[4185]:         CONFIG_CRYPTO_SHA256_SSSE3
+Dec 08 17:11:27 krotoa systemd[1]: iwd.service: Main process exited, code=exited, status=1/FAILURE
+Dec 08 17:11:27 krotoa systemd[1]: iwd.service: Failed with result 'exit-code'.
+Dec 08 17:11:27 krotoa systemd[1]: Failed to start iwd.service - Wireless service.
+Dec 08 17:11:27 krotoa systemd[1]: iwd.service: Scheduled restart job, restart counter is at 5.
+Dec 08 17:11:27 krotoa systemd[1]: Stopped iwd.service - Wireless service.
+Dec 08 17:11:27 krotoa systemd[1]: iwd.service: Start request repeated too quickly.
+Dec 08 17:11:27 krotoa systemd[1]: iwd.service: Failed with result 'exit-code'.
+Dec 08 17:11:27 krotoa systemd[1]: Failed to start iwd.service - Wireless service.
+Dec 08 17:12:38 krotoa systemd[1]: Starting iwd.service - Wireless service...
+Dec 08 17:12:38 krotoa iwd[4275]: No Diffie-Hellman support found, WPS will not be available
+Dec 08 17:12:38 krotoa iwd[4275]: The following options are missing in the kernel:
+Dec 08 17:12:38 krotoa iwd[4275]:         CONFIG_KEY_DH_OPERATIONS
+Dec 08 17:12:38 krotoa iwd[4275]: Wireless daemon version 2.3
+Dec 08 17:12:38 krotoa iwd[4275]: Loaded configuration from /etc/iwd/main.conf
+Dec 08 17:12:38 krotoa systemd[1]: Started iwd.service - Wireless service.
+Dec 08 17:12:38 krotoa iwd[4275]: station: Network configuration is disabled.
+Dec 08 17:12:38 krotoa iwd[4275]: EAP_MSCHAPv2 init: MD4 support not found, skipping
+Dec 08 17:12:38 krotoa iwd[4275]: Ensure that CONFIG_CRYPTO_MD4 is enabled

@@ -1,0 +1,21 @@
+Setting up iwd (2.3-1+deb12u1) ...
+
+Configuration file '/etc/iwd/main.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+ ==> Using current old file as you requested.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+active
+active
+active
+DEVICE              STATE                   CONNECTION  
+wlan0               connected               krotoa-home 
+lo                  connected (externally)  lo          
+/net/connman/iwd/0  disconnected            --          
+qrtr0               unavailable             --          
+usb0                unmanaged               --          
+iwd	2.3-1+deb12u1
+[General]
+EnableNetworkConfiguration=false

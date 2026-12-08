@@ -1,0 +1,30 @@
+#!/usr/bin/python3
+"""Load the reviewed modules in order, using kmod's insmod, without probing."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+
+p = argparse.ArgumentParser()
+p.add_argument('profile', choices=('boot', 'crypto', 'wifi'))
+p.add_argument('--check', action='store_true')
+a = p.parse_args()
+manifest = json.loads(Path('/etc/krotoa/modules.json').read_text())
+assert os.uname().release == manifest['kernel'], 'Kernel changed: regenerate and review module list'
+assert Path('/sys/firmware/devicetree/base/serial-number').read_bytes().rstrip(b'\0').decode() == manifest['serial']
+base = Path('/lib/modules') / manifest['kernel']
+selected = manifest['profiles'][a.profile]
+for entry in selected:
+    path = base / entry['path']
+    assert path.resolve().is_relative_to(base.resolve())
+    assert path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == entry['sha256'], path
+if not a.check:
+    assert os.geteuid() == 0
+    for entry in selected:
+        if not (Path('/sys/module') / entry['name']).exists():
+            subprocess.run(['/sbin/insmod', str(base / entry['path'])], check=True)
+            assert (Path('/sys/module') / entry['name']).exists(), entry['name']
+            print('Loaded ' + entry['path'], flush=True)
+print(f'{a.profile}: {len(selected)} exact module files verified', flush=True)

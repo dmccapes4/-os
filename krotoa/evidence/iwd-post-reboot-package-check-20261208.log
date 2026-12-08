@@ -1,0 +1,20 @@
+151.101.130.132 STREAM security.debian.org
+151.101.130.132 DGRAM  
+151.101.130.132 RAW    
+151.101.194.132 STREAM 
+151.101.194.132 DGRAM  
+151.101.194.132 RAW    
+151.101.2.132   STREAM 
+151.101.2.132   DGRAM  
+151.101.2.132   RAW    
+151.101.66.132  STREAM 
+151.101.66.132  DGRAM  
+151.101.66.132  RAW    
+Hit:1 https://security.debian.org/debian-security bookworm-security InRelease
+Hit:2 https://deb.debian.org/debian bookworm InRelease
+Hit:3 https://deb.debian.org/debian bookworm-updates InRelease
+Reading package lists...
+boot: 72 exact module files verified
+crypto: 6 exact module files verified
+wifi: 10 exact module files verified
+masked

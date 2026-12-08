@@ -28,7 +28,9 @@ cleanup() {
     trap - EXIT INT TERM
     set +e
     # Release WLAN while its firmware still responds, before stopping the modem.
-    timeout 20 modprobe -r ath10k_snoc
+    if test -d /sys/module/ath10k_snoc; then
+        timeout 20 /sbin/rmmod ath10k_snoc
+    fi
     if test "$(cat "$modem/state")" != offline; then
         timeout 25 sh -c 'printf stop >"$1/state"' sh "$modem"
     fi
@@ -52,7 +54,7 @@ rmtfs_pid=$!
 tftp_pid=$!
 sleep 2
 kill -0 "$rmtfs_pid" "$tftp_pid"
-modprobe ath10k_snoc
+/usr/local/sbin/krotoa-load-modules wifi
 printf start >"$modem/state"
 printf 'Krotoa radio running with read-only calibration backing\n'
 while :; do

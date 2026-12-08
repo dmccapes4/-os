@@ -1,7 +1,8 @@
 [Unit]
 Description=Krotoa Wi-Fi firmware support
-After=local-fs.target systemd-modules-load.service
-Before=wpa_supplicant@wlan0.service
+Requires=krotoa-modules.service
+After=local-fs.target krotoa-modules.service
+Before=NetworkManager.service
 StartLimitIntervalSec=300
 StartLimitBurst=2
 

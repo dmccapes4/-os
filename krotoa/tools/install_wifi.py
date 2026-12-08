@@ -20,7 +20,7 @@ for name, info in m["files"].items():
 if not a.install:
     print("Wi-Fi addon hashes verified; no device changes.")
     raise SystemExit(0)
-raise SystemExit("INSTALLATION HELD: operator reports home gateway outages when Krotoa connects. See config/wifi-incident-20261208.json; do not resume home-network radio tests.")
+raise SystemExit("Retired WPA addon installer. Krotoa now uses NetworkManager/iwd and explicit modules; see README. Historical addon validation remains available without --install.")
 assert a.package.name == "wifi-20261208-r3"
 opts = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "ServerAliveInterval=5",
         "-o", "ServerAliveCountMax=3", "-o", "StrictHostKeyChecking=yes", "-o",

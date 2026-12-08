@@ -1,0 +1,16 @@
+[Unit]
+Description=Krotoa explicitly selected kernel modules
+DefaultDependencies=no
+After=systemd-remount-fs.service systemd-udevd.service
+Before=sysinit.target shutdown.target systemd-timesyncd.service krotoa-radio.service iwd.service NetworkManager.service
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/krotoa-load-modules boot
+ExecStart=/usr/local/sbin/krotoa-load-modules crypto
+RemainAfterExit=yes
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target

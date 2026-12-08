@@ -1,0 +1,15 @@
+Setting up iwd (2.3-1+deb12u1) ...
+
+Configuration file '/etc/iwd/main.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** main.conf (Y/I/N/O/D/Z) [default=N] ? dpkg: error processing package iwd (--configure):
+ end of file on stdin at conffile prompt
+Errors were encountered while processing:
+ iwd

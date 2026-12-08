@@ -1,0 +1,6 @@
+boot: 72 exact module files verified
+crypto: 6 exact module files verified
+wifi: 10 exact module files verified
+Adding 'local diversion of /sbin/modprobe to /usr/lib/krotoa/disabled/modprobe'
+Created symlink /etc/systemd/system/systemd-modules-load.service → /dev/null.
+Explicit module policy activated; reboot verification pending.

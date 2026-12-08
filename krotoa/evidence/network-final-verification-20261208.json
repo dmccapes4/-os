@@ -1,0 +1,50 @@
+{
+  "boot_id": "23f34e85-aef5-475f-8a6f-fe0f89d3f8a2",
+  "kernel": "7.3.0-rc4-kangaroo-fogona+",
+  "unexpected_loaded_modules": [],
+  "expected_modules_not_loaded": [],
+  "kernel_module_helper": "",
+  "modprobe_in_command_path": false,
+  "wpasupplicant_executable_present": false,
+  "profile_mode": "0o600",
+  "profile_owner": 0,
+  "firmware_files_verified": 20,
+  "services": {
+    "returncode": 0,
+    "stdout": "active\nactive\nactive\nactive\nactive\nactive",
+    "stderr": ""
+  },
+  "failed_services": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "network": {
+    "returncode": 0,
+    "stdout": "DEVICE              TYPE      STATE                   CONNECTION  \nwlan0               wifi      connected               krotoa-home \nlo                  loopback  connected (externally)  lo          \n/net/connman/iwd/0  wifi-p2p  disconnected            --          \nqrtr0               gsm       unavailable             --          \nusb0                ethernet  unmanaged               --",
+    "stderr": ""
+  },
+  "routes": {
+    "returncode": 0,
+    "stdout": "default via 10.0.0.1 dev wlan0 proto dhcp src 10.0.0.247 metric 600 \n10.0.0.0/24 dev wlan0 proto kernel scope link src 10.0.0.247 metric 600 \n172.16.43.0/24 dev usb0 proto kernel scope link src 172.16.43.1",
+    "stderr": ""
+  },
+  "forwarding": {
+    "returncode": 0,
+    "stdout": "net.ipv4.ip_forward = 0\nnet.ipv6.conf.all.forwarding = 0",
+    "stderr": ""
+  },
+  "packages": {
+    "returncode": 0,
+    "stdout": "iwd unpacked 2.3-1+deb12u1\nkmod installed 30+20221128-1\nnano installed 7.2-1+deb12u1\nnetwork-manager installed 1.42.4-1+deb12u1\nsudo installed 1.9.13p3-1+deb12u4\nwpasupplicant not-installed",
+    "stderr": ""
+  },
+  "time": {
+    "returncode": 0,
+    "stdout": "NTPSynchronized=yes",
+    "stderr": ""
+  },
+  "root_visible_entries": [],
+  "archive_mode": "0o700",
+  "physical_screen_verified_this_turn": false
+}

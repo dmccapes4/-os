@@ -1,0 +1,72 @@
+23f34e85-aef5-475f-8a6f-fe0f89d3f8a2
+ 17:20:37 up 0 min,  0 user,  load average: 0.26, 0.07, 0.02
+active
+active
+active
+active
+active
+active
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+DEVICE              TYPE      STATE                   CONNECTION  
+wlan0               wifi      connected               krotoa-home 
+lo                  loopback  connected (externally)  lo          
+/net/connman/iwd/0  wifi-p2p  disconnected            --          
+qrtr0               gsm       unavailable             --          
+usb0                ethernet  unmanaged               --          
+
+Apr 10 22:45:27 krotoa krotoa-load-modules[226]: Loaded kernel/drivers/media/mc/mc.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[226]: Loaded kernel/drivers/media/common/videobuf2/videobuf2-common.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[226]: Loaded kernel/drivers/media/common/videobuf2/videobuf2-memops.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[226]: Loaded kernel/drivers/media/common/videobuf2/videobuf2-dma-contig.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[226]: Loaded kernel/drivers/media/v4l2-core/videodev.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[226]: Loaded kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[226]: Loaded kernel/drivers/media/v4l2-core/v4l2-mem2mem.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[226]: Loaded kernel/drivers/media/platform/qcom/iris/qcom-iris.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[226]: Loaded kernel/drivers/net/ipa/ipa.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[226]: boot: 72 exact module files verified
+Apr 10 22:45:27 krotoa krotoa-load-modules[379]: Loaded kernel/crypto/af_alg.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[379]: Loaded updates/krotoa/algif_hash.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[379]: Loaded updates/krotoa/algif_skcipher.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[379]: Loaded kernel/crypto/md5.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[379]: Loaded kernel/lib/crypto/libdes.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[379]: Loaded kernel/crypto/des_generic.ko
+Apr 10 22:45:27 krotoa krotoa-load-modules[379]: crypto: 6 exact module files verified
+Apr 10 22:45:27 krotoa systemd[1]: Finished krotoa-modules.service - Krotoa explicitly selected kernel modules.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.749989] qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+[    0.750014] qcom_scm firmware:scm: qseecom: untested machine, skipping
+[    0.897973] msm_dpu 5e01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -2
+[    0.897984] msm_dpu 5e01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[    0.909275] WARNING: drivers/clk/qcom/clk-rcg2.c:136 at update_config+0xd4/0xe4, CPU#3: kworker/u34:0/56
+[    3.930482] cw2217-readonly 1-0064: CW2217 firmware 0x47: fresh read-only telemetry; existing profile matched
+[    5.655774] remoteproc remoteproc0: releasing cdsp
+[    5.923053] remoteproc remoteproc2: cdsp is available
+[    5.925442] remoteproc remoteproc2: powering up cdsp
+[    5.925602] remoteproc remoteproc2: Booting fw image cdsp.mdt, size 7660
+[    6.590427] remoteproc remoteproc2: remote processor cdsp is now up
+[   12.675522] Bluetooth: Core ver 2.22
+[   12.675588] Bluetooth: HCI device and connection manager initialized
+[   12.675597] Bluetooth: HCI socket layer initialized
+[   12.675600] Bluetooth: L2CAP socket layer initialized
+[   12.675607] Bluetooth: SCO socket layer initialized
+[   12.721073] Bluetooth: HCI UART driver ver 2.3
+[   12.721086] Bluetooth: HCI UART protocol H4 registered
+[   12.721140] Bluetooth: HCI UART protocol LL registered
+[   12.721308] Bluetooth: HCI UART protocol Broadcom registered
+[   12.721339] Bluetooth: HCI UART protocol QCA registered
+[   12.721357] Bluetooth: HCI UART protocol Marvell registered
+[   12.737053] Bluetooth: hci0: setting up wcn399x
+[   12.861410] ipa 5840000.ipa: IPA driver initialized
+[   12.879632] Bluetooth: hci0: QCA Product ID   :0x0000000a
+[   12.879654] Bluetooth: hci0: QCA SOC Version  :0x40020150
+[   12.879660] Bluetooth: hci0: QCA ROM Version  :0x00000201
+[   12.879665] Bluetooth: hci0: QCA Patch Version:0x00000001
+[   12.898182] Bluetooth: hci0: QCA controller version 0x01500201
+[   12.898203] Bluetooth: hci0: QCA Downloading qca/apbtfw11.tlv
+[   12.917816] ipa 5840000.ipa: IPA driver setup completed successfully
+[   13.887249] Bluetooth: hci0: QCA Downloading qca/apnv11.bin
+[   14.035093] Bluetooth: hci0: QCA setup on UART is completed
+[   17.168497] ipa 5840000.ipa: received modem starting event
+[   17.704347] ipa 5840000.ipa: received modem running event
+[   20.837412] ath10k_snoc c800000.wifi: firmware ver  api 5 features wowlan,mgmt-tx-by-reference,non-bmi crc32 b3d4b790

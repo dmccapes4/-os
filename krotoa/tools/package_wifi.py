@@ -1,4 +1,5 @@
-"""Retain the Wi-Fi addon; handset firmware and network secrets are not bundled."""
+"""Historical WPA addon builder; existing immutable outputs remain retained."""
+raise SystemExit("Retired WPA addon builder. Current NetworkManager/iwd sources are in network-rootfs; see README. Preserve artifacts/wifi-20261208-r3 as historical recovery evidence.")
 from pathlib import Path
 import hashlib
 import json

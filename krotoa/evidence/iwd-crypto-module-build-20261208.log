@@ -1,0 +1,15 @@
+make: Entering directory '/work/build/linux-hardware'
+make[1]: Entering directory '/work/build/krotoa-iwd-modules'
+  CC [M]  af_alg.o
+  CC [M]  algif_hash.o
+  CC [M]  algif_skcipher.o
+  MODPOST Module.symvers
+  CC [M]  af_alg.mod.o
+  CC [M]  .module-common.o
+  CC [M]  algif_hash.mod.o
+  CC [M]  algif_skcipher.mod.o
+  LD [M]  af_alg.ko
+  LD [M]  algif_hash.ko
+  LD [M]  algif_skcipher.ko
+make[1]: Leaving directory '/work/build/krotoa-iwd-modules'
+make: Leaving directory '/work/build/linux-hardware'
