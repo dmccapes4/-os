@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-12-08T14:24:39.030216+00:00",
+  "extends": "config/workstation-firefox-check-20261208.json",
+  "host": "heuristic-friction",
+  "operator_report": "It is working now. I checked Google and other sites",
+  "browsing_confirmed_by_operator": true,
+  "screenshot": {
+    "path": "/tmp/codex-clipboard-e7da7706-bc4f-4148-8cf8-903fb233e7d9.png",
+    "sha256": "fefe886c4955d114797a1c04132711c785493429dd55eaccbf6a114cc76ed2ef",
+    "visible_error": "Trouble restoring the last browsing session",
+    "visible_options": [
+      "View Previous Tabs",
+      "Start New Session",
+      "Restore Session"
+    ]
+  },
+  "session_restoration_confirmed": false,
+  "session_restore_failure_cause_established": false,
+  "certificate_or_network_failure_shown_by_screenshot": false,
+  "existing_firefox_profile_modified_by_agent": false,
+  "scope": "Workstation browsing only; does not verify Firefox rendering or touch use on Krotoa."
+}

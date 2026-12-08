@@ -28,6 +28,8 @@ The retained seed is a minimal console base. Wi-Fi and the shared Gadget ddgr/w3
 
 The previously failing `wireless-regdb` upgrade also completed over Wi-Fi. Firefox ESR 153.8.0 is installed separately on the handset, but its first unprivileged headless HTTPS screenshot test timed out after 45 seconds with a SWGL framebuffer warning. Browser rendering and touchscreen use are not verified. Firefox 161 on the workstation rendered the same Debian HTTPS page in an isolated temporary profile; that does not resolve the operator's reported failure in their usual browser session. See `config/wifi-package-access-restored-20261208.json`; installation, failed render and package verification logs are retained under `evidence/`.
 
+**Subsequent workstation confirmation:** the operator successfully visited Google and other sites in their usual Firefox session. Their screenshot identifies a previous-session restoration failure, without showing a certificate or network error. Browsing is confirmed working; recovery of the old tabs and the cause of the restoration failure are not established. The agent did not alter the user's Firefox profile. This new evidence is recorded in `config/workstation-firefox-recovered-20261208.json` and does not change the handset Firefox limitation above.
+
 ### Retained artifacts and identity
 
 - `artifacts/base-20261207-r4/krotoa-bookworm-4g.ext4`: the clean 4,294,967,296-byte seed. SHA-256 `6d7b71b42fd3fa29b083f82259fa40e409ddebf299a78ac70624c06424a49819`.
