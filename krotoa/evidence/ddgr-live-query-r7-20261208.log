@@ -1,0 +1,14 @@
+34 53
+34 53
+[
+  {
+    "abstract": "Debian is an operating system and a distribution of Free Software. It is maintained and updated through the work of many users who volunteer their time and effort.",
+    "title": "Debian -- The Universal Operating System",
+    "url": "https://www.debian.org/"
+  },
+  {
+    "abstract": "Download Debian This page has options for downloading and installing Debian 13.8.0, the stable release. Download mirrors of installation images Installation Manual with detailed installation instructions Release notes ISO images for Debian testing Verifying authenticity of Debian images",
+    "title": "Download Debian",
+    "url": "https://www.debian.org/distrib/"
+  }
+]

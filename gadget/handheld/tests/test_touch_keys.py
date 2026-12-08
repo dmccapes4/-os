@@ -35,6 +35,7 @@ class TouchKeys(unittest.TestCase):
         self.assertEqual(self.press(s, "result:1"), "result:1")
         self.assertEqual(self.press(s, "bookmark", True), "bookmark")
         self.assertEqual(self.press(s, "bookmarks", True), "bookmarks")
+        self.assertEqual(self.press(s, "tab", True), "tab")
         self.assertFalse(any(b.action.startswith("result:") for b in buttons(s, True)))
 
     def test_wheel_reuses_history_and_char_model(self):

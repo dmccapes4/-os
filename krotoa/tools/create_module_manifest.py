@@ -29,8 +29,9 @@ roots = {
         'i2c_qcom_geni', 'qcom_spmi_adc5', 'qcom_spmi_temp_alarm',
         'qcom_stats', 'rtc_pm8xxx', 'icc_bwmon', 'socinfo', 'qcom_wdt',
         'cw2217_readonly', 'krotoa_charger', 'chipone_icnl9916', 'reset_gpio',
-        # Shared firmware processors and messaging used by sound and WLAN.
-        'rmtfs_mem', 'qcom_q6v5_pas', 'qcom_pd_mapper', 'qrtr_smd', 'fastrpc',
+        # QMI opens an AF_QIPCRTR socket; this runtime dependency is absent
+        # from modules.dep. Register QRTR before any remoteproc QMI client.
+        'rmtfs_mem', 'qrtr', 'qrtr_smd', 'qcom_q6v5_pas', 'qcom_pd_mapper', 'fastrpc',
         # Retain the existing audio stack. Its physical output is unqualified.
         'pinctrl_sm6115_lpass_lpi', 'lpasscc_sm6115', 'soundwire_qcom',
         'snd_soc_lpass_va_macro', 'snd_soc_lpass_rx_macro', 'snd_soc_lpass_tx_macro',

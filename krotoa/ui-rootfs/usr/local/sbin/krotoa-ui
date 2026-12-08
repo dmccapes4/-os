@@ -1,12 +1,16 @@
 #!/bin/sh
 set -eu
 test "$(tr -d '\000' </sys/firmware/devicetree/base/serial-number)" = ZL8324ZNRK
+test ! -f /etc/default/krotoa-ui || . /etc/default/krotoa-ui
+ui_user=${KROTOA_UI_USER:-dylan}
+ui_home=$(getent passwd "$ui_user" | cut -d: -f6)
+test -n "$ui_home" && test -d "$ui_home"
 auth=/run/krotoa-ui/Xauthority
 umask 077
 touch "$auth"
 printf 'add :0 . %s\n' "$(mcookie)" | xauth -q -f "$auth"
-chown krotoa:krotoa "$auth"
+chown "$ui_user:$(id -gn "$ui_user")" "$auth"
 export XAUTHORITY="$auth"
-export HOME=/home/krotoa
-exec xinit /usr/sbin/runuser -u krotoa /usr/local/bin/krotoa-search-session -- \
+export HOME="$ui_home"
+exec xinit /usr/sbin/runuser -u "$ui_user" /usr/local/bin/krotoa-search-session -- \
     /usr/lib/xorg/Xorg :0 vt1 -keeptty -nolisten tcp -auth "$auth"

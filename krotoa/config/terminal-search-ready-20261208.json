@@ -1,0 +1,88 @@
+{
+  "serial": "ZL8324ZNRK",
+  "boot_id": "81f9a9dd-054c-47fe-a31a-c0138298febb",
+  "ui_release": "touch-20261208-r8",
+  "ui_files_verified": {
+    "etc/X11/xorg.conf.d/20-krotoa-framebuffer.conf": true,
+    "etc/default/krotoa-ui": true,
+    "etc/krotoa/openbox.xml": true,
+    "etc/systemd/system/krotoa-search.service": true,
+    "opt/krotoa-ui/pad/osk_popup.py": true,
+    "opt/krotoa-ui/pad/terminal_keys.py": true,
+    "opt/krotoa-ui/pad/touch_keys.py": true,
+    "opt/krotoa-ui/pad/touch_terminal.py": true,
+    "opt/krotoa-ui/pad/xterm_gamepad.py": true,
+    "usr/local/bin/krotoa-search-session": true,
+    "usr/local/sbin/krotoa-ui": true
+  },
+  "ui_manifest_sha256": "728423eb67dfc02efb642519024fcfc4ccca1e08e63690ed09e7a0409dd0550d",
+  "module_manifest_sha256": "58d3e59f6df56362e0f73dfeebc98960a612be14e8ad580e7921e5c8aab4f723",
+  "qmi_handle_socket_errors": [],
+  "qmi_order_log": [
+    "Loaded kernel/net/qrtr/qrtr.ko",
+    "Loaded kernel/net/qrtr/qrtr-smd.ko",
+    "Loaded kernel/drivers/soc/qcom/qmi_helpers.ko",
+    "Loaded kernel/drivers/remoteproc/qcom_q6v5_pas.ko"
+  ],
+  "remoteproc": {
+    "remoteproc2": "running",
+    "remoteproc0": "running",
+    "remoteproc1": "running"
+  },
+  "services": {
+    "krotoa-search.service": "active",
+    "krotoa-modules.service": "active",
+    "krotoa-radio.service": "active",
+    "NetworkManager.service": "active",
+    "iwd.service": "active"
+  },
+  "ui_properties": [
+    "NRestarts=0",
+    "UnitFileState=enabled"
+  ],
+  "failed_services": [],
+  "account": "uid=1001(dylan) gid=1001(dylan) groups=1001(dylan),27(sudo)",
+  "password_state": "P",
+  "dylan_process_names": [
+    "dylan    krotoa-search-s",
+    "dylan    openbox",
+    "dylan    xterm",
+    "dylan    xterm",
+    "dylan    python",
+    "dylan    bash",
+    "dylan    ddgr",
+    "dylan    bash",
+    "dylan    w3m"
+  ],
+  "network_state": [
+    "wlan0:connected",
+    "lo:connected (externally)",
+    "/net/connman/iwd/0:disconnected",
+    "qrtr0:unavailable",
+    "usb0:unmanaged"
+  ],
+  "debian_bookmark_exists": true,
+  "bookmark_owner_uid": 1001,
+  "home_owner_uid": 1001,
+  "recorded_at": "2026-12-08T10:00:25.905292-08:00",
+  "scope": "Warm boot, on-device automated input and installation checks. Physical finger test requested; pending.",
+  "already_completed_checks": {
+    "host_tests": 8,
+    "password_authenticated_sudo": "passed before reboot; secret not retained",
+    "nano_exact_content": "evidence/terminal-nano-check-20261208.json",
+    "persistent_editor_across_tabs": true,
+    "postboot_live_ddgr_query": true,
+    "postboot_bookmark_reopened_with_marks_tab_open": true
+  },
+  "screenshots": {
+    "krotoa/artifacts/touch-demo-20261208-r7/nano-after-tab-switch.png": "7c42acbd767ba365daf2e89784175d1e0424e31d94893c77c01cf92ca08a24ad",
+    "krotoa/artifacts/touch-demo-20261208-r8/terminal-ready.png": "03322ac3235f44c4c6be098475955fd24de051091cd2917c1cb69f1e744b0691",
+    "krotoa/artifacts/touch-demo-20261208-r8/search-ready.png": "12f68a2a21a575a962578dd9609bea469dbfd0b46f48285758edf7772a9ec104",
+    "krotoa/artifacts/touch-demo-20261208-r8/bookmark-reopened.png": "5c9a05bb84bce5627bf5992520b835464eb0368326385a1cdec44f4559e9b8d3"
+  },
+  "limitations": [
+    "Long-term network stability not established; one earlier transient DNS failure was followed by successful queries.",
+    "Screen opens automatically as dylan; local screen login is not password gated. Sudo requires password.",
+    "Physical touch confirmation pending."
+  ]
+}

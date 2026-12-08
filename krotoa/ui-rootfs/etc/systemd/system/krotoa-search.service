@@ -1,6 +1,6 @@
 [Unit]
-Description=Krotoa touch search
-After=systemd-user-sessions.service krotoa-radio.service
+Description=Krotoa touch terminal and search
+After=systemd-user-sessions.service krotoa-radio.service getty@tty1.service
 Wants=krotoa-radio.service
 Conflicts=getty@tty1.service
 StartLimitIntervalSec=60

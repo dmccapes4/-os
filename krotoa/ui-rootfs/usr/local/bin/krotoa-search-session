@@ -6,13 +6,16 @@ export SDL_RENDER_DRIVER=software
 export PYGAME_HIDE_SUPPORT_PROMPT=1
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
+cd "$HOME"
 openbox --config-file /etc/krotoa/openbox.xml &
 wm_pid=$!
 terminal_pid=
+shell_pid=
 panel_pid=
 cleanup() {
     trap - EXIT INT TERM
     test -z "$terminal_pid" || kill "$terminal_pid" 2>/dev/null || true
+    test -z "$shell_pid" || kill "$shell_pid" 2>/dev/null || true
     test -z "$panel_pid" || kill "$panel_pid" 2>/dev/null || true
     kill "$wm_pid" 2>/dev/null || true
 }
@@ -30,6 +33,10 @@ xterm -name krotoa-search -title 'Krotoa Search' -geometry 70x34+0+0 \
             ddgr --show-browser-logs -n 4
         done' &
 terminal_pid=$!
-/opt/krotoa-ui/venv/bin/python /opt/krotoa-ui/pad/touch_terminal.py "$terminal_pid" &
+xterm -name krotoa-shell -title 'Krotoa Terminal' -geometry 70x34+0+0 \
+    -fa 'DejaVu Sans Mono' -fs 16 -b 10 -bw 0 -bg '#0f141e' -fg '#eef2f9' \
+    -xrm 'XTerm*selectToClipboard: true' -e /bin/bash --login &
+shell_pid=$!
+/opt/krotoa-ui/venv/bin/python /opt/krotoa-ui/pad/touch_terminal.py "$terminal_pid" "$shell_pid" &
 panel_pid=$!
-wait -n "$terminal_pid" "$panel_pid"
+wait -n "$terminal_pid" "$shell_pid" "$panel_pid"

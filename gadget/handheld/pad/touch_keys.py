@@ -23,7 +23,7 @@ def buttons(state: PopupState, browser: bool = False) -> list[Button]:
                ("Save", "bookmark"), ("Marks", "bookmarks"), ("Close", "close_browser")]
     second = [("Wheel" if state.mode == "grid" else "Keys", "mode"),
               ("Up", "up"), ("Down", "down"), ("PgUp", "page_up"),
-              ("PgDn", "page_down"), ("Enter", "enter")]
+              ("PgDn", "page_down"), ("Tab", "tab") if browser else ("Enter", "enter")]
     result = [Button(label, action, (8 + i * 118, y, 112, 68))
               for y, row in ((8, top), (84, second)) for i, (label, action) in enumerate(row)]
     if state.mode == "grid":

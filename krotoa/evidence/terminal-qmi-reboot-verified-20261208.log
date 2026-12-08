@@ -1,0 +1,28 @@
+81f9a9dd-054c-47fe-a31a-c0138298febb
+ 17:54:00 up 0 min,  0 user,  load average: 0.49, 0.13, 0.04
+active
+active
+active
+active
+active
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+Apr 10 23:19:30 krotoa krotoa-load-modules[228]: Loaded kernel/net/qrtr/qrtr.ko
+Apr 10 23:19:30 krotoa krotoa-load-modules[228]: Loaded kernel/net/qrtr/qrtr-smd.ko
+Apr 10 23:19:30 krotoa krotoa-load-modules[228]: Loaded kernel/drivers/soc/qcom/qmi_helpers.ko
+Apr 10 23:19:30 krotoa krotoa-load-modules[228]: Loaded kernel/drivers/remoteproc/qcom_q6v5_pas.ko
+[    6.593311] remoteproc remoteproc2: remote processor cdsp is now up
+[    7.111237] remoteproc remoteproc1: remote processor adsp is now up
+[   17.719428] remoteproc remoteproc0: remote processor modem is now up
+[   18.903067] ath10k_snoc c800000.wifi: qmi chip_id 0x150 chip_family 0x4002 board_id 0xff soc_id 0x40690000
+MainPID=442
+NRestarts=0
+DEVICE              STATE                                  CONNECTION  
+lo                  connected (externally)                 lo          
+wlan0               connecting (getting IP configuration)  krotoa-home 
+/net/connman/iwd/0  disconnected                           --          
+usb0                unmanaged                              --          
+Charging
+330
+50
+330

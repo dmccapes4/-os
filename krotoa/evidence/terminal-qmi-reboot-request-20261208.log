@@ -1,0 +1,7 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/krotoa-search.service → /etc/systemd/system/krotoa-search.service.
+Removed "/etc/systemd/system/getty.target.wants/getty@tty1.service".
+boot: 72 exact module files verified
+214d292a-f678-466d-8578-636f78622de5
+active
+active
+active

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Portrait touch controls for the existing ddgr + w3m terminal session."""
+"""Portrait touch controls for persistent ddgr and direct shell terminals."""
 from __future__ import annotations
 import ctypes as C
 import os
@@ -21,6 +21,7 @@ class TerminalWindow:
                                     C.c_int, C.c_ulong, C.POINTER(C.c_ulong), C.POINTER(C.c_int),
                                     C.POINTER(C.c_ulong), C.POINTER(C.c_ulong), C.POINTER(C.c_void_p)], C.c_int),
             "XSetInputFocus": ([C.c_void_p, C.c_ulong, C.c_int, C.c_ulong], C.c_int),
+            "XRaiseWindow": ([C.c_void_p, C.c_ulong], C.c_int),
             "XMoveResizeWindow": ([C.c_void_p, C.c_ulong, C.c_int, C.c_int, C.c_uint, C.c_uint], C.c_int),
             "XFlush": ([C.c_void_p], C.c_int),
             "XFree": ([C.c_void_p], C.c_int),
@@ -64,6 +65,40 @@ class TerminalWindow:
         self.x.XFlush(self.display)
         return True
 
+    def show(self) -> bool:
+        win = self.window()
+        if win is None:
+            return False
+        self.x.XRaiseWindow(self.display, win)
+        return self.focus()
+
+    def keep_panel_unfocused(self, panel: int) -> None:
+        # An on-screen keyboard must receive pointer events without taking
+        # keyboard focus from the application it types into (ICCCM InputHint).
+        class WMHints(C.Structure):
+            _fields_ = [('flags', C.c_long), ('input', C.c_int), ('initial_state', C.c_int),
+                        ('icon_pixmap', C.c_ulong), ('icon_window', C.c_ulong),
+                        ('icon_x', C.c_int), ('icon_y', C.c_int),
+                        ('icon_mask', C.c_ulong), ('window_group', C.c_ulong)]
+        self.x.XGetWMHints.argtypes = [C.c_void_p, C.c_ulong]
+        self.x.XGetWMHints.restype = C.POINTER(WMHints)
+        self.x.XSetWMHints.argtypes = [C.c_void_p, C.c_ulong, C.POINTER(WMHints)]
+        self.x.XSetWMHints.restype = C.c_int
+        hints = self.x.XGetWMHints(self.display, panel)
+        value = hints.contents if hints else WMHints()
+        value.flags |= 1
+        value.input = 0
+        self.x.XSetWMHints(self.display, panel, C.byref(value))
+        if hints:
+            self.x.XFree(hints)
+        take_focus = self.x.XInternAtom(self.display, b'WM_TAKE_FOCUS', 0)
+        protocols = [x for x in self.property(panel, 'WM_PROTOCOLS') if x != take_focus]
+        self.x.XSetWMProtocols.argtypes = [C.c_void_p, C.c_ulong, C.POINTER(C.c_ulong), C.c_int]
+        self.x.XSetWMProtocols.restype = C.c_int
+        atoms = (C.c_ulong * len(protocols))(*protocols)
+        self.x.XSetWMProtocols(self.display, panel, atoms, len(protocols))
+        self.x.XFlush(self.display)
+
     def fit(self, width: int, height: int) -> bool:
         win = self.window()
         if win is None:
@@ -93,6 +128,8 @@ class XKeyboard:
                       e.KEY_APOSTROPHE: "apostrophe", e.KEY_GRAVE: "grave",
                       e.KEY_COMMA: "comma", e.KEY_DOT: "period", e.KEY_SLASH: "slash",
                       e.KEY_LEFTSHIFT: "Shift_L", e.KEY_LEFTCTRL: "Control_L",
+                      e.KEY_LEFTALT: "Alt_L", e.KEY_HOME: "Home", e.KEY_END: "End",
+                      e.KEY_DELETE: "Delete", e.KEY_INSERT: "Insert",
                       e.KEY_ENTER: "Return", e.KEY_ESC: "Escape", e.KEY_TAB: "Tab",
                       e.KEY_BACKSPACE: "BackSpace", e.KEY_UP: "Up", e.KEY_DOWN: "Down",
                       e.KEY_LEFT: "Left", e.KEY_RIGHT: "Right",
@@ -116,6 +153,31 @@ class XKeyboard:
     def syn(self):
         self.x.XFlush(self.display)
 
+    def stroke(self, stroke):
+        from evdev import ecodes as e
+        from xterm_gamepad import char_to_keyspec, emit_tap
+        if stroke.kind == 'char':
+            spec = char_to_keyspec(stroke.value)
+            if spec is None:
+                raise ValueError('Unsupported terminal character')
+            key, shift = spec
+        else:
+            names = {'Escape': e.KEY_ESC, 'Tab': e.KEY_TAB, 'Left': e.KEY_LEFT,
+                     'Right': e.KEY_RIGHT, 'Up': e.KEY_UP, 'Down': e.KEY_DOWN,
+                     'Prior': e.KEY_PAGEUP, 'Next': e.KEY_PAGEDOWN, 'Home': e.KEY_HOME,
+                     'End': e.KEY_END, 'Insert': e.KEY_INSERT, 'Delete': e.KEY_DELETE,
+                     'BackSpace': e.KEY_BACKSPACE, 'Return': e.KEY_ENTER}
+            key, shift = names[stroke.value], stroke.shift
+        if stroke.alt:
+            self.write(e.EV_KEY, e.KEY_LEFTALT, 1)
+            self.syn()
+        try:
+            emit_tap(self, key, shift=shift, ctrl=stroke.ctrl)
+        finally:
+            if stroke.alt:
+                self.write(e.EV_KEY, e.KEY_LEFTALT, 0)
+                self.syn()
+
     def __enter__(self):
         return self
 
@@ -131,9 +193,12 @@ def main() -> int:
     from evdev import ecodes as e
     from osk_popup import PopupState, load_history, save_history
     from touch_keys import WIDTH, HEIGHT, buttons, tap
+    from touch_keys import Button
+    from terminal_keys import TerminalKeys, buttons as terminal_buttons, view_buttons
     from xterm_gamepad import emit_tap, emit_text, is_pid_alive, is_w3m_active
 
     target = int(sys.argv[1])
+    shell_target = int(sys.argv[2]) if len(sys.argv) > 2 else None
     os.environ.setdefault("SDL_RENDER_DRIVER", "software")
     os.environ["SDL_MOUSE_FOCUS_CLICKTHROUGH"] = "1"
     os.environ["SDL_VIDEO_X11_WMCLASS"] = "krotoa-touch"
@@ -152,12 +217,21 @@ def main() -> int:
     history = Path.home() / ".local/share/krotoa/ddgr_history.json"
     state = PopupState(history=load_history(history))
     terminal = TerminalWindow(target)
-    for _ in range(40):
-        if terminal.fit(width, full_height-height):
-            break
-        time.sleep(0.1)
-    else:
-        raise RuntimeError("The search terminal did not open")
+    terminal.keep_panel_unfocused(pygame.display.get_wm_info()['window'])
+    shell = TerminalWindow(shell_target) if shell_target else None
+    terminals = {'search': terminal}
+    if shell:
+        terminals['terminal'] = shell
+    for window in terminals.values():
+        for _ in range(40):
+            if window.fit(width, full_height-height):
+                break
+            time.sleep(0.1)
+        else:
+            raise RuntimeError('A terminal did not open')
+    view = 'terminal' if shell else 'search'
+    terminals[view].show()
+    direct = TerminalKeys()
     dirty, browser, checked = True, False, 0.0
     down = None
 
@@ -169,11 +243,21 @@ def main() -> int:
                 browser, checked = current, time.monotonic()
             if dirty:
                 surface.fill((16, 22, 34))
-                pygame.draw.rect(surface, (10, 15, 24), (8, 164, 704, 62), border_radius=8)
-                text = state.text[:state.cursor] + "│" + state.text[state.cursor:]
-                surface.blit(font.render(text[-43:], True, (238, 242, 249)), (20, 178))
-                for b in buttons(state, browser):
+                if view == 'search':
+                    pygame.draw.rect(surface, (10, 15, 24), (8, 164, 704, 62), border_radius=8)
+                    text = state.text[:state.cursor] + "│" + state.text[state.cursor:]
+                    surface.blit(font.render(text[-43:], True, (238, 242, 249)), (20, 178))
+                    layout = [b for b in buttons(state, browser) if not b.action.startswith('cursor_')]
+                    layout += [Button('Cursor ←', 'cursor_left', (364, 628, 170, 44)),
+                               Button('Cursor →', 'cursor_right', (542, 628, 170, 44))]
+                else:
+                    layout = terminal_buttons(direct)
+                if shell:
+                    layout += view_buttons()
+                for b in layout:
                     bg = (28, 82, 60) if b.label == "GO" else (31, 43, 64)
+                    if b.action == 'view:' + view or '●' in b.label:
+                        bg = (28, 82, 60)
                     pygame.draw.rect(surface, bg, b.rect, border_radius=7)
                     pygame.draw.rect(surface, (66, 90, 130), b.rect, 1, border_radius=7)
                     label = font.render(b.label, True, (238, 242, 249))
@@ -181,7 +265,8 @@ def main() -> int:
                         label = small.render(b.label[:44], True, (238, 242, 249))
                     surface.blit(label, (b.rect[0]+(b.rect[2]-label.get_width())//2,
                                          b.rect[1]+(b.rect[3]-label.get_height())//2))
-                surface.blit(small.render("Browser" if browser else "DuckDuckGo", True, (68, 198, 190)), (500, 640))
+                if view == 'terminal':
+                    surface.blit(small.render('Direct keys · Ctrl then a letter', True, (68, 198, 190)), (370, 640))
                 screen.blit(pygame.transform.smoothscale(surface, (width, height)), (0, 0))
                 pygame.display.flip()
                 dirty = False
@@ -196,12 +281,31 @@ def main() -> int:
                 if event.type != pygame.MOUSEBUTTONUP or event.button != 1 or down is None:
                     continue
                 x, y = event.pos[0]*WIDTH/width, event.pos[1]*HEIGHT/height
-                if state.mode == "wheel" and 236 <= down[1] < 536 and abs(y-down[1]) > 35:
+                if view == 'search' and state.mode == "wheel" and 236 <= down[1] < 536 and abs(y-down[1]) > 35:
                     state.drum = 0 if down[0] < 200 else 1
                     state.step_wheel(round((down[1]-y)/45))
                     command = None
                 elif abs(x-down[0]) < 30 and abs(y-down[1]) < 30:
-                    command = tap(state, x, y, browser)
+                    hit = next((b for b in layout if b.contains(x, y)), None)
+                    if hit and hit.action.startswith('view:'):
+                        view = hit.action.split(':')[1]
+                        direct.ctrl = direct.alt = False
+                        terminals[view].show()
+                        command = None
+                    elif hit and view == 'terminal':
+                        if shell.focus():
+                            time.sleep(0.03)
+                            stroke = direct.press(hit.action)
+                            if stroke:
+                                ui.stroke(stroke)
+                        command = None
+                    elif hit and hit.action.startswith('cursor_'):
+                        state.move_cursor(-1 if hit.action.endswith('left') else 1)
+                        command = None
+                    elif view == 'search':
+                        command = tap(state, x, y, browser)
+                    else:
+                        command = None
                 else:
                     command = None
                 down, dirty = None, True
@@ -223,13 +327,15 @@ def main() -> int:
                     emit_tap(ui, e.KEY_A if command == "bookmark" else e.KEY_B)
                 else:
                     keys = {"enter": (e.KEY_ENTER, False), "back": (e.KEY_B, True),
+                            "tab": (e.KEY_TAB, False),
                             "find": (e.KEY_SLASH, False), "close_browser": (e.KEY_Q, False),
                             "up": (e.KEY_UP, False), "down": (e.KEY_DOWN, False),
                             "page_up": (e.KEY_PAGEUP, not browser),
                             "page_down": (e.KEY_PAGEDOWN, not browser)}
                     key, shift = keys[command]
                     emit_tap(ui, key, shift=shift)
-    terminal.x.XCloseDisplay(terminal.display)
+    for window in terminals.values():
+        window.x.XCloseDisplay(window.display)
     return 0
 
 

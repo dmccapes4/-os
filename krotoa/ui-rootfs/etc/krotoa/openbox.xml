@@ -6,6 +6,9 @@
     <application name="krotoa-search">
       <decor>no</decor><position force="yes"><x>0</x><y>0</y></position>
     </application>
+    <application name="krotoa-shell">
+      <decor>no</decor><position force="yes"><x>0</x><y>0</y></position>
+    </application>
     <application name="krotoa-touch">
       <decor>no</decor><layer>above</layer><focus>no</focus>
       <position force="yes"><x>0</x><y>920</y></position>

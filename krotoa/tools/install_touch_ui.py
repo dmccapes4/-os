@@ -20,7 +20,7 @@ overlay = out / "rootfs"
 shutil.copytree(root / "ui-rootfs", overlay)
 pad = overlay / "opt/krotoa-ui/pad"
 pad.mkdir(parents=True)
-for name in ("osk_popup.py", "xterm_gamepad.py", "touch_keys.py", "touch_terminal.py"):
+for name in ("osk_popup.py", "xterm_gamepad.py", "touch_keys.py", "touch_terminal.py", "terminal_keys.py"):
     shutil.copy2(root.parent / "gadget/handheld/pad" / name, pad / name)
 files = {str(p.relative_to(overlay)): hashlib.sha256(p.read_bytes()).hexdigest()
          for p in sorted(overlay.rglob("*")) if p.is_file()}
@@ -42,22 +42,24 @@ test "$(tr -d '\000' </sys/firmware/devicetree/base/serial-number)" = ZL8324ZNRK
 test "$(blkid -s PARTUUID -o value "$(findmnt -nro SOURCE /)")" = ca656aaf-7ddd-7711-dcdd-50735f45bdf1
 '''
 subprocess.run(["ssh", *opts, "root@172.16.43.1", "sh", "-s"], input=guard, text=True, check=True)
-subprocess.run(["scp", *opts, "-r", str(out), "root@172.16.43.1:/root/"], check=True)
+staging = '/var/lib/krotoa/ui-releases'
+subprocess.run(["ssh", *opts, "root@172.16.43.1", f"install -d -m 700 {staging}"], check=True)
+subprocess.run(["scp", *opts, "-r", str(out), f"root@172.16.43.1:{staging}/"], check=True)
 script = guard + f"release={args.release}\n" + r'''
-cd "/root/$release"
+cd "/var/lib/krotoa/ui-releases/$release"
 python3 - <<'CHECK'
 import hashlib, json, pathlib
 for path, expected in json.loads(pathlib.Path('manifest.json').read_text())['files'].items():
     assert hashlib.sha256((pathlib.Path('rootfs') / path).read_bytes()).hexdigest() == expected, path
 CHECK
-test ! -e "/root/$release/rollback.tar.gz"
-tar --ignore-failed-read -czf "/root/$release/rollback.tar.gz" \
+test ! -e "rollback.tar.gz"
+tar --ignore-failed-read -czf "rollback.tar.gz" \
     /opt/krotoa-ui /etc/krotoa/openbox.xml /etc/systemd/system/krotoa-search.service \
-    /usr/local/sbin/krotoa-ui /usr/local/bin/krotoa-search-session 2>/dev/null
+    /etc/default/krotoa-ui /usr/local/sbin/krotoa-ui /usr/local/bin/krotoa-search-session 2>/dev/null
 systemctl stop krotoa-search.service 2>/dev/null || true
-if ! id krotoa >/dev/null 2>&1; then
-    useradd --create-home --shell /bin/bash krotoa
-fi
+# Account creation and passwords are separate operator-authorized steps.
+. rootfs/etc/default/krotoa-ui
+id "$KROTOA_UI_USER" >/dev/null
 cp -a rootfs/. /
 chmod 755 /usr/local/sbin/krotoa-ui /usr/local/bin/krotoa-search-session
 if test ! -x /opt/krotoa-ui/venv/bin/python; then

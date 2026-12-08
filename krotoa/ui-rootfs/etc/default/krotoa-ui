@@ -1,0 +1,2 @@
+# Local account for both search and the touch terminal; passwords stay in shadow.
+KROTOA_UI_USER=dylan
