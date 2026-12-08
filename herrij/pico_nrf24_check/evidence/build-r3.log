@@ -1,0 +1,154 @@
+PICO_SDK_PATH is /work/cache/pico-sdk
+Target board (PICO_BOARD) is 'pico'.
+Using board configuration from /work/cache/pico-sdk/src/boards/include/boards/pico.h
+Pico Platform (PICO_PLATFORM) is 'rp2040'.
+Build type is Release
+TinyUSB available at /work/cache/pico-sdk/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/firmware
+[1/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2040/pico_platform/platform.c.o
+[2/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_stdlib/stdlib.c.o
+[3/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_platform_common/common.c.o
+[4/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_platform_panic/panic.c.o
+[5/84] Building C object CMakeFiles/nrf24_wiring_check.dir/main.c.o
+[6/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/common/hardware_claim/claim.c.o
+[7/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_sync_spin_lock/sync_spin_lock.c.o
+[8/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_sync/sync.c.o
+[9/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_irq/irq_handler_chain.S.o
+[10/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_gpio/gpio.c.o
+[11/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/common/pico_sync/lock_core.c.o
+[12/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/common/pico_sync/sem.c.o
+[13/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/common/pico_sync/critical_section.c.o
+[14/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_irq/irq.c.o
+[15/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/common/pico_time/timeout_helper.c.o
+[16/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/common/pico_sync/mutex.c.o
+[17/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/common/pico_util/datetime.c.o
+[18/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_timer/timer.c.o
+[19/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/common/pico_util/queue.c.o
+[20/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/common/pico_util/pheap.c.o
+[21/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/common/pico_time/time.c.o
+[22/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_pll/pll.c.o
+[23/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_uart/uart.c.o
+[24/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_vreg/vreg.c.o
+[25/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_ticks/ticks.c.o
+[26/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_bootrom/bootrom.c.o
+[27/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_bootrom/bootrom_lock.c.o
+[28/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_watchdog/watchdog.c.o
+[29/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_boot_lock/boot_lock.c.o
+[30/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_divider/divider.S.o
+[31/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_flash/flash.c.o
+[32/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_xosc/xosc.c.o
+[33/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_clocks/clocks.c.o
+[34/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_runtime/runtime.c.o
+[35/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_bit_ops/bit_ops_aeabi.S.o
+[36/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init.c.o
+[37/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init_clocks.c.o
+[38/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_divider/divider_hardware.S.o
+[39/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_runtime_init/runtime_init_stack_guard.c.o
+[40/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_double/double_aeabi_rp2040.S.o
+[41/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_int64_ops/pico_int64_ops_aeabi.S.o
+[42/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_double/double_v1_rom_shim_rp2040.S.o
+[43/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_double/double_init_rom_rp2040.c.o
+[44/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_float/float_aeabi_rp2040.S.o
+[45/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_float/float_v1_rom_shim_rp2040.S.o
+[46/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_float/float_init_rom_rp2040.c.o
+[47/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_mem_ops/mem_ops_aeabi.S.o
+[48/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_malloc/malloc.c.o
+[49/84] Building CXX object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_cxx_options/new_delete.cpp.o
+[50/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_standard_binary_info/standard_binary_info.c.o
+[51/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_atomic/atomic.c.o
+[52/84] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_crt0/crt0.S.o
+[53/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_float/float_math.c.o
+[54/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_double/double_math.c.o
+[55/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_clib_interface/newlib_interface.c.o
+[56/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_stdio_usb/reset_interface.c.o
+[57/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_stdio_usb/stdio_usb_descriptors.c.o
+[58/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_stdio/stdio.c.o
+[59/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_stdio_usb/stdio_usb.c.o
+[60/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_printf/printf.c.o
+[61/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_unique_id/unique_id.c.o
+[62/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_xip_cache/xip_cache.c.o
+[63/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_flash/flash.c.o
+[64/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/device/usbd_control.c.o
+[65/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/rp2040_usb.c.o
+[66/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/audio/audio_device.c.o
+[67/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/dfu/dfu_device.c.o
+[68/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/dcd_rp2040.c.o
+[69/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/dfu/dfu_rt_device.c.o
+[70/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/hid/hid_device.c.o
+[71/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/midi/midi_device.c.o
+[72/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/msc/msc_device.c.o
+[73/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/net/ecm_rndis_device.c.o
+[74/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/net/ncm_device.c.o
+[75/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/usbtmc/usbtmc_device.c.o
+[76/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/cdc/cdc_device.c.o
+[77/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/video/video_device.c.o
+[78/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/device/usbd.c.o
+[79/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/vendor/vendor_device.c.o
+[80/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_fix/rp2040_usb_device_enumeration/rp2040_usb_device_enumeration.c.o
+[81/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/tusb.c.o
+[82/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_spi/spi.c.o
+[83/84] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/common/tusb_fifo.c.o
+[84/84] Linking CXX executable nrf24_wiring_check.elf
+-- Using the single-header code from /work/cache/picotool/lib/nlohmann_json/single_include/
+lib/mbedtls submodule needs to be initialized for bintool hashing/signing
+mbedtls not found - no signing/hashing support will be built
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/picotool-arm64
+[1/12] Performing build step for 'flash_id'
+ninja: no work to do.
+[2/12] Performing build step for 'xip_ram_perms'
+ninja: no work to do.
+[3/12] Performing build step for 'otp_header_parser'
+ninja: no work to do.
+[4/12] Performing build step for 'enc_bootloader'
+ninja: no work to do.
+[5/12] No install step for 'flash_id'
+[6/12] No install step for 'xip_ram_perms'
+[7/12] No install step for 'enc_bootloader'
+[8/12] No install step for 'otp_header_parser'
+[9/12] Completed 'otp_header_parser'
+[10/12] Completed 'flash_id'
+[11/12] Completed 'enc_bootloader'
+[12/12] Completed 'xip_ram_perms'
+{
+  "status": "built_not_tested_on_device",
+  "target": "RP2040 Pico",
+  "load_region": "SRAM only; no flash segments",
+  "segments": [
+    {
+      "address": "0x20000000",
+      "file_bytes": 32732,
+      "memory_bytes": 38332
+    },
+    {
+      "address": "0x20041000",
+      "file_bytes": 0,
+      "memory_bytes": 2048
+    }
+  ],
+  "entry": "0x20000001",
+  "pins": {
+    "CE": 20,
+    "CSN": 17,
+    "SCK": 18,
+    "MOSI": 19,
+    "MISO": 16
+  },
+  "limitations": [
+    "Does not independently prove CE continuity",
+    "Does not prove over-air link"
+  ],
+  "files": {
+    "nrf24_wiring_check.elf": {
+      "bytes": 582368,
+      "sha256": "d887a87e489d28c905a493ab240e92b2fbddfbe23cba966c542ad771ba9f66d7"
+    },
+    "picotool-arm64": {
+      "bytes": 1729976,
+      "sha256": "d04424a09a27b8911e038dea288d16a7dbd065159ccef16c1790100f9afc6e38"
+    }
+  }
+}

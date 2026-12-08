@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-07",
+  "timezone": "America/Los_Angeles",
+  "host": "dylan@home-system.local",
+  "host_architecture": "armv6l",
+  "pico_bootsel_serial": "E0C9125B0D9B",
+  "usb_and_ram_execution": "verified",
+  "radio_result": "FAIL_SPI_RESPONSE",
+  "inference": "MISO appears undriven during register reads; specific physical cause unproven",
+  "register_writes_attempted": false,
+  "flash_comparison": "byte-identical before and after both tests",
+  "flash_range": [
+    "0x10000000",
+    "0x10200000"
+  ],
+  "flash_range_basis": "standard Pico 2 MiB; capacity not independently measured",
+  "final_pico_state": "BOOTSEL, same serial",
+  "herrij_power_issue": "unresolved; host was changed by user",
+  "files": {
+    "nrf24_wiring_check.elf": {
+      "bytes": 584096,
+      "sha256": "668d9a9bf77da70863a40a532ef2268d0e56ddf7c8c38a6c0e3a33009db96bc5"
+    },
+    "picotool-armv6": {
+      "bytes": 1242280,
+      "sha256": "fcbb93d47ccb4321deee5743ffd7ca15ed63638c69051de2f8a23d68c6c5f1be"
+    },
+    "pico-E0C9125B0D9B-flash-before.bin": {
+      "bytes": 2097152,
+      "sha256": "4bda3a28f4ffe603c0ec1258c0034d65a1a0d35ab7bd523a834608adabf03cc5"
+    },
+    "pico-E0C9125B0D9B-flash-after.bin": {
+      "bytes": 2097152,
+      "sha256": "4bda3a28f4ffe603c0ec1258c0034d65a1a0d35ab7bd523a834608adabf03cc5"
+    }
+  }
+}

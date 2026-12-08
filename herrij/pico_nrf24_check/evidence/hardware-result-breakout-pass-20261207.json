@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-07",
+  "timezone": "America/Los_Angeles",
+  "host": "dylan@home-system.local",
+  "pico_bootsel_serial": "E0C9125B0D9B",
+  "arrangement": "User rewired through Freenove FNK0081 breakout board",
+  "result": "PASS_SPI_REGISTER_ACCESS",
+  "registers_hex": {
+    "CONFIG": "08",
+    "SETUP_AW": "03",
+    "RF_CH": "02",
+    "RF_SETUP": "0f",
+    "STATUS": "0e"
+  },
+  "channel_roundtrip_hex": [
+    "2a",
+    "55",
+    "02"
+  ],
+  "original_channel_restored": true,
+  "spi_gpio": {
+    "MISO": 16,
+    "CSN": 17,
+    "SCK": 18,
+    "MOSI": 19
+  },
+  "untested": [
+    "CE GP20 continuity",
+    "Radio supply voltage and stability under RF load",
+    "Wireless send/receive link"
+  ],
+  "flash": {
+    "range": [
+      "0x10000000",
+      "0x10200000"
+    ],
+    "bytes": 2097152,
+    "sha256": "4bda3a28f4ffe603c0ec1258c0034d65a1a0d35ab7bd523a834608adabf03cc5",
+    "matches_original_backup": true
+  },
+  "final_pico_state": "ROM BOOTSEL",
+  "firmware_elf_sha256": "668d9a9bf77da70863a40a532ef2268d0e56ddf7c8c38a6c0e3a33009db96bc5",
+  "logs": {
+    "home-system-breakout-first-test.log": "4f5ee4944743ba58258151317937ed661ae02764c21201f9a6af01b06e623af4",
+    "home-system-breakout-pass-flash.log": "7b7489dba3154f79eb4615e33af3884b98c2a7019955010bc028691d4d3545bc"
+  },
+  "photo_files": {
+    "/home/dylanmccapes/Downloads/IMG_2034.jpg": "889a3183d1a298ca0af0a19a7c636561d505bd457c0c25692210fa0f75fc9f7c",
+    "/home/dylanmccapes/Downloads/IMG_2035.jpg": "c88c12ba699348a3c5169e2bea5a3871fa409be89a9892e067d39540fac8b5cd",
+    "/home/dylanmccapes/Downloads/IMG_2036.jpg": "b5c424ea31925340bd142a4e8c82f3d9fd7a8e1f39b017c1aaf1c5cd18cf08f6",
+    "/home/dylanmccapes/Downloads/IMG_2037.jpg": "b1271124b995870842855e2d47f9dde5d75f60ab8ec349052e61060f2bdf9b6f"
+  },
+  "prior_failure_cause": "Not isolated; no software change between failed and successful tests"
+}

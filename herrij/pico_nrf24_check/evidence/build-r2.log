@@ -1,0 +1,230 @@
+PICO_SDK_PATH is /work/cache/pico-sdk
+Target board (PICO_BOARD) is 'pico'.
+Using board configuration from /work/cache/pico-sdk/src/boards/include/boards/pico.h
+Pico Platform (PICO_PLATFORM) is 'rp2040'.
+Build type is Release
+TinyUSB available at /work/cache/pico-sdk/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/firmware
+[1/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_standard_binary_info/standard_binary_info.c.o
+[2/39] Building ASM object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_crt0/crt0.S.o
+[3/39] Building CXX object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_cxx_options/new_delete.cpp.o
+[4/39] Building C object CMakeFiles/nrf24_wiring_check.dir/main.c.o
+[5/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_clib_interface/newlib_interface.c.o
+[6/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_stdio_usb/reset_interface.c.o
+[7/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_stdio/stdio.c.o
+[8/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_stdio_usb/stdio_usb_descriptors.c.o
+[9/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_stdio_usb/stdio_usb.c.o
+[10/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_unique_id/unique_id.c.o
+[11/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_flash/flash.c.o
+[12/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_xip_cache/xip_cache.c.o
+[13/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_printf/printf.c.o
+[14/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/rp2040_usb.c.o
+[15/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/device/usbd_control.c.o
+[16/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/audio/audio_device.c.o
+[17/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/portable/raspberrypi/rp2040/dcd_rp2040.c.o
+[18/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/dfu/dfu_device.c.o
+[19/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/dfu/dfu_rt_device.c.o
+[20/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/hid/hid_device.c.o
+[21/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/midi/midi_device.c.o
+[22/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/msc/msc_device.c.o
+[23/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/net/ecm_rndis_device.c.o
+[24/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/net/ncm_device.c.o
+[25/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/usbtmc/usbtmc_device.c.o
+[26/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/video/video_device.c.o
+[27/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/cdc/cdc_device.c.o
+[28/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/device/usbd.c.o
+[29/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/class/vendor/vendor_device.c.o
+[30/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/pico_fix/rp2040_usb_device_enumeration/rp2040_usb_device_enumeration.c.o
+[31/39] Building ASM object pico-sdk/src/rp2040/boot_stage2/CMakeFiles/bs2_default.dir/compile_time_choice.S.o
+[32/39] Linking ASM executable pico-sdk/src/rp2040/boot_stage2/bs2_default.elf
+[33/39] Generating bs2_default.bin
+[34/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/tusb.c.o
+[35/39] Generating bs2_default_padded_checksummed.S
+[36/39] Building ASM object pico-sdk/src/rp2040/boot_stage2/CMakeFiles/bs2_default_library.dir/bs2_default_padded_checksummed.S.o
+[37/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/src/rp2_common/hardware_spi/spi.c.o
+[38/39] Building C object CMakeFiles/nrf24_wiring_check.dir/cache/pico-sdk/lib/tinyusb/src/common/tusb_fifo.c.o
+[39/39] Linking CXX executable nrf24_wiring_check.elf
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/aarch64-linux-gnu-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/aarch64-linux-gnu-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using the single-header code from /work/cache/picotool/lib/nlohmann_json/single_include/
+lib/mbedtls submodule needs to be initialized for bintool hashing/signing
+mbedtls not found - no signing/hashing support will be built
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/picotool-arm64
+[1/56] Creating directories for 'otp_header_parser'
+[2/56] Creating directories for 'flash_id'
+[3/56] Creating directories for 'enc_bootloader'
+[4/56] Creating directories for 'xip_ram_perms'
+[5/56] No download step for 'otp_header_parser'
+[6/56] No download step for 'enc_bootloader'
+[7/56] No download step for 'flash_id'
+[8/56] No download step for 'xip_ram_perms'
+[9/56] No update step for 'enc_bootloader'
+[10/56] No update step for 'otp_header_parser'
+[11/56] No update step for 'flash_id'
+[12/56] No update step for 'xip_ram_perms'
+[13/56] No patch step for 'enc_bootloader'
+[14/56] No patch step for 'flash_id'
+[15/56] No patch step for 'xip_ram_perms'
+[16/56] No patch step for 'otp_header_parser'
+[17/56] Performing configure step for 'otp_header_parser'
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Using the single-header code from /work/cache/picotool/lib/nlohmann_json/single_include/
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/picotool-arm64/otp_header_parser
+[18/56] Performing configure step for 'xip_ram_perms'
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Using precompiled xip_ram_perms.elf
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/picotool-arm64/xip_ram_perms
+[19/56] Performing configure step for 'enc_bootloader'
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Using precompiled enc_bootloader.elf
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/picotool-arm64/enc_bootloader
+[20/56] Performing configure step for 'flash_id'
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Using precompiled flash_id.bin
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/picotool-arm64/picoboot_flash_id
+[21/56] Performing build step for 'xip_ram_perms'
+ninja: no work to do.
+[22/56] No install step for 'xip_ram_perms'
+[23/56] Performing build step for 'enc_bootloader'
+ninja: no work to do.
+[24/56] Performing build step for 'flash_id'
+ninja: no work to do.
+[25/56] No install step for 'enc_bootloader'
+[26/56] No install step for 'flash_id'
+[27/56] Completed 'xip_ram_perms'
+[28/56] Completed 'enc_bootloader'
+[29/56] Completed 'flash_id'
+[30/56] Configuring flash_id_bin.h
+[31/56] Configuring rp2350.rom.h
+[32/56] Configuring enc_bootloader_elf.h
+[33/56] Building CXX object errors/CMakeFiles/errors.dir/errors.cpp.o
+[34/56] Linking CXX static library errors/liberrors.a
+[35/56] Configuring xip_ram_perms_elf.h
+[36/56] Building CXX object elf/CMakeFiles/elf.dir/elf_file.cpp.o
+[37/56] Building CXX object elf2uf2/CMakeFiles/elf2uf2.dir/elf2uf2.cpp.o
+[38/56] Linking CXX static library elf/libelf.a
+[39/56] Linking CXX static library elf2uf2/libelf2uf2.a
+[40/56] Building CXX object bintool/CMakeFiles/bintool.dir/bintool.cpp.o
+[41/56] Linking CXX static library bintool/libbintool.a
+[42/56] Performing build step for 'otp_header_parser'
+[1/2] Building CXX object CMakeFiles/otp_header_parse.dir/otp_header_parse.cpp.o
+[2/2] Linking CXX executable otp_header_parse
+[43/56] No install step for 'otp_header_parser'
+[44/56] Completed 'otp_header_parser'
+[45/56] Generating /work/build/picotool-arm64/rp2350_otp_contents.json
+[46/56] Configuring rp2350.json.h
+[47/56] Building CXX object CMakeFiles/picotool.dir/data_locs.cpp.o
+[48/56] Building CXX object CMakeFiles/picotool.dir/get_enc_bootloader.cpp.o
+[49/56] Building C object CMakeFiles/picotool.dir/lib/whereami/whereami.c.o
+[50/56] Building CXX object CMakeFiles/picotool.dir/get_xip_ram_perms.cpp.o
+[51/56] Building CXX object CMakeFiles/picotool.dir/lib/whereami/whereami++.cpp.o
+[52/56] Building CXX object CMakeFiles/picotool.dir/picoboot_connection/picoboot_connection_cxx.cpp.o
+[53/56] Building C object CMakeFiles/picotool.dir/picoboot_connection/picoboot_connection.c.o
+[54/56] Building CXX object CMakeFiles/picotool.dir/otp.cpp.o
+[55/56] Building CXX object CMakeFiles/picotool.dir/main.cpp.o
+[56/56] Linking CXX executable picotool
+{
+  "status": "built_not_tested_on_device",
+  "target": "RP2040 Pico",
+  "load_region": "SRAM only; no flash segments",
+  "segments": [
+    {
+      "address": "0x20000000",
+      "file_bytes": 32716,
+      "memory_bytes": 38316
+    },
+    {
+      "address": "0x20041000",
+      "file_bytes": 0,
+      "memory_bytes": 2048
+    }
+  ],
+  "entry": "0x20000001",
+  "pins": {
+    "CE": 20,
+    "CSN": 17,
+    "SCK": 18,
+    "MOSI": 19,
+    "MISO": 16
+  },
+  "limitations": [
+    "Does not independently prove CE continuity",
+    "Does not prove over-air link"
+  ],
+  "files": {
+    "nrf24_wiring_check.elf": {
+      "bytes": 582352,
+      "sha256": "42bd9c31cc1a576eda149f3709e61f8e3eb7873ce2aa3552eddcd690fc3c7750"
+    },
+    "picotool-arm64": {
+      "bytes": 1729976,
+      "sha256": "d04424a09a27b8911e038dea288d16a7dbd065159ccef16c1790100f9afc6e38"
+    }
+  }
+}

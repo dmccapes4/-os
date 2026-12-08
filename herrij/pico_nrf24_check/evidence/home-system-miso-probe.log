@@ -1,0 +1,13 @@
+Loading into RAM: [                              ]  0%Loading into RAM: [===                           ]  12%Loading into RAM: [=======                       ]  25%Loading into RAM: [===========                   ]  37%Loading into RAM: [===============               ]  50%Loading into RAM: [==================            ]  62%Loading into RAM: [======================        ]  75%Loading into RAM: [==========================    ]  87%Loading into RAM: [==============================]  100%
+Loading into RAM: [                              ]  0%Loading into RAM: [==============================]  100%
+Verifying RAM:    [                              ]  0%Verifying RAM:    [===                           ]  12%Verifying RAM:    [=======                       ]  25%Verifying RAM:    [===========                   ]  37%Verifying RAM:    [===============               ]  50%Verifying RAM:    [==================            ]  62%Verifying RAM:    [======================        ]  75%Verifying RAM:    [==========================    ]  87%Verifying RAM:    [==============================]  100%
+  OK
+Verifying RAM:    [                              ]  0%Verifying RAM:    [==============================]  100%
+  OK
+
+The device was rebooted to start the application.
+Traceback (most recent call last):
+  File "/home/dylan/.local/lib/pico-nrf24-check-20261207/capture.py", line 35, in <module>
+    fd = os.open(ports[0], os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/dev/ttyACM0'

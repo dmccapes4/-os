@@ -1,0 +1,3 @@
+d887a87e489d28c905a493ab240e92b2fbddfbe23cba966c542ad771ba9f66d7  nrf24_wiring_check.elf
+fcbb93d47ccb4321deee5743ffd7ca15ed63638c69051de2f8a23d68c6c5f1be  native-build/picotool
+ERROR: Cannot determine the flash size, so cannot save the entirety of flash, try --range.

@@ -1,0 +1,14 @@
+{
+  "picotool-rp2040": {
+    "repository": "raspberrypi/picotool",
+    "tag": "1.1.2",
+    "commit": "f6fe6b7c321a2def8950d2a440335dfba19e2eab",
+    "archive_sha256": "8d164fa17d5b8981829916f2f975dbe97e035c3d713528475fb13f8261f03123"
+  },
+  "pico-sdk-host-headers": {
+    "repository": "raspberrypi/pico-sdk",
+    "tag": "1.5.1",
+    "commit": "6a7db34ff63345a7badec79ebea3aaef1712f374",
+    "archive_sha256": "38d6fa023dccfbcd8ec426ff6a8d33d4c2fda37f1c7c4b13aa5babdc9ce4cac0"
+  }
+}

@@ -1,0 +1,77 @@
+PICO_SDK_PATH is /work/cache/pico-sdk
+Target board (PICO_BOARD) is 'pico'.
+Using board configuration from /work/cache/pico-sdk/src/boards/include/boards/pico.h
+Pico Platform (PICO_PLATFORM) is 'rp2040'.
+Build type is Release
+TinyUSB available at /work/cache/pico-sdk/lib/tinyusb/hw/bsp/rp2040; enabling build support for USB.
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/firmware
+[1/2] Building C object CMakeFiles/nrf24_wiring_check.dir/main.c.o
+[2/2] Linking CXX executable nrf24_wiring_check.elf
+-- Using the single-header code from /work/cache/picotool/lib/nlohmann_json/single_include/
+lib/mbedtls submodule needs to be initialized for bintool hashing/signing
+mbedtls not found - no signing/hashing support will be built
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build/picotool-arm64
+[1/12] Performing build step for 'flash_id'
+ninja: no work to do.
+[2/12] Performing build step for 'otp_header_parser'
+ninja: no work to do.
+[3/12] Performing build step for 'xip_ram_perms'
+ninja: no work to do.
+[4/12] Performing build step for 'enc_bootloader'
+ninja: no work to do.
+[5/12] No install step for 'flash_id'
+[6/12] No install step for 'xip_ram_perms'
+[7/12] No install step for 'otp_header_parser'
+[8/12] No install step for 'enc_bootloader'
+[9/12] Completed 'flash_id'
+[10/12] Completed 'otp_header_parser'
+[11/12] Completed 'xip_ram_perms'
+[12/12] Completed 'enc_bootloader'
+{
+  "status": "built_not_tested_on_device",
+  "target": "RP2040 Pico",
+  "load_region": "SRAM only; no flash segments",
+  "segments": [
+    {
+      "address": "0x20000000",
+      "file_bytes": 32756,
+      "memory_bytes": 32756
+    },
+    {
+      "address": "0x20008000",
+      "file_bytes": 268,
+      "memory_bytes": 5868
+    },
+    {
+      "address": "0x20041000",
+      "file_bytes": 0,
+      "memory_bytes": 2048
+    }
+  ],
+  "entry": "0x20000001",
+  "pins": {
+    "CE": 20,
+    "CSN": 17,
+    "SCK": 18,
+    "MOSI": 19,
+    "MISO": 16
+  },
+  "limitations": [
+    "Does not independently prove CE continuity",
+    "Does not prove over-air link"
+  ],
+  "files": {
+    "nrf24_wiring_check.elf": {
+      "bytes": 584096,
+      "sha256": "668d9a9bf77da70863a40a532ef2268d0e56ddf7c8c38a6c0e3a33009db96bc5"
+    },
+    "picotool-arm64": {
+      "bytes": 1729976,
+      "sha256": "d04424a09a27b8911e038dea288d16a7dbd065159ccef16c1790100f9afc6e38"
+    }
+  }
+}

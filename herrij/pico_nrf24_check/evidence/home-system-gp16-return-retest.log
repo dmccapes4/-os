@@ -1,0 +1,23 @@
+Loading into RAM: [                              ]  0%Loading into RAM: [===                           ]  12%Loading into RAM: [=======                       ]  25%Loading into RAM: [===========                   ]  37%Loading into RAM: [===============               ]  50%Loading into RAM: [==================            ]  62%Loading into RAM: [======================        ]  75%Loading into RAM: [==========================    ]  87%Loading into RAM: [==============================]  100%
+Loading into RAM: [                              ]  0%Loading into RAM: [==============================]  100%
+Verifying RAM:    [                              ]  0%Verifying RAM:    [===                           ]  12%Verifying RAM:    [=======                       ]  25%Verifying RAM:    [===========                   ]  37%Verifying RAM:    [===============               ]  50%Verifying RAM:    [==================            ]  62%Verifying RAM:    [======================        ]  75%Verifying RAM:    [==========================    ]  87%Verifying RAM:    [==============================]  100%
+  OK
+Verifying RAM:    [                              ]  0%Verifying RAM:    [==============================]  100%
+  OK
+
+The device was rebooted to start the application.
+NRF24_CHECK RAM_ONLY RP2040 SPI0_500KHZ CE_HELD_LOW
+REVISION 2 MISO_WEAK_PULL_PROBE
+PINS MISO=GP16 CSN=GP17 SCK=GP18 MOSI=GP19 CE=GP20
+MISO_PROBE pull=NONE CSN_HIGH_SAMPLES=ffff SETUP_AW=ff STATUS=ff
+MISO_PROBE pull=UP CSN_HIGH_SAMPLES=ffff SETUP_AW=ff STATUS=ff
+MISO_PROBE pull=DOWN CSN_HIGH_SAMPLES=0000 SETUP_AW=00 STATUS=00
+READ CONFIG=00 SETUP_AW=00 RF_CH=00 RF_SETUP=00 STATUS=00
+INVALID_REGISTER_RESPONSE no register writes attempted
+RESULT FAIL_SPI_RESPONSE
+LIMITS CE continuity, supply voltage, and over-air operation are not measured
+COMMAND send b to return to the ROM BOOTSEL interface
+ALIVE STATUS=ff RF_CH=ff CE_COMMAND=LOW
+ALIVE STATUS=ff RF_CH=ff CE_COMMAND=LOW
+ALIVE STATUS=ff RF_CH=ff CE_COMMAND=LOW
+RETURNING_TO_BOOTSEL
