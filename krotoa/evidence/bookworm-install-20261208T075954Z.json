@@ -1,0 +1,142 @@
+{
+  "target_serial": "ZL8324ZNRK",
+  "install_requested": true,
+  "started_utc": "20261208T075954Z",
+  "commands": [
+    {
+      "argv": [
+        "fastboot",
+        "devices",
+        "-l"
+      ],
+      "returncode": 0,
+      "stdout": "ZL8324ZNRK             fastboot\n usb:1-2.2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "serialno"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "serialno: ZL8324ZNRK\nFinished. Total time: 0.001s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "product"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "product: fogona\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "current-slot"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "current-slot: b\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "securestate"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "securestate: flashing_unlocked\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "partition-size:boot_b"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "partition-size:boot_b: 0x0000000006000000\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "partition-size:userdata"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "partition-size:userdata: 0x0000000ccc9fb000\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "battery-voltage"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "battery-voltage: 3849\nFinished. Total time: 0.001s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "erase",
+        "userdata"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Erasing 'userdata'                                 OKAY [  0.030s]\nFinished. Total time: 0.030s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "flash",
+        "userdata",
+        "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/base-20261207-r4/krotoa-bookworm-4g.sparse.img"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Warning: skip copying userdata image avb footer due to sparse image.\nSending 'userdata' (477217 KB)                     OKAY [ 14.364s]\nWriting 'userdata'                                 (bootloader) flash permission denied\nFAILED (remote: '')\nfastboot: error: Command failed\n"
+    }
+  ],
+  "status": "stopped",
+  "battery_millivolts": 3849,
+  "images": {
+    "userdata": [
+      "artifacts/base-20261207-r4/krotoa-bookworm-4g.sparse.img",
+      488670984,
+      "d80b32294f33da17d83a015143ce8aebfe268b49988ced38e3bd2a5b71311fb7"
+    ],
+    "boot_b": [
+      "artifacts/boot-20261207-r1/boot-b-krotoa-bookworm.img",
+      1478656,
+      "4a8cfd6d6e865a1015ea1a1d208b2c0e398278fe922fe1ad25d525fd83b4c3c9"
+    ]
+  },
+  "backup_manifest_sha256": "0356642759fc3d4c07780f246206b67a44a98abb0db7a7338169a45865d06d96",
+  "error": "Command failed: ['fastboot', '-s', 'ZL8324ZNRK', 'flash', 'userdata', '/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/base-20261207-r4/krotoa-bookworm-4g.sparse.img']; see /home/dylanmccapes/dev/kyrios-os/krotoa/evidence/bookworm-install-20261208T075954Z.json"
+}

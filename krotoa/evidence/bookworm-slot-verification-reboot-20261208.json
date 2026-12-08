@@ -1,0 +1,6 @@
+{
+  "command": "test \"$(cat /sys/kernel/reboot/mode)\" = warm && systemctl reboot --reboot-argument=bootloader",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": ""
+}

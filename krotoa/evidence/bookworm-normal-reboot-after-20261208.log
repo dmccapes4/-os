@@ -1,0 +1,19 @@
+c4fa0887-2b79-4865-833f-9ddd4fa524c5
+base-20261207-r4
+Debian Bookworm ARM64; recovered fogona kernel
+console=tty0 loglevel=4 panic=0 fbcon=map:0,font:8x16 consoleblank=0 clk_ignore_unused reboot=warm root=PARTUUID=ca656aaf-7ddd-7711-dcdd-50735f45bdf1 rootfstype=ext4 rootwait rw androidboot.slot_suffix=_b
+warm
+active
+active
+active
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+Fri Apr 10 13:42:05 UTC 1970
+Filesystem       1B-blocks      Used   Available Use% Mounted on
+/dev/root      54015008768 514355200 52934193152   1% /
+89dd29db91ea608d72b5b4d3d3f5816cc2d3c1dd730741dc41b20ce12f1c2b3b  /etc/default/locale
+5f636259cb19de2d08f6887bec888e4743d94b5f69e829d65b37931589c23002  /etc/machine-id
+42
+3843000
+lo
+usb0

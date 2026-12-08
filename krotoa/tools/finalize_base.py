@@ -40,12 +40,20 @@ for name in ('vmlinuz.gz', 'kernel.config'):
     shutil.copy2(w / 'artifacts/reference' / name, r / 'boot' / name)
 for name in ('sm6225-motorola-fogona-icnl9916c.dtb', 'sm6225-motorola-fogona-icnl9916c-rt9426a.dtb'):
     shutil.copy2(w / 'artifacts/reference' / name, r / 'boot/dtbs' / name)
+board = w / 'artifacts' / config['board_release']
+board_manifest = json.loads((board / 'manifest.json').read_text())
+dtb = board / 'sm6225-motorola-fogona-krotoa.dtb'
+assert sha(dtb) == board_manifest['files'][dtb.name]['sha256']
+shutil.copy2(dtb, r / 'boot/dtbs' / dtb.name)
+# Compatibility path for the currently installed U-Boot, as well as the new
+# dedicated Krotoa boot configuration. Both resolve to the same verified tree.
+shutil.copy2(dtb, r / 'boot/dtbs/sm6225-motorola-fogona-icnl9916c.dtb')
 (r / 'etc/hostname').write_text('krotoa\n')
 (r / 'etc/hosts').write_text('127.0.0.1 localhost\n127.0.1.1 krotoa\n::1 localhost ip6-localhost\n')
 (r / 'etc/fstab').write_text('LABEL=KROTOA_ROOT / ext4 defaults,noatime 0 1\n')
 (r / 'etc/resolv.conf').write_text('# Network-specific DNS is configured after hardware validation.\n')
-(r / 'etc/krotoa-build-id').write_text('krotoa-bookworm-binary-reference-20261207\nNOT_HARDWARE_TESTED\n')
-(r / 'etc/issue').write_text('Krotoa Linux — hardware qualification candidate\nUSB maintenance: 172.16.43.1\n\n')
+(r / 'etc/krotoa-build-id').write_text(config['base_release'] + '\nDebian Bookworm ARM64; recovered fogona kernel\n')
+(r / 'etc/issue').write_text('Krotoa — Debian Bookworm\nUSB maintenance: 172.16.43.1\n\n')
 sshdir = r / 'root/.ssh'
 sshdir.mkdir(mode=0o700, exist_ok=True)
 shutil.copyfile(w / 'artifacts/installation/authorized_keys', sshdir / 'authorized_keys')
@@ -91,7 +99,9 @@ manifest = {
     'status': 'candidate_not_installed_or_hardware_tested',
     'original_seed_recovered': False, 'rootfs_bytes': config['rootfs_bytes'],
     'builder_image': config['builder_image'], 'kernel_provenance': config['kernel_provenance'],
-    'charging_gate': 'bq25890_charger automatic loading held until gauge identity is verified',
+    'charging_gate': 'CW2217 identified; bq25890_charger remains held pending fresh-temperature safety qualification',
+    'board_manifest_sha256': sha(board / 'manifest.json'),
+    'reboot_policy': 'warm, via systemd-tmpfiles',
     'normal_disk_bootloader_provided': False,
     'operator_public_key_sha256': sha(sshdir / 'authorized_keys'),
     'packages_sha256': sha(w / 'evidence/base-build/packages.tsv'),

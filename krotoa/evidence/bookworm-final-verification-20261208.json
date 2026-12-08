@@ -1,0 +1,75 @@
+{
+  "verified_utc": "2026-12-08T08:21:47.894889+00:00",
+  "phone_serial": "ZL8324ZNRK",
+  "checks": {
+    "identity": {
+      "command": "set -eu; grep -qx VERSION_CODENAME=bookworm /etc/os-release; test \"$(tr -d \"\\000\" </proc/device-tree/serial-number)\" = ZL8324ZNRK; test \"$(head -n1 /etc/krotoa-build-id)\" = base-20261207-r4; test \"$(dpkg --print-architecture)\" = arm64; hostname; cat /etc/os-release; cat /etc/krotoa-build-id",
+      "returncode": 0,
+      "stdout": "krotoa\nPRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"12\"\nVERSION=\"12 (bookworm)\"\nVERSION_CODENAME=bookworm\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\nbase-20261207-r4\nDebian Bookworm ARM64; recovered fogona kernel\n",
+      "stderr": ""
+    },
+    "boot_id": {
+      "command": "cat /proc/sys/kernel/random/boot_id",
+      "returncode": 0,
+      "stdout": "43758cc3-8e68-480a-8737-95fcc6bd73b6\n",
+      "stderr": ""
+    },
+    "services": {
+      "command": "systemctl is-active krotoa-usb ssh systemd-logind",
+      "returncode": 0,
+      "stdout": "active\nactive\nactive\n",
+      "stderr": ""
+    },
+    "failed_units": {
+      "command": "systemctl --failed --no-legend --plain",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "restart_policy": {
+      "command": "cat /sys/kernel/reboot/mode",
+      "returncode": 0,
+      "stdout": "warm\n",
+      "stderr": ""
+    },
+    "boot_partition": {
+      "command": "sha256sum /dev/sdf16",
+      "returncode": 0,
+      "stdout": "cb7c98ba10276b7f86951ebdde1fceb2299ae6cb63708eccce9ecb77f258088b  /dev/sdf16\n",
+      "stderr": ""
+    },
+    "storage": {
+      "command": "findmnt /; df -B1 /; sha256sum /boot/vmlinuz.gz /boot/dtbs/sm6225-motorola-fogona-krotoa.dtb /etc/default/locale /etc/machine-id",
+      "returncode": 0,
+      "stdout": "TARGET SOURCE     FSTYPE OPTIONS\n/      /dev/sde27 ext4   rw,noatime\nFilesystem       1B-blocks      Used   Available Use% Mounted on\n/dev/root      54015008768 522686464 52925861888   1% /\nd5493030ca05cb7e0da0cfb5f4b5e72baae64f17d3e584900193ee726c54ed0e  /boot/vmlinuz.gz\n8948b6519bca987b9b6a7c3e8336470984ada3f9098f91bc59afbde9e01f96e9  /boot/dtbs/sm6225-motorola-fogona-krotoa.dtb\n89dd29db91ea608d72b5b4d3d3f5816cc2d3c1dd730741dc41b20ce12f1c2b3b  /etc/default/locale\n5f636259cb19de2d08f6887bec888e4743d94b5f69e829d65b37931589c23002  /etc/machine-id\n",
+      "stderr": ""
+    },
+    "clock_before_sync": {
+      "command": "date -u --iso-8601=seconds",
+      "returncode": 0,
+      "stdout": "1970-04-10T13:47:16+00:00\n",
+      "stderr": ""
+    },
+    "clock_sync_from_workstation": {
+      "command": "date -u -s @1796718114",
+      "returncode": 0,
+      "stdout": "Tue Dec  8 08:21:54 UTC 2026\n",
+      "stderr": ""
+    },
+    "hardware_scope": {
+      "command": "cat /sys/class/power_supply/cw221X-bat/uevent; ip -br addr; cat /sys/class/graphics/fb0/name; cat /sys/class/input/event3/device/name; test ! -e /sys/module/bq25890_charger; test ! -e /opt/kangaroo; systemctl list-unit-files \"kangaroo*\" \"krotoa*\" --no-pager",
+      "returncode": 0,
+      "stdout": "DEVTYPE=power_supply\nPOWER_SUPPLY_NAME=cw221X-bat\nPOWER_SUPPLY_TYPE=Battery\nPOWER_SUPPLY_STATUS=Charging\nPOWER_SUPPLY_HEALTH=Good\nPOWER_SUPPLY_PRESENT=1\nPOWER_SUPPLY_TECHNOLOGY=Li-ion\nPOWER_SUPPLY_CYCLE_COUNT=5\nPOWER_SUPPLY_VOLTAGE_MAX_DESIGN=4400000\nPOWER_SUPPLY_VOLTAGE_MIN_DESIGN=3400000\nPOWER_SUPPLY_VOLTAGE_NOW=3847000\nPOWER_SUPPLY_CURRENT_NOW=0\nPOWER_SUPPLY_CHARGE_FULL_DESIGN=5000000\nPOWER_SUPPLY_CHARGE_FULL=5000000\nPOWER_SUPPLY_CAPACITY=42\nPOWER_SUPPLY_CAPACITY_LEVEL=Normal\nPOWER_SUPPLY_TEMP=295\nPOWER_SUPPLY_TEMP_MAX=45\nPOWER_SUPPLY_TEMP_MIN=0\nPOWER_SUPPLY_TYPE=Battery\nlo               UNKNOWN        127.0.0.1/8 ::1/128 \nusb0             UP             172.16.43.1/24 fe80::4b:52ff:fe43:1/64 \nmsmdrmfb\nChipOne ICNL9916 Touchscreen\nUNIT FILE               STATE   PRESET\nkrotoa-ssh-keys.service enabled enabled\nkrotoa-usb.service      enabled enabled\n\n2 unit files listed.\n",
+      "stderr": ""
+    }
+  },
+  "status": "Bookworm_installed_booted_and_restart_verified",
+  "boot_id": "43758cc3-8e68-480a-8737-95fcc6bd73b6",
+  "operator_console_confirmed": true,
+  "firmware_slot_success_confirmed": true,
+  "charging_qualified": false,
+  "rtc_write_supported": false,
+  "wifi_interface_present": false,
+  "touch_registered_not_physically_tested": true,
+  "application_installed": false
+}

@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-08T07:41:17.057770+00:00",
+  "previous_boot_id": "80f054b6-260a-4a39-9d69-d73ba4b2f4e3",
+  "pre_reboot_mode": "warm",
+  "request": {
+    "returncode": 255,
+    "stdout": "",
+    "stderr": "Failed to connect to system scope bus via local transport: No such file or directory\nConnection to 172.16.42.1 closed by remote host.\n"
+  },
+  "result": "passed",
+  "elapsed_seconds": 33.04,
+  "after_reboot": "c8019218-960d-49a5-9cce-6a06e546bada\nwarm\n  UNIT LOAD ACTIVE SUB DESCRIPTION\n\n0 loaded units listed.\nactive\nactive\n14.00 81.35\n"
+}

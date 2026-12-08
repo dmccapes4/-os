@@ -12,8 +12,8 @@ import subprocess
 
 w = Path('/work')
 base = w / 'build/rootfs'
-r = w / 'build/rescue'
 config = json.loads((w / 'config/build.json').read_text())
+r = w / 'build' / config['rescue_release']
 out = w / 'artifacts' / config['rescue_release']
 assert Path('/.dockerenv').exists() and os.getuid() == 0
 assert (w / 'artifacts' / config['base_release'] / 'manifest.json').exists()
@@ -44,7 +44,7 @@ def copy_elf(logical):
         assert found, f'Missing {lib} required by {logical}'
         copy_elf(found[0])
 
-for exe in ('/bin/busybox', '/usr/sbin/sshd', '/usr/bin/ssh-keygen', '/usr/lib/openssh/sftp-server'):
+for exe in ('/bin/busybox', '/usr/sbin/sshd', '/usr/bin/ssh-keygen', '/usr/lib/openssh/sftp-server', '/usr/sbin/e2fsck', '/usr/sbin/resize2fs'):
     copy_elf(exe)
 release = json.loads((w / 'config/build.json').read_text())['kernel_release']
 for name in ('rt9426a_readonly.ko', 'bq25890_charger.ko'):
@@ -52,6 +52,10 @@ for name in ('rt9426a_readonly.ko', 'bq25890_charger.ko'):
     dst = r / logical
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(base / logical, dst)
+logical = f'usr/lib/modules/{release}/kernel/drivers/i2c/busses/i2c-qcom-geni.ko'
+dst = r / logical
+dst.parent.mkdir(parents=True, exist_ok=True)
+shutil.copyfile(base / logical, dst)
 # Available for explicit inspection/loading after gauge identification; init
 # never loads either module automatically.
 for directory in ('dev', 'dev/pts', 'proc', 'sys', 'run', 'tmp', 'etc/ssh', 'root/.ssh', 'var/empty', 'var/log', 'usr/local/sbin'):
@@ -77,7 +81,7 @@ hashed = subprocess.check_output(['openssl', 'passwd', '-6', '-stdin'], input=se
 (r / 'etc/shadow').chmod(0o600)
 (r / 'etc/nsswitch.conf').write_text('passwd: files\ngroup: files\nshadow: files\nhosts: files\n')
 (r / 'etc/hosts').write_text('127.0.0.1 localhost krotoa\n')
-(r / 'etc/krotoa-build-id').write_text('krotoa-rescue-20261207\nRAM_ONLY_NO_STORAGE_MOUNTS\nNOT_HARDWARE_TESTED\n')
+(r / 'etc/krotoa-build-id').write_text(config['rescue_release'] + '\nRAM_ONLY_NO_STORAGE_MOUNTS\n')
 (r / 'etc/ssh/sshd_config').write_text('''ListenAddress 172.16.43.1
 HostKey /etc/ssh/ssh_host_ed25519_key
 PermitRootLogin prohibit-password
@@ -98,11 +102,16 @@ names = b'\0'.join(sorted(names.rstrip(b'\0').split(b'\0'))) + b'\0'
 archive = subprocess.check_output(['cpio', '--null', '-o', '--format=newc', '--owner=0:0'], input=names, cwd=r)
 (out / 'rescue-initramfs.cpio.gz').write_bytes(gzip.compress(archive, mtime=0))
 reference = json.loads((w / 'config/reference_inputs.json').read_text())
-for name, dest in (('vmlinuz.gz', 'kernel.gz'), ('sm6225-motorola-fogona-icnl9916c-rt9426a.dtb', 'fogona.dtb')):
+for name, dest in (('vmlinuz.gz', 'kernel.gz'),):
     src = w / 'artifacts/reference' / name
     expected = next(f['sha256'] for f in reference['files'] if f['file'].endswith('/' + name))
     assert hashlib.sha256(src.read_bytes()).hexdigest() == expected
     shutil.copyfile(src, out / dest)
+board = w / 'artifacts' / config['board_release']
+dtb = board / 'sm6225-motorola-fogona-krotoa.dtb'
+board_manifest = json.loads((board / 'manifest.json').read_text())
+assert hashlib.sha256(dtb.read_bytes()).hexdigest() == board_manifest['files'][dtb.name]['sha256']
+shutil.copyfile(dtb, out / 'fogona.dtb')
 (out / 'rescue.its').write_text('''/dts-v1/;
 / {
     description = "Krotoa RAM-only rescue; pending hardware validation";
@@ -115,7 +124,7 @@ for name, dest in (('vmlinuz.gz', 'kernel.gz'), ('sm6225-motorola-fogona-icnl991
             hash { algo = "sha256"; };
         };
         fdt {
-            description = "ChipOne / RT9426A candidate board tree";
+            description = "Krotoa ChipOne / CW2217 board tree";
             data = /incbin/("fogona.dtb");
             type = "flat_dt"; arch = "arm64"; compression = "none";
             hash { algo = "sha256"; };

@@ -1,0 +1,14 @@
+[
+  {
+    "command": "run:ls scsi 4:1b /boot",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "OKAY [  0.025s]\nFinished. Total time: 0.025s\n"
+  },
+  {
+    "command": "console",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "(bootloader)             ./\n(bootloader)             ../\n(bootloader)             dtbs/\n(bootloader)             rollback/\n(bootloader)  14745184   vmlinuz.gz\n(bootloader)  14777899   vmlinuz.gz.prev\n(bootloader) \n(bootloader) 2 file(s), 4 dir(s)\n(bootloader) \nOKAY [  0.002s]\nFinished. Total time: 0.002s\n"
+  }
+]

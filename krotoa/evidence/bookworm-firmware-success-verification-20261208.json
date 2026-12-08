@@ -1,0 +1,68 @@
+{
+  "created_utc": "2026-12-08T08:20:18.020505+00:00",
+  "steps": [
+    {
+      "args": [
+        "getvar",
+        "serialno"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "serialno: ZL8324ZNRK\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "getvar",
+        "current-slot"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "current-slot: b\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "getvar",
+        "slot-successful:b"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "slot-successful:b: yes\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "getvar",
+        "slot-unbootable:b"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "slot-unbootable:b: no\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "getvar",
+        "slot-retry-count:b"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "slot-retry-count:b: 7\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "getvar",
+        "battery-voltage"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "battery-voltage: 3848\nFinished. Total time: 0.001s\n"
+    },
+    {
+      "args": [
+        "continue"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Resuming boot                                      OKAY [ 10.658s]\nFinished. Total time: 10.658s\n"
+    }
+  ],
+  "status": "Motorola_confirms_slot_b_successful_and_bootable_continued_installed_boot"
+}

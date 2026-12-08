@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-12-08T07:32:46.605742+00:00",
+  "target_serial": "ZL8324ZNRK",
+  "rescue_ram_boot": "passed; SSH and operator-confirmed visible text",
+  "installed_boot_b_written": false,
+  "persistent_rootfs_repair": "kernel restored from verified previous copy; fstab corrected; legacy Safari/viewer/audio gated off",
+  "userdata_reformatted": false,
+  "bookworm_installed": false,
+  "normal_reboot_status": "USB disconnected; did not return during subsequent checks; operator screen response pending",
+  "remaining_next_step": "Use physical screen report to distinguish power-off, bootloader/menu, or Linux failure; return to verified RAM rescue if needed",
+  "backup_directory": "artifacts/diagnostics/black-screen-20261207/rollback",
+  "gauge_evidence": "evidence/cw2217-identification-20261207.json",
+  "usb_inventory": "Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nBus 001 Device 002: ID 174c:2074 ASMedia Technology Inc. ASM1074 High-Speed hub\nBus 001 Device 003: ID 05e3:0608 Genesys Logic, Inc. Hub\nBus 001 Device 004: ID 0bda:0811 Realtek Semiconductor Corp. Realtek 8812AU/8821AU 802.11ac WLAN Adapter [USB Wireless Dual-Band Adapter 2.4/5Ghz]\nBus 001 Device 005: ID 26ce:01a2 ASRock LED Controller\nBus 001 Device 006: ID 046d:c534 Logitech, Inc. Unifying Receiver\nBus 001 Device 012: ID 3938:1397  2.4G Wireless Mouse\nBus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub\nBus 002 Device 002: ID 174c:3074 ASMedia Technology Inc. ASM1074 SuperSpeed hub\n"
+}

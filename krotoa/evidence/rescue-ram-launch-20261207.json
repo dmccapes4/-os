@@ -1,0 +1,52 @@
+{
+  "storage_write_command_issued": false,
+  "steps": [
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "usb:1-2.2",
+        "oem",
+        "run:setenv menucmd 'run fastboot_bootcmd; echo KROTOA_RAM_RESCUE_RETURNED; run fastboot; bootmenu -1'"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "OKAY [  0.000s]\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "usb:1-2.2",
+        "oem",
+        "run:printenv menucmd"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "OKAY [  0.003s]\nFinished. Total time: 0.003s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "usb:1-2.2",
+        "oem",
+        "console"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "(bootloader) menucmd=run fastboot_bootcmd; echo KROTOA_RAM_RESCUE_RETURN\n(bootloader) ED; run fastboot; bootmenu -1\nOKAY [  0.001s]\nFinished. Total time: 0.001s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "usb:1-2.2",
+        "continue"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Resuming boot                                      OKAY [  0.000s]\nFinished. Total time: 0.000s\n"
+    }
+  ]
+}

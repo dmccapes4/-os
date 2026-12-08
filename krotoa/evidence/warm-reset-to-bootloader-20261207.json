@@ -1,0 +1,7 @@
+{
+  "command": "set -eu; test \"$(sha256sum /tmp/reboot-bootloader | cut -d ' ' -f1)\" = 3f24bcc3f9e2a2e3f916960de49568fa989031a6462e1da2f31c58bd9120c185; umount /mnt/installed; echo warm > /sys/kernel/reboot/mode; cat /sys/kernel/reboot/mode; sync; /tmp/reboot-bootloader",
+  "helper_sha256": "3f24bcc3f9e2a2e3f916960de49568fa989031a6462e1da2f31c58bd9120c185",
+  "returncode": 255,
+  "stdout": "warm\n",
+  "stderr": "Timeout, server 172.16.43.1 not responding.\n"
+}

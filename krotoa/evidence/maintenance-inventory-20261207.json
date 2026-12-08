@@ -1,0 +1,38 @@
+[
+  {
+    "args": [
+      "oem",
+      "run:printenv bootcmd fastboot_bootcmd kernel_addr_r fdt_addr_r ramdisk_addr_r fastboot_addr_r"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "OKAY [  0.001s]\nFinished. Total time: 0.001s\n"
+  },
+  {
+    "args": [
+      "oem",
+      "console"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "(bootloader) bootcmd=echo KROTOA_MAINTENANCE_NO_DISK_BOOT; run fastboot;\n(bootloader)  run menucmd\n(bootloader) fastboot_bootcmd=imxtract ${fastboot_addr_r} kernel ${kerne\n(bootloader) l_addr_r} && imxtract ${fastboot_addr_r} fdt ${fdt_addr_r} \n(bootloader) && imxtract ${fastboot_addr_r} ramdisk ${ramdisk_addr_r} &&\n(bootloader)  setenv bootargs ${rescue_args} && booti ${kernel_addr_r} $\n(bootloader) {ramdisk_addr_r}:${filesize} ${fdt_addr_r}\n(bootloader) kernel_addr_r=126c00000\n(bootloader) fdt_addr_r=113200000\n(bootloader) ramdisk_addr_r=11ec00000\n(bootloader) fastboot_addr_r=113400000\nOKAY [  0.001s]\nFinished. Total time: 0.001s\n"
+  },
+  {
+    "args": [
+      "oem",
+      "run:scsi info"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "OKAY [  0.002s]\nFinished. Total time: 0.002s\n"
+  },
+  {
+    "args": [
+      "oem",
+      "console"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "(bootloader) Device 0: (0:0) Vendor: KINGSTON Prod.: TY7B-64G Rev: 0004\n(bootloader)             Type: Hard Disk\n(bootloader)             Capacity: 16.0 MB = 0.0 GB (4096 x 4096)\n(bootloader) Device 1: (0:1) Vendor: KINGSTON Prod.: TY7B-64G Rev: 0004\n(bootloader)             Type: Hard Disk\n(bootloader)             Capacity: 8.0 MB = 0.0 GB (2048 x 4096)\n(bootloader) Device 2: (0:2) Vendor: KINGSTON Prod.: TY7B-64G Rev: 0004\n(bootloader)             Type: Hard Disk\n(bootloader)             Capacity: 8.0 MB = 0.0 GB (2048 x 4096)\n(bootloader) Device 3: (0:3) Vendor: KINGSTON Prod.: TY7B-64G Rev: 0004\n(bootloader)             Type: Hard Disk\n(bootloader)             Capacity: 944.0 MB = 0.9 GB (241664 x 4096)\n(bootloader) Device 4: (0:4) Vendor: KINGSTON Prod.: TY7B-64G Rev: 0004\n(bootloader)             Type: Hard Disk\n(bootloader)             Capacity: 59116.0 MB = 57.7 GB (15133696 x 4096\n(bootloader) )\n(bootloader) Device 5: (0:5) Vendor: KINGSTON Prod.: TY7B-64G Rev: 0004\n(bootloader)             Type: Hard Disk\n(bootloader)             Capacity: 944.0 MB = 0.9 GB (241664 x 4096)\nOKAY [  0.002s]\nFinished. Total time: 0.002s\n"
+  }
+]

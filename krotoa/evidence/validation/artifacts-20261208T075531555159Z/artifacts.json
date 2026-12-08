@@ -1,0 +1,31 @@
+{
+  "artifact_hashes": "pass",
+  "fit_component_extraction": "pass",
+  "sparse_ext4_byte_roundtrip": "pass",
+  "ext4_check": "pass",
+  "machine_identity_cleared": "pass",
+  "hardware_tested": false,
+  "checked_files": [
+    "artifacts/maintenance/boot-fogona-maintenance.img",
+    "artifacts/maintenance/control.dtb",
+    "artifacts/maintenance/dummy-ramdisk",
+    "artifacts/maintenance/u-boot-fogona-maintenance.bin",
+    "artifacts/maintenance/uboot.config",
+    "artifacts/base-20261207-r4/krotoa-bookworm-4g.ext4",
+    "artifacts/base-20261207-r4/krotoa-bookworm-4g.sparse.img",
+    "artifacts/rescue-20261207-r2/fogona.dtb",
+    "artifacts/rescue-20261207-r2/kernel.gz",
+    "artifacts/rescue-20261207-r2/krotoa-rescue.itb",
+    "artifacts/rescue-20261207-r2/rescue-initramfs.cpio.gz",
+    "artifacts/rescue-20261207-r2/rescue.its",
+    "artifacts/board-20261207-cw2217/sm6225-motorola-fogona-krotoa.dts",
+    "artifacts/board-20261207-cw2217/sm6225-motorola-fogona-krotoa.dtb",
+    "artifacts/boot-20261207-r1/boot-b-krotoa-bookworm.img",
+    "artifacts/boot-20261207-r1/control.dtb",
+    "artifacts/boot-20261207-r1/dummy-ramdisk",
+    "artifacts/boot-20261207-r1/krotoa.env",
+    "artifacts/boot-20261207-r1/u-boot-fogona-krotoa.bin",
+    "artifacts/boot-20261207-r1/uboot.config"
+  ],
+  "sparse_chunks": 120
+}

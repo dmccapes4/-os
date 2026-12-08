@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "fastboot",
+    "-s",
+    "ZL8324ZNRK",
+    "boot",
+    "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/maintenance/boot-fogona-maintenance.img"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Sending 'boot.img' (1444 KB)                       OKAY [  0.042s]\nBooting                                            OKAY [ 10.435s]\nFinished. Total time: 10.479s\n",
+  "elapsed_seconds": 10.481,
+  "storage_write_command_issued": false
+}

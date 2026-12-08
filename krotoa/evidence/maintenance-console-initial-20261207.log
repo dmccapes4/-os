@@ -1,0 +1,31 @@
+(bootloader) Core:  92 devices, 31 uclasses, devicetree: separate
+(bootloader) MMC:   msm_sdc mmc@4784000: power-domain driver not found
+(bootloader) mmc@4784000: 0
+(bootloader) Loading Environment from nowhere...Loading Environment fro
+(bootloader) m nowhere... OK
+(bootloader) In:    serial,button-kbd
+(bootloader) Out:   serial,vidconsole
+(bootloader) Err:   serial,vidconsole
+(bootloader) Model: Motorola Moto G Play (2024)
+(bootloader) qcom-ufshcd ufshc@4804000: Warning: cannot get reset GPIO
+(bootloader) qcom-ufshcd ufshc@4804000: invalid ref_clk setting = 0
+(bootloader) qcom-ufshcd ufshc@4804000: [RX, TX]: gear=[3, 3], lane[2, 2
+(bootloader) ], pwr[FAST MODE, FAST MODE], rate = 2
+(bootloader) Card did not respond to voltage select! : -110
+(bootloader) Net:   No ethernet found.
+(bootloader) GENI-SE: GENI SE wrapper not found
+(bootloader) [?25h
+(bootloader) 7[r[999;999H[6n8Card did not respond to voltage select
+(bootloader) ! : -110
+(bootloader) Cannot persist EFI variables without system partition
+(bootloader) [?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0
+(bootloader) K[3;1H[2K[17;1H[2K[18;3HPress UP/DOWN to move, ENTER t
+(bootloader) o select, ESC to quit[0K[19;1H[2K[4;7H[7m1. USB mainte
+(bootloader) nance (no disk boot)[0m[5;7H2. USB serial console[6;7H3.
+(bootloader)  Show maintenance settings[7;7H4. Restart[8;7H5. Power of
+(bootloader) f[9;7Hscsi 0[10;7Hscsi 1[11;7Hscsi 2[12;7Hscsi 3[13;7H
+(bootloader) scsi 4[14;7Hscsi 5[15;7H0. Exit[17;3HHit any key to stop
+(bootloader)  autoboot: 2 [17;3HHit any key to stop autoboot: 1 [17;1H
+(bootloader) [2K[?25h[2J[1;1H
+OKAY [  0.003s]
+Finished. Total time: 0.003s

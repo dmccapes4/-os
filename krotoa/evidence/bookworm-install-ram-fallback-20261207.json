@@ -1,0 +1,6 @@
+{
+  "reason": "Motorola userdata write refused; switch to known RAM rescue for direct verified install",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Sending 'boot.img' (1444 KB)                       OKAY [  0.043s]\nBooting                                            OKAY [ 10.427s]\nFinished. Total time: 10.473s\n"
+}

@@ -1,0 +1,64 @@
+version-bootloader: U-Boot 2026.10-rc5-krotoa+
+Finished. Total time: 0.000s
+(bootloader) Core:  92 devices, 31 uclasses, devicetree: separate
+(bootloader) MMC:   msm_sdc mmc@4784000: power-domain driver not found
+(bootloader) mmc@4784000: 0
+(bootloader) Loading Environment from nowhere...
+Loading Environment fro
+(bootloader) m nowhere... OK
+(bootloader) In:    serial,button-kbd
+(bootloader) Out:   serial,vidconsole
+(bootloader) Err:   serial,vidconsole
+(bootloader) Model: Motorola Moto G Play (2024)
+(bootloader) qcom-ufshcd ufshc@4804000: Warning: cannot get reset GPIO
+(bootloader) qcom-ufshcd ufshc@4804000: invalid ref_clk setting = 0
+(bootloader) qcom-ufshcd ufshc@4804000: [RX, TX]: gear=[3, 3], lane[2, 2
+(bootloader) ], pwr[FAST MODE, FAST MODE], rate = 2
+(bootloader) Card did not respond to voltage select! : -110
+(bootloader) Net:   No ethernet found.
+(bootloader) GENI-SE: GENI SE wrapper not found
+(bootloader) [?25h
+(bootloader) 7[r[999;999H[6n8Card did not respond to voltage select
+(bootloader) ! : -110
+(bootloader) Cannot persist EFI variables without system partition
+(bootloader) [?25l[2J[1;1H[1;1H[2K[2;3H*** U-Boot Boot Menu ***[0
+(bootloader) K[3;1H[2K[18;1H[2K[19;3HPress UP/DOWN to move, ENTER t
+(bootloader) o select, ESC to quit[0K[20;1H[2K[4;7H[7m1. Boot Kroto
+(bootloader) a Linux[0m[5;7H2. USB RAM rescue[6;7H3. USB serial conso
+(bootloader) le[7;7H4. Show boot settings[8;7H5. Restart[9;7H6. Power
+(bootloader)  off[10;7Hscsi 0[11;7Hscsi 1[12;7Hscsi 2[13;7Hscsi 3[1
+(bootloader) 4;7Hscsi 4[15;7Hscsi 5[16;7H0. Exit[18;3HHit any key to 
+(bootloader) stop autoboot: 3 [18;3HHit any key to stop autoboot: 2 [1
+(bootloader) 8;3HHit any key to stop autoboot: 1 [18;1H[2K[?25h[2J[
+(bootloader) 1;1Hscanning bus for devices...
+(bootloader)   Device 0: (0:0) Vendor: KINGSTON Prod.: TY7B-64G Rev: 000
+(bootloader) 4
+(bootloader)             Type: Hard Disk
+(bootloader)             Capacity: 16.0 MB = 0.0 GB (4096 x 4096)
+(bootloader)   Device 1: (0:1) Vendor: KINGSTON Prod.: TY7B-64G Rev: 000
+(bootloader) 4
+(bootloader)             Type: Hard Disk
+(bootloader)             Capacity: 8.0 MB = 0.0 GB (2048 x 4096)
+(bootloader)   Device 2: (0:2) Vendor: KINGSTON Prod.: TY7B-64G Rev: 000
+(bootloader) 4
+(bootloader)             Type: Hard Disk
+(bootloader)             Capacity: 8.0 MB = 0.0 GB (2048 x 4096)
+(bootloader)   Device 3: (0:3) Vendor: KINGSTON Prod.: TY7B-64G Rev: 000
+(bootloader) 4
+(bootloader)             Type: Hard Disk
+(bootloader)             Capacity: 944.0 MB = 0.9 GB (241664 x 4096)
+(bootloader)   Device 4: (0:4) Vendor: KINGSTON Prod.: TY7B-64G Rev: 000
+(bootloader) 4
+(bootloader)             Type: Hard Disk
+(bootloader)             Capacity: 59116.0 MB = 57.7 GB (15133696 x 4096
+(bootloader) )
+(bootloader)   Device 5: (0:5) Vendor: KINGSTON Prod.: TY7B-64G Rev: 000
+(bootloader) 4
+(bootloader)             Type: Hard Disk
+(bootloader)             Capacity: 944.0 MB = 0.9 GB (241664 x 4096)
+(bootloader) 14777899 bytes read in 22 ms (640.6 MiB/s)
+(bootloader) Uncompressed size: 37681664 = 0x23EFA00
+(bootloader) Failed to load '/boot/dtbs/sm6225-motorola-fogona-krotoa.dt
+(bootloader) b'
+OKAY [  0.005s]
+Finished. Total time: 0.005s

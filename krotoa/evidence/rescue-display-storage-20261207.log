@@ -1,0 +1,10 @@
+/sys/class/backlight/5e94000.dsi.0/brightness: 1637
+/sys/class/backlight/5e94000.dsi.0/actual_brightness: 1637
+/sys/class/backlight/5e94000.dsi.0/max_brightness: 1637
+/sys/class/backlight/5e94000.dsi.0/bl_power: 0
+/sys/class/drm/card1-DSI-1/status: connected
+/sys/class/drm/card1-DSI-1/enabled: enabled
+/sys/class/drm/card1-DSI-1/modes: 720x1600
+720x1600
+0 msmdrmfb
+total 0

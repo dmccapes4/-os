@@ -5,6 +5,9 @@ mount -t devtmpfs devtmpfs /dev
 mkdir -p /dev/pts /proc /sys /run /tmp
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
+# This board's default cold-reset path did not return during Krotoa testing.
+# Use the existing qcom-pon warm-reset handler; no persistent storage write.
+echo warm > /sys/kernel/reboot/mode || echo 'WARNING: warm restart policy failed.'
 mount -t devpts devpts /dev/pts
 mount -t tmpfs tmpfs /run
 mount -t tmpfs tmpfs /tmp

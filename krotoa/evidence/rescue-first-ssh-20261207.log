@@ -1,0 +1,117 @@
+Warning: Permanently added '172.16.43.1' (ED25519) to the list of known hosts.
+krotoa-rescue-20261207
+RAM_ONLY_NO_STORAGE_MOUNTS
+NOT_HARDWARE_TESTED
+Linux (none) 7.3.0-rc4-kangaroo-fogona+ #1 SMP PREEMPT Wed Nov 18 08:01:52 UTC 2026 aarch64 GNU/Linux
+console=tty0 loglevel=6 panic=0 fbcon=map:0,font:8x16 clk_ignore_unused rdinit=/init krotoa.mode=rescue
+rootfs / rootfs rw,size=1814920k,nr_inodes=453730 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=1814920k,nr_inodes=453730,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+devpts /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0
+tmpfs /run tmpfs rw,relatime 0 0
+tmpfs /tmp tmpfs rw,relatime 0 0
+configfs /sys/kernel/config configfs rw,relatime 0 0
+major minor  #blocks  name
+
+   8        0      16384 sda
+   8        1       8192 sda1
+   8        2       1024 sda2
+   8       16       8192 sdb
+   8       17       5120 sdb1
+   8       18        256 sdb2
+   8       32       8192 sdc
+   8       33       5120 sdc1
+   8       34        256 sdc2
+   8       48     966656 sdd
+   8       49       4096 sdd1
+   8       50        512 sdd2
+   8       51        512 sdd3
+   8       52        512 sdd4
+   8       53        512 sdd5
+   8       54        512 sdd6
+   8       55        256 sdd7
+   8       56       1024 sdd8
+   8       57       2048 sdd9
+   8       58        128 sdd10
+   8       59         80 sdd11
+   8       60        128 sdd12
+   8       61     184320 sdd13
+   8       62       1024 sdd14
+   8       63      65536 sdd15
+ 259        0      98304 sdd16
+ 259        1       8192 sdd17
+ 259        2      24576 sdd18
+ 259        3     102400 sdd19
+ 259        4      98304 sdd20
+ 259        5      16384 sdd21
+ 259        6         64 sdd22
+ 259        7         64 sdd23
+ 259        8      65536 sdd24
+   8       64   60534784 sde
+   8       65          8 sde1
+   8       66      32768 sde2
+   8       67       8192 sde3
+   8       68       1024 sde4
+   8       69        512 sde5
+   8       70        512 sde6
+   8       71        512 sde7
+   8       72        128 sde8
+   8       73      65536 sde9
+   8       74       8192 sde10
+   8       75       8192 sde11
+   8       76      16384 sde12
+   8       77       2560 sde13
+   8       78       2560 sde14
+   8       79        128 sde15
+ 259        9         32 sde16
+ 259       11        256 sde17
+ 259       13          4 sde18
+ 259       15       8192 sde19
+ 259       17        256 sde20
+ 259       19       8192 sde21
+ 259       21          4 sde22
+ 259       23        512 sde23
+ 259       25        128 sde24
+ 259       27    6553600 sde25
+ 259       28        512 sde26
+ 259       29   53684204 sde27
+ 259       30     131072 sde28
+   8       80     966656 sdf
+   8       81       4096 sdf1
+   8       82        512 sdf2
+   8       83        512 sdf3
+   8       84        512 sdf4
+   8       85        512 sdf5
+   8       86        512 sdf6
+   8       87        256 sdf7
+   8       88       1024 sdf8
+   8       89       2048 sdf9
+   8       90        128 sdf10
+   8       91         80 sdf11
+   8       92        128 sdf12
+   8       93     184320 sdf13
+   8       94       1024 sdf14
+   8       95      65536 sdf15
+ 259       10      98304 sdf16
+ 259       12       8192 sdf17
+ 259       14      24576 sdf18
+ 259       16     102400 sdf19
+ 259       18      98304 sdf20
+ 259       20      16384 sdf21
+ 259       22         64 sdf22
+ 259       24         64 sdf23
+ 259       26      65536 sdf24
+/sys/class/backlight:
+total 0
+lrwxrwxrwx    1 root     root             0 Jan  1 00:01 5e94000.dsi.0 -> ../../devices/platform/soc@0/5e00000.display-subsystem/5e94000.dsi/5e94000.dsi.0/backlight/5e94000.dsi.0
+
+/sys/class/drm:
+total 0
+lrwxrwxrwx    1 root     root             0 Jan  1 00:01 card1 -> ../../devices/platform/soc@0/5e00000.display-subsystem/5e01000.display-controller/drm/card1
+lrwxrwxrwx    1 root     root             0 Jan  1 00:01 card1-DSI-1 -> ../../devices/platform/soc@0/5e00000.display-subsystem/5e01000.display-controller/drm/card1/card1-DSI-1
+lrwxrwxrwx    1 root     root             0 Jan  1 00:01 renderD128 -> ../../devices/platform/soc@0/5e00000.display-subsystem/5e01000.display-controller/drm/renderD128
+-r--r--r--    1 root     root          4096 Jan  1 00:01 version
+
+/sys/class/power_supply:
+total 0

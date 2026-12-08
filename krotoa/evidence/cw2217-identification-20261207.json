@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-12-08T07:29:20.883644+00:00",
+  "device_serial": "ZL8324ZNRK",
+  "location": "Geni I2C controller 4a88000, address 0x64; Linux rescue bus 1",
+  "reads_only": true,
+  "id_register_0x00": "0xa0",
+  "firmware_register_0xab": "0x47",
+  "identified_family": "CW2217",
+  "mode_register_0x08": "0x00 active",
+  "soc_alert_register_0x0b": "0x80 profile ready",
+  "ic_state_register_0xa7": "0x0c ready",
+  "profile_bytes": 80,
+  "profile_matches_original_cw_dtb": true,
+  "profile_sha256": "eb43a0a0f309e515d19e39868ec3bb2df563766ae57437e948288ce37e572f80",
+  "initial_sample": {
+    "voltage_uV": 3847812.5,
+    "capacity_percent": 42.5703125,
+    "temperature_C": 30.0,
+    "signed_current_raw": -64
+  },
+  "current_mA_not_certified": "Requires per-board sense resistance confirmation; original DT says 5000 micro-ohm",
+  "source": "https://github.com/W-Floyd/linux/blob/c545b9e890d723b5dd0beb6a7a067a0e16088e65/drivers/power/supply/cw221x_battery.c",
+  "limits": [
+    "Gauge profile was read, never written",
+    "Current pinned CW driver may reset/update a mismatched profile and caches telemetry; do not call it a strictly read-only safety sensor",
+    "RT9426A at 0x55 did not acknowledge; Reef charging DT is not Krotoa hardware qualification",
+    "Charger not enabled during this rescue test"
+  ]
+}

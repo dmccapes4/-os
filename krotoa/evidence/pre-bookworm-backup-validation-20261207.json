@@ -1,0 +1,14 @@
+{
+  "all_backup_hashes": "pass",
+  "old_root_archive_full_read": "pass",
+  "archive_members": 11196,
+  "required_members_present": [
+    "boot/vmlinuz.gz",
+    "etc/fstab",
+    "etc/os-release",
+    "etc/ssh/sshd_config",
+    "usr/bin/tar"
+  ],
+  "boot_b_raw_bytes": 100663296,
+  "boot_b_raw_sha256": "135f84abb34a696bd3bbcfcae90caa90b4e24dc8380728efe91de00c2b435354"
+}

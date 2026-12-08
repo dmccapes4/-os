@@ -1,0 +1,5 @@
+{
+  "returncode": 255,
+  "stdout": "",
+  "stderr": "Timeout, server 172.16.43.1 not responding.\n"
+}

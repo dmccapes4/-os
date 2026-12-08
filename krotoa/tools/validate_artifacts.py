@@ -18,7 +18,7 @@ def sha(path):
         return hashlib.file_digest(f, 'sha256').hexdigest()
 
 checked = []
-for directory in ('maintenance', config['base_release'], config['rescue_release']):
+for directory in ('maintenance', config['base_release'], config['rescue_release'], config['board_release'], config['boot_release']):
     folder = w / 'artifacts' / directory
     manifest = json.loads((folder / 'manifest.json').read_text())
     for name, item in manifest['files'].items():
@@ -59,6 +59,9 @@ assert (w / 'build/rootfs/etc/machine-id').stat().st_size == 0
 assert not (w / 'build/rootfs/opt/kangaroo').exists()
 assert (w / 'build/rootfs/lib/systemd/system/dbus.service').exists()
 assert (w / 'build/rootfs/etc/fstab').read_text().startswith('LABEL=KROTOA_ROOT ')
+assert 'warm' in (w / 'build/rootfs/etc/tmpfiles.d/krotoa-reboot.conf').read_text()
+assert 'Name=usb0' in (w / 'build/rootfs/etc/systemd/network/10-krotoa-usb.link').read_text()
+assert 'blacklist bq25890_charger' in (w / 'build/rootfs/etc/modprobe.d/krotoa-bringup.conf').read_text()
 for name in ('krotoa-usb.service', 'krotoa-ssh-keys.service', 'ssh.service', 'systemd-logind.service'):
     assert (w / 'build/rootfs/etc/systemd/system/multi-user.target.wants' / name).is_symlink()
 result = {'artifact_hashes': 'pass', 'fit_component_extraction': 'pass',

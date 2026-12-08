@@ -1,0 +1,6 @@
+monitor will print the received events for:
+KERNEL - the kernel uevent
+
+KERNEL[4051.116433] add      /devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2.2 (usb)
+KERNEL[4051.119607] add      /devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2.2/1-2.2:1.0 (usb)
+KERNEL[4051.119718] bind     /devices/pci0000:00/0000:00:14.0/usb1/1-2/1-2.2 (usb)

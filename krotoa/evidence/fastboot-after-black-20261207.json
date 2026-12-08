@@ -1,0 +1,108 @@
+[
+  {
+    "argv": [
+      "fastboot",
+      "devices",
+      "-l"
+    ],
+    "returncode": 0,
+    "stdout": "ZL8324ZNRK             fastboot\n usb:1-2.2\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "fastboot",
+      "-s",
+      "ZL8324ZNRK",
+      "getvar",
+      "product"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "product: fogona\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "argv": [
+      "fastboot",
+      "-s",
+      "ZL8324ZNRK",
+      "getvar",
+      "serialno"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "serialno: ZL8324ZNRK\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "argv": [
+      "fastboot",
+      "-s",
+      "ZL8324ZNRK",
+      "getvar",
+      "current-slot"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "current-slot: b\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "argv": [
+      "fastboot",
+      "-s",
+      "ZL8324ZNRK",
+      "getvar",
+      "securestate"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "securestate: flashing_unlocked\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "argv": [
+      "fastboot",
+      "-s",
+      "ZL8324ZNRK",
+      "getvar",
+      "battery-voltage"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "battery-voltage: 3849\nFinished. Total time: 0.001s\n"
+  },
+  {
+    "argv": [
+      "fastboot",
+      "-s",
+      "ZL8324ZNRK",
+      "getvar",
+      "slot-successful:b"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "slot-successful:b: no\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "argv": [
+      "fastboot",
+      "-s",
+      "ZL8324ZNRK",
+      "getvar",
+      "slot-unbootable:b"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "slot-unbootable:b: no\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "argv": [
+      "fastboot",
+      "-s",
+      "ZL8324ZNRK",
+      "getvar",
+      "slot-retry-count:b"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "slot-retry-count:b: 7\nFinished. Total time: 0.000s\n"
+  }
+]

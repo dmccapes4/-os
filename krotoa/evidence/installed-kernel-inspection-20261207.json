@@ -1,0 +1,26 @@
+[
+  {
+    "command": "run:load scsi 4:1b ${kernel_addr_r} /boot/vmlinuz.gz && hash sha256 ${kernel_addr_r} ${filesize}",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "FAILED (remote: '')\nfastboot: error: Command failed\n"
+  },
+  {
+    "command": "console",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "(bootloader) 14745184 bytes read in 24 ms (585.9 MiB/s)\n(bootloader) Unknown command 'hash' - try 'help'\nOKAY [  0.000s]\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "command": "run:ls scsi 4:1b /boot/dtbs",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "OKAY [  0.015s]\nFinished. Total time: 0.015s\n"
+  },
+  {
+    "command": "console",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "(bootloader)             ./\n(bootloader)             ../\n(bootloader)     74273   sm6225-motorola-fogona-icnl9916c.dtb\n(bootloader) \n(bootloader) 1 file(s), 2 dir(s)\n(bootloader) \nOKAY [  0.001s]\nFinished. Total time: 0.001s\n"
+  }
+]

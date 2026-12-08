@@ -1,0 +1,145 @@
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+base-20261207-r4
+Debian Bookworm ARM64; recovered fogona kernel
+Linux krotoa 7.3.0-rc4-kangaroo-fogona+ #1 SMP PREEMPT Wed Nov 18 08:01:52 UTC 2026 aarch64 GNU/Linux
+arm64
+krotoa
+console=tty0 loglevel=4 panic=0 fbcon=map:0,font:8x16 consoleblank=0 clk_ignore_unused reboot=warm root=PARTUUID=ca656aaf-7ddd-7711-dcdd-50735f45bdf1 rootfstype=ext4 rootwait rw androidboot.slot_suffix=_b
+3d15816c-3c81-4a32-8d54-d96ac591415b
+warm
+TARGET SOURCE     FSTYPE OPTIONS
+/      /dev/sde27 ext4   rw,noatime
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        51G  475M   50G   1% /
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+active
+active
+active
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+usb0             UP             172.16.43.1/24 fe80::4b:52ff:fe43:1/64 
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=cw221X-bat
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=5
+POWER_SUPPLY_VOLTAGE_MAX_DESIGN=4400000
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=3400000
+POWER_SUPPLY_VOLTAGE_NOW=3836000
+POWER_SUPPLY_CURRENT_NOW=-114000
+POWER_SUPPLY_CHARGE_FULL_DESIGN=5000000
+POWER_SUPPLY_CHARGE_FULL=5000000
+POWER_SUPPLY_CAPACITY=42
+POWER_SUPPLY_CAPACITY_LEVEL=Normal
+POWER_SUPPLY_TEMP=305
+POWER_SUPPLY_TEMP_MAX=45
+POWER_SUPPLY_TEMP_MIN=0
+POWER_SUPPLY_TYPE=Battery
+Apr 27 19:48:55 krotoa kernel: CPUidle PSCI: failed to create CPU PM domains ret=-517
+Apr 27 19:48:55 krotoa kernel: CPUidle PSCI: CPU 0 failed to PSCI idle
+Apr 27 19:48:55 krotoa kernel: Lucid PLL latch failed. Output may be unstable!
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c087900, fsynr=0x330021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c093a80, fsynr=0x330021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c09d100, fsynr=0x330021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c0a3600, fsynr=0x330021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c0a9900, fsynr=0x330021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c0b0c00, fsynr=0x330021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c0ba700, fsynr=0x330021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c0c4100, fsynr=0x330021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c0cdd00, fsynr=0x330021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c0d7000, fsynr=0x330021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:56 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+Apr 27 19:48:56 krotoa kernel: msm_dpu 5e01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+Apr 27 19:48:56 krotoa kernel: dsi_err_worker: status=4
+Apr 27 19:48:59 krotoa kernel: wcd937x_codec audio-codec: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+Apr 10 13:39:18 krotoa kernel: ipa 5840000.ipa: error -2 requesting "ipa_fws.mdt"
+Apr 10 13:39:18 krotoa kernel: ipa 5840000.ipa: probe with driver ipa failed with error -2
+Apr 10 13:39:18 krotoa kernel: chipone_icnl9916_spi spi0.0: Command 4003 bad reply CRC (calc 8607): 00 00 fe fc f8 f0 fe
+Apr 10 13:39:18 krotoa kernel: chipone_icnl9916_spi spi0.0: Failed to read device ID: -5
+Apr 10 13:39:18 krotoa kernel: remoteproc remoteproc2: request_firmware failed: -2
+Apr 10 13:39:18 krotoa kernel: qcom-iris 5a00000.video-codec: firmware download failed -2
+Apr 10 13:39:18 krotoa kernel: qcom-iris 5a00000.video-codec: core init failed
+Apr 10 13:39:18 krotoa kernel: qcom-iris 5a00000.video-codec: core init failed
+Apr 10 13:39:19 krotoa kernel: ov08d10 1-0010: failed to find sensor: -6
+Apr 10 13:39:19 krotoa kernel: Bluetooth: hci0: QCA Failed to request file: qca/apbtfw11.tlv (-2)
+Apr 10 13:39:19 krotoa kernel: Bluetooth: hci0: QCA Failed to request file: qca/apbtfw11.tlv (-2)
+Apr 10 13:39:19 krotoa kernel: chipone_icnl9916_spi spi0.0: Command 4003 bad reply CRC (calc 8607): 00 00 fe fc f8 f0 fe
+Apr 10 13:39:19 krotoa kernel: chipone_icnl9916_spi spi0.0: Failed to read device ID: -5
+Apr 10 13:39:21 krotoa kernel: Bluetooth: hci0: QCA preshutdown_cmd failed (-56)
+Apr 10 13:39:24 krotoa kernel: qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+Apr 10 13:39:24 krotoa kernel: va_macro a730000.codec: qcom,dmic-sample-rate dt entry missing
+Apr 10 13:39:24 krotoa kernel: qcom-soundwire a740000.soundwire: din-ports (3) mismatch with controller (4)
+Apr 10 13:39:24 krotoa kernel: qcom-soundwire a610000.soundwire: din-ports (0) mismatch with controller (1)
+Apr 10 13:39:24 krotoa kernel: qcom-soundwire a610000.soundwire: dout-ports (5) mismatch with controller (6)
+Apr 10 13:39:38 krotoa sshd[343]: pam_env(sshd:session): Unable to open env file: /etc/default/locale: No such file or directory
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pm8941_pwrkey"
+P: Phys=pm8941_pwrkey/input0
+S: Sysfs=/devices/platform/soc@0/1c40000.spmi/spmi-0/0-00/1c40000.spmi:pmic@0:pon@800/1c40000.spmi:pmic@0:pon@800:pwrkey/input/input0
+U: Uniq=
+H: Handlers=kbd event0 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="pm8941_resin"
+P: Phys=pm8941_resin/input0
+S: Sysfs=/devices/platform/soc@0/1c40000.spmi/spmi-0/0-00/1c40000.spmi:pmic@0:pon@800/1c40000.spmi:pmic@0:pon@800:resin/input/input1
+U: Uniq=
+H: Handlers=kbd event1 
+B: PROP=0
+B: EV=3
+B: KEY=4000000000000 0
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="gpio-keys"
+P: Phys=gpio-keys/input0
+S: Sysfs=/devices/platform/gpio-keys/input/input2
+U: Uniq=
+H: Handlers=kbd event2 
+B: PROP=0
+B: EV=3
+B: KEY=8000000000000 0
+
+I: Bus=001c Vendor=0000 Product=0000 Version=0000
+N: Name="ChipOne ICNL9916 Touchscreen"
+P: Phys=
+S: Sysfs=/devices/platform/soc@0/4ac0000.geniqup/4a80000.spi/spi_master/spi0/spi0.0/input/input3
+U: Uniq=
+H: Handlers=event3 
+B: PROP=2
+B: EV=b
+B: KEY=400 0 0 0 0 0
+B: ABS=260800000000003
+

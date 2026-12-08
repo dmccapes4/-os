@@ -1,0 +1,93 @@
+{
+  "status": "candidate_for_ram_test",
+  "device_serial": "ZL8324ZNRK",
+  "source_sha256": "dbd6a9b74949ac496b04cd31a71a8334c77949711fbdbd2d2fc6e5596b20340e",
+  "gauge": "CW2217; existing on-chip profile matched before enabling driver",
+  "gauge_profile_sha256": "eb43a0a0f309e515d19e39868ec3bb2df563766ae57437e948288ce37e572f80",
+  "charger": "module remains blacklisted; temperature guard properties retained",
+  "files": {
+    "sm6225-motorola-fogona-krotoa.dts": {
+      "bytes": 97915,
+      "sha256": "fea96c68af86330f0344d911990e620409d33385b1039fbab01544c7dae34423"
+    },
+    "sm6225-motorola-fogona-krotoa.dtb": {
+      "bytes": 74459,
+      "sha256": "8948b6519bca987b9b6a7c3e8336470984ada3f9098f91bc59afbde9e01f96e9"
+    }
+  }
+}
+e2fsck 1.47.4 (6-Mar-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+KROTOA_ROOT: 11858/262144 files (0.1% non-contiguous), 155381/1048576 blocks
+{
+  "status": "candidate_not_installed_or_hardware_tested",
+  "original_seed_recovered": false,
+  "rootfs_bytes": 4294967296,
+  "builder_image": "sha256:59a360cc39b4ca586e4d1ff59ace5bd204ba9dc7d2323516b2dcbc9a9f1842cc",
+  "kernel_provenance": "Recovered verified binary baseline; complete additional hardware patch source is not yet reproduced.",
+  "charging_gate": "CW2217 identified; bq25890_charger remains held pending fresh-temperature safety qualification",
+  "board_manifest_sha256": "29b7f5232bf8603927fa98b562bbb22824fbf536c36172f280ef38f3ecdb07f3",
+  "reboot_policy": "warm, via systemd-tmpfiles",
+  "normal_disk_bootloader_provided": false,
+  "operator_public_key_sha256": "7b093caacbed75f42dfb65c7c3b2859bcadf3a481f590092999fb5d0ff5755dc",
+  "packages_sha256": "156b9620b4f8eb71598ea872a8b87c683ffc4f6e9d48b332abad6e879185d91b",
+  "reference_inputs_sha256": "7125de03da01f64ad8e82d1de3d2f79cf3ccac290b428fca4fc98baa00409725",
+  "hardware_inputs_sha256": "67a2292f2ab8c2f433ed45fe0c6e268cfbeda1b9e9d4c09a1c1d3d14f18a658f",
+  "files": {
+    "krotoa-bookworm-4g.ext4": {
+      "bytes": 4294967296,
+      "sha256": "775a3bfe5248ff08ae98fec1841d71f196ea12db16181e0ec204bbf02f8e3966"
+    },
+    "krotoa-bookworm-4g.sparse.img": {
+      "bytes": 488666888,
+      "sha256": "c1869cd19e27246056e4060099b850d5eaaae16defd29039a38186bfae0fd86e"
+    }
+  }
+}
+37161 blocks
+FIT description: Krotoa RAM-only rescue; pending hardware validation
+Created:         Tue Dec  8 07:48:43 2026
+ Image 0 (kernel)
+  Description:  Verified fogona kernel
+  Created:      Tue Dec  8 07:48:43 2026
+  Type:         Kernel Image
+  Compression:  gzip compressed
+  Data Size:    14777899 Bytes = 14431.54 KiB = 14.09 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: unavailable
+  Entry Point:  unavailable
+  Hash algo:    sha256
+  Hash value:   d5493030ca05cb7e0da0cfb5f4b5e72baae64f17d3e584900193ee726c54ed0e
+ Image 1 (fdt)
+  Description:  Krotoa ChipOne / CW2217 board tree
+  Created:      Tue Dec  8 07:48:43 2026
+  Type:         Flat Device Tree
+  Compression:  uncompressed
+  Data Size:    74459 Bytes = 72.71 KiB = 0.07 MiB
+  Architecture: AArch64
+  Hash algo:    sha256
+  Hash value:   8948b6519bca987b9b6a7c3e8336470984ada3f9098f91bc59afbde9e01f96e9
+ Image 2 (ramdisk)
+  Description:  RAM rescue; gzip unpacked by Linux
+  Created:      Tue Dec  8 07:48:43 2026
+  Type:         RAMDisk Image
+  Compression:  uncompressed
+  Data Size:    7760966 Bytes = 7579.07 KiB = 7.40 MiB
+  Architecture: AArch64
+  OS:           Linux
+  Load Address: unavailable
+  Entry Point:  unavailable
+  Hash algo:    sha256
+  Hash value:   1308020efaf8889a03363bb308b12335c8e97a0de45bc2a68c7e81c25d6500de
+ Default Configuration: 'rescue'
+ Configuration 0 (rescue)
+  Description:  unavailable
+  Kernel:       kernel
+  Init Ramdisk: ramdisk
+  FDT:          fdt
+Rescue FIT: 22,614,625 bytes; NOT PHONE TESTED

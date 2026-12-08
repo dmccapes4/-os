@@ -1,0 +1,14 @@
+{
+  "target_serial": "ZL8324ZNRK",
+  "started_utc": "2026-12-08T08:15:59.156945+00:00",
+  "before": {
+    "command": "set -eu; date -u -s @1796717759; cat /etc/default/locale; test \"$(cat /sys/kernel/reboot/mode)\" = warm; cat /proc/sys/kernel/random/boot_id; systemctl --failed --no-pager; sync",
+    "stdout": "Tue Dec  8 08:15:59 UTC 2026\nLANG=C.UTF-8\n3d15816c-3c81-4a32-8d54-d96ac591415b\n  UNIT LOAD ACTIVE SUB DESCRIPTION\n0 loaded units listed.\n",
+    "stderr": ""
+  },
+  "reboot_request": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

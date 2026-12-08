@@ -1,0 +1,22 @@
+[
+  {
+    "fixture": "krotoa_with_usb_continuation",
+    "pass": true,
+    "read_only_queries": 9
+  },
+  {
+    "fixture": "reef_only",
+    "pass": true,
+    "read_only_queries": 0
+  },
+  {
+    "fixture": "duplicate_identity",
+    "pass": true,
+    "read_only_queries": 0
+  },
+  {
+    "fixture": "empty",
+    "pass": true,
+    "read_only_queries": 0
+  }
+]

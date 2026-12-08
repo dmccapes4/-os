@@ -1,0 +1,197 @@
+{
+  "created_utc": "2026-12-08T08:08:20.353748+00:00",
+  "phone_serial": "ZL8324ZNRK",
+  "status": "Bookworm_R4_filesystem_installed_R2_boot_candidate_awaiting_hardware_test",
+  "supersedes": "config/candidate-20261207-r2.json",
+  "manifests": {
+    "artifacts/maintenance/manifest.json": {
+      "sha256": "6281df88eb30665d3f9f960ae3e655dce9eed01773387e295a0fd5972e2aec58",
+      "contents": {
+        "status": "packaged_candidate_not_hardware_tested",
+        "source_commit": "99097812a028c5fd47cf76326b091e0123f603c1",
+        "original_text_offset": 18446744071562067968,
+        "automatic_disk_boot": false,
+        "fastboot_flash_compiled_in": false,
+        "files": {
+          "boot-fogona-maintenance.img": {
+            "bytes": 1478656,
+            "sha256": "4f65da86ab761b8cc1d874dc2601b194578b0851609543255daf370646ee72e4"
+          },
+          "control.dtb": {
+            "bytes": 59192,
+            "sha256": "f5db1306bb3e0aeaee7ffc1e434c60937df930dd6bba8a5171360f018dba517b"
+          },
+          "dummy-ramdisk": {
+            "bytes": 4096,
+            "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+          },
+          "u-boot-fogona-maintenance.bin": {
+            "bytes": 1467960,
+            "sha256": "66e572758144a569ce2aff6c5268fe5e58b7f1142eb86338134115064a55cf0c"
+          },
+          "uboot.config": {
+            "bytes": 51690,
+            "sha256": "3dfbd2901fb264ab440d0b8a7d733100369f0fff0b8fc500a48f3ecadfd1a8be"
+          }
+        }
+      }
+    },
+    "artifacts/base-20261207-r4/manifest.json": {
+      "sha256": "4dd21aa61e9d3ea2edf71e2834fc712576d588c528e3aec9d5bc09e1adf6c57e",
+      "contents": {
+        "status": "candidate_not_installed_or_hardware_tested",
+        "original_seed_recovered": false,
+        "rootfs_bytes": 4294967296,
+        "builder_image": "sha256:59a360cc39b4ca586e4d1ff59ace5bd204ba9dc7d2323516b2dcbc9a9f1842cc",
+        "kernel_provenance": "Recovered verified binary baseline; complete additional hardware patch source is not yet reproduced.",
+        "charging_gate": "CW2217 identified; bq25890_charger remains held pending fresh-temperature safety qualification",
+        "board_manifest_sha256": "29b7f5232bf8603927fa98b562bbb22824fbf536c36172f280ef38f3ecdb07f3",
+        "reboot_policy": "warm, via systemd-tmpfiles",
+        "normal_disk_bootloader_provided": false,
+        "operator_public_key_sha256": "7b093caacbed75f42dfb65c7c3b2859bcadf3a481f590092999fb5d0ff5755dc",
+        "packages_sha256": "156b9620b4f8eb71598ea872a8b87c683ffc4f6e9d48b332abad6e879185d91b",
+        "reference_inputs_sha256": "7125de03da01f64ad8e82d1de3d2f79cf3ccac290b428fca4fc98baa00409725",
+        "hardware_inputs_sha256": "67a2292f2ab8c2f433ed45fe0c6e268cfbeda1b9e9d4c09a1c1d3d14f18a658f",
+        "files": {
+          "krotoa-bookworm-4g.ext4": {
+            "bytes": 4294967296,
+            "sha256": "6d7b71b42fd3fa29b083f82259fa40e409ddebf299a78ac70624c06424a49819"
+          },
+          "krotoa-bookworm-4g.sparse.img": {
+            "bytes": 488670984,
+            "sha256": "d80b32294f33da17d83a015143ce8aebfe268b49988ced38e3bd2a5b71311fb7"
+          }
+        }
+      }
+    },
+    "artifacts/board-20261207-cw2217/manifest.json": {
+      "sha256": "29b7f5232bf8603927fa98b562bbb22824fbf536c36172f280ef38f3ecdb07f3",
+      "contents": {
+        "status": "candidate_for_ram_test",
+        "device_serial": "ZL8324ZNRK",
+        "source_sha256": "dbd6a9b74949ac496b04cd31a71a8334c77949711fbdbd2d2fc6e5596b20340e",
+        "gauge": "CW2217; existing on-chip profile matched before enabling driver",
+        "gauge_profile_sha256": "eb43a0a0f309e515d19e39868ec3bb2df563766ae57437e948288ce37e572f80",
+        "charger": "module remains blacklisted; temperature guard properties retained",
+        "files": {
+          "sm6225-motorola-fogona-krotoa.dts": {
+            "bytes": 97915,
+            "sha256": "fea96c68af86330f0344d911990e620409d33385b1039fbab01544c7dae34423"
+          },
+          "sm6225-motorola-fogona-krotoa.dtb": {
+            "bytes": 74459,
+            "sha256": "8948b6519bca987b9b6a7c3e8336470984ada3f9098f91bc59afbde9e01f96e9"
+          }
+        }
+      }
+    },
+    "artifacts/rescue-20261207-r2/manifest.json": {
+      "sha256": "ad1e7b822d04ae525f1257df13c5be6937852336e1199e5ea4b38d66e3dd95e2",
+      "contents": {
+        "status": "candidate_not_hardware_tested",
+        "storage_mounted_at_boot": false,
+        "charger_modules_loaded": false,
+        "kernel_provenance": "Verified recovered binary; not a new kernel source build",
+        "elf_files": [
+          "/bin/busybox",
+          "/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+          "/lib/aarch64-linux-gnu/libaudit.so.1",
+          "/lib/aarch64-linux-gnu/libblkid.so.1",
+          "/lib/aarch64-linux-gnu/libc.so.6",
+          "/lib/aarch64-linux-gnu/libcap-ng.so.0",
+          "/lib/aarch64-linux-gnu/libcap.so.2",
+          "/lib/aarch64-linux-gnu/libcom_err.so.2",
+          "/lib/aarch64-linux-gnu/libcrypt.so.1",
+          "/lib/aarch64-linux-gnu/libcrypto.so.3",
+          "/lib/aarch64-linux-gnu/libe2p.so.2",
+          "/lib/aarch64-linux-gnu/libext2fs.so.2",
+          "/lib/aarch64-linux-gnu/libgcrypt.so.20",
+          "/lib/aarch64-linux-gnu/libgpg-error.so.0",
+          "/lib/aarch64-linux-gnu/libgssapi_krb5.so.2",
+          "/lib/aarch64-linux-gnu/libk5crypto.so.3",
+          "/lib/aarch64-linux-gnu/libkeyutils.so.1",
+          "/lib/aarch64-linux-gnu/libkrb5.so.3",
+          "/lib/aarch64-linux-gnu/libkrb5support.so.0",
+          "/lib/aarch64-linux-gnu/liblz4.so.1",
+          "/lib/aarch64-linux-gnu/liblzma.so.5",
+          "/lib/aarch64-linux-gnu/libnsl.so.2",
+          "/lib/aarch64-linux-gnu/libpam.so.0",
+          "/lib/aarch64-linux-gnu/libpcre2-8.so.0",
+          "/lib/aarch64-linux-gnu/libresolv.so.2",
+          "/lib/aarch64-linux-gnu/libselinux.so.1",
+          "/lib/aarch64-linux-gnu/libsystemd.so.0",
+          "/lib/aarch64-linux-gnu/libtirpc.so.3",
+          "/lib/aarch64-linux-gnu/libuuid.so.1",
+          "/lib/aarch64-linux-gnu/libwrap.so.0",
+          "/lib/aarch64-linux-gnu/libz.so.1",
+          "/lib/aarch64-linux-gnu/libzstd.so.1",
+          "/lib/ld-linux-aarch64.so.1",
+          "/usr/bin/ssh-keygen",
+          "/usr/lib/openssh/sftp-server",
+          "/usr/sbin/e2fsck",
+          "/usr/sbin/resize2fs",
+          "/usr/sbin/sshd"
+        ],
+        "files": {
+          "fogona.dtb": {
+            "bytes": 74459,
+            "sha256": "8948b6519bca987b9b6a7c3e8336470984ada3f9098f91bc59afbde9e01f96e9"
+          },
+          "kernel.gz": {
+            "bytes": 14777899,
+            "sha256": "d5493030ca05cb7e0da0cfb5f4b5e72baae64f17d3e584900193ee726c54ed0e"
+          },
+          "krotoa-rescue.itb": {
+            "bytes": 22614625,
+            "sha256": "528e44284c053139158661dacf742a6cba2f17acd5c2d9df2bd6493e6efddbc7"
+          },
+          "rescue-initramfs.cpio.gz": {
+            "bytes": 7760966,
+            "sha256": "1308020efaf8889a03363bb308b12335c8e97a0de45bc2a68c7e81c25d6500de"
+          },
+          "rescue.its": {
+            "bytes": 1017,
+            "sha256": "6c1a40f0e40856cf8a04a2c84aa01cebda2af4c3f3cbdb8ac6fec680064f82a7"
+          }
+        }
+      }
+    },
+    "artifacts/boot-20261207-r2/manifest.json": {
+      "sha256": "ca15377b09a7df02ba6966f01692abd1573173f973d0f08e90c5a3dd0cde08a7",
+      "contents": {
+        "status": "candidate_not_phone_tested",
+        "target_serial": "ZL8324ZNRK",
+        "root_partuuid": "ca656aaf-7ddd-7711-dcdd-50735f45bdf1",
+        "source_commit": "99097812a028c5fd47cf76326b091e0123f603c1",
+        "fastboot_flash_compiled_in": false,
+        "automatic_disk_boot": true,
+        "files": {
+          "boot-b-krotoa-bookworm.img": {
+            "bytes": 1478656,
+            "sha256": "786fa29dd9d95f251991d956b52ccedd829d7bf4fec5fd0ae261f7fa68bfc21b"
+          },
+          "control.dtb": {
+            "bytes": 59192,
+            "sha256": "f5db1306bb3e0aeaee7ffc1e434c60937df930dd6bba8a5171360f018dba517b"
+          },
+          "dummy-ramdisk": {
+            "bytes": 4096,
+            "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+          },
+          "krotoa.env": {
+            "bytes": 2043,
+            "sha256": "54276a3853e4983f52d468216a21017d1f95c68ec379463eb3523deab535e332"
+          },
+          "u-boot-fogona-krotoa.bin": {
+            "bytes": 1467960,
+            "sha256": "db907223a827bf805cb90ce02973e1d6a5f5072e183b07a6f644a8c114bec068"
+          },
+          "uboot.config": {
+            "bytes": 51671,
+            "sha256": "b252ae4a00cbd457102ccdd973b6bf3c74ad732ef588ae21a8a81b77fc169684"
+          }
+        }
+      }
+    }
+  }
+}

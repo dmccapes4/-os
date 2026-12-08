@@ -1,0 +1,58 @@
+{
+  "storage_write_command_issued": false,
+  "steps": [
+    {
+      "args": [
+        "getvar",
+        "version-bootloader"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "version-bootloader: U-Boot 2026.10-rc5-krotoa-maintenance+\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "stage",
+        "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/rescue-20261207/krotoa-rescue.itb"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Sending '/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/rescue-20261207/krotoa-rescue.itb' (21504 KB) OKAY [  1.026s]\nFinished. Total time: 1.026s\n"
+    },
+    {
+      "args": [
+        "oem",
+        "run:iminfo ${fastboot_addr_r}"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "OKAY [  0.275s]\nFinished. Total time: 0.275s\n"
+    },
+    {
+      "args": [
+        "oem",
+        "console"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "(bootloader) Core:  92 devices, 31 uclasses, devicetree: separate\n(bootloader) MMC:   msm_sdc mmc@4784000: power-domain driver not found\n(bootloader) mmc@4784000: 0\n(bootloader) Loading Environment from nowhere...\nLoading Environment fro\n(bootloader) m nowhere... OK\n(bootloader) In:    serial,button-kbd\n(bootloader) Out:   serial,vidconsole\n(bootloader) Err:   serial,vidconsole\n(bootloader) Model: Motorola Moto G Play (2024)\n(bootloader) qcom-ufshcd ufshc@4804000: Warning: cannot get reset GPIO\n(bootloader) qcom-ufshcd ufshc@4804000: invalid ref_clk setting = 0\n(bootloader) qcom-ufshcd ufshc@4804000: [RX, TX]: gear=[3, 3], lane[2, 2\n(bootloader) ], pwr[FAST MODE, FAST MODE], rate = 2\n(bootloader) Card did not respond to voltage select! : -110\n(bootloader) Net:   No ethernet found.\n(bootloader) GENI-SE: GENI SE wrapper not found\n(bootloader) \u001b[?25h\n(bootloader) \u001b7\u001b[r\u001b[999;999H\u001b[6n\u001b8Card did not respond to voltage select\n(bootloader) ! : -110\n(bootloader) Cannot persist EFI variables without system partition\n(bootloader) \u001b[?25l\u001b[2J\u001b[1;1H\u001b[1;1H\u001b[2K\u001b[2;3H*** U-Boot Boot Menu ***\u001b[0\n(bootloader) K\u001b[3;1H\u001b[2K\u001b[17;1H\u001b[2K\u001b[18;3HPress UP/DOWN to move, ENTER t\n(bootloader) o select, ESC to quit\u001b[0K\u001b[19;1H\u001b[2K\u001b[4;7H\u001b[7m1. USB mainte\n(bootloader) nance (no disk boot)\u001b[0m\u001b[5;7H2. USB serial console\u001b[6;7H3.\n(bootloader)  Show maintenance settings\u001b[7;7H4. Restart\u001b[8;7H5. Power of\n(bootloader) f\u001b[9;7Hscsi 0\u001b[10;7Hscsi 1\u001b[11;7Hscsi 2\u001b[12;7Hscsi 3\u001b[13;7H\n(bootloader) scsi 4\u001b[14;7Hscsi 5\u001b[15;7H0. Exit\u001b[17;3HHit any key to stop\n(bootloader)  autoboot: 2 \u001b[17;3HHit any key to stop autoboot: 1 \u001b[17;1H\n(bootloader) \u001b[2K\u001b[?25h\u001b[2J\u001b[1;1HStarting download of 22021045 bytes\n(bootloader) ...........................................................\n(bootloader) ...............\n(bootloader) ...........................................................\n(bootloader) ...............\n(bootloader) ....................\n(bootloader) downloading of 22021045 bytes finished\n(bootloader) \n(bootloader) ## Checking Image at 113400000 ...\n(bootloader)    FIT image found\n(bootloader)    FIT description: Krotoa RAM-only rescue; pending hardwar\n(bootloader) e validation\n(bootloader)     Image 0 (kernel)\n(bootloader)      Description:  Verified fogona kernel\n(bootloader)      Type:         Kernel Image\n(bootloader)      Compression:  gzip compressed\n(bootloader)      Data Start:   0x1134000e8\n(bootloader)      Data Size:    14777899 Bytes = 14.1 MiB\n(bootloader)      Architecture: AArch64\n(bootloader)      OS:           Linux\n(bootloader)      Load Address: unavailable\n(bootloader)      Entry Point:  unavailable\n(bootloader)      Hash algo:    sha256\n(bootloader)      Hash value:   d5493030ca05cb7e0da0cfb5f4b5e72baae64f17\n(bootloader) d3e584900193ee726c54ed0e\n(bootloader)     Image 1 (fdt)\n(bootloader)      Description:  ChipOne / RT9426A candidate board tree\n(bootloader)      Type:         Flat Device Tree\n(bootloader)      Compression:  uncompressed\n(bootloader)      Data Start:   0x114218000\n(bootloader)      Data Size:    74273 Bytes = 72.5 KiB\n(bootloader)      Architecture: AArch64\n(bootloader)      Hash algo:    sha256\n(bootloader)      Hash value:   8704ac29db2a33c2abc548e233f35888cb380f4e\n(bootloader) 325b2558aa1b06a23c5bc7c4\n(bootloader)     Image 2 (ramdisk)\n(bootloader)      Description:  RAM rescue; gzip unpacked by Linux\n(bootloader)      Type:         RAMDisk Image\n(bootloader)      Compression:  uncompressed\n(bootloader)      Data Start:   0x11422a2fc\n(bootloader)      Data Size:    7167568 Bytes = 6.8 MiB\n(bootloader)      Architecture: AArch64\n(bootloader)      OS:           Linux\n(bootloader)      Load Address: unavailable\n(bootloader)      Entry Point:  unavailable\n(bootloader)      Hash algo:    sha256\n(bootloader)      Hash value:   4bb939faa075baff0e4b5e9a576565a5cf780b8a\n(bootloader) 4eaeb7733da495222e9a5476\n(bootloader)     Default Configuration: 'rescue'\n(bootloader)     Configuration 0 (rescue)\n(bootloader)      Description:  unavailable\n(bootloader)      Kernel:       kernel\n(bootloader)      Init Ramdisk: ramdisk\n(bootloader)      FDT:          fdt\n(bootloader) ## Checking hash(es) for FIT Image at 113400000 ...\n(bootloader)    Hash(es) for Image 0 (kernel): sha256+ \n(bootloader)    Hash(es) for Image 1 (fdt): sha256+ \n(bootloader)    Hash(es) for Image 2 (ramdisk): sha256+ \nOKAY [  0.007s]\nFinished. Total time: 0.007s\n"
+    },
+    {
+      "args": [
+        "oem",
+        "run:setenv menucmd 'run fastboot_bootcmd; echo KROTOA_RAM_RESCUE_RETURNED; run fastboot; bootmenu -1'"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "OKAY [  0.000s]\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "continue"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Resuming boot                                      OKAY [  0.000s]\nFinished. Total time: 0.000s\n"
+    }
+  ]
+}

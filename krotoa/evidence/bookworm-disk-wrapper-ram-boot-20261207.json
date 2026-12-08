@@ -1,0 +1,6 @@
+{
+  "storage_write_command_issued": false,
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "Sending 'boot.img' (1444 KB)                       OKAY [  0.044s]\nBooting                                            OKAY [ 10.425s]\nFinished. Total time: 10.472s\n"
+}

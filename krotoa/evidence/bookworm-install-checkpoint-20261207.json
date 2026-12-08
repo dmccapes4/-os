@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-08T08:10:21.170750+00:00",
+  "target_serial": "ZL8324ZNRK",
+  "bookworm_filesystem_installed": true,
+  "full_4GiB_readback": "pass",
+  "expanded_filesystem_offline_check": "pass",
+  "boot_r1_installed": true,
+  "first_boot_verified": false,
+  "operator_screen_report": "Linux text error dist_err_worker",
+  "boot_r2_local_validation": "pass",
+  "boot_r2_installed_or_ram_tested": false,
+  "usb_present_at_checkpoint": false,
+  "required_operator_step": "Power + Volume Down to Motorola fastboot with USB attached",
+  "next_action": "RAM boot verified boot-20261207-r2 image on exact Motorola serial, then inspect Bookworm and persist only after successful boot",
+  "old_system_backup": "artifacts/installation/pre-bookworm-20261207",
+  "charging_qualified": false,
+  "boot_success_bit_changed": false,
+  "kangaroo_park_modified": false
+}

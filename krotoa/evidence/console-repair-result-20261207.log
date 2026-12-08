@@ -1,0 +1,13 @@
+PARTUUID=ca656aaf-7ddd-7711-dcdd-50735f45bdf1 / ext4 defaults,noatime 0 1
+d5493030ca05cb7e0da0cfb5f4b5e72baae64f17d3e584900193ee726c54ed0e  /mnt/installed/boot/vmlinuz.gz
+8704ac29db2a33c2abc548e233f35888cb380f4e325b2558aa1b06a23c5bc7c4  /mnt/installed/boot/dtbs/sm6225-motorola-fogona-icnl9916c.dtb
+/mnt/installed/etc/systemd/system/multi-user.target.wants/kangaroo-audio.service -> /etc/systemd/system/kangaroo-audio.service
+rootfs / rootfs rw,size=1814920k,nr_inodes=453730 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=1814920k,nr_inodes=453730,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+devpts /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0
+tmpfs /run tmpfs rw,relatime 0 0
+tmpfs /tmp tmpfs rw,relatime 0 0
+configfs /sys/kernel/config configfs rw,relatime 0 0
+/dev/sde27 /mnt/installed ext4 ro,relatime,norecovery 0 0

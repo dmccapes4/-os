@@ -1,0 +1,85 @@
+173ed94bebfadc21c454559030b54892969262165a790bba2d48512b3903381d  /tmp/i2c-qcom-geni.ko
+total 0
+lrwxrwxrwx    1 root     root             0 Jan  1 00:06 0-0047 -> ../../../devices/platform/soc@0/4ac0000.geniqup/4a84000.i2c/i2c-0/0-0047
+lrwxrwxrwx    1 root     root             0 Jan  1 00:06 0-006a -> ../../../devices/platform/soc@0/4ac0000.geniqup/4a84000.i2c/i2c-0/0-006a
+lrwxrwxrwx    1 root     root             0 Jan  1 00:06 0-0075 -> ../../../devices/platform/soc@0/4ac0000.geniqup/4a84000.i2c/i2c-0/0-0075
+lrwxrwxrwx    1 root     root             0 Jan  1 00:06 1-0034 -> ../../../devices/platform/soc@0/4ac0000.geniqup/4a88000.i2c/i2c-1/1-0034
+lrwxrwxrwx    1 root     root             0 Jan  1 00:06 1-0035 -> ../../../devices/platform/soc@0/4ac0000.geniqup/4a88000.i2c/i2c-1/1-0035
+lrwxrwxrwx    1 root     root             0 Jan  1 00:06 1-0055 -> ../../../devices/platform/soc@0/4ac0000.geniqup/4a88000.i2c/i2c-1/1-0055
+lrwxrwxrwx    1 root     root             0 Jan  1 00:06 i2c-0 -> ../../../devices/platform/soc@0/4ac0000.geniqup/4a84000.i2c/i2c-0
+lrwxrwxrwx    1 root     root             0 Jan  1 00:06 i2c-1 -> ../../../devices/platform/soc@0/4ac0000.geniqup/4a88000.i2c/i2c-1
+DEVTYPE=power_supply
+OF_NAME=typec
+OF_FULLNAME=/soc@0/geniqup@4ac0000/i2c@4a84000/typec@47
+OF_COMPATIBLE_0=ti,tusb320
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=tusb320-source-psy-0-0047
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_CURRENT_MAX=0
+POWER_SUPPLY_TYPE=USB
+[    1.069441] sd 0:0:0:4: [sde] 15133696 4096-byte logical blocks: (62.0 GB/57.7 GiB)
+[    1.069759]  sdb: sdb1 sdb2
+[    1.070021] sd 0:0:0:4: [sde] Write Protect is off
+[    1.070064] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+[    1.070413] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.070625] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+[    1.070634] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+[    1.070796] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    1.070883] sd 0:0:0:5: [sdf] 241664 4096-byte logical blocks: (990 MB/944 MiB)
+[    1.071093] sd 0:0:0:5: [sdf] Write Protect is off
+[    1.071098] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+[    1.071343] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.071436] sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+[    1.071444] sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+[    1.073258]  sda: sda1 sda2
+[    1.073705] sd 0:0:0:0: [sda] Attached SCSI disk
+[    1.075112]  sdc: sdc1 sdc2
+[    1.075519] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    1.088884]  sdd: sdd1 sdd2 sdd3 sdd4 sdd5 sdd6 sdd7 sdd8 sdd9 sdd10 sdd11 sdd12 sdd13 sdd14 sdd15 sdd16 sdd17 sdd18 sdd19 sdd20 sdd21 sdd22 sdd23 sdd24
+[    1.093504] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    1.102531]  sdf: sdf1 sdf2 sdf3 sdf4 sdf5 sdf6 sdf7 sdf8 sdf9 sdf10 sdf11 sdf12 sdf13 sdf14 sdf15 sdf16 sdf17 sdf18 sdf19 sdf20 sdf21 sdf22 sdf23 sdf24
+[    1.103305]  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28
+[    1.107561] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    1.108374] sd 0:0:0:4: [sde] Attached SCSI disk
+[    1.708860] panel-icnl9916-720x1600 5e94000.dsi.0: bl: set (fade under way) 1637 (0) -> 0x52=102 (0) 0x54=0x2c (1) 0x0a=0x9c (0)
+[    1.770093] Console: switching to colour frame buffer device 90x100
+[    1.972412] msm_dpu 5e01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    1.973404] input: gpio-keys as /devices/platform/gpio-keys/input/input2
+[    1.974110] clk: Not disabling unused clocks
+[    1.974796] PM: genpd: Disabling unused power domains
+[    1.979837] ALSA device list:
+[    1.979840]   No soundcards found.
+[    1.980218] Freeing unused kernel memory: 2176K
+[    1.980291] Run /init as init process
+[    1.980294]   with arguments:
+[    1.980296]     /init
+[    1.980299]   with environment:
+[    1.980301]     HOME=/
+[    1.980303]     TERM=linux
+[    2.035948] configfs-gadget.krotoa gadget.0: HOST MAC 02:4b:52:43:00:02
+[    2.035966] configfs-gadget.krotoa gadget.0: MAC 02:4b:52:43:00:01
+[    2.820856] panel-icnl9916-720x1600 5e94000.dsi.0: bl: settled, want 1637 (0) -> 0x52=1637 (0) 0x54=0x2c (1) 0x0a=0x9c (0)
+[    2.879944] random: crng init done
+[   12.256433] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 1b53000.rng
+[   12.256449] qnoc-sm6115 4480000.interconnect: sync_state() pending due to 1b8e300.pmu
+[   12.256462] qnoc-sm6115 1900000.interconnect: sync_state() pending due to 5840000.ipa
+[   12.256470] qnoc-sm6115 4480000.interconnect: sync_state() pending due to 5840000.ipa
+[   12.256478] qnoc-sm6115 1880000.interconnect: sync_state() pending due to 5840000.ipa
+[   12.256487] sm6225-gpucc 5990000.clock-controller: sync_state() pending due to 596a000.gmu
+[   12.256495] qnoc-sm6115 1900000.interconnect: sync_state() pending due to 5a00000.video-codec
+[   12.256503] qnoc-sm6115 4480000.interconnect: sync_state() pending due to 5a00000.video-codec
+[   12.256510] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 5a00000.video-codec
+[   12.256518] qnoc-sm6115 1900000.interconnect: sync_state() pending due to 5c11000.camss
+[   12.256525] qnoc-sm6115 4480000.interconnect: sync_state() pending due to 5c11000.camss
+[   12.256532] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 5c11000.camss
+[   12.256540] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 5c1b000.cci
+[   12.256575] qnoc-sm6115 1880000.interconnect:interconnect-mmrt: sync_state() pending due to 5c11000.camss
+[   12.256583] qnoc-sm6115 1880000.interconnect:interconnect-mmnrt: sync_state() pending due to 5c11000.camss
+[   12.256591] qnoc-sm6115 1880000.interconnect:interconnect-mmnrt: sync_state() pending due to 5a00000.video-codec
+[   12.256609] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 4a84000.i2c
+[   12.256618] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 4a88000.i2c
+[  139.989315] EXT4-fs (sde27): mounted filesystem 39c8b196-7083-40df-a6bd-2be351320358 ro without journal. Quota mode: none.
+[  418.993456] geni_i2c 4a84000.i2c: Bus frequency not specified, default to 100kHz.
+[  419.104642] geni_i2c 4a88000.i2c: Bus frequency not specified, default to 100kHz.
+[  419.114597] rt9426a-readonly 1-0055: error -ENXIO: reading identity

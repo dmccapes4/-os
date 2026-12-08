@@ -1,0 +1,8 @@
+{
+  "file": "/etc/tmpfiles.d/krotoa-reboot.conf",
+  "sha256": "03d1201d724e3382ce3646f1069cff1569e6293d5a2c9616a5cc378babb2e15f",
+  "stdout": "warm\n",
+  "stderr": "",
+  "returncode": 0,
+  "reset_test_pending": true
+}

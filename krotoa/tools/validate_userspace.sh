@@ -4,7 +4,7 @@
 set -euo pipefail
 test -f /.dockerenv
 BASE=/work/build/rootfs
-RESCUE=/work/build/rescue
+RESCUE=/work/build/$(python3 -c 'import json; print(json.load(open("/work/config/build.json"))["rescue_release"])')
 RECORD=/work/evidence/validation/userspace-$(date -u +%Y%m%dT%H%M%S%NZ)
 HANDLER=krotoa-arm64-validate
 OWN_HANDLER=0

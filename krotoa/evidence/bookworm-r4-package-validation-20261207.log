@@ -1,0 +1,71 @@
+e2fsck 1.47.4 (6-Mar-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+KROTOA_ROOT: 11859/262144 files (0.1% non-contiguous), 155382/1048576 blocks
+{
+  "status": "candidate_not_installed_or_hardware_tested",
+  "original_seed_recovered": false,
+  "rootfs_bytes": 4294967296,
+  "builder_image": "sha256:59a360cc39b4ca586e4d1ff59ace5bd204ba9dc7d2323516b2dcbc9a9f1842cc",
+  "kernel_provenance": "Recovered verified binary baseline; complete additional hardware patch source is not yet reproduced.",
+  "charging_gate": "CW2217 identified; bq25890_charger remains held pending fresh-temperature safety qualification",
+  "board_manifest_sha256": "29b7f5232bf8603927fa98b562bbb22824fbf536c36172f280ef38f3ecdb07f3",
+  "reboot_policy": "warm, via systemd-tmpfiles",
+  "normal_disk_bootloader_provided": false,
+  "operator_public_key_sha256": "7b093caacbed75f42dfb65c7c3b2859bcadf3a481f590092999fb5d0ff5755dc",
+  "packages_sha256": "156b9620b4f8eb71598ea872a8b87c683ffc4f6e9d48b332abad6e879185d91b",
+  "reference_inputs_sha256": "7125de03da01f64ad8e82d1de3d2f79cf3ccac290b428fca4fc98baa00409725",
+  "hardware_inputs_sha256": "67a2292f2ab8c2f433ed45fe0c6e268cfbeda1b9e9d4c09a1c1d3d14f18a658f",
+  "files": {
+    "krotoa-bookworm-4g.ext4": {
+      "bytes": 4294967296,
+      "sha256": "6d7b71b42fd3fa29b083f82259fa40e409ddebf299a78ac70624c06424a49819"
+    },
+    "krotoa-bookworm-4g.sparse.img": {
+      "bytes": 488670984,
+      "sha256": "d80b32294f33da17d83a015143ce8aebfe268b49988ced38e3bd2a5b71311fb7"
+    }
+  }
+}
+37161 blocks
+e2fsck 1.47.4 (6-Mar-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+KROTOA_ROOT: 11859/262144 files (0.1% non-contiguous), 155382/1048576 blocks
+{
+  "artifact_hashes": "pass",
+  "fit_component_extraction": "pass",
+  "sparse_ext4_byte_roundtrip": "pass",
+  "ext4_check": "pass",
+  "machine_identity_cleared": "pass",
+  "hardware_tested": false,
+  "checked_files": [
+    "artifacts/maintenance/boot-fogona-maintenance.img",
+    "artifacts/maintenance/control.dtb",
+    "artifacts/maintenance/dummy-ramdisk",
+    "artifacts/maintenance/u-boot-fogona-maintenance.bin",
+    "artifacts/maintenance/uboot.config",
+    "artifacts/base-20261207-r4/krotoa-bookworm-4g.ext4",
+    "artifacts/base-20261207-r4/krotoa-bookworm-4g.sparse.img",
+    "artifacts/rescue-20261207-r2/fogona.dtb",
+    "artifacts/rescue-20261207-r2/kernel.gz",
+    "artifacts/rescue-20261207-r2/krotoa-rescue.itb",
+    "artifacts/rescue-20261207-r2/rescue-initramfs.cpio.gz",
+    "artifacts/rescue-20261207-r2/rescue.its",
+    "artifacts/board-20261207-cw2217/sm6225-motorola-fogona-krotoa.dts",
+    "artifacts/board-20261207-cw2217/sm6225-motorola-fogona-krotoa.dtb",
+    "artifacts/boot-20261207-r1/boot-b-krotoa-bookworm.img",
+    "artifacts/boot-20261207-r1/control.dtb",
+    "artifacts/boot-20261207-r1/dummy-ramdisk",
+    "artifacts/boot-20261207-r1/krotoa.env",
+    "artifacts/boot-20261207-r1/u-boot-fogona-krotoa.bin",
+    "artifacts/boot-20261207-r1/uboot.config"
+  ],
+  "sparse_chunks": 120
+}

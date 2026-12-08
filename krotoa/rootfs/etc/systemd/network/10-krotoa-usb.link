@@ -1,0 +1,7 @@
+[Match]
+MACAddress=02:4b:52:43:00:01
+
+[Link]
+NamePolicy=
+Name=usb0
+MACAddressPolicy=none

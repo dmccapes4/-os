@@ -1,0 +1,14 @@
+{
+  "storage_writes": false,
+  "steps": [
+    {
+      "args": [
+        "getvar",
+        "version-bootloader"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "version-bootloader: U-Boot 2026.10-rc5-krotoa-maintenance+\nFinished. Total time: 0.000s\n"
+    }
+  ]
+}

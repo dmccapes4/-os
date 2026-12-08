@@ -6,38 +6,56 @@ The previous `ottentos/krotoa` directory was already absent when this reset bega
 
 The repository previously ignored every directory named `krotoa`. That broad rule has been removed so this device's source and configuration can be versioned. Only generated artifacts, build output and caches are ignored by this directory's own rules. No commit or push was made during the assessment.
 
-## Base system
+## Base system — installed 8 December 2026
 
-### Local candidate prepared on 7 December 2026
+**Debian GNU/Linux 12 (Bookworm), ARM64, is installed and boot-tested on Krotoa.** The operator confirmed a readable console. Key-only USB SSH works, standard login/USB/SSH services are active, and no systemd units were failed during verification. A normal restart returned to the installed system with a different boot ID. Motorola subsequently confirmed slot B successful and bootable.
 
-The original seed remains missing. A **new 4 GiB Debian Bookworm ARM64 base** has been built here, including signed Debian security updates. It uses the verified recovered fogona kernel and matching hardware files. The additional kernel hardware patches have not yet been fully reproduced from source; this is explicitly a binary reference baseline.
+This is a minimal console base. No Rabbit Hole client or Safari application is installed. The kernel is the verified recovered `7.3.0-rc4-kangaroo-fogona+` binary with Krotoa's CW2217 board tree. The extra hardware patches have not yet been fully reproduced from source. U-Boot and Bookworm userspace were built in this workspace; Kangaroo Park was a read-only hardware reference.
 
-Persistent outputs are in this directory, rather than an ephemeral builder volume:
+### Retained artifacts and identity
 
-- `artifacts/base-20261207-r2/krotoa-bookworm-4g.ext4`: 4,294,967,296 bytes logical size.
-- `artifacts/base-20261207-r2/krotoa-bookworm-4g.sparse.img`: 488,580,872 bytes.
-- `artifacts/maintenance/boot-fogona-maintenance.img`: 1,478,656 bytes, rebuilt from pinned U-Boot source with a dedicated maintenance environment.
-- `artifacts/rescue-20261207/krotoa-rescue.itb`: 22,021,045 bytes, containing the verified kernel, candidate board tree and RAM-only rescue userspace.
+- `artifacts/base-20261207-r4/krotoa-bookworm-4g.ext4`: the clean 4,294,967,296-byte seed. SHA-256 `6d7b71b42fd3fa29b083f82259fa40e409ddebf299a78ac70624c06424a49819`.
+- `artifacts/base-20261207-r4/krotoa-bookworm-4g.sparse.img`: 488,670,984 bytes. SHA-256 `d80b32294f33da17d83a015143ce8aebfe268b49988ced38e3bd2a5b71311fb7`.
+- `artifacts/boot-20261207-r2/boot-b-krotoa-bookworm.img`: 1,478,656 bytes. SHA-256 `786fa29dd9d95f251991d956b52ccedd829d7bf4fec5fd0ae261f7fa68bfc21b`.
+- `artifacts/board-20261207-cw2217/`: the matched CW2217 board tree, including Krotoa's serial number.
+- `artifacts/rescue-20261207-r2/`: the physically tested RAM rescue, with warm restart, filesystem tools, and USB SSH.
+- `artifacts/maintenance/`: the separately tested RAM maintenance bootloader. It has no automatic disk boot and cannot flash partitions.
 
-Each output directory has a checksum manifest. `config/candidate-20261207-r2.json` records the current candidates and their status outside the ignored artifact directories. The first base candidate and its manifest remain as superseded records; revision 2 adds the standard login manager's D-Bus dependencies and mounts root by its filesystem label. These files are local; no off-machine backup or Git push is claimed. Generated images are intentionally ignored by Git.
+Each artifact directory has a checksum manifest. `config/candidate-20261207-r4.json` preserves the build-time catalog, while `config/installed-20261208.json` records installation and qualification. Build manifests retain their original candidate status; they are not rewritten to erase the testing history. Generated images are kept on local disk and ignored by Git. Their presence is not an off-machine backup.
 
-Local validation passed: artifact hashes, FIT component extraction, a byte-identical sparse-to-ext4 round trip, filesystem checks, cleared machine/SSH host identity, and a public-key SSH round trip between ARM64 userspace programs under QEMU. Evidence is in `evidence/validation/`. The emulator registration is temporary and was removed after each build/test. [QEMU's configuration source](https://github.com/qemu/qemu/blob/master/scripts/qemu-binfmt-conf.sh) documents preserving program names, which the BusyBox applet test requires.
+The full 4 GiB seed and the full 96 MiB boot partition were read back from the handset and matched their expected hashes. The filesystem was then expanded inside the existing userdata partition, with an offline filesystem check. About 49.3 GiB is free. `/etc/default/locale` was subsequently added with `LANG=C.UTF-8`; it is also included in the source overlay for future builds.
 
-**Nothing has been installed or boot-tested on Krotoa.** At the last inventory, serial `ZL8324ZNRK` was absent from both the workstation USB bus and fastboot; Herrij also saw no phone. The user's report that fastboot showed “USB connected” did not establish host enumeration. After exiting fastboot, the user reported “Linux boot then black.” That was the pre-existing installation; its exact failure is not diagnosed. Return to Motorola fastboot and establish USB enumeration before testing the new candidate. Do not treat the files above as a qualified installation bundle.
+Userdata identity is `PARTUUID=ca656aaf-7ddd-7711-dcdd-50735f45bdf1`; `boot_b` is `PARTUUID=4e175751-08ef-3b45-e032-b418170390e3`. They appeared as `/dev/sde27` and `/dev/sdf16` during this installation. Resolve identities each session instead of assuming device letters. The normal U-Boot environment checks userdata's identity before loading the kernel and board tree.
 
-The maintenance U-Boot does not load an installed filesystem automatically and has fastboot flashing support disabled. Its host-download boot path extracts and hash-checks the rescue FIT into U-Boot's allocated memory buffers. This path is compiled and packaged, but still requires a physical RAM-boot test. The rescue init mounts only memory-backed/system filesystems, exposes local USB serial and key-only SSH at `172.16.43.1`, and does not mount phone storage. It generates fresh temporary host keys on each rescue boot. The workstation side uses `172.16.43.2/24` once that USB network exists.
+### Access, restart and recovery
 
-The installed base uses standard systemd services for USB maintenance, SSH host-key generation and power-key shutdown. The recovered guarded charger module is present but automatic loading is held until Krotoa's actual gauge is identified. Rescue contains the two matching gauge/charger modules for explicit inspection. Charging, power buttons, panel/touch, Wi-Fi and repeated boots are all **pending physical validation**. No normal disk-boot configuration has been produced because Krotoa's current partition identity has not been read.
+The phone exposes `172.16.43.1/24` over USB. Configure the workstation side as `172.16.43.2/24`, with no default route. The USB serial is `ZL8324ZNRK`; host/device MAC addresses are `02:4b:52:43:00:02` and `02:4b:52:43:00:01`. The initial operator's SSH public key is installed, password authentication is disabled, and the installed system generated its own persistent host keys.
 
-The next step is `tools/probe_phone.py`, which lists USB devices and sends bounded, read-only fastboot queries only when the exact Krotoa serial is present. Then RAM-test maintenance/rescue, record the actual hardware and partition map, and complete the hardware gates before installing the base. No application or Safari media was copied into this image.
+The validated workstation host-key file is `artifacts/installation/bookworm-known-hosts-20261208`. Use `StrictHostKeyChecking=yes` with that file for this installation. RAM rescue generates separate temporary keys on each boot; its known-host files must not replace the installed-system identity.
 
-Build sources are in `tools/`, `rootfs/`, `rescue/` and `config/`. Builders use only this workspace as their writable mount. `build_base.sh` creates Bookworm userspace; `finalize_base.py` packages ext4/sparse files; `build_maintenance.sh` rebuilds the pinned bootloader; `build_rescue.py` packages the RAM rescue. The finalizers deliberately refuse to overwrite an existing candidate. Failed build/test attempts remain recorded alongside the passing results.
+**Keep restart mode `warm`.** The kernel command line and `rootfs/etc/tmpfiles.d/krotoa-reboot.conf` select it. A cold reset previously resulted in black/no USB. Normal `systemctl reboot` was tested; `systemctl reboot --reboot-argument=bootloader` also returned to Motorola fastboot without a button press. The optional argument is documented by [Bookworm's systemctl manual](https://manpages.debian.org/bookworm/systemd/systemctl.1.en.html). Standard logind watches the power key and is configured for shutdown; physical power-button shutdown on this Bookworm installation remains untested.
 
-The intended starting point is the original **4 GB Linux rootfs seed** and reusable fogona-specific hardware support. The historical seed `kangaroo-rootfs-4g.sparse.img`, SHA-256 `c23a2e1152049d06e29ea41f962297e7f7a95bbd2939a9c330b3715a86f5d466`, is still missing. Recover that exact artifact or reconstruct a small, clearly identified replacement from documented sources. The recovered 16 GiB Reef/Safari image is a different artifact.
+Before replacement, all old root filesystem files were archived with ACLs/xattrs, alongside the complete boot partition and partition metadata, under `artifacts/installation/pre-bookworm-20261207/`. Every backup hash, the complete compressed archive, and the raw boot image were verified. This is a file-level root backup, not a full userdata sector clone. Older console-repair rollback files also remain under `artifacts/diagnostics/black-screen-20261207/rollback/`.
 
-Hardware inputs may include the demonstrated board kernel, U-Boot, device tree, firmware, and display/touch/charging/button support. Import each needed input into this project with its source and checksum. Kangaroo Park stays a read-only reference. Per-phone partition identity and machine keys belong to the installation, not a shared image.
+The boot-success helper changes only slot B's GPT success bit and the corresponding CRCs in both GPT copies. It is compiled against exact, validated handset preimages; it cannot edit arbitrary disks or switch slots. Host fixtures verified rejected identities/corrupt metadata, idempotence, and all changed bytes. On-device readback matched the independent fixtures, and Motorola reported `slot-successful:b: yes`, `slot-unbootable:b: no`. Sources are in `tools/boot_success/`; before-images and binaries are in `artifacts/installation/boot-success-20261208/`. No misc partition update was used.
 
-The [minimal fogona plan](/home/dylanmccapes/dev/reports/FOGONA_MINIMAL_LINUX_PLAN_20261207.md) describes the build and hardware gates. Its workspace is this directory, inside the overarching intelligence-system repository.
+### Hardware still requiring work
+
+Charging is **not qualified**. The CW2217 gauge is detected and reports capacity, voltage and temperature. Its profile matched the imported board tree before and after binding. The charger module remains blacklisted because the inherited guarded charging path has not been qualified with this gauge's cached telemetry. A reported “Charging” status is not proof of net battery charging.
+
+The console is physically confirmed and the touchscreen registers as an input device, but touch interaction has not been physically checked in Bookworm. Logind is watching the power button. Wi-Fi has no interface yet. The boot log includes missing GPU, Bluetooth, modem/IPA and video firmware and several board-driver errors; their presence does not prevent the verified console/USB boot. Audio, camera, cellular/SIM, graphics acceleration and suspend are not qualified.
+
+The RTC currently reports a 1970 date and rejects `RTC_SET_TIME` with `ENODEV`. The operating-system clock can be set over SSH, but that setting does not survive a restart. Persistent timekeeping/network synchronization remains unfinished. Evidence is in `evidence/bookworm-first-start-inventory-20261208.log`, `bookworm-rtc-write-check-20261208.log`, and the final verification receipt. Do not interpret early journal wall-clock dates as the actual installation date.
+
+### Installation and recovery history
+
+The original small Kangaroo rootfs seed remains missing. The old installed system was a copied Forky/Safari filesystem whose fstab referenced Reef's partition UUID. Before replacing it, the console repair restored the verified kernel, corrected fstab, disabled the inherited Safari/viewer/audio services, and established warm restart. That interim repair was not Bookworm. Its receipts remain in `evidence/console-*` and `evidence/standard-warm-reboot-20261207.json`.
+
+Motorola accepted `erase userdata` but refused the subsequent sparse flash with `flash permission denied`. The RAM rescue then installed the raw filesystem and boot image with complete readback verification. The failed attempt is retained in `evidence/bookworm-install-20261208T075954Z.json`; the successful direct write is in `evidence/bookworm-rescue-install-20261208T080232Z.json`. `tools/install_bookworm_r4.py --install` is disabled so the refused route cannot be repeated accidentally. The current pinned rescue installer uses boot R2 and stops on mismatched identity, images or rollback files.
+
+Boot R1 had a literal `${rootuuid}` nested inside `linux_args`. U-Boot does not recursively substitute that value before passing it to Linux. R2 renders the partition UUID at build time and checks the actual compiled environment. R2 first booted the installed Bookworm filesystem from RAM, was then written to `boot_b`, passed full boot-partition readback, and passed a normal installed restart. The operator's earlier `dist_err_worker` report was not sufficient to identify the failure by itself: a `dsi_err_worker` message also appears in the subsequently working boot.
+
+Build sources are in `tools/`, `rootfs/`, `rescue/` and `config/`. All builder output stays under this directory. The pinned Docker toolchain builds without host sudo. `build_base.sh` prepares Bookworm; `finalize_base.py` creates ext4/sparse images; `build_board.py` prepares the board tree; `build_disk_boot.py` builds the disk bootloader; `build_rescue.py` builds the RAM rescue. Builders refuse to overwrite existing release outputs. Failed attempts and superseded candidates remain separate from the installed release.
 
 ## First and only initial application: Rabbit Hole
 
@@ -60,4 +78,4 @@ The next application work is a small request/response interface for search, open
 3. Add Rabbit Hole's interactive client/API and verify a search → bookmark → reopen round trip through Herrij.
 4. Verify disconnect/reconnect, retained bookmarks and asynchronous Qwen results.
 
-OS artifacts and test receipts belong here. Application code belongs in `rabbit_hole`; router configuration belongs in [herrij](/home/dylanmccapes/dev/kyrios-os/herrij/README.md). No device was installed or changed during this reset/assessment.
+OS artifacts and test receipts belong here. Application code belongs in `rabbit_hole`; router configuration belongs in [herrij](/home/dylanmccapes/dev/kyrios-os/herrij/README.md). The initial reset assessment made no device changes; the subsequent, separately recorded console recovery above did.

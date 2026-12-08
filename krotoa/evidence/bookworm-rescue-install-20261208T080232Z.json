@@ -1,0 +1,60 @@
+{
+  "serial": "ZL8324ZNRK",
+  "steps": [
+    {
+      "command": "set -eu\ntest \"$(head -n 1 /etc/krotoa-build-id)\" = rescue-20261207-r2\ntest \"$(tr -d '\\000' </proc/device-tree/serial-number)\" = ZL8324ZNRK\ntest \"$(cat /sys/kernel/reboot/mode)\" = warm\nif grep -Eq '^/dev/sd|^/dev/disk|^/dev/mapper' /proc/mounts; then exit 2; fi\nfor spec in ca656aaf-7ddd-7711-dcdd-50735f45bdf1:userdata 4e175751-08ef-3b45-e032-b418170390e3:boot_b; do\n  uuid=${spec%:*}; name=${spec#*:}; found=0\n  for entry in /sys/class/block/*/uevent; do\n    if grep -qx \"PARTUUID=$uuid\" \"$entry\"; then\n      grep -qx \"PARTNAME=$name\" \"$entry\"\n      dev=$(sed -n 's/^DEVNAME=//p' \"$entry\")\n      test -b \"/dev/$dev\"\n      echo \"$name=/dev/$dev\"\n      found=$((found+1))\n    fi\n  done\n  test \"$found\" -eq 1\ndone",
+      "returncode": 0,
+      "stdout": "userdata=/dev/sde27\nboot_b=/dev/sdf16\n",
+      "stderr": ""
+    },
+    {
+      "command": "blockdev --getsize64 /dev/sde27; blockdev --getsize64 /dev/sdf16",
+      "returncode": 0,
+      "stdout": "54972624896\n100663296\n",
+      "stderr": ""
+    },
+    {
+      "command": "set -eu; set -o pipefail; gzip -d | dd of=/dev/sde27 bs=1M iflag=fullblock conv=fsync",
+      "source": "artifacts/base-20261207-r4/krotoa-bookworm-4g.ext4",
+      "bytes": 4294967296,
+      "sha256": "6d7b71b42fd3fa29b083f82259fa40e409ddebf299a78ac70624c06424a49819",
+      "returncode": 0,
+      "gzip_returncode": 0,
+      "stdout": "",
+      "stderr": "4096+0 records in\n4096+0 records out\n"
+    },
+    {
+      "command": "set -o pipefail; dd if=/dev/sde27 bs=1M count=4096 iflag=fullblock | sha256sum",
+      "returncode": 0,
+      "stdout": "6d7b71b42fd3fa29b083f82259fa40e409ddebf299a78ac70624c06424a49819  -\n",
+      "stderr": "4096+0 records in\n4096+0 records out\n"
+    },
+    {
+      "command": "e2fsck -fn /dev/sde27",
+      "returncode": 0,
+      "stdout": "Pass 1: Checking inodes, blocks, and sizes\nPass 2: Checking directory structure\nPass 3: Checking directory connectivity\nPass 4: Checking reference counts\nPass 5: Checking group summary information\nKROTOA_ROOT: 11859/262144 files (0.1% non-contiguous), 155382/1048576 blocks\n",
+      "stderr": "e2fsck 1.47.0 (5-Feb-2023)\n"
+    },
+    {
+      "command": "set -eu; set -o pipefail; gzip -d | dd of=/dev/sdf16 bs=1M iflag=fullblock conv=fsync",
+      "source": "artifacts/installation/boot-b-bookworm-r1-padded.img",
+      "bytes": 100663296,
+      "sha256": "149049393552256c43de23c372ed9290bbe6985f5aa720a493c2fc029ce72156",
+      "returncode": 0,
+      "gzip_returncode": 0,
+      "stdout": "",
+      "stderr": "96+0 records in\n96+0 records out\n"
+    },
+    {
+      "command": "set -o pipefail; dd if=/dev/sdf16 bs=1M count=96 iflag=fullblock | sha256sum",
+      "returncode": 0,
+      "stdout": "149049393552256c43de23c372ed9290bbe6985f5aa720a493c2fc029ce72156  -\n",
+      "stderr": "96+0 records in\n96+0 records out\n"
+    }
+  ],
+  "status": "installed_both_images_full_readback_passed_not_yet_booted",
+  "resolved_partitions": {
+    "userdata": "/dev/sde27",
+    "boot_b": "/dev/sdf16"
+  }
+}

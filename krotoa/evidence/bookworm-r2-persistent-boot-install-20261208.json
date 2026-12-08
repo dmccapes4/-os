@@ -1,0 +1,99 @@
+{
+  "started_utc": "2026-12-08T08:15:10.044157+00:00",
+  "target_serial": "ZL8324ZNRK",
+  "steps": [
+    {
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "-o",
+        "ServerAliveInterval=5",
+        "-o",
+        "ServerAliveCountMax=3",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/installation/bookworm-known-hosts-20261208",
+        "root@172.16.43.1",
+        "set -eu; test \"$(tr -d \"\\000\" </proc/device-tree/serial-number)\" = ZL8324ZNRK; grep -qx VERSION_CODENAME=bookworm /etc/os-release; test \"$(head -n1 /etc/krotoa-build-id)\" = base-20261207-r4; grep -q root=PARTUUID=ca656aaf-7ddd-7711-dcdd-50735f45bdf1 /proc/cmdline; grep -qx PARTUUID=4e175751-08ef-3b45-e032-b418170390e3 /sys/class/block/sdf16/uevent; test \"$(blockdev --getsize64 /dev/sdf16)\" = 100663296; ! grep -q /dev/sdf16 /proc/mounts; sha256sum /dev/sdf16"
+      ],
+      "returncode": 0,
+      "stdout": "149049393552256c43de23c372ed9290bbe6985f5aa720a493c2fc029ce72156  /dev/sdf16\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "scp",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "-o",
+        "ServerAliveInterval=5",
+        "-o",
+        "ServerAliveCountMax=3",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/installation/bookworm-known-hosts-20261208",
+        "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/boot-20261207-r2/boot-b-krotoa-bookworm.img",
+        "root@172.16.43.1:/tmp/krotoa-boot-r2.img"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "-o",
+        "ServerAliveInterval=5",
+        "-o",
+        "ServerAliveCountMax=3",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/installation/bookworm-known-hosts-20261208",
+        "root@172.16.43.1",
+        "sha256sum /tmp/krotoa-boot-r2.img"
+      ],
+      "returncode": 0,
+      "stdout": "786fa29dd9d95f251991d956b52ccedd829d7bf4fec5fd0ae261f7fa68bfc21b  /tmp/krotoa-boot-r2.img\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=8",
+        "-o",
+        "ServerAliveInterval=5",
+        "-o",
+        "ServerAliveCountMax=3",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "UserKnownHostsFile=/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/installation/bookworm-known-hosts-20261208",
+        "root@172.16.43.1",
+        "set -eu; grep -qx PARTUUID=4e175751-08ef-3b45-e032-b418170390e3 /sys/class/block/sdf16/uevent; dd if=/tmp/krotoa-boot-r2.img of=/dev/sdf16 bs=1M conv=fsync; sha256sum /dev/sdf16"
+      ],
+      "returncode": 0,
+      "stdout": "cb7c98ba10276b7f86951ebdde1fceb2299ae6cb63708eccce9ecb77f258088b  /dev/sdf16\n",
+      "stderr": "1+1 records in\n1+1 records out\n1478656 bytes (1.5 MB, 1.4 MiB) copied, 0.0218796 s, 67.6 MB/s\n"
+    }
+  ],
+  "operator_visible_console_confirmed": true,
+  "status": "boot_r2_written_and_complete_96MiB_readback_verified",
+  "prior_boot_partition_sha256": "149049393552256c43de23c372ed9290bbe6985f5aa720a493c2fc029ce72156",
+  "new_boot_partition_sha256": "cb7c98ba10276b7f86951ebdde1fceb2299ae6cb63708eccce9ecb77f258088b",
+  "rootfs_rewritten": false
+}

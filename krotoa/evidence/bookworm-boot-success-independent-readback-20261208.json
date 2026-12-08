@@ -1,0 +1,15 @@
+{
+  "target_serial": "ZL8324ZNRK",
+  "readback": {
+    "primary-after.bin": {
+      "bytes": 24576,
+      "sha256": "e89b3a98e32060828d65d41bf96c1683feac2cb2c405d9e389343bcdfe211cf9",
+      "independent_fixture_match": true
+    },
+    "backup-after.bin": {
+      "bytes": 20480,
+      "sha256": "ea306179483e9c44a1c316f44266186a79309e6ef646e7de25e9bd86508385b1",
+      "independent_fixture_match": true
+    }
+  }
+}

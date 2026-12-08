@@ -1,0 +1,30 @@
+{
+  "steps": [
+    {
+      "args": [
+        "getvar",
+        "serialno"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "serialno: ZL8324ZNRK\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "getvar",
+        "current-slot"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "current-slot: b\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "continue"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Resuming boot                                      OKAY [ 10.656s]\nFinished. Total time: 10.656s\n"
+    }
+  ]
+}

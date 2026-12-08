@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "algorithm": "same compiled C source as static ARM64 helper",
+  "fixture_bytes": 989855744,
+  "phone_operations_performed": false,
+  "checks": [
+    {
+      "check": "audit_default_does_not_write",
+      "result": "PASS",
+      "output": {
+        "disk_guid": "82813d66-609a-40aa-8ada-1c340feb73a2",
+        "partition": "boot_b",
+        "partuuid": "4e175751-08ef-3b45-e032-b418170390e3",
+        "entry_index_one_based": 16,
+        "first_lba": 65332,
+        "last_lba": 89907,
+        "logical_sector_bytes": 4096,
+        "disk_bytes": 989855744,
+        "old_attributes": "0x103f000000000048",
+        "new_attributes": "0x107f000000000048",
+        "changed_attribute_bit": 54,
+        "write_sectors_in_order": [
+          241659,
+          241663,
+          2,
+          1
+        ],
+        "already_successful": false,
+        "write_requested": false
+      }
+    },
+    {
+      "check": "mutation_requires_exact_explicit_identity",
+      "result": "PASS"
+    },
+    {
+      "check": "only_success_bit_and_GPT_CRC_bytes_changed_entire_device_fixture",
+      "result": "PASS",
+      "changed_byte_offsets": [
+        4112,
+        4113,
+        4114,
+        4115,
+        4184,
+        4185,
+        4186,
+        4187,
+        10166,
+        989837238,
+        989851664,
+        989851665,
+        989851666,
+        989851667,
+        989851736,
+        989851737,
+        989851738,
+        989851739
+      ],
+      "changed_bytes": 18,
+      "independent_python_zlib_postimages_match": true,
+      "before_images_exact": true
+    },
+    {
+      "check": "already_successful_is_no_write_idempotent",
+      "result": "PASS"
+    },
+    {
+      "check": "corrupt_header_table_or_padding_refused_without_write",
+      "result": "PASS"
+    },
+    {
+      "check": "at_least_one_CRC_valid_GPT_copy_after_each_complete_sector_write",
+      "result": "PASS",
+      "scope": "Does not claim atomicity during a torn physical-sector write."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+27.43 208.79
+cold
+total 0
+total 104
+-rw-r--r--    1 root     root         52039 Sep 22  2026 boot-5aa9871a-6a4f-49b6-a36d-73abad60c727.log
+-rw-r--r--    1 root     root         52060 Sep 22  2026 boot-8a7020d5-3fc9-412d-a870-cf15c47ee134.log
+PARTUUID=ca656aaf-7ddd-7711-dcdd-50735f45bdf1 / ext4 defaults,noatime 0 1

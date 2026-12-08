@@ -1,0 +1,38 @@
+PRETTY_NAME="Debian GNU/Linux forky/sid"
+NAME="Debian GNU/Linux"
+VERSION_CODENAME=forky
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+kangaroo-pouch
+PARTUUID=3b7ac8e9-8787-c05f-3596-31589adc3c06 / ext4 defaults,noatime 0 1
+total 28840
+drwxr-xr-x    2 root     root          4096 Nov 18  2026 dtbs
+drwxr-xr-x    3 root     root          4096 Nov 18  2026 rollback
+-rw-r--r--    1 root     root      14745184 Dec  7  2026 vmlinuz.gz
+-rw-r--r--    1 root     root      14777899 Apr  9  1970 vmlinuz.gz.prev
+total 12
+drwxr-sr-x    3 root     998           4096 Sep 22  2026 journal
+drwxr-xr-x    2 root     root          4096 Sep 22  2026 kangaroo
+drwx------    2 root     root          4096 Sep 22  2026 private
+total 64
+lrwxrwxrwx    1 root     root            38 Nov 18  2026 autovt@.service -> /usr/lib/systemd/system/getty@.service
+lrwxrwxrwx    1 root     root            41 Nov 18  2026 default.target -> /usr/lib/systemd/system/multi-user.target
+drwxr-xr-x    2 root     root          4096 Nov 18  2026 getty.target.wants
+-rw-r--r--    1 root     root           281 Oct 15  1970 kangaroo-audio.service
+-rw-rw-r--    1 root     root           214 Nov 18  2026 kangaroo-bootlog.service
+-rw-r--r--    1 root     root           515 Oct 15  1970 kangaroo-buttons.service
+-rw-rw-r--    1 root     root           436 Nov 18  2026 kangaroo-dhcp.service
+-rw-r--r--    1 root     root           499 Oct 23  1970 kangaroo-safari.service
+-rw-rw-r--    1 root     root           336 Nov 18  2026 kangaroo-ssh.service
+-rw-rw-r--    1 root     root           287 Nov 18  2026 kangaroo-usb.service
+-rw-r--r--    1 root     root           464 Jan  1 00:00 kangaroo-viewer.service
+drwxr-xr-x    2 root     root          4096 Apr  9  1970 multi-user.target.wants
+drwxr-xr-x    2 root     root          4096 Nov 18  2026 ssh.service.wants
+lrwxrwxrwx    1 root     root             9 Nov 18  2026 ssh.socket -> /dev/null
+drwxr-xr-x    2 root     root          4096 Nov 18  2026 ssh.socket.wants
+drwxr-xr-x    2 root     root          4096 Nov 18  2026 sshd.service.wants
+drwxr-xr-x    2 root     root          4096 Nov 18  2026 sshd@.service.wants
+drwxr-xr-x    2 root     root          4096 Nov 18  2026 sysinit.target.wants
+drwxr-xr-x    2 root     root          4096 Nov 18  2026 timers.target.wants

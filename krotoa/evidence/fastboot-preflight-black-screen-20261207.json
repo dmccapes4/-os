@@ -1,0 +1,32 @@
+[
+  {
+    "key": "securestate",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "securestate: flashing_unlocked\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "key": "is-userspace",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "is-userspace: no\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "key": "slot-successful:b",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "slot-successful:b: no\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "key": "slot-unbootable:b",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "slot-unbootable:b: no\nFinished. Total time: 0.000s\n"
+  },
+  {
+    "key": "max-download-size",
+    "returncode": 0,
+    "stdout": "",
+    "stderr": "max-download-size: 784105472\nFinished. Total time: 0.000s\n"
+  }
+]

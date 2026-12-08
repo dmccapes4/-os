@@ -1,0 +1,37 @@
+5b39d4ba4d76074da4a4ce09b0d7a2091a46a6883e8d5be9a2a9de178dedcd52  /mnt/installed/boot/vmlinuz.gz
+d5493030ca05cb7e0da0cfb5f4b5e72baae64f17d3e584900193ee726c54ed0e  /mnt/installed/boot/vmlinuz.gz.prev
+8704ac29db2a33c2abc548e233f35888cb380f4e325b2558aa1b06a23c5bc7c4  /mnt/installed/boot/dtbs/sm6225-motorola-fogona-icnl9916c.dtb
+An error was encountered while opening journal file or directory /var/log/journal/76a1823e2b6747c0842c71cf6ff88f11/system.journal, ignoring file: Function not implemented
+No boot found.
+total 104K   
+-rw-r--r--    1 root     root       50.8K Sep 22  2026 boot-5aa9871a-6a4f-49b6-a36d-73abad60c727.log
+-rw-r--r--    1 root     root       50.8K Sep 22  2026 boot-8a7020d5-3fc9-412d-a870-cf15c47ee134.log
+[Unit]
+Description=Kangaroo local USB maintenance link
+After=systemd-udevd.service local-fs.target
+Before=kangaroo-ssh.service kangaroo-dhcp.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/kangaroo-usb
+RemainAfterExit=yes
+TimeoutStartSec=90
+[Install]
+WantedBy=multi-user.target
+[Unit]
+Description=Kangaroo live polygon viewer
+After=systemd-udevd.service local-fs.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+[Service]
+User=kangaroo
+Group=kangaroo
+SupplementaryGroups=video render input audio
+ExecStartPre=+/usr/local/sbin/kangaroo-gpu-policy
+ExecStart=/usr/local/sbin/kangaroo-launch
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=60
+WorkingDirectory=/opt/kangaroo
+Environment=HOME=/home/kangaroo
+[Install]
+WantedBy=multi-user.target

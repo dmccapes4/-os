@@ -1,0 +1,8 @@
+{
+  "created_utc": "2026-12-08T07:34:32.603010+00:00",
+  "operator_report": "black screen after interim repair and reboot",
+  "usb_enumerated": false,
+  "causality": "Not established whether reset reached bootloader/kernel; inspect new boot records before attributing to installed userspace",
+  "required_manual_step": "Power + Volume Down to return to Motorola fastboot",
+  "storage_writes_since_previous_receipt": false
+}

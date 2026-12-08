@@ -1,0 +1,780 @@
+-rw-r-----    1 root     998         8.0M Apr  9  1970 /mnt/installed/var/log/journal/76a1823e2b6747c0842c71cf6ff88f11/system.journal
+-rw-r-----    1 root     998         8.0M Apr  9  1970 /mnt/installed/var/log/journal/76a1823e2b6747c0842c71cf6ff88f11/system@911d118e932e4cb6a19a5726e59ba24f-000000000000045b-00065c123fb75f0b.journal
+-rw-r-----    1 root     998         8.0M Apr  9  1970 /mnt/installed/var/log/journal/76a1823e2b6747c0842c71cf6ff88f11/user-1000.journal
+-rw-r-----    1 root     998         8.0M Apr  9  1970 /mnt/installed/var/log/journal/76a1823e2b6747c0842c71cf6ff88f11/user-1000@000007bd99db952b-ae1146d41313518e.journal~
+rootfs / rootfs rw,size=1814920k,nr_inodes=453730 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=1814920k,nr_inodes=453730,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+devpts /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0
+tmpfs /run tmpfs rw,relatime 0 0
+tmpfs /tmp tmpfs rw,relatime 0 0
+configfs /sys/kernel/config configfs rw,relatime 0 0
+/dev/sde27 /mnt/installed ext4 ro,relatime,norecovery 0 0
+Tue Sep 22 13:21:55 UTC 2026
+Linux kangaroo-pouch 7.3.0-rc4-kangaroo-fogona+ #1 SMP PREEMPT Wed Nov 18 08:01:52 UTC 2026 aarch64 GNU/Linux
+console=tty0 loglevel=7 ignore_loglevel panic=0 fbcon=map:0,font:6x10 clk_ignore_unused root=PARTUUID=ca656aaf-7ddd-7711-dcdd-50735f45bdf1 rootfstype=ext4 rootwait rw androidboot.slot_suffix=_b
+NAME     SIZE FSTYPE PARTUUID
+sda       16M        
+├─sda1     8M        
+└─sda2     1M        
+sdb        8M        
+├─sdb1     5M        
+└─sdb2   256K        
+sdc        8M        
+├─sdc1     5M        
+└─sdc2   256K        
+sdd      944M        
+├─sdd1     4M        
+├─sdd2   512K        
+├─sdd3   512K        
+├─sdd4   512K        
+├─sdd5   512K        
+├─sdd6   512K        
+├─sdd7   256K        
+├─sdd8     1M        
+├─sdd9     2M        
+├─sdd10  128K        
+├─sdd11   80K        
+├─sdd12  128K        
+├─sdd13  180M        
+├─sdd14    1M        
+├─sdd15   64M        
+├─sdd16   96M        
+├─sdd17    8M        
+├─sdd18   24M        
+├─sdd19  100M        
+├─sdd20   96M        
+├─sdd21   16M        
+├─sdd22   64K        
+├─sdd23   64K        
+└─sdd24   64M        
+sde     57.7G        
+├─sde1     8K        
+├─sde2    32M        
+├─sde3     8M        
+├─sde4     1M        
+├─sde5   512K        
+├─sde6   512K        
+├─sde7   512K        
+├─sde8   128K        
+├─sde9    64M        
+├─sde10    8M        
+├─sde11    8M        
+├─sde12   16M        
+├─sde13  2.5M        
+├─sde14  2.5M        
+├─sde15  128K        
+├─sde16   32K        
+├─sde17  256K        
+├─sde18    4K        
+├─sde19    8M        
+├─sde20  256K        
+├─sde21    8M        
+├─sde22    4K        
+├─sde23  512K        
+├─sde24  128K        
+├─sde25  6.3G        
+├─sde26  512K        
+├─sde27 51.2G        
+└─sde28  128M        
+sdf      944M        
+├─sdf1     4M        
+├─sdf2   512K        
+├─sdf3   512K        
+├─sdf4   512K        
+├─sdf5   512K        
+├─sdf6   512K        
+├─sdf7   256K        
+├─sdf8     1M        
+├─sdf9     2M        
+├─sdf10  128K        
+├─sdf11   80K        
+├─sdf12  128K        
+├─sdf13  180M        
+├─sdf14    1M        
+├─sdf15   64M        
+├─sdf16   96M        
+├─sdf17    8M        
+├─sdf18   24M        
+├─sdf19  100M        
+├─sdf20   96M        
+├─sdf21   16M        
+├─sdf22   64K        
+├─sdf23   64K        
+└─sdf24   64M        
+zram0      0B        
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+[    0.000000] Linux version 7.3.0-rc4-kangaroo-fogona+ (kangaroo@linux-builder) (aarch64-linux-gnu-gcc (Debian 16.2.0-3) 16.2.0, GNU ld (GNU Binutils for Debian) 2.47.50.20261021) #1 SMP PREEMPT Wed Nov 18 08:01:52 UTC 2026
+[    0.000000] KASLR enabled
+[    0.000000] Machine model: Motorola Moto G Play (2024) (Tianma ICNL9916C)
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] efi: UEFI not found.
+[    0.000000] Reserved memory: created CMA memory pool at 0x00000000ff400000, size 8 MiB
+[    0.000000] OF: reserved mem: initialized node adsp-rpc-remote-heap, compatible id shared-dma-pool
+[    0.000000] OF: reserved mem: 0x00000000ff400000..0x00000000ffbfffff (8192 KiB) map reusable adsp-rpc-remote-heap
+[    0.000000] OF: reserved mem: 0x0000000045700000..0x0000000045cfffff (6144 KiB) nomap non-reusable memory@45700000
+[    0.000000] OF: reserved mem: 0x0000000045e00000..0x0000000045f3ffff (1280 KiB) nomap non-reusable memory@45e00000
+[    0.000000] OF: reserved mem: 0x0000000045fff000..0x0000000045ffffff (4 KiB) nomap non-reusable memory@45fff000
+[    0.000000] OF: reserved mem: 0x0000000046000000..0x00000000461fffff (2048 KiB) nomap non-reusable memory@46000000
+[    0.000000] OF: reserved mem: 0x0000000046200000..0x0000000047ffffff (30720 KiB) nomap non-reusable memory@46200000
+[    0.000000] OF: reserved mem: 0x000000004ab00000..0x00000000513fffff (107520 KiB) nomap non-reusable memory@4ab00000
+[    0.000000] OF: reserved mem: 0x0000000051900000..0x00000000519fffff (1024 KiB) nomap non-reusable memory@51900000
+[    0.000000] OF: reserved mem: 0x0000000051a00000..0x00000000537fffff (30720 KiB) nomap non-reusable memory@51a00000
+[    0.000000] OF: reserved mem: 0x0000000053800000..0x00000000555fffff (30720 KiB) nomap non-reusable memory@53800000
+[    0.000000] OF: reserved mem: 0x0000000055600000..0x000000005560ffff (64 KiB) nomap non-reusable memory@55600000
+[    0.000000] OF: reserved mem: 0x0000000055610000..0x0000000055614fff (20 KiB) nomap non-reusable memory@55610000
+[    0.000000] OF: reserved mem: 0x0000000055615000..0x0000000055616fff (8 KiB) nomap non-reusable memory@55615000
+[    0.000000] OF: reserved mem: 0x0000000055617000..0x0000000055d16fff (7168 KiB) nomap non-reusable memory@55617000
+[    0.000000] OF: reserved mem: 0x000000005c000000..0x000000005cefffff (15360 KiB) nomap non-reusable memory@5c000000
+[    0.000000] OF: reserved mem: 0x000000005cf00000..0x000000005cffffff (1024 KiB) nomap non-reusable memory@5cf00000
+[    0.000000] OF: reserved mem: 0x0000000060000000..0x00000000638fffff (58368 KiB) nomap non-reusable memory@60000000
+[    0.000000] OF: reserved mem: 0x0000000089b01000..0x0000000089e00fff (3072 KiB) nomap non-reusable memory@89b01000
+[    0.000000] OF: reserved mem: 0x00000000af000000..0x00000000af0bf7ff (766 KiB) map non-reusable ramoops@af000000
+[    0.000000] NUMA: Faking a node at [mem 0x0000000040000000-0x000000013fffffff]
+[    0.000000] NODE_DATA(0) allocated [mem 0x13f81c340-0x13f81eb3f]
+[    0.000000] cma: Reserved 32 MiB at 0x00000000fd400000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.1
+[    0.000000] psci: OSI mode supported.
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -3
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   [mem 0x0000000100000000-0x000000013fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x00000000456fffff]
+[    0.000000]   node   0: [mem 0x0000000045700000-0x0000000045cfffff]
+[    0.000000]   node   0: [mem 0x0000000045d00000-0x0000000045dfffff]
+[    0.000000]   node   0: [mem 0x0000000045e00000-0x0000000045f3ffff]
+[    0.000000]   node   0: [mem 0x0000000045f40000-0x0000000045ffefff]
+[    0.000000]   node   0: [mem 0x0000000045fff000-0x0000000047ffffff]
+[    0.000000]   node   0: [mem 0x0000000048000000-0x000000004aafffff]
+[    0.000000]   node   0: [mem 0x000000004ab00000-0x00000000513fffff]
+[    0.000000]   node   0: [mem 0x0000000051400000-0x00000000518fffff]
+[    0.000000]   node   0: [mem 0x0000000051900000-0x0000000055d16fff]
+[    0.000000]   node   0: [mem 0x0000000055d17000-0x000000005bffffff]
+[    0.000000]   node   0: [mem 0x000000005c000000-0x000000005cffffff]
+[    0.000000]   node   0: [mem 0x000000005d000000-0x000000005fffffff]
+[    0.000000]   node   0: [mem 0x0000000060000000-0x00000000638fffff]
+[    0.000000]   node   0: [mem 0x0000000063900000-0x000000007dcfffff]
+[    0.000000]   node   0: [mem 0x0000000080000000-0x0000000089b00fff]
+[    0.000000]   node   0: [mem 0x0000000089b01000-0x0000000089e00fff]
+[    0.000000]   node   0: [mem 0x0000000089e01000-0x000000013fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x000000013fffffff]
+[    0.000000] On node 0, zone DMA: 8960 pages in unavailable ranges
+[    0.000000] percpu: Embedded 26 pages/cpu s67608 r8192 d30696 u106496
+[    0.000000] pcpu-alloc: s67608 r8192 d30696 u106496 alloc=26*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: GICv3 CPU interface
+[    0.000000] CPU features: kernel page table isolation forced ON by KASLR
+[    0.000000] CPU features: detected: Kernel page table isolation (KPTI)
+[    0.000000] CPU features: detected: ARM erratum 845719
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=tty0 loglevel=7 ignore_loglevel panic=0 fbcon=map:0,font:6x10 clk_ignore_unused root=PARTUUID=ca656aaf-7ddd-7711-dcdd-50735f45bdf1 rootfstype=ext4 rootwait rw androidboot.slot_suffix=_b
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: mapped [mem 0x00000000f9400000-0x00000000fd400000] (64MB)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1039616
+[    0.000000] Policy zone: Normal
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: 640 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs
+[    0.000000] GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x000000000f300000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] arch_timer: cp15 timer running at 19.20MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.000000] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+[    0.000226] Console: colour dummy device 80x25
+[    0.000236] printk: legacy console [tty0] enabled
+[    0.000996] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+[    0.001018] pid_max: default: 32768 minimum: 301
+[    0.001295] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.001321] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.001599] VFS: Finished mounting rootfs on nullfs
+[    0.003632] rcu: Hierarchical SRCU implementation.
+[    0.003655] rcu: 	Max phase no-delay instances is 1000.
+[    0.003857] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.004987] EFI services will not be available.
+[    0.005471] smp: Bringing up secondary CPUs ...
+[    0.007538] Detected VIPT I-cache on CPU1
+[    0.007685] GICv3: CPU1: found redistributor 1 region 0:0x000000000f320000
+[    0.007758] CPU1: Booted secondary processor 0x0000000001 [0x51af8014]
+[    0.009877] Detected VIPT I-cache on CPU2
+[    0.010008] GICv3: CPU2: found redistributor 2 region 0:0x000000000f340000
+[    0.010072] CPU2: Booted secondary processor 0x0000000002 [0x51af8014]
+[    0.012047] Detected VIPT I-cache on CPU3
+[    0.012173] GICv3: CPU3: found redistributor 3 region 0:0x000000000f360000
+[    0.012236] CPU3: Booted secondary processor 0x0000000003 [0x51af8014]
+[    0.015061] CPU features: detected: Spectre-v4
+[    0.015087] CPU features: detected: Spectre-BHB
+[    0.015100] CPU features: detected: ARM erratum 858921
+[    0.015125] Detected VIPT I-cache on CPU4
+[    0.015460] GICv3: CPU4: found redistributor 100 region 0:0x000000000f380000
+[    0.015515] arch_timer: Enabling local workaround for ARM erratum 858921
+[    0.015549] arch_timer: CPU4: Trapping CNTVCT access
+[    0.015585] CPU4: Booted secondary processor 0x0000000100 [0x411fd090]
+[    0.017820] Detected VIPT I-cache on CPU5
+[    0.018144] GICv3: CPU5: found redistributor 101 region 0:0x000000000f3a0000
+[    0.018196] arch_timer: Enabling local workaround for ARM erratum 858921
+[    0.018225] arch_timer: CPU5: Trapping CNTVCT access
+[    0.018258] CPU5: Booted secondary processor 0x0000000101 [0x411fd090]
+[    0.020425] Detected VIPT I-cache on CPU6
+[    0.020753] GICv3: CPU6: found redistributor 102 region 0:0x000000000f3c0000
+[    0.020805] arch_timer: Enabling local workaround for ARM erratum 858921
+[    0.020835] arch_timer: CPU6: Trapping CNTVCT access
+[    0.020868] CPU6: Booted secondary processor 0x0000000102 [0x411fd090]
+[    0.023024] Detected VIPT I-cache on CPU7
+[    0.023360] GICv3: CPU7: found redistributor 103 region 0:0x000000000f3e0000
+[    0.023413] arch_timer: Enabling local workaround for ARM erratum 858921
+[    0.023444] arch_timer: CPU7: Trapping CNTVCT access
+[    0.023477] CPU7: Booted secondary processor 0x0000000103 [0x411fd090]
+[    0.023756] smp: Brought up 1 node, 8 CPUs
+[    0.023967] SMP: Total of 8 processors activated.
+[    0.023976] CPU: All CPU(s) started at EL1
+[    0.024003] CPU features: detected: 32-bit EL0 Support
+[    0.024013] CPU features: detected: 32-bit EL1 Support
+[    0.024024] CPU features: detected: CRC32 instructions
+[    0.024042] CPU features: detected: PMUv3
+[    0.024234] alternatives: applying system-wide alternatives
+[    0.026872] Memory: 3629804K/4158464K available (19584K kernel code, 4030K rwdata, 10868K rodata, 2176K init, 644K bss, 480660K reserved, 40960K cma-reserved)
+[    0.027905] devtmpfs: initialized
+[    0.040193] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.040329] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.040821] 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+[    0.040869] 0 pages in range for non-PLT usage
+[    0.040873] 514896 pages in range for PLT usage
+[    0.042139] DMI: not present or invalid.
+[    0.044710] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.045608] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.045756] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.045807] audit: initializing netlink subsys (disabled)
+[    0.046008] audit: type=2000 audit(0.044:1): state=initialized audit_enabled=0 res=1
+[    0.047460] thermal_sys: Registered thermal governor 'step_wise'
+[    0.047474] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.047596] cpuidle: using governor menu
+[    0.047880] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.048156] ASID allocator initialised with 32768 entries
+[    0.049829] Serial: AMBA PL011 UART driver
+[    0.051096] pstore: Using crash dump compression: deflate
+[    0.051115] printk: legacy console [ramoops-1] enabled
+[    0.051612] pstore: Registered ramoops as persistent store backend
+[    0.051625] ramoops: using 0xbf800@0xaf000000, ecc: 0
+[    0.054013] CPUidle PSCI: failed to create CPU PM domains ret=-517
+[    0.063207] /soc@0/phy@4807000: Fixed dependency cycle(s) with /soc@0/ufshc@4804000
+[    0.063265] /soc@0/ufshc@4804000: Fixed dependency cycle(s) with /soc@0/phy@4807000
+[    0.063420] /soc@0/usb@4ef8800/usb@4e00000: Fixed dependency cycle(s) with /soc@0/geniqup@4ac0000/i2c@4a84000/typec@47/connector
+[    0.063461] /soc@0/geniqup@4ac0000/i2c@4a84000/typec@47/connector: Fixed dependency cycle(s) with /soc@0/usb@4ef8800/usb@4e00000
+[    0.063696] /soc@0/cci@5c1b000/i2c-bus@1/camera@10: Fixed dependency cycle(s) with /soc@0/camss@5c11000
+[    0.063729] /soc@0/camss@5c11000: Fixed dependency cycle(s) with /soc@0/cci@5c1b000/i2c-bus@1/camera@10
+[    0.063755] /soc@0/cci@5c1b000/i2c-bus@0/camera@56: Fixed dependency cycle(s) with /soc@0/camss@5c11000
+[    0.063787] /soc@0/camss@5c11000: Fixed dependency cycle(s) with /soc@0/cci@5c1b000/i2c-bus@0/camera@56
+[    0.063931] /soc@0/display-subsystem@5e00000/dsi@5e94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/display-controller@5e01000
+[    0.063992] /soc@0/display-subsystem@5e00000/display-controller@5e01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/dsi@5e94000
+[    0.064057] /soc@0/display-subsystem@5e00000/dsi@5e94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/dsi@5e94000
+[    0.064091] /soc@0/display-subsystem@5e00000/dsi@5e94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/dsi@5e94000/panel@0
+[    0.064261] /soc@0/clock-controller@5f00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/phy@5e94400
+[    0.064291] /soc@0/display-subsystem@5e00000/phy@5e94400: Fixed dependency cycle(s) with /soc@0/clock-controller@5f00000
+[    0.064505] /soc@0/interrupt-controller@f200000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@f200000
+[    0.096979] /soc@0/display-subsystem@5e00000: Fixed dependency cycle(s) with /soc@0/clock-controller@5f00000
+[    0.129624] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.129686] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.129734] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.129775] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.129817] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.129855] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.129896] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.129933] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.134534] ACPI: Interpreter disabled.
+[    0.147762] iommu: Default domain type: Translated
+[    0.147844] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.148904] SCSI subsystem initialized
+[    0.149186] libata version 3.00 loaded.
+[    0.149698] usbcore: registered new interface driver usbfs
+[    0.149856] usbcore: registered new interface driver hub
+[    0.149961] usbcore: registered new device driver usb
+[    0.151170] pps_core: LinuxPPS API ver. 1 registered
+[    0.151217] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.151284] PTP clock support registered
+[    0.151468] EDAC MC: Ver: 3.0.0
+[    0.152033] scmi_core: SCMI protocol bus registered
+[    0.157287] FPGA manager framework
+[    0.157488] Advanced Linux Sound Architecture Driver Initialized.
+[    0.159504] vgaarb: loaded
+[    0.160197] clocksource: Switched to clocksource arch_sys_counter
+[    0.160900] VFS: Disk quotas dquot_6.6.0
+[    0.160977] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.161789] pnp: PnP ACPI: disabled
+[    0.170183] l4: Bringing 0uV into 904000-904000uV
+[    0.170890] l9: Bringing 0uV into 1504000-1504000uV
+[    0.171530] l11: Bringing 0uV into 1704000-1704000uV
+[    0.172092] l12: Bringing 0uV into 1624000-1624000uV
+[    0.172606] l14: Bringing 0uV into 1704000-1704000uV
+[    0.173186] l15: Bringing 0uV into 2704000-2704000uV
+[    0.173682] l18: Bringing 0uV into 1200000-1200000uV
+[    0.174150] l24: Bringing 0uV into 2704000-2704000uV
+[    0.174578] l8: Bringing 0uV into 400000-400000uV
+[    0.175150] l16: Bringing 0uV into 1704000-1704000uV
+[    0.175688] l17: Bringing 0uV into 1152000-1152000uV
+[    0.176157] l23: Bringing 0uV into 3200000-3200000uV
+[    0.176710] l5: Bringing 0uV into 1800000-1800000uV
+[    0.177270] l7: Bringing 0uV into 1256000-1256000uV
+[    0.177796] NET: Registered PF_INET protocol family
+[    0.177906] l22: Bringing 0uV into 2960000-2960000uV
+[    0.178252] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.187476] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.187611] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.187679] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.188277] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.190342] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.190551] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.191176] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.191985] RPC: Registered named UNIX socket transport module.
+[    0.192042] RPC: Registered udp transport module.
+[    0.192081] RPC: Registered tcp transport module.
+[    0.192117] RPC: Registered tcp-with-tls transport module.
+[    0.192153] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.192242] PCI: CLS 0 bytes, default 64
+[    0.193101] kvm [1]: HYP mode not available
+[    0.195483] Initialise system trusted keyrings
+[    0.195875] workingset: timestamp_bits=42 (anon: 37) max_order=20 bucket_order=0 (anon: 0)
+[    0.196756] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.197373] NFS: Registering the id_resolver key type
+[    0.197458] Key type id_resolver registered
+[    0.197497] Key type id_legacy registered
+[    0.197574] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.197627] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.197996] fuse: init (API version 7.46)
+[    0.198341] 9p: Installing v9fs 9p2000 file system support
+[    0.332897] Key type asymmetric registered
+[    0.332955] Asymmetric key parser 'x509' registered
+[    0.333092] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+[    0.333146] io scheduler mq-deadline registered
+[    0.333184] io scheduler kyber registered
+[    0.333300] io scheduler bfq registered
+[    0.351559] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.388803] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.397052] msm_serial: driver initialized
+[    0.414648] [drm] Initialized simpledrm 1.0.0 for 5c000000.framebuffer on minor 0
+[    0.484921] Console: switching to colour frame buffer device 120x160
+[    0.525500] simple-framebuffer 5c000000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.541202] loop: module loaded
+[    0.542311] zram: Added device: zram0
+[    0.545321] megasas: 07.734.00.00-rc1
+[    0.552607] spmi_pmic_arb 1c40000.spmi: PMIC arbiter version v5 (0x50010000)
+[    0.572812] tun: Universal TUN/TAP device driver, 1.6
+[    0.575814] thunder_xcv, ver 1.0
+[    0.576318] thunder_bgx, ver 1.0
+[    0.576731] nicpf, ver 1.0
+[    0.579147] e1000: Intel(R) PRO/1000 Network Driver
+[    0.579476] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.579954] e1000e: Intel(R) PRO/1000 Network Driver
+[    0.580262] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    0.580536] igb: Intel(R) Gigabit Ethernet Network Driver
+[    0.580704] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    0.580936] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[    0.581031] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[    0.581699] sky2: driver version 1.30
+[    0.583679] VFIO - User Level meta-driver version: 0.3
+[    0.592702] usbcore: registered new interface driver usb-storage
+[    0.602620] i2c_dev: i2c /dev entries driver
+[    0.608928] input: pm8941_pwrkey as /devices/platform/soc@0/1c40000.spmi/spmi-0/0-00/1c40000.spmi:pmic@0:pon@800/1c40000.spmi:pmic@0:pon@800:pwrkey/input/input0
+[    0.612922] input: pm8941_resin as /devices/platform/soc@0/1c40000.spmi/spmi-0/0-00/1c40000.spmi:pmic@0:pon@800/1c40000.spmi:pmic@0:pon@800:resin/input/input1
+[    0.633587] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.635930] CPUidle PSCI: CPU 0 failed to PSCI idle
+[    0.649598] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.649791] arch-timer-mmio f120000.timer: mmio timer running at 19.20MHz (virt)
+[    0.652759] usbcore: registered new interface driver usbhid
+[    0.652870] usbhid: USB HID core driver
+[    0.658467] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[    0.661953] watchdog: NMI not fully supported
+[    0.662045] watchdog: Hard watchdog permanently disabled
+[    0.682740] NET: Registered PF_INET6 protocol family
+[    0.684611] Segment Routing with IPv6
+[    0.685010] In-situ OAM (IOAM) with IPv6
+[    0.685520] NET: Registered PF_PACKET protocol family
+[    0.685900] bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+[    0.686645] 8021q: 802.1Q VLAN Support v1.8
+[    0.687042] 9pnet: Installing 9P2000 support
+[    0.687471] Key type dns_resolver registered
+[    0.741880] registered taskstats version 1
+[    0.742634] Loading compiled-in X.509 certificates
+[    0.766093] Demotion targets for Node 0: null
+
+[    0.766873] ********************************************************************
+[    0.767249] **     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE           **
+[    0.767620] **                                                                **
+[    0.767987] **  WRITEABLE clk DebugFS SUPPORT HAS BEEN ENABLED IN THIS KERNEL **
+[    0.768249] **                                                                **
+[    0.768373] ** This means that this kernel is built to expose clk operations  **
+[    0.768474] ** such as parent or rate setting, enabling, disabling, etc.      **
+[    0.768570] ** to userspace, which may compromise security on your system.    **
+[    0.768665] **                                                                **
+[    0.768759] ** If you see this message and you are not debugging the          **
+[    0.768854] ** kernel, report this immediately to your vendor!                **
+[    0.768951] **                                                                **
+[    0.769044] **     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE           **
+[    0.769139] ********************************************************************
+[    0.776868] CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+[    0.885648] cpu cpu0: EM: created perf domain
+[    0.890918] cpu cpu4: EM: OPP:300000 is inefficient
+[    0.891589] cpu cpu4: EM: created perf domain
+[    0.891898] energy_model: updating cpu0 cpu_cap=507 old capacity=640
+[    0.893743] qcom_scm: convention: smc arm 64
+[    0.895143] qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+[    0.895170] qcom_scm firmware:scm: qseecom: untested machine, skipping
+[    0.896011] arm-smmu 59a0000.iommu: probing hardware configuration...
+[    0.896028] arm-smmu 59a0000.iommu: SMMUv2 with:
+[    0.896055] arm-smmu 59a0000.iommu: 	stage 1 translation
+[    0.896070] arm-smmu 59a0000.iommu: 	non-coherent table walk
+[    0.896085] arm-smmu 59a0000.iommu: 	(IDR0.CTTW overridden by FW configuration)
+[    0.896102] arm-smmu 59a0000.iommu: 	stream matching with 4 register groups
+[    0.896128] arm-smmu 59a0000.iommu: 	5 context banks (0 stage-2 only)
+[    0.896155] arm-smmu 59a0000.iommu: 	Supported page sizes: 0x61311000
+[    0.896171] arm-smmu 59a0000.iommu: 	Stage-1: 48-bit VA -> 36-bit IPA
+[    0.896820] arm-smmu 59a0000.iommu: 	preserved 0 boot mappings
+[    0.897503] platform 5900000.gpu: Adding to iommu group 0
+[    0.899412] arm-smmu c600000.iommu: probing hardware configuration...
+[    0.899471] arm-smmu c600000.iommu: SMMUv2 with:
+[    0.899519] arm-smmu c600000.iommu: 	stage 1 translation
+[    0.899570] arm-smmu c600000.iommu: 	non-coherent table walk
+[    0.899617] arm-smmu c600000.iommu: 	(IDR0.CTTW overridden by FW configuration)
+[    0.899670] arm-smmu c600000.iommu: 	stream matching with 50 register groups
+[    0.899726] arm-smmu c600000.iommu: 	48 context banks (0 stage-2 only)
+[    0.899967] arm-smmu c600000.iommu: 	Supported page sizes: 0x61311000
+[    0.900021] arm-smmu c600000.iommu: 	Stage-1: 36-bit VA -> 36-bit IPA
+[    0.900101] arm-smmu c600000.iommu: 	preserved 0 boot mappings
+[    0.900737] platform 1b04000.dma-controller: Adding to iommu group 1
+[    0.900876] platform 1b20000.crypto: Adding to iommu group 1
+[    0.900991] platform 4784000.mmc: Adding to iommu group 2
+[    0.901097] platform 4804000.ufshc: Adding to iommu group 3
+[    0.901202] platform 4ac0000.geniqup: Adding to iommu group 4
+[    0.901312] platform 5840000.ipa: Adding to iommu group 5
+[    0.901431] platform 5a00000.video-codec: Adding to iommu group 6
+[    0.901564] platform 5c11000.camss: Adding to iommu group 7
+[    0.901684] platform 5e00000.display-subsystem: Adding to iommu group 8
+[    0.901870] platform c800000.wifi: Adding to iommu group 9
+[    0.939875] platform 4e00000.usb: Adding to iommu group 10
+[    0.950431] ufshcd-qcom 4804000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[    0.950559] ufshcd-qcom 4804000.ufshc: ufshcd_populate_vreg: Unable to find vccq-supply regulator, assuming enabled
+[    0.959361] scsi host0: ufshcd
+[    1.020699] sdhci_msm 4784000.mmc: Got CD GPIO
+[    1.041509] scsi 0:0:0:49488: Well-known LUN    KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+[    1.052045] scsi 0:0:0:49476: Well-known LUN    KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+[    1.060494] scsi 0:0:0:49456: Well-known LUN    KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+[    1.098391] scsi 0:0:0:0: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+[    1.106010] 4a8c000.serial: ttyHS1 MMIO:0x0000000004a8c000 (irq = 110, base_baud = 0) is a MSM
+[    1.106222] serial serial0: tty port ttyHS1 registered
+[    1.106794] scsi 0:0:0:1: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+[    1.107165] sd 0:0:0:0: [sda] 4096 4096-byte logical blocks: (16.8 MB/16.0 MiB)
+[    1.107623] sd 0:0:0:0: [sda] Write Protect is off
+[    1.107656] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[    1.108139] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.108331] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[    1.108367] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[    1.109027] msm_dsi 5e94000.dsi: supply refgen not found, using dummy regulator
+[    1.109865] msm_dpu 5e01000.display-controller: bound 5e94000.dsi (ops dsi_ops)
+[    1.110599] adreno 5900000.gpu: supply vdd not found, using dummy regulator
+[    1.110695] adreno 5900000.gpu: supply vddcx not found, using dummy regulator
+[    1.114657] sd 0:0:0:1: [sdb] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+[    1.114907] sd 0:0:0:1: [sdb] Write Protect is off
+[    1.114926] scsi 0:0:0:2: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+[    1.114936] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[    1.115482] msm_dpu 5e01000.display-controller: bound 5900000.gpu (ops a3xx_ops)
+[    1.123533] Console: switching to colour dummy device 80x25
+[    1.123660] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.123904] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[    1.123922] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[    1.125804] Lucid PLL latch failed. Output may be unstable!
+[    1.127199] scsi 0:0:0:3: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+[    1.127708] sd 0:0:0:2: [sdc] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+[    1.127797] [drm:dpu_kms_hw_init:1168] dpu hardware revision:0x600a0000
+[    1.128038] sd 0:0:0:2: [sdc] Write Protect is off
+[    1.128059] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[    1.128857] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.129256] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[    1.129275] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[    1.131712] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c000000, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    1.131744] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    1.131763] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    1.131817] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c023dc0, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    1.131841] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    1.131860] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    1.131865] mmc0: SDHCI controller on 4784000.mmc [4784000.mmc] using ADMA 64-bit
+[    1.131881] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c02f500, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    1.131904] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    1.131922] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    1.131948] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c037500, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    1.131968] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    1.131986] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    1.132028] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c03f200, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    1.132050] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    1.132069] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    1.132096] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c049600, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    1.132118] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    1.132137] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    1.132162] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c051b00, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    1.132182] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    1.132205] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    1.132234] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c05a000, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    1.132256] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    1.132274] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    1.132300] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c062600, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    1.132320] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    1.132339] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    1.132364] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c06a600, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    1.132384] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    1.132403] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    1.134287] [drm] Initialized msm 1.13.0 for 5e01000.display-controller on minor 1
+[    1.134449] msm_dpu 5e01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -2
+[    1.134466] msm_dpu 5e01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[    1.134868]  sda: sda1 sda2
+[    1.138269] sd 0:0:0:0: [sda] Attached SCSI disk
+[    1.140310] scsi 0:0:0:4: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+[    1.141347] sd 0:0:0:3: [sdd] 241664 4096-byte logical blocks: (990 MB/944 MiB)
+[    1.141550] sd 0:0:0:3: [sdd] Write Protect is off
+[    1.141557] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+[    1.142054] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.142310] sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+[    1.142316] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+[    1.142594] ------------[ cut here ]------------
+[    1.142599] disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
+[    1.142623] WARNING: drivers/clk/qcom/clk-rcg2.c:136 at update_config+0xd4/0xe4, CPU#6: kworker/u34:0/56
+[    1.142638] Modules linked in:
+[    1.142646] CPU: 6 UID: 0 PID: 56 Comm: kworker/u34:0 Not tainted 7.3.0-rc4-kangaroo-fogona+ #1 PREEMPT 
+[    1.142654] Hardware name: Motorola Moto G Play (2024) (Tianma ICNL9916C) (DT)
+[    1.142658] Workqueue: events_unbound deferred_probe_work_func
+[    1.142667] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[    1.142673] pc : update_config+0xd4/0xe4
+[    1.142679] lr : update_config+0xd4/0xe4
+[    1.142684] sp : ffff80008035a860
+[    1.142687] x29: ffff80008035a870 x28: ffff0000c2c9a140 x27: 0000000000000000
+[    1.142695] x26: ffff0000c2c9a140 x25: ffff0000c3090080 x24: 0000000008842148
+[    1.142704] x23: ffffb683a9a227a0 x22: 0000000008842132 x21: ffffb683a93f0da0
+[    1.142712] x20: ffffb683a9a22788 x19: 0000000000000000 x18: fffffffffffe8258
+[    1.142720] x17: 0000000000000003 x16: 0000000000000001 x15: fffffffffffe8208
+[    1.142727] x14: 0000000000000050 x13: 2e6e6f6974617275 x12: 6769666e6f632073
+[    1.142733] x11: 7469206574616470 x10: 752074276e646964 x9 : 72756769666e6f63
+[    1.142739] x8 : 0000000000000004 x7 : ffffb683a9826c78 x6 : ffff80008035a620
+[    1.142745] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 00000000ffffffff
+[    1.142751] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0000c08c1040
+[    1.142757] Call trace:
+[    1.142759]  update_config+0xd4/0xe4 (P)
+[    1.142766]  clk_rcg2_configure+0xb8/0xc0
+[    1.142771]  clk_pixel_set_rate+0x130/0x180
+[    1.142776]  clk_change_rate+0x29c/0x2c0
+[    1.142783]  clk_change_rate+0x108/0x2c0
+[    1.142789]  clk_change_rate+0x108/0x2c0
+[    1.142795]  clk_change_rate+0x108/0x2c0
+[    1.142800]  clk_change_rate+0x108/0x2c0
+[    1.142806]  clk_change_rate+0x108/0x2c0
+[    1.142812]  clk_change_rate+0x108/0x2c0
+[    1.142818]  clk_core_set_rate_nolock+0x1f8/0x310
+[    1.142824]  clk_set_rate+0x38/0x14c
+[    1.142830]  _set_opp+0x240/0x6a0
+[    1.142836]  dev_pm_opp_set_rate+0x134/0x2c4
+[    1.142841]  dsi_link_clk_set_rate_6g+0x58/0x144
+[    1.142847]  msm_dsi_host_power_on+0xa8/0x968
+[    1.142852]  dsi_mgr_bridge_pre_enable+0x19c/0x3c0
+[    1.142858]  drm_atomic_bridge_chain_pre_enable+0x15c/0x1c0
+[    1.142865]  drm_atomic_helper_commit_encoder_bridge_pre_enable+0xb4/0xfc
+[    1.142872]  drm_atomic_helper_commit_modeset_enables+0x28/0x58
+[    1.142878]  msm_atomic_commit_tail+0x1ac/0x55c
+[    1.142885]  commit_tail+0xa4/0x1a0
+[    1.142892]  drm_atomic_helper_commit+0x178/0x1a0
+[    1.142898]  drm_atomic_commit+0x8c/0xd0
+[    1.142902]  drm_client_modeset_commit_atomic+0x214/0x280
+[    1.142908]  drm_client_modeset_commit_locked+0x60/0x178
+[    1.142914]  drm_client_modeset_commit+0x2c/0x60
+[    1.142920]  __drm_fb_helper_restore_fbdev_mode_unlocked.part.0+0x84/0x8c
+[    1.142927]  drm_fb_helper_set_par+0x58/0x74
+[    1.142933]  fbcon_init+0x4c0/0x4e4
+[    1.142939]  visual_init+0xb4/0x104
+[    1.142945]  do_bind_con_driver.isra.0+0x1c4/0x360
+[    1.142951]  do_take_over_console+0x1c0/0x214
+[    1.142957]  do_fbcon_takeover+0x78/0xf4
+[    1.142962]  fbcon_fb_registered+0x17c/0x1e8
+[    1.142968]  do_register_framebuffer+0x19c/0x250
+[    1.142976]  register_framebuffer+0x28/0x50
+[    1.142983]  __drm_fb_helper_initial_config_and_unlock+0x324/0x5a0
+[    1.142989]  drm_fb_helper_initial_config+0x38/0x44
+[    1.142995]  drm_fbdev_client_hotplug+0x7c/0xd4
+[    1.143000]  drm_client_register+0x58/0x9c
+[    1.143006]  drm_fbdev_client_setup+0xa4/0x1c0
+[    1.143010]  drm_client_setup+0xac/0xe0
+[    1.143014]  msm_drm_kms_post_init+0x28/0x40
+[    1.143020]  msm_drm_init+0x15c/0x1d0
+[    1.143027]  msm_drm_bind+0x48/0x60
+[    1.143033]  try_to_bring_up_aggregate_device+0x240/0x328
+[    1.143038]  __component_add+0xa4/0x198
+[    1.143043]  component_add+0x14/0x20
+[    1.143047]  dsi_dev_attach+0x20/0x38
+[    1.143053]  dsi_host_attach+0xec/0x178
+[    1.143058]  mipi_dsi_attach+0x2c/0x50
+[    1.143064]  icnl9916_panel_probe+0x174/0x2c8
+[    1.143068]  mipi_dsi_drv_probe+0x1c/0x28
+[    1.143074]  really_probe+0xc0/0x3e0
+[    1.143079]  __driver_probe_device+0x160/0x1bc
+[    1.143083]  driver_probe_device+0xb4/0x118
+[    1.143087]  __device_attach_driver+0xa4/0x184
+[    1.143092]  bus_for_each_drv+0x84/0xe4
+[    1.143099]  __device_attach+0x9c/0x1c4
+[    1.143103]  device_initial_probe+0x54/0x60
+[    1.143108]  bus_probe_device+0x34/0x9c
+[    1.143112]  device_add+0x64c/0x8c0
+[    1.143118]  mipi_dsi_device_register_full+0xd8/0x168
+[    1.143124]  mipi_dsi_host_register+0xb8/0x178
+[    1.143131]  msm_dsi_host_register+0x3c/0x58
+[    1.143136]  msm_dsi_manager_register+0x148/0x220
+[    1.143142]  dsi_dev_probe+0x18c/0x220
+[    1.143147]  platform_probe+0x80/0xb8
+[    1.143152]  really_probe+0xc0/0x3e0
+[    1.143156]  __driver_probe_device+0x160/0x1bc
+[    1.143161]  driver_probe_device+0xb4/0x118
+[    1.143165]  __device_attach_driver+0xa4/0x184
+[    1.143169]  bus_for_each_drv+0x84/0xe4
+[    1.143176]  __device_attach+0x9c/0x1c4
+[    1.143180]  device_initial_probe+0x54/0x60
+[    1.143184]  bus_probe_device+0x34/0x9c
+[    1.143188]  deferred_probe_work_func+0xa8/0x104
+[    1.143192]  process_one_work+0x188/0x2e4
+[    1.143199]  worker_thread+0x18c/0x2e0
+[    1.143203]  kthread+0x11c/0x13c
+[    1.143208]  ret_from_fork+0x10/0x20
+[    1.143215] ---[ end trace 0000000000000000 ]---
+[    1.146882] scsi 0:0:0:5: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+[    1.147073] sd 0:0:0:4: [sde] 15133696 4096-byte logical blocks: (62.0 GB/57.7 GiB)
+[    1.147280] sd 0:0:0:4: [sde] Write Protect is off
+[    1.147287] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+[    1.147785] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.148041] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+[    1.148049] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+[    1.153161] sd 0:0:0:5: [sdf] 241664 4096-byte logical blocks: (990 MB/944 MiB)
+[    1.153335] sd 0:0:0:5: [sdf] Write Protect is off
+[    1.153344] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+[    1.153501] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[    1.153565] sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+[    1.153574] sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+[    1.153599]  sdb: sdb1 sdb2
+[    1.153980] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    1.159094]  sdc: sdc1 sdc2
+[    1.159533] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    1.164505] panel-icnl9916-720x1600 5e94000.dsi.0: panel init: supplies at prepare: vddio=1 avdd=1 avee=1
+[    1.198722]  sdd: sdd1 sdd2 sdd3 sdd4 sdd5 sdd6 sdd7 sdd8 sdd9 sdd10 sdd11 sdd12 sdd13 sdd14 sdd15 sdd16 sdd17 sdd18 sdd19 sdd20 sdd21 sdd22 sdd23 sdd24
+[    1.198873]  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28
+[    1.211112] sd 0:0:0:4: [sde] Attached SCSI disk
+[    1.212707] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    1.213722]  sdf: sdf1 sdf2 sdf3 sdf4 sdf5 sdf6 sdf7 sdf8 sdf9 sdf10 sdf11 sdf12 sdf13 sdf14 sdf15 sdf16 sdf17 sdf18 sdf19 sdf20 sdf21 sdf22 sdf23 sdf24
+[    1.227512] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    1.711074] msm_dsi_host_cmd_rx:Invalid response cmd
+[    1.711126] panel-icnl9916-720x1600 5e94000.dsi.0: panel init did not take: 0x54 = 0x9c, want 0x2c
+[    1.711160] panel-icnl9916-720x1600 5e94000.dsi.0: panel init failed (-5); power-cycling for attempt 2
+[    2.316828] panel-icnl9916-720x1600 5e94000.dsi.0: panel init attempt 2: 0
+[    2.432855] panel-icnl9916-720x1600 5e94000.dsi.0: bl: set (fade under way) 1637 (0) -> 0x52=95 (0) 0x54=0x2c (1) 0x0a=0x9c (0)
+[    2.480556] Console: switching to colour frame buffer device 120x160
+[    2.598349] msm_dpu 5e01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[    2.601685] input: gpio-keys as /devices/platform/gpio-keys/input/input2
+[    2.603159] clk: Not disabling unused clocks
+[    2.604155] PM: genpd: Disabling unused power domains
+[    2.611710] ALSA device list:
+[    2.614410]   No soundcards found.
+[    2.626754] EXT4-fs (sde27): mounted filesystem 39c8b196-7083-40df-a6bd-2be351320358 r/w with ordered data mode. Quota mode: none.
+[    2.629242] VFS: Mounted root (ext4 filesystem) on device 259:16.
+[    2.630861] devtmpfs: mounted
+[    2.632350] VFS: Pivoted into new rootfs
+[    2.634002] Freeing unused kernel memory: 2176K
+[    2.635309] Run /sbin/init as init process
+[    2.636550]   with arguments:
+[    2.637753]     /sbin/init
+[    2.638969]   with environment:
+[    2.640147]     HOME=/
+[    2.641325]     TERM=linux
+[    2.717133] systemd[1]: System time advanced to built-in epoch: Tue 2026-09-22 13:21:47 UTC
+[    3.138342] systemd[1]: systemd 262-1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +LIBARCHIVE)
+[    3.151327] systemd[1]: Detected architecture arm64.
+[    3.178795] systemd[1]: Hostname set to <kangaroo-pouch>.
+[    3.358879] systemd[1]: bpf-restrict-fs: BPF LSM hook not enabled in the kernel, BPF LSM not supported.
+[    3.561581] panel-icnl9916-720x1600 5e94000.dsi.0: bl: settled, want 1637 (0) -> 0x52=1415 (0) 0x54=0x2c (1) 0x0a=0x9c (0)
+[    3.797829] systemd[1]: Queued start job for default target multi-user.target.
+[    3.833511] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[    3.838012] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    3.842003] systemd[1]: Created slice user.slice - User and Session Slice.
+[    3.845054] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[    3.849099] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    3.851587] systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point skipped, unmet condition check ConditionPathExists=/proc/sys/fs/binfmt_misc
+[    3.854002] systemd[1]: Reached target imports.target - Image Downloads.
+[    3.856596] systemd[1]: Reached target paths.target - Path Units.
+[    3.859171] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    3.861775] systemd[1]: Reached target slices.target - Slice Units.
+[    3.864431] systemd[1]: Reached target swap.target - Swaps.
+[    3.870204] systemd[1]: Listening on systemd-ask-password.socket - Query the User Interactively for a Password.
+[    3.875675] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[    3.881090] systemd[1]: Listening on systemd-factory-reset.socket - Factory Reset Management.
+[    3.884467] systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[    3.888141] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    3.891950] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[    3.898603] systemd[1]: Listening on systemd-mute-console.socket - Console Output Muting Service Socket.
+[    3.904087] systemd[1]: Listening on systemd-sysinstall.socket - System Install Tool.
+[    3.907375] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    3.911146] systemd[1]: Listening on systemd-udevd-varlink.socket - udev Varlink Socket.
+[    3.922203] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    3.934217] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    3.958943] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    3.963748] systemd[1]: sys-kernel-tracing.mount - Kernel Trace File System skipped, unmet condition check ConditionPathExists=/sys/kernel/tracing
+[    3.967842] systemd[1]: tmp.mount: x-systemd.graceful-option=usrquota specified, but option is not available, suppressing.
+[    3.977886] systemd[1]: Mounting tmp.mount - Temporary Directory /tmp...
+[    3.992210] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    3.995501] systemd[1]: modprobe@configfs.service - Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    4.007567] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    4.011041] systemd[1]: modprobe@drm.service - Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    4.014267] systemd[1]: modprobe@efi_pstore.service - Load Kernel Module efi_pstore skipped, unmet condition check ConditionKernelModuleLoaded=!efi_pstore
+[    4.017587] systemd[1]: modprobe@fuse.service - Load Kernel Module fuse skipped, unmet condition check ConditionKernelModuleLoaded=!fuse
+[    4.029528] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[    4.033035] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathIsReadWrite=!/
+[    4.036154] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.053424] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    4.067083] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    4.077229] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    4.087421] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[    4.099548] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    4.136915] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[    4.142440] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[    4.149266] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[    4.155300] systemd[1]: Mounted tmp.mount - Temporary Directory /tmp.
+[    4.162621] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[    4.173682] systemd-journald[202]: Collecting audit messages is disabled.
+[    4.174352] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[    4.182060] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[    4.188897] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    4.197342] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    4.222406] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    4.235246] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    4.308132] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    4.370728] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    4.853337] systemd[1]: Started systemd-journald.service - Journal Service.
+[    4.977641] systemd-journald[202]: Received client request to flush runtime journal.
+[    5.552629] random: crng init done
+[   11.514590] configfs-gadget.kangaroo gadget.0: HOST MAC 02:4b:50:00:00:02
+[   11.517716] configfs-gadget.kangaroo gadget.0: MAC 02:4b:50:00:00:01

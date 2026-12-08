@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": [
+    "all_boot_manifest_hashes",
+    "literal_root_PARTUUID_in_compiled_environment",
+    "no_nested_kernel_arguments",
+    "boot_header_v4_and_exact_payload"
+  ],
+  "image_sha256": "786fa29dd9d95f251991d956b52ccedd829d7bf4fec5fd0ae261f7fa68bfc21b",
+  "hardware_tested": false
+}

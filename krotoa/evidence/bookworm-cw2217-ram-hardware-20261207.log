@@ -1,0 +1,53 @@
+rescue-20261207-r2
+RAM_ONLY_NO_STORAGE_MOUNTS
+warm
+ZL8324ZNRK
+DEVTYPE=power_supply
+POWER_SUPPLY_NAME=cw221X-bat
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_TECHNOLOGY=Li-ion
+POWER_SUPPLY_CYCLE_COUNT=5
+POWER_SUPPLY_VOLTAGE_MAX_DESIGN=4400000
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=3400000
+POWER_SUPPLY_VOLTAGE_NOW=3850000
+POWER_SUPPLY_CURRENT_NOW=0
+POWER_SUPPLY_CHARGE_FULL_DESIGN=5000000
+POWER_SUPPLY_CHARGE_FULL=5000000
+POWER_SUPPLY_CAPACITY=42
+POWER_SUPPLY_CAPACITY_LEVEL=Normal
+POWER_SUPPLY_TEMP=300
+POWER_SUPPLY_TEMP_MAX=45
+POWER_SUPPLY_TEMP_MIN=0
+POWER_SUPPLY_TYPE=Battery
+DEVTYPE=power_supply
+OF_NAME=typec
+OF_FULLNAME=/soc@0/geniqup@4ac0000/i2c@4a84000/typec@47
+OF_COMPATIBLE_0=ti,tusb320
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=tusb320-source-psy-0-0047
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_CURRENT_MAX=0
+POWER_SUPPLY_TYPE=USB
+i2c_qcom_geni 28672 0 - Live 0xffffa641a9ffb000
+[   11.999920] qnoc-sm6115 1880000.interconnect: sync_state() pending due to 5840000.ipa
+[   11.999964] sm6225-gpucc 5990000.clock-controller: sync_state() pending due to 596a000.gmu
+[   12.000008] qnoc-sm6115 1900000.interconnect: sync_state() pending due to 5a00000.video-codec
+[   12.000048] qnoc-sm6115 4480000.interconnect: sync_state() pending due to 5a00000.video-codec
+[   12.000087] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 5a00000.video-codec
+[   12.000127] qnoc-sm6115 1900000.interconnect: sync_state() pending due to 5c11000.camss
+[   12.000165] qnoc-sm6115 4480000.interconnect: sync_state() pending due to 5c11000.camss
+[   12.000205] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 5c11000.camss
+[   12.000246] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 5c1b000.cci
+[   12.000383] qnoc-sm6115 1880000.interconnect:interconnect-mmrt: sync_state() pending due to 5c11000.camss
+[   12.000427] qnoc-sm6115 1880000.interconnect:interconnect-mmnrt: sync_state() pending due to 5c11000.camss
+[   12.000468] qnoc-sm6115 1880000.interconnect:interconnect-mmnrt: sync_state() pending due to 5a00000.video-codec
+[   12.000551] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 4a84000.i2c
+[   12.000596] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 4a88000.i2c
+[   23.660077] geni_i2c 4a84000.i2c: Bus frequency not specified, default to 100kHz.
+[   23.776291] geni_i2c 4a88000.i2c: Bus frequency not specified, default to 100kHz.
+[   23.778672] CW: chip_id = 0xa0
+[   23.950728] CW: chip_id = 0xa0

@@ -1,0 +1,12 @@
+hwclock: ioctl(RTC_SET_TIME) to /dev/rtc0 to set the time failed: No such device
+hwclock from util-linux 2.38.1
+System Time: 8603032.049702
+Trying to open: /dev/rtc0
+Using the rtc interface to the clock.
+Assuming hardware clock is kept in UTC time.
+RTC type: 'rtc-pm8xxx'
+Using delay: 0.000000 seconds
+missed it - 8603032.056417 is too far past 8603032.000000 (0.056417 > 0.001000)
+8603033.000021 is close enough to 8603033.000000 (0.000021 < 0.002000)
+Set RTC to 8603034 (8603032 + 2; refsystime = 8603032.000000)
+Setting Hardware Clock to 13:43:54 = 8603034 seconds since 1969
