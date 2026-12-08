@@ -1,0 +1,107 @@
+{
+  "factory_before": {
+    "modem_fs1": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+    "modem_fs2": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+    "modem_fsc": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "modem_fsg": "3069a3ed7f9d7af8b126e5d0822424bccd161af53a2f6c91032edab2102494d8"
+  },
+  "copy_before": {
+    "modem_fs1": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+    "modem_fs2": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+    "modem_fsc": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "modem_fsg": "3069a3ed7f9d7af8b126e5d0822424bccd161af53a2f6c91032edab2102494d8"
+  },
+  "restored": true,
+  "online_request": {
+    "exit_code": 0,
+    "lines": []
+  },
+  "queries": {
+    "mode": {
+      "exit_code": 0,
+      "lines": [
+        "Mode: 'online'",
+        "HW restricted: 'no'"
+      ]
+    },
+    "sim": {
+      "exit_code": 0,
+      "lines": [
+        "Card state: 'present'",
+        "Application type:  'csim (4)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'isim (5)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'usim (2)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'unknown (0)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'not-initialized'",
+        "Card state: 'error: no-atr-received (3)'"
+      ]
+    },
+    "registration": {
+      "exit_code": 0,
+      "lines": [
+        "Registration state: 'not-registered-searching'",
+        "Selected network: 'unknown'"
+      ]
+    },
+    "carrier_configs": {
+      "exit_code": 0,
+      "lines": [
+        "Total configurations: 0"
+      ]
+    }
+  },
+  "restored_online_request": {
+    "exit_code": 0,
+    "lines": []
+  },
+  "wifi_restore": 4,
+  "factory_unchanged": {
+    "modem_fs1": true,
+    "modem_fs2": true,
+    "modem_fsc": true,
+    "modem_fsg": true
+  },
+  "copy_changed": {
+    "modem_fs1": true,
+    "modem_fs2": false,
+    "modem_fsc": false,
+    "modem_fsg": false
+  },
+  "final_sim": {
+    "exit_code": 0,
+    "lines": [
+      "Card state: 'present'",
+      "Application type:  'csim (4)'",
+      "Application state: 'detected'",
+      "PIN1 state: 'disabled'",
+      "Application type:  'isim (5)'",
+      "Application state: 'detected'",
+      "PIN1 state: 'disabled'",
+      "Application type:  'usim (2)'",
+      "Application state: 'detected'",
+      "PIN1 state: 'disabled'",
+      "Application type:  'unknown (0)'",
+      "Application state: 'detected'",
+      "PIN1 state: 'not-initialized'",
+      "Card state: 'error: no-atr-received (3)'"
+    ]
+  },
+  "final_registration": {
+    "exit_code": 0,
+    "lines": [
+      "Registration state: 'not-registered-searching'",
+      "Selected network: 'unknown'"
+    ]
+  },
+  "ui": [
+    "NRestarts=0",
+    "ActiveState=active"
+  ]
+}

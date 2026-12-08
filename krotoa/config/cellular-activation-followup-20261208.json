@@ -1,0 +1,55 @@
+{
+  "recorded_at": "2026-12-08T11:26:47.630784-08:00",
+  "operator_service_name": "Walmart Family Plan",
+  "interpreted_service": "Walmart Family Mobile",
+  "activation": "operator reports activated; account not independently verified",
+  "apn": "pending line-specific official lookup; no APN installed",
+  "sim_refresh": "slot 1 power off/on both succeeded; USIM still detected",
+  "efs_copy_experiment": "config/cellular-efs-copy-probe-20261208.json",
+  "factory_modemst_zero_filled": true,
+  "factory_modemst_bytes_each": 2621440,
+  "factory_modemst_sha256": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+  "earlier_matching_receipt": "evidence/rmtfs-readonly-preimages-20261208.log",
+  "erasure_time_or_cause": "not established",
+  "original_partition_writes": false,
+  "carrier_profile_loaded_or_activated": false,
+  "cellular_data_tested": false,
+  "production_radio_configuration": "original read-only backing restored; diagnostic override removed",
+  "carrier_firmware_candidates_observed": [
+    "trac_vzw_usa.mbn",
+    "trac_vzw_usa_cdmaless.mbn"
+  ],
+  "firmware_candidate_status": "exist in own stock FSG; not selected or qualified",
+  "blocking_observations": [
+    "USIM detected, not ready",
+    "No carrier registration",
+    "PDC software configurations zero",
+    "FSG authentication failure",
+    "TQFTP rejects readonly/vendor/fsg namespace; requested identity/calibration files absent from served directory"
+  ],
+  "references": [
+    "https://support.myfamilymobile.com/en/brands/Alcatel/FMTCT513VC/faq/1651563/",
+    "https://www.myfamilymobile.com/apn",
+    "https://raw.githubusercontent.com/W-Floyd/pmaports/3893b684538f28fa85656dda38a412f4b31fb774/device/testing/device-motorola-fogona/fogona-modem-efs.sh"
+  ],
+  "wifi_recovery": {
+    "initial_reconnect_exit_code": 4,
+    "actions": [
+      "restart iwd",
+      "restart NetworkManager",
+      "flush resolved cache and reset server features"
+    ],
+    "association": "connected",
+    "gateway_ping": "2 of 2 replies",
+    "dns": "deb.debian.org resolved over wlan0",
+    "https": "deb.debian.org HTTP 200 with certificate verification; other attempts had TLS handshake timeouts",
+    "temporary_power_save_test": "disabled during one HTTPS success; restored on before end",
+    "long_term_stability": "not established",
+    "final_https_after_power_save_restored": "HTTPS 200 from https://deb.debian.org/debian/ using urllib with default certificate verification"
+  },
+  "final_ui": {
+    "state": "active",
+    "restarts": 0
+  },
+  "failed_systemd_services": []
+}
