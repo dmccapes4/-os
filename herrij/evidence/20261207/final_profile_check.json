@@ -1,0 +1,28 @@
+{
+  "verified_utc": "2026-12-07T21:04:54.253383+00:00",
+  "profiles": {
+    "krotoa/README.md": {
+      "not_ignored_by_git": true,
+      "sha256": "b11c2d10ce70c5f3fda92d2037ffc4facc126bfb76bc2bb52179b76f34fa60ec"
+    },
+    "krotoa/.gitignore": {
+      "not_ignored_by_git": true,
+      "sha256": "ea56168415e0a3fb2e63361cbdcda3ccc25b72edde20093138ef87ba751c8ec9"
+    },
+    "herrij/README.md": {
+      "not_ignored_by_git": true,
+      "sha256": "986b46c93323650e05e1ba32f32c0391b8ef8f01329f47c051ec95fc8f00a38f"
+    },
+    "herrij/boot/display.conf": {
+      "not_ignored_by_git": true,
+      "sha256": "83fa30f0b078b92fc75cc1ab9a014bec31987f3e192ff3c255576ed63ff2fc1d"
+    },
+    "herrij/systemd/herrij-relay.service": {
+      "not_ignored_by_git": true,
+      "sha256": "7c0c3be5baf6666dfb54498a8a0d201070216513bfe82508f29ee4dcc2963803"
+    }
+  },
+  "systemd_unit_validation": "PASS",
+  "remote_changes": false,
+  "committed": false
+}

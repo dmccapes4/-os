@@ -1,0 +1,90 @@
+{
+  "checked_utc": "2026-12-07T21:51:27.333353+00:00",
+  "remote_mutations": 0,
+  "checks": {
+    "identity": {
+      "command": "hostname; cat /proc/device-tree/model; uname -m; uname -r",
+      "exit_code": 0,
+      "stdout": "herrij\nRaspberry Pi 5 Model B Rev 1.0aarch64\n6.12.119+rpt-rpi-2712\n",
+      "stderr": ""
+    },
+    "os_release": {
+      "command": "cat /etc/os-release",
+      "exit_code": 0,
+      "stdout": "PRETTY_NAME=\"Debian GNU/Linux 12 (bookworm)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"12\"\nVERSION=\"12 (bookworm)\"\nVERSION_CODENAME=bookworm\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+      "stderr": ""
+    },
+    "config_txt": {
+      "command": "cat /boot/firmware/config.txt",
+      "exit_code": 0,
+      "stdout": "# For more options and information see\n# http://rptl.io/configtxt\n# Some settings may impact device functionality. See link above for details\n\n# Uncomment some or all of these to enable the optional hardware interfaces\n#dtparam=i2c_arm=on\n#dtparam=i2s=on\n#dtparam=spi=on\n\n# Enable audio (loads snd_bcm2835)\ndtparam=audio=on\n\n# Additional overlays and parameters are documented\n# /boot/firmware/overlays/README\n\n# Automatically load overlays for detected cameras\ncamera_auto_detect=1\n\n# Automatically load overlays for detected DSI displays\ndisplay_auto_detect=1\n\n# Automatically load initramfs files, if found\nauto_initramfs=1\n\n# Enable DRM VC4 V3D driver\ndtoverlay=vc4-kms-v3d\nmax_framebuffers=2\n\n# Don't have the firmware create an initial video= setting in cmdline.txt.\n# Use the kernel's default instead.\ndisable_fw_kms_setup=1\n\n# Run in 64-bit mode\narm_64bit=1\n\n# Disable compensation for displays with overscan\ndisable_overscan=1\n\n# Run as fast as firmware / board allows\narm_boost=1\n\n[cm4]\n# Enable host mode on the 2711 built-in XHCI USB controller.\n# This line should be removed if the legacy DWC2 controller is required\n# (e.g. for USB device mode) or if USB support is not required.\notg_mode=1\n\n[cm5]\ndtoverlay=dwc2,dr_mode=host\n\n[all]\n",
+      "stderr": ""
+    },
+    "cmdline_txt": {
+      "command": "cat /boot/firmware/cmdline.txt",
+      "exit_code": 0,
+      "stdout": "console=serial0,115200 console=tty1 root=PARTUUID=3434c912-02 rootfstype=ext4 fsck.repair=yes rootwait cfg80211.ieee80211_regdom=US",
+      "stderr": ""
+    },
+    "root_mount": {
+      "command": "findmnt -J -T /",
+      "exit_code": 0,
+      "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/\",\n         \"source\": \"/dev/mmcblk0p2\",\n         \"fstype\": \"ext4\",\n         \"options\": \"rw,noatime\"\n      }\n   ]\n}\n",
+      "stderr": ""
+    },
+    "boot_mount": {
+      "command": "findmnt -J -T /boot/firmware",
+      "exit_code": 0,
+      "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/boot/firmware\",\n         \"source\": \"/dev/mmcblk0p1\",\n         \"fstype\": \"vfat\",\n         \"options\": \"rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,errors=remount-ro\"\n      }\n   ]\n}\n",
+      "stderr": ""
+    },
+    "network": {
+      "command": "ip -brief address; ip route",
+      "exit_code": 0,
+      "stdout": "lo               UNKNOWN        127.0.0.1/8 ::1/128 \neth0             DOWN           \nwlan0            UP             10.0.0.196/24 2601:204:c201:6f34::211c/128 2601:204:c201:6f34:ee28:c892:30c:9611/64 fe80::26ad:2033:753a:c7d9/64 \ndefault via 10.0.0.1 dev wlan0 proto dhcp src 10.0.0.196 metric 600 \n10.0.0.0/24 dev wlan0 proto kernel scope link src 10.0.0.196 metric 600 \n",
+      "stderr": ""
+    },
+    "desktop_resolution": {
+      "command": "getent ahostsv4 heuristic-friction.local",
+      "exit_code": 0,
+      "stdout": "10.0.0.82       STREAM heuristic-friction.local\n10.0.0.82       DGRAM  \n10.0.0.82       RAW    \n",
+      "stderr": ""
+    },
+    "listeners": {
+      "command": "ss -lnt",
+      "exit_code": 0,
+      "stdout": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\nLISTEN 0      128          0.0.0.0:22        0.0.0.0:*          \nLISTEN 0      128             [::]:22           [::]:*          \n",
+      "stderr": ""
+    },
+    "display": {
+      "command": "cat /proc/fb; cat /proc/bus/input/devices",
+      "exit_code": 0,
+      "stdout": "I: Bus=0019 Vendor=0001 Product=0001 Version=0100\nN: Name=\"pwr_button\"\nP: Phys=gpio-keys/input0\nS: Sysfs=/devices/platform/pwr_button/input/input0\nU: Uniq=\nH: Handlers=kbd event0 \nB: PROP=0\nB: EV=3\nB: KEY=10000000000000 0\n\nI: Bus=001e Vendor=0000 Product=0000 Version=0001\nN: Name=\"vc4-hdmi-0\"\nP: Phys=vc4-hdmi-0/input0\nS: Sysfs=/devices/platform/soc@107c000000/107c701400.hdmi/rc/rc0/input1\nU: Uniq=\nH: Handlers=kbd event1 \nB: PROP=20\nB: EV=100017\nB: KEY=ffffc000000000 3ff 0 400000320fc200 40830c900000000 0 210300 49d2c040ec00 1e378000000000 8010000010000000\nB: REL=3\nB: MSC=10\n\nI: Bus=0000 Vendor=0000 Product=0000 Version=0000\nN: Name=\"vc4-hdmi-0 HDMI Jack\"\nP: Phys=ALSA\nS: Sysfs=/devices/platform/soc@107c000000/107c701400.hdmi/sound/card0/input2\nU: Uniq=\nH: Handlers=event2 \nB: PROP=0\nB: EV=21\nB: SW=40\n\nI: Bus=001e Vendor=0000 Product=0000 Version=0001\nN: Name=\"vc4-hdmi-1\"\nP: Phys=vc4-hdmi-1/input0\nS: Sysfs=/devices/platform/soc@107c000000/107c706400.hdmi/rc/rc1/input3\nU: Uniq=\nH: Handlers=kbd event3 \nB: PROP=20\nB: EV=100017\nB: KEY=ffffc000000000 3ff 0 400000320fc200 40830c900000000 0 210300 49d2c040ec00 1e378000000000 8010000010000000\nB: REL=3\nB: MSC=10\n\nI: Bus=0000 Vendor=0000 Product=0000 Version=0000\nN: Name=\"vc4-hdmi-1 HDMI Jack\"\nP: Phys=ALSA\nS: Sysfs=/devices/platform/soc@107c000000/107c706400.hdmi/sound/card1/input4\nU: Uniq=\nH: Handlers=event4 \nB: PROP=0\nB: EV=21\nB: SW=40\n\n",
+      "stderr": ""
+    },
+    "relay_install_state": {
+      "command": "test -f /home/dylan/.local/lib/rabbit_hole/forward.py",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "relay_unit_state": {
+      "command": "test -f /etc/systemd/system/herrij-relay.service",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "python": {
+      "command": "python3 --version",
+      "exit_code": 0,
+      "stdout": "Python 3.11.2\n",
+      "stderr": ""
+    },
+    "piscreen_help": {
+      "command": "sed -n '/^Name: *piscreen$/,/^Name: *piscreen2r/p' /boot/firmware/overlays/README",
+      "exit_code": 0,
+      "stdout": "Name:   piscreen\nInfo:   PiScreen display by OzzMaker.com\nLoad:   dtoverlay=piscreen,<param>=<val>\nParams: speed                   Display SPI bus speed\n\n        rotate                  Display rotation {0,90,180,270}\n\n        fps                     Delay between frame updates\n\n        debug                   Debug output level {0-7}\n\n        xohms                   Touchpanel sensitivity (X-plate resistance)\n\n        drm                     Select the DRM/KMS driver instead of the FBTFT\n                                one\n\n        invx                    Touchscreen inverted x axis\n\n        invy                    Touchscreen inverted y axis\n\n        swapxy                  Touchscreen swapped x y axis\n\n\nName:   piscreen2r\n",
+      "stderr": ""
+    }
+  }
+}

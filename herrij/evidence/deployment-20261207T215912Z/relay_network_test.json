@@ -1,0 +1,14 @@
+{
+  "verified_utc": "2026-12-07T22:01:09.187612+00:00",
+  "scope": "Isolated relay instance using the exact deployed source on Herrij, with temporary ports and a workstation echo endpoint. The live bookmark connection on port 8742 was not touched.",
+  "exit_code": 0,
+  "stdout": "{\"relay_roundtrip\": \"PASS\", \"bytes\": 38, \"workstation\": \"10.0.0.82\"}\n",
+  "stderr": "",
+  "received": [
+    {
+      "remote_address": "10.0.0.196",
+      "bytes": 38
+    }
+  ],
+  "errors": []
+}

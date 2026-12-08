@@ -1,0 +1,6 @@
+{
+  "recorded_utc": "2026-12-07T21:03:03.621065+00:00",
+  "question": "What does Herrij\u2019s small display show after this boot?",
+  "answer": "Readable console or login text",
+  "supports": "Current display visibly usable; touch event handling not physically tested."
+}

@@ -1,0 +1,26 @@
+{
+  "previous_paths": [
+    {
+      "path": "/home/dylanmccapes/dev/kyrios-os/ottentos/krotoa",
+      "exists_at_inspection": false
+    },
+    {
+      "path": "/home/dylanmccapes/dev/kyrios-os/ottentos/tools/herrij",
+      "exists_at_inspection": false
+    },
+    {
+      "path": "/home/dylanmccapes/dev/kyrios-os/ottentos/tools/herrif",
+      "exists_at_inspection": false
+    },
+    {
+      "path": "/home/dylanmccapes/dev/krotoa",
+      "exists_at_inspection": false
+    }
+  ],
+  "historical_copies": [
+    "/home/dylanmccapes/dev/evictions/-os/ottentos-krotoa",
+    "/home/dylanmccapes/dev/evictions/-os/ottentos-tools-herrij"
+  ],
+  "action": "Old live paths were already absent; no substitute directory was deleted. Create clean device profiles at kyrios-os/krotoa and kyrios-os/herrij.",
+  "git_head": "4fa0e5d0cc089b1f0d2bd36787032c474c76e5fe"
+}

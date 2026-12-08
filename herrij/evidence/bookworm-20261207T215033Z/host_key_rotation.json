@@ -1,0 +1,10 @@
+{
+  "time_utc": "20261207T215033Z",
+  "reason": "User confirmed a fresh Bookworm installation of Herrij.",
+  "hostname": "herrij.local",
+  "ipv4": "10.0.0.196",
+  "same_observed_pi_mac": "2c:cf:67:5e:ea:e6",
+  "new_ed25519_fingerprint": "SHA256:0MwoBUOq5OPwibcXhMm0w4MZyXnxsbl8Y7JtRaL2Ri0",
+  "old_known_hosts_backup": "/home/dylanmccapes/.ssh/known_hosts.before-herrij-bookworm-20261207T215033Z",
+  "scope": "Only herrij.local entries replaced; no global host-key-check bypass. Network identity continuity is not an independent cryptographic fingerprint verification."
+}

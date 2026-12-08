@@ -1,0 +1,5 @@
+{
+  "rabbit_hole_listener": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\nLISTEN 0      1            0.0.0.0:8742      0.0.0.0:*          \n",
+  "ollama_reachable": true,
+  "qwen3_8b_present": true
+}

@@ -1,0 +1,8 @@
+{
+  "command": "/home/dylanmccapes/dev/rabbit_hole/.venv/bin/python -m unittest discover -s tests -v",
+  "working_directory": "/home/dylanmccapes/dev/rabbit_hole",
+  "tests": 8,
+  "result": "PASS",
+  "duration_seconds": 1.301,
+  "scope": "Existing local relay/client/store/parser behavior, using test sockets and mock services. Not a phone deployment or live relay end-to-end test."
+}

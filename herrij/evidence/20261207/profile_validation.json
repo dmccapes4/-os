@@ -1,0 +1,28 @@
+{
+  "verified_utc": "2026-12-07T21:04:11.092764+00:00",
+  "display_fragment_matches_running_config": true,
+  "operator_visible_console_confirmed": true,
+  "remote_boot_files": {
+    "/boot/firmware/config.txt": {
+      "before_sha256": "e75612dff1a2377b7fc8f06a0349434c79a434f1ba88584f7f0d1783dd97908b",
+      "after_sha256": "e75612dff1a2377b7fc8f06a0349434c79a434f1ba88584f7f0d1783dd97908b",
+      "unchanged": true
+    },
+    "/boot/firmware/cmdline.txt": {
+      "before_sha256": "472614322e80ae15b6f798f47a298edbd90195e40ff82bbccb3ed7f315f6206e",
+      "after_sha256": "472614322e80ae15b6f798f47a298edbd90195e40ff82bbccb3ed7f315f6206e",
+      "unchanged": true
+    }
+  },
+  "files": {
+    "herrij/README.md": "197294c2e767997db29467c95cd9b7eceee7cde913dee4026a31445f675d17ce",
+    "herrij/.gitignore": "736d90416611ff1afc56ee7becdf45e5c8d59aeec938de6ad5970aa8eb072563",
+    "herrij/systemd/herrij-relay.service": "7c0c3be5baf6666dfb54498a8a0d201070216513bfe82508f29ee4dcc2963803",
+    "herrij/boot/display.conf": "83fa30f0b078b92fc75cc1ab9a014bec31987f3e192ff3c255576ed63ff2fc1d",
+    "krotoa/README.md": "d80bd8d4696474266c7f110109e8dbeafe7a555e610ef5eb7e7415f9ebea1ce4",
+    "krotoa/.gitignore": "ea56168415e0a3fb2e63361cbdcda3ccc25b72edde20093138ef87ba751c8ec9"
+  },
+  "remote_mutations": 0,
+  "installed_on_herrij": false,
+  "krotoa_image_built": false
+}

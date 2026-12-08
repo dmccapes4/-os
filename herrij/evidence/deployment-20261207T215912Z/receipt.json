@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "20261207T215912Z",
+  "device": "herrij.local",
+  "os": "bookworm",
+  "pre_reboot_boot_id": "ee63dd15-4acf-4bff-adef-988157679607",
+  "remote_backup_directory": "/home/dylan/.local/state/herrij/deployment-20261207T215912Z",
+  "hashes": {
+    "config_before": "4a0bdccd0c324a59bfb16a11d45f34227bfc64e77705553cf5c49b044a0b2a72",
+    "config_after": "be89bf2eb841e2ff729cc478d998deb8169d3a353aa105ebf3805ac42666895d",
+    "cmdline": "858d8c2c8ce748d92ce175d9a0a67372c4c01b127d8a2090fe2cd7b2da0e52ce",
+    "relay": "899cbd569728b524243674a2118cb616ef0d2366d6287ec712cb14a7daca918e",
+    "unit": "7c0c3be5baf6666dfb54498a8a0d201070216513bfe82508f29ee4dcc2963803"
+  },
+  "deployment_exit_code": 0,
+  "reboot_requested": false,
+  "user_authorization": "Please update the remaining config changes and sudo reboot Herrij"
+}

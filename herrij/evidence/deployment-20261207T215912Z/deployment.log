@@ -1,0 +1,11 @@
+/boot/firmware/config.txt: OK
+/home/dylan/.local/state/herrij/deployment-20261207T215912Z/config.txt: OK
+/home/dylan/.local/state/herrij/deployment-20261207T215912Z/forward.py: OK
+/home/dylan/.local/state/herrij/deployment-20261207T215912Z/herrij-relay.service: OK
+active
+enabled
+/boot/firmware/config.txt: OK
+/boot/firmware/cmdline.txt: OK
+/home/dylan/.local/lib/rabbit_hole/forward.py: OK
+/etc/systemd/system/herrij-relay.service: OK
+Created symlink /etc/systemd/system/multi-user.target.wants/herrij-relay.service → /etc/systemd/system/herrij-relay.service.

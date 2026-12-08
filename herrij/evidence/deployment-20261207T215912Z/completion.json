@@ -1,0 +1,11 @@
+{
+  "completed_utc": "2026-12-07T22:03:04.033123+00:00",
+  "display_fragment_installed": true,
+  "relay_service_installed_and_enabled": true,
+  "reboot_verified": true,
+  "post_reboot_checks_passed": true,
+  "isolated_relay_roundtrip_passed": true,
+  "no_packages_installed": true,
+  "boot_cmdline_unchanged": true,
+  "visual_confirmation": "awaiting_optional_user_response"
+}

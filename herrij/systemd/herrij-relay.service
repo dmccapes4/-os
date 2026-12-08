@@ -1,0 +1,19 @@
+[Unit]
+Description=Herrij Rabbit Hole relay to the workstation
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=dylan
+ExecStart=/usr/bin/python3 /home/dylan/.local/lib/rabbit_hole/forward.py --upstream heuristic-friction.local
+Restart=always
+RestartSec=3
+KillSignal=SIGINT
+TimeoutStopSec=5
+NoNewPrivileges=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

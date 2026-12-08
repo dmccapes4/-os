@@ -1,0 +1,49 @@
+{
+  "verified_utc": "2026-12-07T22:01:11.585464+00:00",
+  "result": "PASS",
+  "checks": {
+    "identity": {
+      "command": "cat /proc/sys/kernel/random/boot_id; uname -r; uname -m",
+      "stdout": "522e52c0-818d-4b03-b7a3-7504831ba0af\n6.12.119+rpt-rpi-2712\naarch64\n",
+      "stderr": ""
+    },
+    "service": {
+      "command": "systemctl is-active herrij-relay.service; systemctl is-enabled herrij-relay.service; systemctl show herrij-relay.service -p MainPID -p NRestarts -p ExecMainStatus -p SubState",
+      "stdout": "active\nenabled\nMainPID=784\nNRestarts=0\nExecMainStatus=0\nSubState=running\n",
+      "stderr": ""
+    },
+    "listeners": {
+      "command": "ss -lnt \"sport = :8742\"",
+      "stdout": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\nLISTEN 0      8            0.0.0.0:8742      0.0.0.0:*          \n",
+      "stderr": ""
+    },
+    "display": {
+      "command": "cat /proc/fb; cat /sys/class/graphics/fb0/virtual_size; cat /sys/class/graphics/fb0/bits_per_pixel; readlink -f /sys/bus/spi/devices/spi0.0/driver; readlink -f /sys/bus/spi/devices/spi0.1/driver",
+      "stdout": "0 ili9486drmfb\n480,320\n32\n/sys/bus/spi/drivers/ili9486\n/sys/bus/spi/drivers/ads7846\n",
+      "stderr": ""
+    },
+    "root_mount": {
+      "command": "findmnt -J -T /",
+      "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/\",\n         \"source\": \"/dev/mmcblk0p2\",\n         \"fstype\": \"ext4\",\n         \"options\": \"rw,noatime\"\n      }\n   ]\n}\n",
+      "stderr": ""
+    },
+    "power": {
+      "command": "vcgencmd get_throttled",
+      "stdout": "throttled=0x0\n",
+      "stderr": ""
+    },
+    "hashes": {
+      "command": "sha256sum /boot/firmware/config.txt /boot/firmware/cmdline.txt /home/dylan/.local/lib/rabbit_hole/forward.py /etc/systemd/system/herrij-relay.service",
+      "stdout": "be89bf2eb841e2ff729cc478d998deb8169d3a353aa105ebf3805ac42666895d  /boot/firmware/config.txt\n858d8c2c8ce748d92ce175d9a0a67372c4c01b127d8a2090fe2cd7b2da0e52ce  /boot/firmware/cmdline.txt\n899cbd569728b524243674a2118cb616ef0d2366d6287ec712cb14a7daca918e  /home/dylan/.local/lib/rabbit_hole/forward.py\n7c0c3be5baf6666dfb54498a8a0d201070216513bfe82508f29ee4dcc2963803  /etc/systemd/system/herrij-relay.service\n",
+      "stderr": ""
+    },
+    "service_log": {
+      "command": "journalctl -b -u herrij-relay.service --no-pager -n 15",
+      "stdout": "Dec 07 22:00:19 herrij systemd[1]: Started herrij-relay.service - Herrij Rabbit Hole relay to the workstation.\nDec 07 22:00:19 herrij python3[784]: krotoa forward 0.0.0.0:8742 -> heuristic-friction.local:8742\n",
+      "stderr": ""
+    }
+  },
+  "boot_cmdline_unchanged": true,
+  "config_and_service_hashes_match": true,
+  "display_visual_confirmation": "pending_user_reply"
+}
