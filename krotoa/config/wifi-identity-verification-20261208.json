@@ -1,0 +1,37 @@
+{
+  "recorded_utc": "2026-12-08T13:59:12.475717+00:00",
+  "extends": "config/wifi-identity-installed-20261208.json",
+  "clock_note": "Installation receipt uses offline phone clock; it is not synchronized UTC. This verification uses the workstation clock.",
+  "machine_info_readback": {
+    "vendor": "Motorola",
+    "model": "Moto G Play (2024)",
+    "chassis": "handset",
+    "pretty_hostname": "Krotoa"
+  },
+  "supplicant_identity_readback": {
+    "device_name": "krotoa",
+    "manufacturer": "Motorola",
+    "model_name": "Moto G Play (2024)"
+  },
+  "systemd_execstart_additional_config_verified": true,
+  "radio_service": "inactive",
+  "supplicant_service": "inactive",
+  "supplicant_load_state": "masked",
+  "modem": "offline",
+  "router_display_verified": false,
+  "radio_association_attempted": false,
+  "modprobe_dependencies": [
+    "qmi_helpers",
+    "rfkill",
+    "cfg80211",
+    "libarc4",
+    "mac80211",
+    "ath",
+    "ath10k_core",
+    "qcom_glink_smem",
+    "qcom_common",
+    "ath10k_snoc"
+  ],
+  "dependency_inspection_only": true,
+  "module_loader_changed": false
+}

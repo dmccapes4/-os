@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-12-08T13:08:02.091338+00:00",
+  "files": [
+    {
+      "path": "/etc/machine-info",
+      "previously_present": false,
+      "sha256": "d32848be1b51c0daa1b7d629a11176199f06a4f43c73dc4d651ba9fef2472716"
+    },
+    {
+      "path": "/etc/systemd/network/20-krotoa-wlan.network",
+      "previously_present": true,
+      "sha256": "8e04741ca252f7666b9b5c3ce8418e912a383a493547ed1722bc2be3245d6201"
+    },
+    {
+      "path": "/etc/systemd/system/wpa_supplicant@wlan0.service.d/krotoa.conf",
+      "previously_present": true,
+      "sha256": "df21b1195885166cc509aacf2c1e2c4c6c275d30fbe6ca9e97eb68d56222f387"
+    },
+    {
+      "path": "/etc/wpa_supplicant/krotoa-identity.conf",
+      "previously_present": false,
+      "sha256": "80c65ae832e441c464422f6f38a5bc982908ccdd52837f5d3f86ab60b7dfe9d4"
+    }
+  ],
+  "private_ssid_and_credential_file_unchanged": true,
+  "parser_check": "Configuration accepted; deliberately nonexistent interface stopped initialization before any radio access.",
+  "radio_restarted": false,
+  "wifi_association_attempted": false,
+  "backup": "/root/krotoa-identity-20261208/backup"
+}
