@@ -1,0 +1,50 @@
+{
+  "recorded_utc": "2026-12-08T14:23:51.124809+00:00",
+  "host": "heuristic-friction",
+  "input_log": {
+    "path": "/home/dylanmccapes/.codex/attachments/d5c3c37d-df2c-44ba-97d6-1597e2035691/Pasted text.txt",
+    "sha256": "85fc9de3ee93687a1c6082c4bdb08c4d7004a0df659e8149b0f147229b3364fd",
+    "lines": 526
+  },
+  "log_comparison": {
+    "same_workstation_boot_as_previous_log": true,
+    "new_kernel_lines": 12,
+    "new_events": "Krotoa USB disconnect and successful re-enumeration; fixed workstation USB profile activated successfully.",
+    "fsck_target": "/dev/nvme0n1p3 mounted at /",
+    "fsck_cancelled_before_check": true,
+    "filesystem_repair_performed": false,
+    "fat_unclean_warnings": [
+      "/dev/nvme0n1p1 (EFI)",
+      "/dev/nvme0n1p2 (recovery)",
+      "/dev/sdb1 (SD bootfs)"
+    ],
+    "firefox_cause_established_by_dmesg": false
+  },
+  "network": {
+    "system_proxy_mode": "none",
+    "default_route": "10.0.0.1 via Twinkle",
+    "debian_dns_and_https": "passed",
+    "ntp_synchronized": true,
+    "configuration_changed": false
+  },
+  "firefox": {
+    "version": "161.0",
+    "running_user_profile": "/home/dylanmccapes/.config/mozilla/firefox/0smfgmo7.default-release",
+    "user_profile_modified": false,
+    "proxy_trr_or_offline_overrides_in_prefs_js": false,
+    "user_js_present": false,
+    "distribution_policy_keys": [
+      "DisableAppUpdate"
+    ],
+    "isolated_profile_test": {
+      "initial_attempt": "Exited 1: test profile directory did not exist. Test setup issue corrected by creating it.",
+      "retry_exit": 0,
+      "url": "https://www.debian.org/",
+      "screenshot": "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/workstation-firefox-20261208-kvAmRc/debian.png",
+      "sha256": "9bb9e4172a22c8ff0ae141d546cbde4de0f404276262c5f3c7b26994be107da5",
+      "visual_inspection": "Debian website content rendered successfully."
+    },
+    "existing_session_resolved": false,
+    "needed_from_operator": "Exact visible Firefox error or failing URL; requested asynchronously."
+  }
+}

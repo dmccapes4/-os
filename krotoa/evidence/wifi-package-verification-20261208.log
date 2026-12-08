@@ -1,0 +1,24 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be upgraded:
+  wireless-regdb
+1 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+Need to get 12.7 kB of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 https://security.debian.org/debian-security bookworm-security/main arm64 wireless-regdb all 2026.09.03-1~deb12u1 [12.7 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 12.7 kB in 0s (65.3 kB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 22582 files and directories currently installed.)
+Preparing to unpack .../wireless-regdb_2026.09.03-1~deb12u1_all.deb ...
+Unpacking wireless-regdb (2026.09.03-1~deb12u1) over (2026.05.30-1~deb12u1) ...
+Setting up wireless-regdb (2026.09.03-1~deb12u1) ...
+enabled
+enabled
+/run/krotoa-radio/targets/fsc: OK
+/run/krotoa-radio/targets/fsg: OK
+/run/krotoa-radio/targets/modemst1: OK
+/run/krotoa-radio/targets/modemst2: OK
+/etc/wpa_supplicant/wpa_supplicant-wlan0.conf: OK
+-123520
+310

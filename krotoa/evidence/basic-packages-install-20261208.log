@@ -1,0 +1,38 @@
+Created symlink /etc/systemd/system/multi-user.target.wants/krotoa-radio.service → /etc/systemd/system/krotoa-radio.service.
+Get:1 https://security.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Hit:2 https://deb.debian.org/debian bookworm InRelease
+Hit:3 https://deb.debian.org/debian bookworm-updates InRelease
+Get:4 https://security.debian.org/debian-security bookworm-security/main arm64 Packages [388 kB]
+Get:5 https://security.debian.org/debian-security bookworm-security/main Translation-en [245 kB]
+Fetched 668 kB in 3s (213 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  hunspell
+The following NEW packages will be installed:
+  nano sudo
+0 upgraded, 2 newly installed, 0 to remove and 1 not upgraded.
+Need to get 2506 kB of archives.
+After this operation, 9428 kB of additional disk space will be used.
+Get:1 https://deb.debian.org/debian bookworm/main arm64 sudo arm64 1.9.13p3-1+deb12u4 [1826 kB]
+Get:2 https://deb.debian.org/debian bookworm/main arm64 nano arm64 7.2-1+deb12u1 [680 kB]
+debconf: delaying package configuration, since apt-utils is not installed
+Fetched 2506 kB in 1s (3824 kB/s)
+Selecting previously unselected package sudo.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15629 files and directories currently installed.)
+Preparing to unpack .../sudo_1.9.13p3-1+deb12u4_arm64.deb ...
+Unpacking sudo (1.9.13p3-1+deb12u4) ...
+Selecting previously unselected package nano.
+Preparing to unpack .../nano_7.2-1+deb12u1_arm64.deb ...
+Unpacking nano (7.2-1+deb12u1) ...
+Setting up sudo (1.9.13p3-1+deb12u4) ...
+Setting up nano (7.2-1+deb12u1) ...
+update-alternatives: using /bin/nano to provide /usr/bin/editor (editor) in auto mode
+update-alternatives: using /bin/nano to provide /usr/bin/pico (pico) in auto mode
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+ GNU nano, version 7.2
+Sudo version 1.9.13p3
+Tue Dec  8 14:17:27 UTC 2026
+NTPSynchronized=yes

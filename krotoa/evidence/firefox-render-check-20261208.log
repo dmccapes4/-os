@@ -1,0 +1,5 @@
+Mozilla Firefox 153.8.0esr
+*** You are running in headless mode.
+[GFX1-]: RenderCompositorSWGL failed mapping default framebuffer, no dt
+
+Session terminated, killing shell... ...killed.

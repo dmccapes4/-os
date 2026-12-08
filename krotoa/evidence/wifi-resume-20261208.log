@@ -1,0 +1,28 @@
+/root/wifi-quarantine-20261208/krotoa-radio.service: OK
+Id=krotoa-radio.service
+LoadState=loaded
+ActiveState=active
+SubState=running
+
+Id=wpa_supplicant@wlan0.service
+LoadState=loaded
+ActiveState=active
+SubState=running
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+usb0             UP             172.16.43.1/24 fe80::4b:52ff:fe43:1/64 
+wlan0            UP             10.0.0.245/24 metric 600 2601:204:c201:6fa0::9a8f/128 2601:204:c201:6fa0:4b:52ff:fe43:3/64 fe80::4b:52ff:fe43:3/64 
+default via 10.0.0.1 dev wlan0 proto dhcp src 10.0.0.245 metric 600 
+10.0.0.0/24 dev wlan0 proto kernel scope link src 10.0.0.245 metric 600 
+10.0.0.1 dev wlan0 proto dhcp scope link src 10.0.0.245 metric 600 
+75.75.75.75 via 10.0.0.1 dev wlan0 proto dhcp src 10.0.0.245 metric 600 
+75.75.76.76 via 10.0.0.1 dev wlan0 proto dhcp src 10.0.0.245 metric 600 
+172.16.43.0/24 dev usb0 proto kernel scope link src 172.16.43.1 
+ssid=Twinkle
+key_mgmt=WPA2-PSK
+wpa_state=COMPLETED
+ip_address=10.0.0.245
+Link 3 (wlan0): 75.75.75.75 75.75.76.76 2001:558:feed::1 2001:558:feed::2
+146.75.94.132   STREAM debian.map.fastlydns.net
+146.75.94.132   DGRAM  
+146.75.94.132   RAW    
+/etc/wpa_supplicant/wpa_supplicant-wlan0.conf: OK

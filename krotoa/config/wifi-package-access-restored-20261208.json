@@ -1,0 +1,79 @@
+{
+  "recorded_utc": "2026-12-08T14:22:47.891509+00:00",
+  "target_serial": "ZL8324ZNRK",
+  "cause": "Radio and interface WPA services were masked, leaving only local USB with no internet route or upstream DNS.",
+  "phone": {
+    "hostname": {
+      "exit": 0,
+      "stdout": "krotoa"
+    },
+    "boot_id": "ab35598a-7c34-4185-abd7-09640faae4f9",
+    "ipv4_routes": {
+      "exit": 0,
+      "stdout": "default via 10.0.0.1 dev wlan0 proto dhcp src 10.0.0.245 metric 600 \n10.0.0.0/24 dev wlan0 proto kernel scope link src 10.0.0.245 metric 600 \n10.0.0.1 dev wlan0 proto dhcp scope link src 10.0.0.245 metric 600 \n75.75.75.75 via 10.0.0.1 dev wlan0 proto dhcp src 10.0.0.245 metric 600 \n75.75.76.76 via 10.0.0.1 dev wlan0 proto dhcp src 10.0.0.245 metric 600 \n172.16.43.0/24 dev usb0 proto kernel scope link src 172.16.43.1"
+    },
+    "services": {
+      "exit": 0,
+      "stdout": "Id=krotoa-radio.service\nActiveState=active\nUnitFileState=enabled\n\nId=wpa_supplicant@wlan0.service\nActiveState=active\nUnitFileState=enabled"
+    },
+    "dns": {
+      "exit": 0,
+      "stdout": "Link 3 (wlan0): 75.75.75.75 75.75.76.76 2001:558:feed::1 2001:558:feed::2"
+    },
+    "time": {
+      "exit": 0,
+      "stdout": "NTPSynchronized=yes"
+    },
+    "packages": {
+      "exit": 0,
+      "stdout": "firefox-esr 153.8.0esr-1~deb12u1 arm64\nnano 7.2-1+deb12u1 arm64\nsudo 1.9.13p3-1+deb12u4 arm64\nwireless-regdb 2026.09.03-1~deb12u1 all"
+    },
+    "dpkg_audit": {
+      "exit": 0,
+      "stdout": ""
+    },
+    "ipv4_forwarding": "0",
+    "ipv6_forwarding": "0",
+    "credential_unchanged": true,
+    "calibration_unchanged": true,
+    "wifi": {
+      "ssid": "Twinkle",
+      "key_mgmt": "WPA2-PSK",
+      "wpa_state": "COMPLETED",
+      "ip_address": "10.0.0.245"
+    }
+  },
+  "workstation": {
+    "hostname": "heuristic-friction",
+    "dns_and_https_checks": "passed before and after phone association",
+    "firefox_version": "161.0",
+    "existing_profile_modified": false,
+    "temporary_profile_https_render": "passed; Debian page visually inspected",
+    "existing_session_problem": "operator reports failure; exact visible error still requested"
+  },
+  "phone_firefox": {
+    "package_installed": true,
+    "version_command_passed": true,
+    "headless_https_render": "timed out after 45 seconds; SWGL framebuffer warning observed; cause not established",
+    "touchscreen_browser_verified": false
+  },
+  "reboot_tested": false,
+  "router_long_term_stability_verified": false,
+  "radio_backup": "/root/krotoa-wifi-resume-20261208",
+  "host_network_configuration_changed": false,
+  "credentials_changed": false,
+  "kernel_changed": false,
+  "boot_image_changed": false,
+  "future_build_packages_added": [
+    "nano",
+    "sudo"
+  ],
+  "retained_seed_rebuilt": false,
+  "evidence_sha256": {
+    "wifi-resume-20261208.log": "7d2a2b6ff8ff30529717c502a98138eda70ef7ce1fe5fae3245b506fe64e3989",
+    "basic-packages-install-20261208.log": "d865d7aae7080454d62c5ba79b9027e123c0c8270acd4573ac64c18bfdd277f8",
+    "firefox-install-20261208.log": "1fd26d15f185e7bbfcbb34a5ba7cc218db4a3c95c0ef90ccfec6ce72a5cf73d0",
+    "firefox-render-check-20261208.log": "c7403304bd9b4d718527eded90f53e1ad34a6eaa05128f1e9c3c97c970d8e813",
+    "wifi-package-verification-20261208.log": "ed9bb27ae28a98cdcb178f6d3b4aad7230ca14c9522ca68aec8d5e241eba22e1"
+  }
+}
