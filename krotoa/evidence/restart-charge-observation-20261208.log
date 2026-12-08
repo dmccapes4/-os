@@ -1,0 +1,39 @@
+Host start UTC: 2026-12-08T09:26:29.121234+00:00
+4f3ff213-8531-414e-a3bf-3d61b24aa922
+charger_adapter=/dev/i2c-2 address=0x6a
+00=08
+02=d0
+03=1a
+04=08
+05=11
+06=5e
+07=8d
+0b=34
+14=64
+charging_enabled=1 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+sample 0 53120 3862812 300 42 
+sample 1 146240 3869062 300 42 
+sample 2 122560 3869375 300 42 
+sample 3 121920 3870625 300 42 
+sample 4 108480 3866250 300 42 
+sample 5 121920 3868437 300 42 
+sample 6 145600 3871250 300 42 
+sample 7 118720 3870000 300 42 
+sample 8 108480 3869687 300 42 
+sample 9 107200 3866562 300 42 
+sample 10 122560 3866250 300 42 
+sample 11 129920 3867500 300 42 
+charger_adapter=/dev/i2c-2 address=0x6a
+00=08
+02=d0
+03=1a
+04=08
+05=11
+06=5e
+07=8d
+0b=34
+14=64
+charging_enabled=1 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+offline

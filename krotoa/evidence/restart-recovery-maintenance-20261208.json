@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-08T09:15:04.339214+00:00",
+  "steps": [
+    {
+      "getvar": "serialno",
+      "output": "serialno: ZL8324ZNRK\nFinished. Total time: 0.000s\n",
+      "rc": 0
+    },
+    {
+      "getvar": "product",
+      "output": "product: fogona\nFinished. Total time: 0.000s\n",
+      "rc": 0
+    },
+    {
+      "getvar": "current-slot",
+      "output": "current-slot: b\nFinished. Total time: 0.000s\n",
+      "rc": 0
+    },
+    {
+      "action": "RAM maintenance boot",
+      "output": "Sending 'boot.img' (1444 KB)                       OKAY [  0.044s]\nBooting                                            OKAY [ 10.426s]\nFinished. Total time: 10.470s\n",
+      "rc": 0
+    }
+  ]
+}

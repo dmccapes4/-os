@@ -1,0 +1,112 @@
+Host recorded UTC: 2026-12-08T09:22:34.992637+00:00
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+NAME="Debian GNU/Linux"
+VERSION_ID="12"
+VERSION="12 (bookworm)"
+VERSION_CODENAME=bookworm
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+base-20261207-r4
+Debian Bookworm ARM64; recovered fogona kernel
+31daebc7-5883-4f0a-8fe5-186232f74d59
+ 09:05:57 up 4 min,  0 user,  load average: 0.25, 0.10, 0.03
+Tue Dec  8 09:05:57 UTC 2026
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+● systemd-timesyncd.service - Network Time Synchronization
+     Loaded: loaded (/lib/systemd/system/systemd-timesyncd.service; enabled; preset: enabled)
+    Drop-In: /etc/systemd/system/systemd-timesyncd.service.d
+             └─krotoa.conf
+     Active: active (running) since Tue 2026-12-08 09:01:59 UTC; 3min 57s ago
+       Docs: man:systemd-timesyncd.service(8)
+   Main PID: 306 (systemd-timesyn)
+     Status: "Idle."
+      Tasks: 2 (limit: 4652)
+     Memory: 1.6M
+        CPU: 339ms
+     CGroup: /system.slice/systemd-timesyncd.service
+             └─306 /lib/systemd/systemd-timesyncd
+
+Apr 10 14:43:58 krotoa systemd[1]: Starting systemd-timesyncd.service - Network Time Synchronization...
+Apr 10 14:43:58 krotoa systemd-timesyncd[306]: System clock time unset or jumped backwards, restoring from recorded timestamp: Tue 2026-12-08 09:01:59 UTC
+Dec 08 09:01:59 krotoa systemd[1]: Started systemd-timesyncd.service - Network Time Synchronization.
+Apr 10 14:43:58 krotoa systemd[1]: Starting systemd-timesyncd.service - Network Time Synchronization...
+Apr 10 14:43:58 krotoa systemd-timesyncd[306]: System clock time unset or jumped backwards, restoring from recorded timestamp: Tue 2026-12-08 09:01:59 UTC
+Dec 08 09:01:59 krotoa systemd[1]: Started systemd-timesyncd.service - Network Time Synchronization.
+ActiveState=active
+  File: /var/lib/systemd/timesync/clock
+  Size: 0         	Blocks: 0          IO Block: 4096   regular empty file
+Device: 259,29	Inode: 131172      Links: 1
+Access: (0644/-rw-r--r--)  Uid: (  997/systemd-timesync)   Gid: (  997/systemd-timesync)
+Access: 2026-12-08 09:05:01.079998930 +0000
+Modify: 2026-12-08 09:05:01.079998930 +0000
+Change: 2026-12-08 09:05:01.079998930 +0000
+ Birth: 2026-12-08 08:54:31.239999952 +0000
+8b315fc0e980a9708c8ab73c255b1b68020e08135ba133e716aa9f0b8ea5b557  /boot/dtbs/sm6225-motorola-fogona-krotoa.dtb
+8e82c7b75fd6a0608a8cf74189d058d4797321110c0651613330344f984a3ba4  /lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/cw2217_readonly.ko
+bdad869b5189e37e013b6bb487cb51f4bc50aa878afe53c725758631aea23133  /lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/krotoa_charger.ko
+DEVTYPE=power_supply
+OF_NAME=fuel-gauge
+OF_FULLNAME=/soc@0/geniqup@4ac0000/i2c@4a88000/fuel-gauge@64
+OF_COMPATIBLE_0=cellwise,cw2217-readonly
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=cw2217-battery
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_VOLTAGE_MAX_DESIGN=4400000
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=3400000
+POWER_SUPPLY_VOLTAGE_NOW=3844687
+POWER_SUPPLY_CURRENT_NOW=-98560
+POWER_SUPPLY_CHARGE_FULL_DESIGN=5000000
+POWER_SUPPLY_CAPACITY=42
+POWER_SUPPLY_TEMP=300
+POWER_SUPPLY_TEMP_MAX=45
+POWER_SUPPLY_TEMP_MIN=0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_MODEL_NAME=CW2217 read-only
+DEVTYPE=power_supply
+OF_NAME=charger
+OF_FULLNAME=/soc@0/geniqup@4ac0000/i2c@4a84000/charger@6a
+OF_COMPATIBLE_0=southchip,sc89890h
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=bq25890-charger-0
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_CHARGE_TYPE=Fast
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_VOLTAGE_NOW=3884000
+POWER_SUPPLY_CURRENT_NOW=0
+POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=480000
+POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=480000
+POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE=4208000
+POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE_MAX=4208000
+POWER_SUPPLY_INPUT_CURRENT_LIMIT=500000
+POWER_SUPPLY_TEMP=300
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_USB_TYPE=Unknown [SDP] DCP CDP
+POWER_SUPPLY_PRECHARGE_CURRENT=120000
+POWER_SUPPLY_CHARGE_TERM_CURRENT=90000
+POWER_SUPPLY_MODEL_NAME=SC89890H
+POWER_SUPPLY_MANUFACTURER=Southchip
+00=08
+02=d0
+03=1a
+04=08
+05=11
+06=5e
+07=8d
+0b=34
+14=64
+charging_enabled=1 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+  UNIT                    LOAD   ACTIVE SUB    DESCRIPTION
+  krotoa-ssh-keys.service loaded active exited Generate this installation's SSH host identity
+  krotoa-usb.service      loaded active exited Krotoa USB maintenance connection
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+2 loaded units listed.
+To show all installed unit files use 'systemctl list-unit-files'.

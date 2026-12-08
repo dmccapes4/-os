@@ -1,0 +1,22 @@
+Warning: Permanently added '172.16.43.1' (ED25519) to the list of known hosts.
+rescue-20261207-r2
+RAM_ONLY_NO_STORAGE_MOUNTS
+ZL8324ZNRK13ab1ffb-50b1-416c-b7f0-8de12a44c328
+warm
+rootfs / rootfs rw,size=1814628k,nr_inodes=453657 0 0
+devtmpfs /dev devtmpfs rw,relatime,size=1814628k,nr_inodes=453657,mode=755 0 0
+proc /proc proc rw,relatime 0 0
+sysfs /sys sysfs rw,relatime 0 0
+devpts /dev/pts devpts rw,relatime,mode=600,ptmxmode=000 0 0
+tmpfs /run tmpfs rw,relatime 0 0
+tmpfs /tmp tmpfs rw,relatime 0 0
+configfs /sys/kernel/config configfs rw,relatime 0 0
+total 0
+MAJOR=259
+MINOR=20
+DEVNAME=sde27
+DEVTYPE=partition
+DISKSEQ=14
+PARTN=27
+PARTNAME=userdata
+PARTUUID=ca656aaf-7ddd-7711-dcdd-50735f45bdf1

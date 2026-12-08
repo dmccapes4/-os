@@ -1,0 +1,152 @@
+{
+  "recorded_utc": "2026-12-08T09:28:17.772686+00:00",
+  "target_serial": "ZL8324ZNRK",
+  "supersedes_status_receipt": "config/hardware-progress-20261208.json",
+  "status": "recovered_readable_console_usb_ssh_and_one_subsequent_warm_restart_verified",
+  "operator_screen_confirmation": "Readable text or login prompt",
+  "recovery": "Existing RAM rescue; installed root inspected ro,noload; unchanged installed startup files then booted successfully",
+  "filesystem_check": "e2fsck -fn passed all five stages",
+  "full_boot_partition_sha256": "cb7c98ba10276b7f86951ebdde1fceb2299ae6cb63708eccce9ecb77f258088b",
+  "boot_partition_written": false,
+  "partition_table_written": false,
+  "kernel_replaced": false,
+  "configuration_reverted": false,
+  "recovered_boot_id": "31daebc7-5883-4f0a-8fe5-186232f74d59",
+  "ordinary_warm_restart_boot_id": "4f3ff213-8531-414e-a3bf-3d61b24aa922",
+  "ordinary_restart_radio_state": "modem never started in either recovered installed boot",
+  "clock_saved_time_verified": [
+    "2026-12-08T09:01:59Z",
+    "2026-12-08T09:22:34Z"
+  ],
+  "network_clock_sync_verified": false,
+  "clock_note": "Saved time is a floor, not a true clock across power off. The reboot-request receipt installed_files_changed=false refers to configuration: it explicitly records a host clock update and touch of the saved-time file.",
+  "diagnostic_bug": "Original read-charger hardcoded i2c-0; actual charger enumerated as i2c-2 after restart. Camera controller timed out, while normal charger driver continued responding.",
+  "diagnostic_fix": "Match exact charger OF node; reject missing/ambiguous resolution; no bus scan",
+  "diagnostic_package": "artifacts/charger-diagnostic-20261208-r2",
+  "diagnostic_sha256": "22fbc4d3eecf0422535b046f53e4db8ea62951914ddabfe57c2bc7657eff0cf0",
+  "diagnostic_live_read_verified": true,
+  "diagnostic_host_cases_passed": 6,
+  "charging": {
+    "recorded_utc": "2026-12-08T09:27:32.790981+00:00",
+    "boot_id": "4f3ff213-8531-414e-a3bf-3d61b24aa922",
+    "serial": "ZL8324ZNRK",
+    "operator_console_confirmed": true,
+    "sample_count": 12,
+    "sample_interval_seconds": 5,
+    "mean_current_ua": 117226.66666666667,
+    "min_current_ua": 53120,
+    "max_current_ua": 146240,
+    "samples": [
+      {
+        "sample": 0,
+        "current_ua": 53120,
+        "voltage_uv": 3862812,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 1,
+        "current_ua": 146240,
+        "voltage_uv": 3869062,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 2,
+        "current_ua": 122560,
+        "voltage_uv": 3869375,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 3,
+        "current_ua": 121920,
+        "voltage_uv": 3870625,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 4,
+        "current_ua": 108480,
+        "voltage_uv": 3866250,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 5,
+        "current_ua": 121920,
+        "voltage_uv": 3868437,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 6,
+        "current_ua": 145600,
+        "voltage_uv": 3871250,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 7,
+        "current_ua": 118720,
+        "voltage_uv": 3870000,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 8,
+        "current_ua": 108480,
+        "voltage_uv": 3869687,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 9,
+        "current_ua": 107200,
+        "voltage_uv": 3866562,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 10,
+        "current_ua": 122560,
+        "voltage_uv": 3866250,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      },
+      {
+        "sample": 11,
+        "current_ua": 129920,
+        "voltage_uv": 3867500,
+        "temperature_decic": 300,
+        "capacity_percent": 42
+      }
+    ],
+    "scope": "Short console observation with radio offline; not a full charge-cycle qualification"
+  },
+  "unresolved": [
+    "Cause of prior black/no-USB restart",
+    "Long-term restart reliability",
+    "Wi-Fi and network time",
+    "Full charging cycle, heavy-load power and physical power-button qualification"
+  ],
+  "historical_hardware_r3_reuse_allowed": false,
+  "next_step": "Investigate reset reliability before further radio bring-up; keep recovered installation and RAM rescue",
+  "evidence_sha256": {
+    "evidence/restart-charge-observation-20261208.log": "f4a5b73334d7193f829d3453d4946f93b74ddaa23458d2209896c88e94dbdee5",
+    "evidence/restart-charge-summary-20261208.json": "70a00f54302edade0fd8295d9ac8b4278fc4c55916c7e2617ca0714e339bc01b",
+    "evidence/restart-charger-diagnostic-fixed-20261208.log": "44b63271af2aec0c192de4d2aea9fcf232a29c3bb3ace82f24520f87d58dbe5c",
+    "evidence/restart-charger-timeout-inspection-20261208.log": "e08730606a1fb58015da5a87fe45d3ed57a0d161c286b7f0052f17eb8b2fe4b4",
+    "evidence/restart-from-rescue-unchanged-20261208.log": "6324b1c737b6d30387df2af818511a0adfb006d934134a79fd4654c9aea030de",
+    "evidence/restart-installed-readonly-inspection-20261208.log": "d5e8c8ad57dbf70213dfeef0534e785921d894c6d907bb86e1ba2fe641b2002c",
+    "evidence/restart-installed-returned-20261208.log": "204c6543fce70109829e2f3330747e0b151ef43bcb90cb91e7b575fe0a499673",
+    "evidence/restart-last-shutdown-journal-20261208.log": "ccd0f16c8effc7d2d9bba6cf6730aa3d24acebf8284ac55723e744c004f760db",
+    "evidence/restart-recovered-journal-20261208.log": "1f28f1a3e3d9f32c300327472d4dde80b54760bbf0a2ccd6683c6bce90ec6440",
+    "evidence/restart-recovery-maintenance-20261208.json": "9bd8de91bfa1e4ddd3428c418aa121dd441bef3de7b0b2e2547e3514be743fae",
+    "evidence/restart-recovery-rescue-launch-20261208.json": "12eff4592ca39a2f4cf11d43a5c5b3b2cae85f482d18b2b2d0bc2f94e10136ac",
+    "evidence/restart-rescue-inventory-20261208.log": "62f0b279320d40a73c9925b30dd2c93c9ac8a05265fcaa3a60b3ddfb223c167f",
+    "evidence/restart-with-radio-off-request-20261208.json": "1af92940af44ae789e9f7727321a392097bb115c590895de196fd5083e0c17fe",
+    "evidence/restart-with-radio-off-returned-20261208.log": "8f3d17d81c97cf494e79dab2713c7d3b246c39be194528c0bb60ae79ccbc8457",
+    "evidence/charger-bus-tests-20261208.json": "185f9b08a35ca2e377d9bdd132d365c98729bc2cb718b9de2644f6e83f5add70"
+  }
+}

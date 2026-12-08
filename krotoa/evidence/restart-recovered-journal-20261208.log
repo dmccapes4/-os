@@ -1,0 +1,63 @@
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -3 3d15816c3c814a328d54d96ac591415b Mon 2026-04-27 19:48:55 UTC Tue 2026-12-08 08:16:00 UTC
+ -2 c4fa08872b794865833f9ddd4fa524c5 Mon 2026-04-27 19:48:55 UTC Fri 1970-04-10 13:45:06 UTC
+ -1 43758cc38e68480a873795fcc6bd73b6 Mon 2026-04-27 19:48:55 UTC Tue 2026-12-08 08:51:11 UTC
+  0 283efd7cc1a84f4d840cf769f9773539 Mon 2026-04-27 19:48:55 UTC Tue 2026-12-08 09:02:00 UTC
+[    0.052402] CPUidle PSCI: failed to create CPU PM domains ret=-517
+[    0.573520] CPUidle PSCI: CPU 0 failed to PSCI idle
+[    0.974974] Lucid PLL latch failed. Output may be unstable!
+[    0.977454] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c000000, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    0.977484] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    0.977499] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    0.977717] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c019900, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    0.977740] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    0.977755] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    0.977881] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c028800, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    0.977896] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    0.977910] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    0.977995] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c03ba00, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    0.978013] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    0.978026] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    0.978047] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c049600, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    0.978065] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    0.978079] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    0.978102] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c050200, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    0.978119] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    0.978134] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    0.978155] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c056a00, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    0.978171] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    0.978187] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    0.978220] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c05e800, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    0.978236] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    0.978244] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    0.978277] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c065800, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    0.978293] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    0.978309] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    0.978332] arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c06c600, fsynr=0x330021, cbfrsynra=0x420, cb=9
+[    0.978350] arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+[    0.978367] arm-smmu c600000.iommu: FSYNR0 = 00330021 [S1CBNDX=51 PNU PLVL=1]
+[    0.984173] msm_dpu 5e01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+[    1.017459] dsi_err_worker: status=4
+[    6.668028] wcd937x_codec audio-codec: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+[    6.883801] ipa 5840000.ipa: error -2 requesting "ipa_fws.mdt"
+[    6.893897] chipone_icnl9916_spi spi0.0: Command 4003 bad reply CRC (calc 8607): 00 00 fe fc f8 f0 fe
+[    6.897664] chipone_icnl9916_spi spi0.0: Failed to read device ID: -5
+[    6.936241] ipa 5840000.ipa: probe with driver ipa failed with error -2
+[    7.131180] remoteproc remoteproc2: request_firmware failed: -2
+[    7.263548] qcom-iris 5a00000.video-codec: firmware download failed -2
+[    7.273451] qcom-iris 5a00000.video-codec: core init failed
+[    7.273810] qcom-iris 5a00000.video-codec: core init failed
+[    7.353920] Bluetooth: hci0: QCA Failed to request file: qca/apbtfw11.tlv (-2)
+[    7.358228] Bluetooth: hci0: QCA Failed to request file: qca/apbtfw11.tlv (-2)
+[    7.509691] ov08d10 2-0010: failed to find sensor: -6
+[    7.658079] chipone_icnl9916_spi spi0.0: Command 4003 bad reply CRC (calc 8607): 00 00 fe fc f8 f0 fe
+[    7.659676] chipone_icnl9916_spi spi0.0: Failed to read device ID: -5
+[    9.543820] Bluetooth: hci0: QCA preshutdown_cmd failed (-56)
+[   13.021552] qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+[   13.072110] va_macro a730000.codec: qcom,dmic-sample-rate dt entry missing
+[   13.080922] qcom-soundwire a740000.soundwire: din-ports (3) mismatch with controller (4)
+[   13.089731] qcom-soundwire a610000.soundwire: din-ports (0) mismatch with controller (1)
+[   13.089831] qcom-soundwire a610000.soundwire: dout-ports (5) mismatch with controller (6)
+[ 1838.844557] systemd-shutdown[1]: Failed to set watchdog hardware timeout to 10min: Invalid argument
+[ 1839.470696] reboot: Restarting system
+Failed to get boot id: No such file or directory

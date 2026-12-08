@@ -1,0 +1,13 @@
+Host UTC: 2026-12-08T09:25:55.623277+00:00
+charger_adapter=/dev/i2c-2 address=0x6a
+00=08
+02=d0
+03=1a
+04=08
+05=11
+06=5e
+07=8d
+0b=34
+14=64
+charging_enabled=1 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+22fbc4d3eecf0422535b046f53e4db8ea62951914ddabfe57c2bc7657eff0cf0  /root/read-charger

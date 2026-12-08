@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "2026-12-08T09:22:35.628770+00:00",
+  "target_serial": "ZL8324ZNRK",
+  "pre_reboot_boot_id": "31daebc7-5883-4f0a-8fe5-186232f74d59",
+  "test": "normal warm reboot with modem never started in this boot",
+  "installed_files_changed": false,
+  "host_time_seed_epoch": 1796721754,
+  "ssh_return_code": 0,
+  "output": "Tue Dec  8 09:22:34 UTC 2026\n31daebc7-5883-4f0a-8fe5-186232f74d59\nwarm\n"
+}

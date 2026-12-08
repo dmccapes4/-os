@@ -20,5 +20,6 @@ make -C "$src" O="$out" modules_prepare
 cp "$out/vmlinux.symvers" "$out/Module.symvers"
 make -C "$src" O="$out" M="$modules" -j4 modules
 aarch64-linux-gnu-gcc -O2 -Wall -Wextra -Werror -static /work/tools/hardware/read_charger.c -o "$modules/read-charger"
+python3 /work/tools/hardware/test_charger_bus.py
 cc -std=c11 -O2 -Wall -Wextra -Werror /work/tools/hardware/test_policy.c -o "$modules/test-policy"
 "$modules/test-policy"

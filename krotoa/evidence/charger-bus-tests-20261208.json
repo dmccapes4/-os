@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-12-08T09:28:17.772233+00:00",
+  "result": "PASS: six charger-bus identity cases; no I2C access",
+  "exit_code": 0,
+  "source_sha256": "146c43659074f870410b6e1e22f0603bc4f0a960277e4f41ac4e2aa102f2789f",
+  "test_sha256": "0d068fee93010c44fd17da3bd67114615ad4ac11b14dc56df21c5aea1b0335d2"
+}

@@ -1,0 +1,112 @@
+[  638.801921] krotoa systemd[983]: Reached target exit.target - Exit the Session.
+[  638.813284] krotoa (sd-pam)[984]: pam_unix(systemd-user:session): session closed for user root
+[  638.845640] krotoa systemd[1]: ssh.service: Deactivated successfully.
+[  638.846283] krotoa systemd[1]: Stopped ssh.service - OpenBSD Secure Shell server.
+[  638.847053] krotoa systemd[1]: ssh.service: Consumed 3.419s CPU time.
+[  638.848553] krotoa systemd[1]: user@0.service: Deactivated successfully.
+[  638.849567] krotoa systemd[1]: Stopped user@0.service - User Manager for UID 0.
+[  638.850391] krotoa systemd[1]: user@0.service: Consumed 1.757s CPU time.
+[  639.012275] krotoa systemd[1]: systemd-random-seed.service: Deactivated successfully.
+[  639.013207] krotoa systemd[1]: Stopped systemd-random-seed.service - Load/Save Random Seed.
+[  639.017938] krotoa systemd-logind[248]: Session 39 logged out. Waiting for processes to exit.
+[  639.018636] krotoa systemd[1]: Removed slice system-getty.slice - Slice /system/getty.
+[  639.019264] krotoa systemd[1]: krotoa-ssh-keys.service: Deactivated successfully.
+[  639.019808] krotoa systemd[1]: Stopped krotoa-ssh-keys.service - Generate this installation's SSH host identity.
+[  639.020498] krotoa systemd[1]: krotoa-usb.service: Deactivated successfully.
+[  639.021044] krotoa systemd[1]: Stopped krotoa-usb.service - Krotoa USB maintenance connection.
+[  639.034592] krotoa systemd[1]: Stopping systemd-user-sessions.service - Permit User Sessions...
+[  639.037551] krotoa systemd[1]: Stopping user-runtime-dir@0.service - User Runtime Directory /run/user/0...
+[  639.061576] krotoa systemd[1]: systemd-logind.service: Deactivated successfully.
+[  639.062371] krotoa systemd[1]: Stopped systemd-logind.service - User Login Management.
+[  639.062828] krotoa systemd[1]: systemd-logind.service: Consumed 1.628s CPU time.
+[  639.069313] krotoa systemd[1]: run-user-0.mount: Deactivated successfully.
+[  639.070134] krotoa systemd[1]: Unmounted run-user-0.mount - /run/user/0.
+[  639.071214] krotoa systemd[1]: systemd-user-sessions.service: Deactivated successfully.
+[  639.071761] krotoa systemd[1]: Stopped systemd-user-sessions.service - Permit User Sessions.
+[  639.072965] krotoa systemd[1]: user-runtime-dir@0.service: Deactivated successfully.
+[  639.073439] krotoa systemd[1]: Stopped user-runtime-dir@0.service - User Runtime Directory /run/user/0.
+[  639.075396] krotoa systemd[1]: Removed slice user-0.slice - User Slice of UID 0.
+[  639.075920] krotoa systemd[1]: user-0.slice: Consumed 2.268s CPU time.
+[  639.076631] krotoa systemd[1]: Stopped target network.target - Network.
+[  639.077215] krotoa systemd[1]: Stopped target remote-fs.target - Remote File Systems.
+[  639.077786] krotoa systemd[1]: Stopping wpa_supplicant.service - WPA supplicant...
+[  639.078900] krotoa systemd[1]: wpa_supplicant.service: Deactivated successfully.
+[  639.079442] krotoa systemd[1]: Stopped wpa_supplicant.service - WPA supplicant.
+[  639.083365] krotoa systemd[1]: Stopping dbus.service - D-Bus System Message Bus...
+[  639.089662] krotoa systemd[1]: dbus.service: Deactivated successfully.
+[  639.090514] krotoa systemd[1]: Stopped dbus.service - D-Bus System Message Bus.
+[  639.091233] krotoa systemd[1]: dbus.service: Consumed 3.748s CPU time.
+[  639.092078] krotoa systemd[1]: Stopped target basic.target - Basic System.
+[  639.092909] krotoa systemd[1]: Stopped target paths.target - Path Units.
+[  639.093694] krotoa systemd[1]: Stopped target slices.target - Slice Units.
+[  639.094484] krotoa systemd[1]: Removed slice user.slice - User and Session Slice.
+[  639.095271] krotoa systemd[1]: user.slice: Consumed 43.042s CPU time.
+[  639.096124] krotoa systemd[1]: Stopped target sockets.target - Socket Units.
+[  639.096957] krotoa systemd[1]: dbus.socket: Deactivated successfully.
+[  639.097741] krotoa systemd[1]: Closed dbus.socket - D-Bus System Message Bus Socket.
+[  639.098521] krotoa systemd[1]: Stopped target sysinit.target - System Initialization.
+[  639.099307] krotoa systemd[1]: Stopped target cryptsetup.target - Local Encrypted Volumes.
+[  639.100169] krotoa systemd[1]: systemd-ask-password-console.path: Deactivated successfully.
+[  639.102659] krotoa systemd[1]: Stopped systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[  639.103448] krotoa systemd[1]: systemd-ask-password-wall.path: Deactivated successfully.
+[  639.104278] krotoa systemd[1]: Stopped systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[  639.105115] krotoa systemd[1]: Stopped target integritysetup.target - Local Integrity Protected Volumes.
+[  639.105904] krotoa systemd[1]: Stopped target swap.target - Swaps.
+[  639.106689] krotoa systemd[1]: Stopped target veritysetup.target - Local Verity Protected Volumes.
+[  639.129375] krotoa systemd[1]: Stopping systemd-backlight@backlight:5e94000.dsi.0.service - Load/Save Screen Backlight Brightness of backlight:5e94000.dsi.0...
+[  639.131308] krotoa systemd[1]: systemd-pstore.service: Deactivated successfully.
+[  639.132115] krotoa systemd[1]: Stopped systemd-pstore.service - Platform Persistent Storage Archival.
+[  639.132920] krotoa systemd[1]: systemd-sysctl.service: Deactivated successfully.
+[  639.133683] krotoa systemd[1]: Stopped systemd-sysctl.service - Apply Kernel Variables.
+[  639.134474] krotoa systemd[1]: systemd-modules-load.service: Deactivated successfully.
+[  639.135148] krotoa systemd[1]: Stopped systemd-modules-load.service - Load Kernel Modules.
+[  639.135785] krotoa systemd[1]: Stopping systemd-timesyncd.service - Network Time Synchronization...
+[  639.136648] krotoa systemd[1]: Stopping systemd-update-utmp.service - Record System Boot/Shutdown in UTMP...
+[  639.141369] krotoa systemd[1]: run-credentials-systemd\x2dsysctl.service.mount: Deactivated successfully.
+[  639.142982] krotoa systemd[1]: Unmounted run-credentials-systemd\x2dsysctl.service.mount - /run/credentials/systemd-sysctl.service.
+[  639.143605] krotoa systemd[1]: systemd-timesyncd.service: Deactivated successfully.
+[  639.144265] krotoa systemd[1]: Stopped systemd-timesyncd.service - Network Time Synchronization.
+[  639.151056] krotoa systemd[1]: systemd-backlight@backlight:5e94000.dsi.0.service: Deactivated successfully.
+[  639.151644] krotoa systemd[1]: Stopped systemd-backlight@backlight:5e94000.dsi.0.service - Load/Save Screen Backlight Brightness of backlight:5e94000.dsi.0.
+[  639.153039] krotoa systemd[1]: Removed slice system-systemd\x2dbacklight.slice - Slice /system/systemd-backlight.
+[  639.182351] krotoa systemd[1]: systemd-update-utmp.service: Deactivated successfully.
+[  639.182880] krotoa systemd[1]: Stopped systemd-update-utmp.service - Record System Boot/Shutdown in UTMP.
+[  639.184046] krotoa systemd[1]: systemd-tmpfiles-setup.service: Deactivated successfully.
+[  639.184316] krotoa systemd[1]: Stopped systemd-tmpfiles-setup.service - Create System Files and Directories.
+[  639.185645] krotoa systemd[1]: Stopped target local-fs.target - Local File Systems.
+[  639.209387] krotoa systemd[1]: Unmounting run-credentials-systemd\x2dsysusers.service.mount - /run/credentials/systemd-sysusers.service...
+[  639.214005] krotoa systemd[1]: Unmounting run-credentials-systemd\x2dtmpfiles\x2dsetup.service.mount - /run/credentials/systemd-tmpfiles-setup.service...
+[  639.218065] krotoa systemd[1]: Unmounting run-credentials-systemd\x2dtmpfiles\x2dsetup\x2ddev.service.mount - /run/credentials/systemd-tmpfiles-setup-dev.service...
+[  639.220737] krotoa umount[1016]: umount: /run/credentials/systemd-tmpfiles-setup.service: no mount point specified.
+[  639.223917] krotoa systemd[1]: run-credentials-systemd\x2dtmpfiles\x2dsetup.service.mount: Mount process exited, code=exited, status=32/n/a
+[  639.224209] krotoa systemd[1]: run-credentials-systemd\x2dtmpfiles\x2dsetup.service.mount: Mount disappeared even though umount process failed, continuing.
+[  639.224375] krotoa systemd[1]: run-credentials-systemd\x2dtmpfiles\x2dsetup.service.mount: Deactivated successfully.
+[  639.225084] krotoa systemd[1]: Unmounted run-credentials-systemd\x2dtmpfiles\x2dsetup.service.mount - /run/credentials/systemd-tmpfiles-setup.service.
+[  639.228517] krotoa systemd[1]: run-credentials-systemd\x2dsysusers.service.mount: Deactivated successfully.
+[  639.229220] krotoa systemd[1]: Unmounted run-credentials-systemd\x2dsysusers.service.mount - /run/credentials/systemd-sysusers.service.
+[  639.238387] krotoa systemd[1]: run-credentials-systemd\x2dtmpfiles\x2dsetup\x2ddev.service.mount: Deactivated successfully.
+[  639.238850] krotoa systemd[1]: Unmounted run-credentials-systemd\x2dtmpfiles\x2dsetup\x2ddev.service.mount - /run/credentials/systemd-tmpfiles-setup-dev.service.
+[  639.240216] krotoa systemd[1]: Stopped target local-fs-pre.target - Preparation for Local File Systems.
+[  639.240605] krotoa systemd[1]: Reached target umount.target - Unmount All Filesystems.
+[  639.241062] krotoa systemd[1]: systemd-tmpfiles-setup-dev.service: Deactivated successfully.
+[  639.241262] krotoa systemd[1]: Stopped systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[  639.241822] krotoa systemd[1]: systemd-sysusers.service: Deactivated successfully.
+[  639.242030] krotoa systemd[1]: Stopped systemd-sysusers.service - Create System Users.
+[  639.242586] krotoa systemd[1]: systemd-remount-fs.service: Deactivated successfully.
+[  639.242759] krotoa systemd[1]: Stopped systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[  639.243279] krotoa systemd[1]: Reached target shutdown.target - System Shutdown.
+[  639.243591] krotoa systemd[1]: Reached target final.target - Late Shutdown Services.
+[  639.244228] krotoa systemd[1]: systemd-reboot.service: Deactivated successfully.
+[  639.244440] krotoa systemd[1]: Finished systemd-reboot.service - System Reboot.
+[  639.244758] krotoa systemd[1]: Reached target reboot.target - System Reboot.
+[  639.245041] krotoa systemd[1]: Shutting down.
+[  639.287249] krotoa systemd[1]: Using hardware watchdog 'qcom_wdt', version 0, device /dev/watchdog0
+[  639.288246] krotoa systemd[1]: Failed to set watchdog hardware timeout to 10min: Invalid argument
+[  639.319437] krotoa systemd-shutdown[1]: Using hardware watchdog 'qcom_wdt', version 0, device /dev/watchdog0
+[  639.319525] krotoa systemd-shutdown[1]: Failed to set watchdog hardware timeout to 10min: Invalid argument
+[  639.322698] krotoa systemd-shutdown[1]: Syncing filesystems and block devices.
+[  639.350121] krotoa systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+[  639.383417] krotoa systemd-journald[210]: Received SIGTERM from PID 1 (systemd-shutdow).
+[  639.383682] krotoa systemd-journald[210]: Journal stopped
+58.8M	/mnt/krotoa/var/log/journal
+cb7c98ba10276b7f86951ebdde1fceb2299ae6cb63708eccce9ecb77f258088b  /dev/sdf16

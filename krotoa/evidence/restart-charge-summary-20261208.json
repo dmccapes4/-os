@@ -1,0 +1,98 @@
+{
+  "recorded_utc": "2026-12-08T09:27:32.790981+00:00",
+  "boot_id": "4f3ff213-8531-414e-a3bf-3d61b24aa922",
+  "serial": "ZL8324ZNRK",
+  "operator_console_confirmed": true,
+  "sample_count": 12,
+  "sample_interval_seconds": 5,
+  "mean_current_ua": 117226.66666666667,
+  "min_current_ua": 53120,
+  "max_current_ua": 146240,
+  "samples": [
+    {
+      "sample": 0,
+      "current_ua": 53120,
+      "voltage_uv": 3862812,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 1,
+      "current_ua": 146240,
+      "voltage_uv": 3869062,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 2,
+      "current_ua": 122560,
+      "voltage_uv": 3869375,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 3,
+      "current_ua": 121920,
+      "voltage_uv": 3870625,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 4,
+      "current_ua": 108480,
+      "voltage_uv": 3866250,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 5,
+      "current_ua": 121920,
+      "voltage_uv": 3868437,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 6,
+      "current_ua": 145600,
+      "voltage_uv": 3871250,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 7,
+      "current_ua": 118720,
+      "voltage_uv": 3870000,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 8,
+      "current_ua": 108480,
+      "voltage_uv": 3869687,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 9,
+      "current_ua": 107200,
+      "voltage_uv": 3866562,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 10,
+      "current_ua": 122560,
+      "voltage_uv": 3866250,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    },
+    {
+      "sample": 11,
+      "current_ua": 129920,
+      "voltage_uv": 3867500,
+      "temperature_decic": 300,
+      "capacity_percent": 42
+    }
+  ],
+  "scope": "Short console observation with radio offline; not a full charge-cycle qualification"
+}

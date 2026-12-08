@@ -1,0 +1,54 @@
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+KROTOA_ROOT: 12095/3358720 files (0.4% non-contiguous), 382008/13421051 blocks
+base-20261207-r4
+Debian Bookworm ARM64; recovered fogona kernel
+total 212
+drwxr-xr-x    6 root     root          4096 Dec  7  2026 .
+drwxr-xr-x   11 root     root          4096 Dec  7  2026 ..
+lrwxrwxrwx    1 root     root            39 Dec  7  2026 README -> ../../usr/share/doc/systemd/README.logs
+-rw-r--r--    1 root     root          2490 Dec  7  2026 alternatives.log
+drwxr-xr-x    2 root     root          4096 Dec  7  2026 apt
+-rw-r--r--    1 root     root         76936 Dec  7  2026 bootstrap.log
+-rw-rw----    1 root     43               0 Dec  7  2026 btmp
+-rw-r--r--    1 root     root         94334 Dec  8  2026 dpkg.log
+-rw-r--r--    1 root     root             0 Dec  7  2026 faillog
+drwxr-sr-x    3 root     999           4096 Apr 27  2026 journal
+-rw-rw-r--    1 root     43               0 Dec  7  2026 lastlog
+drwx------    2 root     root          4096 Dec  7  2026 private
+drwxr-xr-x    3 root     root          4096 Dec  7  2026 runit
+-rw-rw-r--    1 root     43            9600 Dec  8  2026 wtmp
+total 12
+drwxr-sr-x    3 root     999           4096 Apr 27  2026 .
+drwxr-xr-x    6 root     root          4096 Dec  7  2026 ..
+drwxr-sr-x    2 root     999           4096 Dec  8  2026 ba389aca4559419b85ef6241f43c6905
+total 16
+drwxr-xr-x    2 root     root          4096 Apr 27  2026 .
+drwxr-xr-x   11 root     root          4096 Dec  8  2026 ..
+-rw-------    1 root     root          4989 Apr 27  2026 console-ramoops-0
+[Unit]
+# The raw PMIC clock is readable but Linux cannot write its protected counter.
+# Restore the saved time after this driver has set its raw 1970-era value.
+Wants=dev-rtc0.device
+After=dev-rtc0.device
+# Let timesyncd wait until the RTC's late initial clock-setting has finished.
+SUBSYSTEM=="rtc", KERNEL=="rtc0", TAG+="systemd"
+8b315fc0e980a9708c8ab73c255b1b68020e08135ba133e716aa9f0b8ea5b557  /mnt/krotoa/boot/dtbs/sm6225-motorola-fogona-krotoa.dtb
+[Unit]
+Description=Krotoa USB maintenance connection
+After=systemd-udevd.service local-fs.target
+Before=ssh.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/krotoa-usb
+RemainAfterExit=yes
+TimeoutStartSec=50
+
+[Install]
+WantedBy=multi-user.target
+lrwxrwxrwx    1 root     root            45 Dec  8  2026 /mnt/krotoa/etc/systemd/system/sysinit.target.wants/systemd-timesyncd.service -> /lib/systemd/system/systemd-timesyncd.service

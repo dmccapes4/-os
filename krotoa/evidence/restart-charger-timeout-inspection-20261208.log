@@ -1,0 +1,841 @@
+Host UTC: 2026-12-08T09:24:04.865249+00:00
+4f3ff213-8531-414e-a3bf-3d61b24aa922
+Tue Dec  8 09:23:35 UTC 2026
+offline
+DEVTYPE=power_supply
+OF_NAME=fuel-gauge
+OF_FULLNAME=/soc@0/geniqup@4ac0000/i2c@4a88000/fuel-gauge@64
+OF_COMPATIBLE_0=cellwise,cw2217-readonly
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=cw2217-battery
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_VOLTAGE_MAX_DESIGN=4400000
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=3400000
+POWER_SUPPLY_VOLTAGE_NOW=3861562
+POWER_SUPPLY_CURRENT_NOW=24640
+POWER_SUPPLY_CHARGE_FULL_DESIGN=5000000
+POWER_SUPPLY_CAPACITY=42
+POWER_SUPPLY_TEMP=300
+POWER_SUPPLY_TEMP_MAX=45
+POWER_SUPPLY_TEMP_MIN=0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_MODEL_NAME=CW2217 read-only
+DEVTYPE=power_supply
+OF_NAME=charger
+OF_FULLNAME=/soc@0/geniqup@4ac0000/i2c@4a84000/charger@6a
+OF_COMPATIBLE_0=southchip,sc89890h
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=bq25890-charger-0
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_STATUS=Charging
+POWER_SUPPLY_CHARGE_TYPE=Fast
+POWER_SUPPLY_HEALTH=Good
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_VOLTAGE_NOW=3884000
+POWER_SUPPLY_CURRENT_NOW=-50000
+POWER_SUPPLY_CONSTANT_CHARGE_CURRENT=480000
+POWER_SUPPLY_CONSTANT_CHARGE_CURRENT_MAX=480000
+POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE=4208000
+POWER_SUPPLY_CONSTANT_CHARGE_VOLTAGE_MAX=4208000
+POWER_SUPPLY_INPUT_CURRENT_LIMIT=500000
+POWER_SUPPLY_TEMP=300
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_USB_TYPE=Unknown [SDP] DCP CDP
+POWER_SUPPLY_PRECHARGE_CURRENT=120000
+POWER_SUPPLY_CHARGE_TERM_CURRENT=90000
+POWER_SUPPLY_MODEL_NAME=SC89890H
+POWER_SUPPLY_MANUFACTURER=Southchip
+../../../../../../../bus/i2c/drivers/cw2217-readonly
+Apr 27 19:48:55 krotoa kernel: Booting Linux on physical CPU 0x0000000000 [0x51af8014]
+Apr 27 19:48:55 krotoa kernel: Linux version 7.3.0-rc4-kangaroo-fogona+ (kangaroo@linux-builder) (aarch64-linux-gnu-gcc (Debian 16.2.0-3) 16.2.0, GNU ld (GNU Binutils for Debian) 2.47.50.20261021) #1 SMP PREEMPT Wed Nov 18 08:01:52 UTC 2026
+Apr 27 19:48:55 krotoa kernel: KASLR enabled
+Apr 27 19:48:55 krotoa kernel: Machine model: Motorola Moto G Play (2024) (Tianma ICNL9916C)
+Apr 27 19:48:55 krotoa kernel: efi: UEFI not found.
+Apr 27 19:48:55 krotoa kernel: Reserved memory: created CMA memory pool at 0x00000000ff400000, size 8 MiB
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: initialized node adsp-rpc-remote-heap, compatible id shared-dma-pool
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x00000000ff400000..0x00000000ffbfffff (8192 KiB) map reusable adsp-rpc-remote-heap
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000045700000..0x0000000045cfffff (6144 KiB) nomap non-reusable memory@45700000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000045e00000..0x0000000045f3ffff (1280 KiB) nomap non-reusable memory@45e00000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000045fff000..0x0000000045ffffff (4 KiB) nomap non-reusable memory@45fff000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000046000000..0x00000000461fffff (2048 KiB) nomap non-reusable memory@46000000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000046200000..0x0000000047ffffff (30720 KiB) nomap non-reusable memory@46200000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x000000004ab00000..0x00000000513fffff (107520 KiB) nomap non-reusable memory@4ab00000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000051900000..0x00000000519fffff (1024 KiB) nomap non-reusable memory@51900000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000051a00000..0x00000000537fffff (30720 KiB) nomap non-reusable memory@51a00000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000053800000..0x00000000555fffff (30720 KiB) nomap non-reusable memory@53800000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000055600000..0x000000005560ffff (64 KiB) nomap non-reusable memory@55600000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000055610000..0x0000000055614fff (20 KiB) nomap non-reusable memory@55610000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000055615000..0x0000000055616fff (8 KiB) nomap non-reusable memory@55615000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000055617000..0x0000000055d16fff (7168 KiB) nomap non-reusable memory@55617000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x000000005c000000..0x000000005cefffff (15360 KiB) nomap non-reusable memory@5c000000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x000000005cf00000..0x000000005cffffff (1024 KiB) nomap non-reusable memory@5cf00000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000060000000..0x00000000638fffff (58368 KiB) nomap non-reusable memory@60000000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x0000000089b01000..0x0000000089e00fff (3072 KiB) nomap non-reusable memory@89b01000
+Apr 27 19:48:55 krotoa kernel: OF: reserved mem: 0x00000000af000000..0x00000000af0bf7ff (766 KiB) map non-reusable ramoops@af000000
+Apr 27 19:48:55 krotoa kernel: NUMA: Faking a node at [mem 0x0000000040000000-0x000000013fffffff]
+Apr 27 19:48:55 krotoa kernel: NODE_DATA(0) allocated [mem 0x13f81c2c0-0x13f81eabf]
+Apr 27 19:48:55 krotoa kernel: cma: Reserved 32 MiB at 0x00000000fd400000
+Apr 27 19:48:55 krotoa kernel: psci: probing for conduit method from DT.
+Apr 27 19:48:55 krotoa kernel: psci: PSCIv1.0 detected in firmware.
+Apr 27 19:48:55 krotoa kernel: psci: Using standard PSCI v0.2 function IDs
+Apr 27 19:48:55 krotoa kernel: psci: MIGRATE_INFO_TYPE not supported.
+Apr 27 19:48:55 krotoa kernel: psci: SMC Calling Convention v1.1
+Apr 27 19:48:55 krotoa kernel: psci: OSI mode supported.
+Apr 27 19:48:55 krotoa kernel: psci: [Firmware Bug]: failed to set PC mode: -3
+Apr 27 19:48:55 krotoa kernel: Zone ranges:
+Apr 27 19:48:55 krotoa kernel:   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+Apr 27 19:48:55 krotoa kernel:   DMA32    empty
+Apr 27 19:48:55 krotoa kernel:   Normal   [mem 0x0000000100000000-0x000000013fffffff]
+Apr 27 19:48:55 krotoa kernel: Movable zone start for each node
+Apr 27 19:48:55 krotoa kernel: Early memory node ranges
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000040000000-0x00000000456fffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000045700000-0x0000000045cfffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000045d00000-0x0000000045dfffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000045e00000-0x0000000045f3ffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000045f40000-0x0000000045ffefff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000045fff000-0x0000000047ffffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000048000000-0x000000004aafffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x000000004ab00000-0x00000000513fffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000051400000-0x00000000518fffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000051900000-0x0000000055d16fff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000055d17000-0x000000005bffffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x000000005c000000-0x000000005cffffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x000000005d000000-0x000000005fffffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000060000000-0x00000000638fffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000063900000-0x000000007dcfffff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000080000000-0x0000000089b00fff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000089b01000-0x0000000089e00fff]
+Apr 27 19:48:55 krotoa kernel:   node   0: [mem 0x0000000089e01000-0x000000013fffffff]
+Apr 27 19:48:55 krotoa kernel: Initmem setup node 0 [mem 0x0000000040000000-0x000000013fffffff]
+Apr 27 19:48:55 krotoa kernel: On node 0, zone DMA: 8960 pages in unavailable ranges
+Apr 27 19:48:55 krotoa kernel: percpu: Embedded 26 pages/cpu s67608 r8192 d30696 u106496
+Apr 27 19:48:55 krotoa kernel: pcpu-alloc: s67608 r8192 d30696 u106496 alloc=26*4096
+Apr 27 19:48:55 krotoa kernel: pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+Apr 27 19:48:55 krotoa kernel: Detected VIPT I-cache on CPU0
+Apr 27 19:48:55 krotoa kernel: CPU features: detected: GICv3 CPU interface
+Apr 27 19:48:55 krotoa kernel: CPU features: kernel page table isolation forced ON by KASLR
+Apr 27 19:48:55 krotoa kernel: CPU features: detected: Kernel page table isolation (KPTI)
+Apr 27 19:48:55 krotoa kernel: CPU features: detected: ARM erratum 845719
+Apr 27 19:48:55 krotoa kernel: alternatives: applying boot alternatives
+Apr 27 19:48:55 krotoa kernel: Kernel command line: console=tty0 loglevel=4 panic=0 fbcon=map:0,font:8x16 consoleblank=0 clk_ignore_unused reboot=warm root=PARTUUID=ca656aaf-7ddd-7711-dcdd-50735f45bdf1 rootfstype=ext4 rootwait rw androidboot.slot_suffix=_b
+Apr 27 19:48:55 krotoa kernel: printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+Apr 27 19:48:55 krotoa kernel: Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: software IO TLB: area num 8.
+Apr 27 19:48:55 krotoa kernel: software IO TLB: mapped [mem 0x00000000f9400000-0x00000000fd400000] (64MB)
+Apr 27 19:48:55 krotoa kernel: Fallback order for Node 0: 0 
+Apr 27 19:48:55 krotoa kernel: Built 1 zonelists, mobility grouping on.  Total pages: 1039616
+Apr 27 19:48:55 krotoa kernel: Policy zone: Normal
+Apr 27 19:48:55 krotoa kernel: mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+Apr 27 19:48:55 krotoa kernel: SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+Apr 27 19:48:55 krotoa kernel: rcu: Preemptible hierarchical RCU implementation.
+Apr 27 19:48:55 krotoa kernel: rcu:         RCU event tracing is enabled.
+Apr 27 19:48:55 krotoa kernel: rcu:         RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+Apr 27 19:48:55 krotoa kernel:         Trampoline variant of Tasks RCU enabled.
+Apr 27 19:48:55 krotoa kernel:         Tracing variant of Tasks RCU enabled.
+Apr 27 19:48:55 krotoa kernel: rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+Apr 27 19:48:55 krotoa kernel: rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+Apr 27 19:48:55 krotoa kernel: RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+Apr 27 19:48:55 krotoa kernel: NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+Apr 27 19:48:55 krotoa kernel: GICv3: 640 SPIs implemented
+Apr 27 19:48:55 krotoa kernel: GICv3: 0 Extended SPIs implemented
+Apr 27 19:48:55 krotoa kernel: Root IRQ handler: gic_handle_irq
+Apr 27 19:48:55 krotoa kernel: GICv3: GICv3 features: 16 PPIs
+Apr 27 19:48:55 krotoa kernel: GICv3: GICD_CTLR.DS=0, SCR_EL3.FIQ=1
+Apr 27 19:48:55 krotoa kernel: GICv3: CPU0: found redistributor 0 region 0:0x000000000f300000
+Apr 27 19:48:55 krotoa kernel: rcu: srcu_init: Setting srcu_struct sizes based on contention.
+Apr 27 19:48:55 krotoa kernel: clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+Apr 27 19:48:55 krotoa kernel: arch_timer: cp15 timer running at 19.20MHz (virt).
+Apr 27 19:48:55 krotoa kernel: clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+Apr 27 19:48:55 krotoa kernel: sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+Apr 27 19:48:55 krotoa kernel: Console: colour dummy device 80x25
+Apr 27 19:48:55 krotoa kernel: printk: legacy console [tty0] enabled
+Apr 27 19:48:55 krotoa kernel: Calibrating delay loop (skipped), value calculated using timer frequency.. 38.40 BogoMIPS (lpj=76800)
+Apr 27 19:48:55 krotoa kernel: pid_max: default: 32768 minimum: 301
+Apr 27 19:48:55 krotoa kernel: Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: VFS: Finished mounting rootfs on nullfs
+Apr 27 19:48:55 krotoa kernel: rcu: Hierarchical SRCU implementation.
+Apr 27 19:48:55 krotoa kernel: rcu:         Max phase no-delay instances is 1000.
+Apr 27 19:48:55 krotoa kernel: Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+Apr 27 19:48:55 krotoa kernel: EFI services will not be available.
+Apr 27 19:48:55 krotoa kernel: smp: Bringing up secondary CPUs ...
+Apr 27 19:48:55 krotoa kernel: Detected VIPT I-cache on CPU1
+Apr 27 19:48:55 krotoa kernel: GICv3: CPU1: found redistributor 1 region 0:0x000000000f320000
+Apr 27 19:48:55 krotoa kernel: CPU1: Booted secondary processor 0x0000000001 [0x51af8014]
+Apr 27 19:48:55 krotoa kernel: Detected VIPT I-cache on CPU2
+Apr 27 19:48:55 krotoa kernel: GICv3: CPU2: found redistributor 2 region 0:0x000000000f340000
+Apr 27 19:48:55 krotoa kernel: CPU2: Booted secondary processor 0x0000000002 [0x51af8014]
+Apr 27 19:48:55 krotoa kernel: Detected VIPT I-cache on CPU3
+Apr 27 19:48:55 krotoa kernel: GICv3: CPU3: found redistributor 3 region 0:0x000000000f360000
+Apr 27 19:48:55 krotoa kernel: CPU3: Booted secondary processor 0x0000000003 [0x51af8014]
+Apr 27 19:48:55 krotoa kernel: CPU features: detected: Spectre-v4
+Apr 27 19:48:55 krotoa kernel: CPU features: detected: Spectre-BHB
+Apr 27 19:48:55 krotoa kernel: CPU features: detected: ARM erratum 858921
+Apr 27 19:48:55 krotoa kernel: Detected VIPT I-cache on CPU4
+Apr 27 19:48:55 krotoa kernel: GICv3: CPU4: found redistributor 100 region 0:0x000000000f380000
+Apr 27 19:48:55 krotoa kernel: arch_timer: Enabling local workaround for ARM erratum 858921
+Apr 27 19:48:55 krotoa kernel: arch_timer: CPU4: Trapping CNTVCT access
+Apr 27 19:48:55 krotoa kernel: CPU4: Booted secondary processor 0x0000000100 [0x411fd090]
+Apr 27 19:48:55 krotoa kernel: Detected VIPT I-cache on CPU5
+Apr 27 19:48:55 krotoa kernel: GICv3: CPU5: found redistributor 101 region 0:0x000000000f3a0000
+Apr 27 19:48:55 krotoa kernel: arch_timer: Enabling local workaround for ARM erratum 858921
+Apr 27 19:48:55 krotoa kernel: arch_timer: CPU5: Trapping CNTVCT access
+Apr 27 19:48:55 krotoa kernel: CPU5: Booted secondary processor 0x0000000101 [0x411fd090]
+Apr 27 19:48:55 krotoa kernel: Detected VIPT I-cache on CPU6
+Apr 27 19:48:55 krotoa kernel: GICv3: CPU6: found redistributor 102 region 0:0x000000000f3c0000
+Apr 27 19:48:55 krotoa kernel: arch_timer: Enabling local workaround for ARM erratum 858921
+Apr 27 19:48:55 krotoa kernel: arch_timer: CPU6: Trapping CNTVCT access
+Apr 27 19:48:55 krotoa kernel: CPU6: Booted secondary processor 0x0000000102 [0x411fd090]
+Apr 27 19:48:55 krotoa kernel: Detected VIPT I-cache on CPU7
+Apr 27 19:48:55 krotoa kernel: GICv3: CPU7: found redistributor 103 region 0:0x000000000f3e0000
+Apr 27 19:48:55 krotoa kernel: arch_timer: Enabling local workaround for ARM erratum 858921
+Apr 27 19:48:55 krotoa kernel: arch_timer: CPU7: Trapping CNTVCT access
+Apr 27 19:48:55 krotoa kernel: CPU7: Booted secondary processor 0x0000000103 [0x411fd090]
+Apr 27 19:48:55 krotoa kernel: smp: Brought up 1 node, 8 CPUs
+Apr 27 19:48:55 krotoa kernel: SMP: Total of 8 processors activated.
+Apr 27 19:48:55 krotoa kernel: CPU: All CPU(s) started at EL1
+Apr 27 19:48:55 krotoa kernel: CPU features: detected: 32-bit EL0 Support
+Apr 27 19:48:55 krotoa kernel: CPU features: detected: 32-bit EL1 Support
+Apr 27 19:48:55 krotoa kernel: CPU features: detected: CRC32 instructions
+Apr 27 19:48:55 krotoa kernel: CPU features: detected: PMUv3
+Apr 27 19:48:55 krotoa kernel: alternatives: applying system-wide alternatives
+Apr 27 19:48:55 krotoa kernel: Memory: 3629804K/4158464K available (19584K kernel code, 4030K rwdata, 10868K rodata, 2176K init, 644K bss, 480660K reserved, 40960K cma-reserved)
+Apr 27 19:48:55 krotoa kernel: devtmpfs: initialized
+Apr 27 19:48:55 krotoa kernel: posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+Apr 27 19:48:55 krotoa kernel: 2G module region forced by RANDOMIZE_MODULE_REGION_FULL
+Apr 27 19:48:55 krotoa kernel: 0 pages in range for non-PLT usage
+Apr 27 19:48:55 krotoa kernel: 514896 pages in range for PLT usage
+Apr 27 19:48:55 krotoa kernel: DMI: not present or invalid.
+Apr 27 19:48:55 krotoa kernel: NET: Registered PF_NETLINK/PF_ROUTE protocol family
+Apr 27 19:48:55 krotoa kernel: DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+Apr 27 19:48:55 krotoa kernel: DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+Apr 27 19:48:55 krotoa kernel: audit: initializing netlink subsys (disabled)
+Apr 27 19:48:55 krotoa kernel: audit: type=2000 audit(0.044:1): state=initialized audit_enabled=0 res=1
+Apr 27 19:48:55 krotoa kernel: thermal_sys: Registered thermal governor 'step_wise'
+Apr 27 19:48:55 krotoa kernel: thermal_sys: Registered thermal governor 'power_allocator'
+Apr 27 19:48:55 krotoa kernel: cpuidle: using governor menu
+Apr 27 19:48:55 krotoa kernel: hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+Apr 27 19:48:55 krotoa kernel: ASID allocator initialised with 32768 entries
+Apr 27 19:48:55 krotoa kernel: Serial: AMBA PL011 UART driver
+Apr 27 19:48:55 krotoa kernel: pstore: Using crash dump compression: deflate
+Apr 27 19:48:55 krotoa kernel: printk: legacy console [ramoops-1] enabled
+Apr 27 19:48:55 krotoa kernel: pstore: Registered ramoops as persistent store backend
+Apr 27 19:48:55 krotoa kernel: ramoops: using 0xbf800@0xaf000000, ecc: 0
+Apr 27 19:48:55 krotoa kernel: CPUidle PSCI: failed to create CPU PM domains ret=-517
+Apr 27 19:48:55 krotoa kernel: /soc@0/phy@4807000: Fixed dependency cycle(s) with /soc@0/ufshc@4804000
+Apr 27 19:48:55 krotoa kernel: /soc@0/ufshc@4804000: Fixed dependency cycle(s) with /soc@0/phy@4807000
+Apr 27 19:48:55 krotoa kernel: /soc@0/usb@4ef8800/usb@4e00000: Fixed dependency cycle(s) with /soc@0/geniqup@4ac0000/i2c@4a84000/typec@47/connector
+Apr 27 19:48:55 krotoa kernel: /soc@0/geniqup@4ac0000/i2c@4a84000/typec@47/connector: Fixed dependency cycle(s) with /soc@0/usb@4ef8800/usb@4e00000
+Apr 27 19:48:55 krotoa kernel: /soc@0/cci@5c1b000/i2c-bus@1/camera@10: Fixed dependency cycle(s) with /soc@0/camss@5c11000
+Apr 27 19:48:55 krotoa kernel: /soc@0/camss@5c11000: Fixed dependency cycle(s) with /soc@0/cci@5c1b000/i2c-bus@1/camera@10
+Apr 27 19:48:55 krotoa kernel: /soc@0/cci@5c1b000/i2c-bus@0/camera@56: Fixed dependency cycle(s) with /soc@0/camss@5c11000
+Apr 27 19:48:55 krotoa kernel: /soc@0/camss@5c11000: Fixed dependency cycle(s) with /soc@0/cci@5c1b000/i2c-bus@0/camera@56
+Apr 27 19:48:55 krotoa kernel: /soc@0/display-subsystem@5e00000/dsi@5e94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/display-controller@5e01000
+Apr 27 19:48:55 krotoa kernel: /soc@0/display-subsystem@5e00000/display-controller@5e01000: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/dsi@5e94000
+Apr 27 19:48:55 krotoa kernel: /soc@0/display-subsystem@5e00000/dsi@5e94000/panel@0: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/dsi@5e94000
+Apr 27 19:48:55 krotoa kernel: /soc@0/display-subsystem@5e00000/dsi@5e94000: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/dsi@5e94000/panel@0
+Apr 27 19:48:55 krotoa kernel: /soc@0/clock-controller@5f00000: Fixed dependency cycle(s) with /soc@0/display-subsystem@5e00000/phy@5e94400
+Apr 27 19:48:55 krotoa kernel: /soc@0/display-subsystem@5e00000/phy@5e94400: Fixed dependency cycle(s) with /soc@0/clock-controller@5f00000
+Apr 27 19:48:55 krotoa kernel: /soc@0/interrupt-controller@f200000: Fixed dependency cycle(s) with /soc@0/interrupt-controller@f200000
+Apr 27 19:48:55 krotoa kernel: /soc@0/display-subsystem@5e00000: Fixed dependency cycle(s) with /soc@0/clock-controller@5f00000
+Apr 27 19:48:55 krotoa kernel: HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+Apr 27 19:48:55 krotoa kernel: HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+Apr 27 19:48:55 krotoa kernel: HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+Apr 27 19:48:55 krotoa kernel: HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+Apr 27 19:48:55 krotoa kernel: HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+Apr 27 19:48:55 krotoa kernel: HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+Apr 27 19:48:55 krotoa kernel: HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+Apr 27 19:48:55 krotoa kernel: HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+Apr 27 19:48:55 krotoa kernel: ACPI: Interpreter disabled.
+Apr 27 19:48:55 krotoa kernel: iommu: Default domain type: Translated
+Apr 27 19:48:55 krotoa kernel: iommu: DMA domain TLB invalidation policy: strict mode
+Apr 27 19:48:55 krotoa kernel: SCSI subsystem initialized
+Apr 27 19:48:55 krotoa kernel: libata version 3.00 loaded.
+Apr 27 19:48:55 krotoa kernel: usbcore: registered new interface driver usbfs
+Apr 27 19:48:55 krotoa kernel: usbcore: registered new interface driver hub
+Apr 27 19:48:55 krotoa kernel: usbcore: registered new device driver usb
+Apr 27 19:48:55 krotoa kernel: pps_core: LinuxPPS API ver. 1 registered
+Apr 27 19:48:55 krotoa kernel: pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+Apr 27 19:48:55 krotoa kernel: PTP clock support registered
+Apr 27 19:48:55 krotoa kernel: EDAC MC: Ver: 3.0.0
+Apr 27 19:48:55 krotoa kernel: scmi_core: SCMI protocol bus registered
+Apr 27 19:48:55 krotoa kernel: FPGA manager framework
+Apr 27 19:48:55 krotoa kernel: Advanced Linux Sound Architecture Driver Initialized.
+Apr 27 19:48:55 krotoa kernel: vgaarb: loaded
+Apr 27 19:48:55 krotoa kernel: clocksource: Switched to clocksource arch_sys_counter
+Apr 27 19:48:55 krotoa kernel: VFS: Disk quotas dquot_6.6.0
+Apr 27 19:48:55 krotoa kernel: VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+Apr 27 19:48:55 krotoa kernel: pnp: PnP ACPI: disabled
+Apr 27 19:48:55 krotoa kernel: l4: Bringing 0uV into 904000-904000uV
+Apr 27 19:48:55 krotoa kernel: l9: Bringing 0uV into 1504000-1504000uV
+Apr 27 19:48:55 krotoa kernel: l11: Bringing 0uV into 1704000-1704000uV
+Apr 27 19:48:55 krotoa kernel: l12: Bringing 0uV into 1624000-1624000uV
+Apr 27 19:48:55 krotoa kernel: l14: Bringing 0uV into 1704000-1704000uV
+Apr 27 19:48:55 krotoa kernel: l15: Bringing 0uV into 2704000-2704000uV
+Apr 27 19:48:55 krotoa kernel: l18: Bringing 0uV into 1200000-1200000uV
+Apr 27 19:48:55 krotoa kernel: l24: Bringing 0uV into 2704000-2704000uV
+Apr 27 19:48:55 krotoa kernel: l8: Bringing 0uV into 400000-400000uV
+Apr 27 19:48:55 krotoa kernel: l16: Bringing 0uV into 1704000-1704000uV
+Apr 27 19:48:55 krotoa kernel: l17: Bringing 0uV into 1152000-1152000uV
+Apr 27 19:48:55 krotoa kernel: l23: Bringing 0uV into 3200000-3200000uV
+Apr 27 19:48:55 krotoa kernel: l5: Bringing 0uV into 1800000-1800000uV
+Apr 27 19:48:55 krotoa kernel: l7: Bringing 0uV into 1256000-1256000uV
+Apr 27 19:48:55 krotoa kernel: l22: Bringing 0uV into 2960000-2960000uV
+Apr 27 19:48:55 krotoa kernel: NET: Registered PF_INET protocol family
+Apr 27 19:48:55 krotoa kernel: IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: TCP: Hash tables configured (established 32768 bind 32768)
+Apr 27 19:48:55 krotoa kernel: UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+Apr 27 19:48:55 krotoa kernel: NET: Registered PF_UNIX/PF_LOCAL protocol family
+Apr 27 19:48:55 krotoa kernel: RPC: Registered named UNIX socket transport module.
+Apr 27 19:48:55 krotoa kernel: RPC: Registered udp transport module.
+Apr 27 19:48:55 krotoa kernel: RPC: Registered tcp transport module.
+Apr 27 19:48:55 krotoa kernel: RPC: Registered tcp-with-tls transport module.
+Apr 27 19:48:55 krotoa kernel: RPC: Registered tcp NFSv4.1 backchannel transport module.
+Apr 27 19:48:55 krotoa kernel: PCI: CLS 0 bytes, default 64
+Apr 27 19:48:55 krotoa kernel: kvm [1]: HYP mode not available
+Apr 27 19:48:55 krotoa kernel: Initialise system trusted keyrings
+Apr 27 19:48:55 krotoa kernel: workingset: timestamp_bits=42 (anon: 37) max_order=20 bucket_order=0 (anon: 0)
+Apr 27 19:48:55 krotoa kernel: squashfs: version 4.0 (2009/01/31) Phillip Lougher
+Apr 27 19:48:55 krotoa kernel: NFS: Registering the id_resolver key type
+Apr 27 19:48:55 krotoa kernel: Key type id_resolver registered
+Apr 27 19:48:55 krotoa kernel: Key type id_legacy registered
+Apr 27 19:48:55 krotoa kernel: nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+Apr 27 19:48:55 krotoa kernel: nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+Apr 27 19:48:55 krotoa kernel: fuse: init (API version 7.46)
+Apr 27 19:48:55 krotoa kernel: 9p: Installing v9fs 9p2000 file system support
+Apr 27 19:48:55 krotoa kernel: Key type asymmetric registered
+Apr 27 19:48:55 krotoa kernel: Asymmetric key parser 'x509' registered
+Apr 27 19:48:55 krotoa kernel: Block layer SCSI generic (bsg) driver version 0.4 loaded (major 243)
+Apr 27 19:48:55 krotoa kernel: io scheduler mq-deadline registered
+Apr 27 19:48:55 krotoa kernel: io scheduler kyber registered
+Apr 27 19:48:55 krotoa kernel: io scheduler bfq registered
+Apr 27 19:48:55 krotoa kernel: ledtrig-cpu: registered to indicate activity on CPUs
+Apr 27 19:48:55 krotoa kernel: Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+Apr 27 19:48:55 krotoa kernel: msm_serial: driver initialized
+Apr 27 19:48:55 krotoa kernel: [drm] Initialized simpledrm 1.0.0 for 5c000000.framebuffer on minor 0
+Apr 27 19:48:55 krotoa kernel: Console: switching to colour frame buffer device 90x100
+Apr 27 19:48:55 krotoa kernel: simple-framebuffer 5c000000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+Apr 27 19:48:55 krotoa kernel: loop: module loaded
+Apr 27 19:48:55 krotoa kernel: zram: Added device: zram0
+Apr 27 19:48:55 krotoa kernel: megasas: 07.734.00.00-rc1
+Apr 27 19:48:55 krotoa kernel: spmi_pmic_arb 1c40000.spmi: PMIC arbiter version v5 (0x50010000)
+Apr 27 19:48:55 krotoa kernel: tun: Universal TUN/TAP device driver, 1.6
+Apr 27 19:48:55 krotoa kernel: thunder_xcv, ver 1.0
+Apr 27 19:48:55 krotoa kernel: thunder_bgx, ver 1.0
+Apr 27 19:48:55 krotoa kernel: nicpf, ver 1.0
+Apr 27 19:48:55 krotoa kernel: e1000: Intel(R) PRO/1000 Network Driver
+Apr 27 19:48:55 krotoa kernel: e1000: Copyright (c) 1999-2006 Intel Corporation.
+Apr 27 19:48:55 krotoa kernel: e1000e: Intel(R) PRO/1000 Network Driver
+Apr 27 19:48:55 krotoa kernel: e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+Apr 27 19:48:55 krotoa kernel: igb: Intel(R) Gigabit Ethernet Network Driver
+Apr 27 19:48:55 krotoa kernel: igb: Copyright (c) 2007-2014 Intel Corporation.
+Apr 27 19:48:55 krotoa kernel: igbvf: Intel(R) Gigabit Virtual Function Network Driver
+Apr 27 19:48:55 krotoa kernel: igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+Apr 27 19:48:55 krotoa kernel: sky2: driver version 1.30
+Apr 27 19:48:55 krotoa kernel: VFIO - User Level meta-driver version: 0.3
+Apr 27 19:48:55 krotoa kernel: usbcore: registered new interface driver usb-storage
+Apr 27 19:48:55 krotoa kernel: i2c_dev: i2c /dev entries driver
+Apr 27 19:48:55 krotoa kernel: input: pm8941_pwrkey as /devices/platform/soc@0/1c40000.spmi/spmi-0/0-00/1c40000.spmi:pmic@0:pon@800/1c40000.spmi:pmic@0:pon@800:pwrkey/input/input0
+Apr 27 19:48:55 krotoa kernel: input: pm8941_resin as /devices/platform/soc@0/1c40000.spmi/spmi-0/0-00/1c40000.spmi:pmic@0:pon@800/1c40000.spmi:pmic@0:pon@800:resin/input/input1
+Apr 27 19:48:55 krotoa kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+Apr 27 19:48:55 krotoa kernel: CPUidle PSCI: CPU 0 failed to PSCI idle
+Apr 27 19:48:55 krotoa kernel: clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+Apr 27 19:48:55 krotoa kernel: arch-timer-mmio f120000.timer: mmio timer running at 19.20MHz (virt)
+Apr 27 19:48:55 krotoa kernel: usbcore: registered new interface driver usbhid
+Apr 27 19:48:55 krotoa kernel: usbhid: USB HID core driver
+Apr 27 19:48:55 krotoa kernel: hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+Apr 27 19:48:55 krotoa kernel: watchdog: NMI not fully supported
+Apr 27 19:48:55 krotoa kernel: watchdog: Hard watchdog permanently disabled
+Apr 27 19:48:55 krotoa kernel: NET: Registered PF_INET6 protocol family
+Apr 27 19:48:55 krotoa kernel: Segment Routing with IPv6
+Apr 27 19:48:55 krotoa kernel: In-situ OAM (IOAM) with IPv6
+Apr 27 19:48:55 krotoa kernel: NET: Registered PF_PACKET protocol family
+Apr 27 19:48:55 krotoa kernel: bridge: filtering via arp/ip/ip6tables is no longer available by default. Update your scripts to load br_netfilter if you need this.
+Apr 27 19:48:55 krotoa kernel: 8021q: 802.1Q VLAN Support v1.8
+Apr 27 19:48:55 krotoa kernel: 9pnet: Installing 9P2000 support
+Apr 27 19:48:55 krotoa kernel: Key type dns_resolver registered
+Apr 27 19:48:55 krotoa kernel: registered taskstats version 1
+Apr 27 19:48:55 krotoa kernel: Loading compiled-in X.509 certificates
+Apr 27 19:48:55 krotoa kernel: Demotion targets for Node 0: null
+Apr 27 19:48:55 krotoa kernel: 
+Apr 27 19:48:55 krotoa kernel: ********************************************************************
+Apr 27 19:48:55 krotoa kernel: **     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE           **
+Apr 27 19:48:55 krotoa kernel: **                                                                **
+Apr 27 19:48:55 krotoa kernel: **  WRITEABLE clk DebugFS SUPPORT HAS BEEN ENABLED IN THIS KERNEL **
+Apr 27 19:48:55 krotoa kernel: **                                                                **
+Apr 27 19:48:55 krotoa kernel: ** This means that this kernel is built to expose clk operations  **
+Apr 27 19:48:55 krotoa kernel: ** such as parent or rate setting, enabling, disabling, etc.      **
+Apr 27 19:48:55 krotoa kernel: ** to userspace, which may compromise security on your system.    **
+Apr 27 19:48:55 krotoa kernel: **                                                                **
+Apr 27 19:48:55 krotoa kernel: ** If you see this message and you are not debugging the          **
+Apr 27 19:48:55 krotoa kernel: ** kernel, report this immediately to your vendor!                **
+Apr 27 19:48:55 krotoa kernel: **                                                                **
+Apr 27 19:48:55 krotoa kernel: **     NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE           **
+Apr 27 19:48:55 krotoa kernel: ********************************************************************
+Apr 27 19:48:55 krotoa kernel: CPUidle PSCI: Initialized CPU PM domain topology using OSI mode
+Apr 27 19:48:55 krotoa kernel: cpu cpu0: EM: created perf domain
+Apr 27 19:48:55 krotoa kernel: cpu cpu4: EM: OPP:300000 is inefficient
+Apr 27 19:48:55 krotoa kernel: cpu cpu4: EM: created perf domain
+Apr 27 19:48:55 krotoa kernel: energy_model: updating cpu0 cpu_cap=507 old capacity=640
+Apr 27 19:48:55 krotoa kernel: qcom_scm: convention: smc arm 64
+Apr 27 19:48:55 krotoa kernel: qcom_scm firmware:scm: qseecom: found qseecom with version 0x1402000
+Apr 27 19:48:55 krotoa kernel: qcom_scm firmware:scm: qseecom: untested machine, skipping
+Apr 27 19:48:55 krotoa kernel: arm-smmu 59a0000.iommu: probing hardware configuration...
+Apr 27 19:48:55 krotoa kernel: arm-smmu 59a0000.iommu: SMMUv2 with:
+Apr 27 19:48:55 krotoa kernel: arm-smmu 59a0000.iommu:         stage 1 translation
+Apr 27 19:48:55 krotoa kernel: arm-smmu 59a0000.iommu:         non-coherent table walk
+Apr 27 19:48:55 krotoa kernel: arm-smmu 59a0000.iommu:         (IDR0.CTTW overridden by FW configuration)
+Apr 27 19:48:55 krotoa kernel: arm-smmu 59a0000.iommu:         stream matching with 4 register groups
+Apr 27 19:48:55 krotoa kernel: arm-smmu 59a0000.iommu:         5 context banks (0 stage-2 only)
+Apr 27 19:48:55 krotoa kernel: arm-smmu 59a0000.iommu:         Supported page sizes: 0x61311000
+Apr 27 19:48:55 krotoa kernel: arm-smmu 59a0000.iommu:         Stage-1: 48-bit VA -> 36-bit IPA
+Apr 27 19:48:55 krotoa kernel: arm-smmu 59a0000.iommu:         preserved 0 boot mappings
+Apr 27 19:48:55 krotoa kernel: platform 5900000.gpu: Adding to iommu group 0
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: probing hardware configuration...
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: SMMUv2 with:
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu:         stage 1 translation
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu:         non-coherent table walk
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu:         (IDR0.CTTW overridden by FW configuration)
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu:         stream matching with 50 register groups
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu:         48 context banks (0 stage-2 only)
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu:         Supported page sizes: 0x61311000
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu:         Stage-1: 36-bit VA -> 36-bit IPA
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu:         preserved 0 boot mappings
+Apr 27 19:48:55 krotoa kernel: platform 1b04000.dma-controller: Adding to iommu group 1
+Apr 27 19:48:55 krotoa kernel: platform 1b20000.crypto: Adding to iommu group 1
+Apr 27 19:48:55 krotoa kernel: platform 4784000.mmc: Adding to iommu group 2
+Apr 27 19:48:55 krotoa kernel: platform 4804000.ufshc: Adding to iommu group 3
+Apr 27 19:48:55 krotoa kernel: platform 4ac0000.geniqup: Adding to iommu group 4
+Apr 27 19:48:55 krotoa kernel: platform 5840000.ipa: Adding to iommu group 5
+Apr 27 19:48:55 krotoa kernel: platform 5a00000.video-codec: Adding to iommu group 6
+Apr 27 19:48:55 krotoa kernel: platform 5c11000.camss: Adding to iommu group 7
+Apr 27 19:48:55 krotoa kernel: platform 5e00000.display-subsystem: Adding to iommu group 8
+Apr 27 19:48:55 krotoa kernel: platform c800000.wifi: Adding to iommu group 9
+Apr 27 19:48:55 krotoa kernel: platform 4e00000.usb: Adding to iommu group 10
+Apr 27 19:48:55 krotoa kernel: ufshcd-qcom 4804000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+Apr 27 19:48:55 krotoa kernel: ufshcd-qcom 4804000.ufshc: ufshcd_populate_vreg: Unable to find vccq-supply regulator, assuming enabled
+Apr 27 19:48:55 krotoa kernel: scsi host0: ufshcd
+Apr 27 19:48:55 krotoa kernel: sdhci_msm 4784000.mmc: Got CD GPIO
+Apr 27 19:48:55 krotoa kernel: 4a8c000.serial: ttyHS1 MMIO:0x0000000004a8c000 (irq = 110, base_baud = 0) is a MSM
+Apr 27 19:48:55 krotoa kernel: serial serial0: tty port ttyHS1 registered
+Apr 27 19:48:55 krotoa kernel: scsi 0:0:0:49488: Well-known LUN    KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+Apr 27 19:48:55 krotoa kernel: msm_dsi 5e94000.dsi: supply refgen not found, using dummy regulator
+Apr 27 19:48:55 krotoa kernel: msm_dpu 5e01000.display-controller: bound 5e94000.dsi (ops dsi_ops)
+Apr 27 19:48:55 krotoa kernel: scsi 0:0:0:49476: Well-known LUN    KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+Apr 27 19:48:55 krotoa kernel: adreno 5900000.gpu: supply vdd not found, using dummy regulator
+Apr 27 19:48:55 krotoa kernel: adreno 5900000.gpu: supply vddcx not found, using dummy regulator
+Apr 27 19:48:55 krotoa kernel: msm_dpu 5e01000.display-controller: bound 5900000.gpu (ops a3xx_ops)
+Apr 27 19:48:55 krotoa kernel: Console: switching to colour dummy device 80x25
+Apr 27 19:48:55 krotoa kernel: scsi 0:0:0:49456: Well-known LUN    KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+Apr 27 19:48:55 krotoa kernel: Lucid PLL latch failed. Output may be unstable!
+Apr 27 19:48:55 krotoa kernel: [drm:dpu_kms_hw_init:1168] dpu hardware revision:0x600a0000
+Apr 27 19:48:55 krotoa kernel: [drm] Initialized msm 1.13.0 for 5e01000.display-controller on minor 1
+Apr 27 19:48:55 krotoa kernel: msm_dpu 5e01000.display-controller: Direct firmware load for qcom/a630_sqe.fw failed with error -2
+Apr 27 19:48:55 krotoa kernel: msm_dpu 5e01000.display-controller: [drm:adreno_request_fw] *ERROR* failed to load a630_sqe.fw
+Apr 27 19:48:55 krotoa kernel: scsi 0:0:0:0: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+Apr 27 19:48:55 krotoa kernel: mmc0: SDHCI controller on 4784000.mmc [4784000.mmc] using ADMA 64-bit
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c000000, fsynr=0x310021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00310021 [S1CBNDX=49 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c019900, fsynr=0x310021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00310021 [S1CBNDX=49 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c022c00, fsynr=0x310021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00310021 [S1CBNDX=49 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c02bb00, fsynr=0x310021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00310021 [S1CBNDX=49 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c033540, fsynr=0x310021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00310021 [S1CBNDX=49 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c03a500, fsynr=0x310021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00310021 [S1CBNDX=49 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c041100, fsynr=0x310021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00310021 [S1CBNDX=49 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c048d00, fsynr=0x310021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00310021 [S1CBNDX=49 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c053100, fsynr=0x310021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00310021 [S1CBNDX=49 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: Unhandled context fault: fsr=0x402, iova=0x5c059a00, fsynr=0x310021, cbfrsynra=0x420, cb=9
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x420
+Apr 27 19:48:55 krotoa kernel: arm-smmu c600000.iommu: FSYNR0 = 00310021 [S1CBNDX=49 PNU PLVL=1]
+Apr 27 19:48:55 krotoa kernel: scsi 0:0:0:1: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:0: [sda] 4096 4096-byte logical blocks: (16.8 MB/16.0 MiB)
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:0: [sda] Write Protect is off
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+Apr 27 19:48:55 krotoa kernel: scsi 0:0:0:2: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:1: [sdb] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:1: [sdb] Write Protect is off
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+Apr 27 19:48:55 krotoa kernel: sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+Apr 27 19:48:55 krotoa kernel: ------------[ cut here ]------------
+Apr 27 19:48:55 krotoa kernel: disp_cc_mdss_pclk0_clk_src: rcg didn't update its configuration.
+Apr 27 19:48:55 krotoa kernel: WARNING: drivers/clk/qcom/clk-rcg2.c:136 at update_config+0xd4/0xe4, CPU#2: kworker/u34:0/56
+Apr 27 19:48:55 krotoa kernel: Modules linked in:
+Apr 27 19:48:55 krotoa kernel: CPU: 2 UID: 0 PID: 56 Comm: kworker/u34:0 Not tainted 7.3.0-rc4-kangaroo-fogona+ #1 PREEMPT 
+Apr 27 19:48:55 krotoa kernel: Hardware name: Motorola Moto G Play (2024) (Tianma ICNL9916C) (DT)
+Apr 27 19:48:55 krotoa kernel: Workqueue: events_unbound deferred_probe_work_func
+Apr 27 19:48:55 krotoa kernel: pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+Apr 27 19:48:55 krotoa kernel: pc : update_config+0xd4/0xe4
+Apr 27 19:48:55 krotoa kernel: lr : update_config+0xd4/0xe4
+Apr 27 19:48:55 krotoa kernel: sp : ffff80008035a860
+Apr 27 19:48:55 krotoa kernel: x29: ffff80008035a870 x28: ffff0000c0397b00 x27: 0000000000000000
+Apr 27 19:48:55 krotoa kernel: x26: ffff0000c0397b00 x25: ffff0000c2054480 x24: 0000000008842148
+Apr 27 19:48:55 krotoa kernel: x23: ffffd73382e227a0 x22: 0000000008842132 x21: ffffd733827f0da0
+Apr 27 19:48:55 krotoa kernel: x20: ffffd73382e22788 x19: 0000000000000000 x18: fffffffffffe7de8
+Apr 27 19:48:55 krotoa kernel: x17: 00022e1d00000000 x16: 28f5c28f5c28f5c3 x15: fffffffffffe7d98
+Apr 27 19:48:55 krotoa kernel: x14: 0000000000000050 x13: 2e6e6f6974617275 x12: 6769666e6f632073
+Apr 27 19:48:55 krotoa kernel: x11: 7469206574616470 x10: 752074276e646964 x9 : 72756769666e6f63
+Apr 27 19:48:55 krotoa kernel: x8 : 0000000000000004 x7 : ffffd73382c26c78 x6 : ffff80008035a620
+Apr 27 19:48:55 krotoa kernel: x5 : 0000000000000000 x4 : 0000000000000000 x3 : 00000000ffffffff
+Apr 27 19:48:55 krotoa kernel: x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff0000c08c1040
+Apr 27 19:48:55 krotoa kernel: Call trace:
+Apr 27 19:48:55 krotoa kernel:  update_config+0xd4/0xe4 (P)
+Apr 27 19:48:55 krotoa kernel:  clk_rcg2_configure+0xb8/0xc0
+Apr 27 19:48:55 krotoa kernel:  clk_pixel_set_rate+0x130/0x180
+Apr 27 19:48:55 krotoa kernel:  clk_change_rate+0x29c/0x2c0
+Apr 27 19:48:55 krotoa kernel:  clk_change_rate+0x108/0x2c0
+Apr 27 19:48:55 krotoa kernel:  clk_change_rate+0x108/0x2c0
+Apr 27 19:48:55 krotoa kernel:  clk_change_rate+0x108/0x2c0
+Apr 27 19:48:55 krotoa kernel:  clk_change_rate+0x108/0x2c0
+Apr 27 19:48:55 krotoa kernel:  clk_change_rate+0x108/0x2c0
+Apr 27 19:48:55 krotoa kernel:  clk_change_rate+0x108/0x2c0
+Apr 27 19:48:55 krotoa kernel:  clk_core_set_rate_nolock+0x1f8/0x310
+Apr 27 19:48:55 krotoa kernel:  clk_set_rate+0x38/0x14c
+Apr 27 19:48:55 krotoa kernel:  _set_opp+0x240/0x6a0
+Apr 27 19:48:55 krotoa kernel:  dev_pm_opp_set_rate+0x134/0x2c4
+Apr 27 19:48:55 krotoa kernel:  dsi_link_clk_set_rate_6g+0x58/0x144
+Apr 27 19:48:55 krotoa kernel:  msm_dsi_host_power_on+0xa8/0x968
+Apr 27 19:48:55 krotoa kernel:  dsi_mgr_bridge_pre_enable+0x19c/0x3c0
+Apr 27 19:48:55 krotoa kernel:  drm_atomic_bridge_chain_pre_enable+0x15c/0x1c0
+Apr 27 19:48:55 krotoa kernel:  drm_atomic_helper_commit_encoder_bridge_pre_enable+0xb4/0xfc
+Apr 27 19:48:55 krotoa kernel:  drm_atomic_helper_commit_modeset_enables+0x28/0x58
+Apr 27 19:48:55 krotoa kernel:  msm_atomic_commit_tail+0x1ac/0x55c
+Apr 27 19:48:55 krotoa kernel:  commit_tail+0xa4/0x1a0
+Apr 27 19:48:55 krotoa kernel:  drm_atomic_helper_commit+0x178/0x1a0
+Apr 27 19:48:56 krotoa kernel:  drm_atomic_commit+0x8c/0xd0
+Apr 27 19:48:56 krotoa kernel:  drm_client_modeset_commit_atomic+0x214/0x280
+Apr 27 19:48:56 krotoa kernel:  drm_client_modeset_commit_locked+0x60/0x178
+Apr 27 19:48:56 krotoa kernel:  drm_client_modeset_commit+0x2c/0x60
+Apr 27 19:48:56 krotoa kernel:  __drm_fb_helper_restore_fbdev_mode_unlocked.part.0+0x84/0x8c
+Apr 27 19:48:56 krotoa kernel:  drm_fb_helper_set_par+0x58/0x74
+Apr 27 19:48:56 krotoa kernel:  fbcon_init+0x4c0/0x4e4
+Apr 27 19:48:56 krotoa kernel:  visual_init+0xb4/0x104
+Apr 27 19:48:56 krotoa kernel:  do_bind_con_driver.isra.0+0x1c4/0x360
+Apr 27 19:48:56 krotoa kernel:  do_take_over_console+0x1c0/0x214
+Apr 27 19:48:56 krotoa kernel:  do_fbcon_takeover+0x78/0xf4
+Apr 27 19:48:56 krotoa kernel:  fbcon_fb_registered+0x17c/0x1e8
+Apr 27 19:48:56 krotoa kernel:  do_register_framebuffer+0x19c/0x250
+Apr 27 19:48:56 krotoa kernel:  register_framebuffer+0x28/0x50
+Apr 27 19:48:56 krotoa kernel:  __drm_fb_helper_initial_config_and_unlock+0x324/0x5a0
+Apr 27 19:48:56 krotoa kernel:  drm_fb_helper_initial_config+0x38/0x44
+Apr 27 19:48:56 krotoa kernel:  drm_fbdev_client_hotplug+0x7c/0xd4
+Apr 27 19:48:56 krotoa kernel:  drm_client_register+0x58/0x9c
+Apr 27 19:48:56 krotoa kernel:  drm_fbdev_client_setup+0xa4/0x1c0
+Apr 27 19:48:56 krotoa kernel:  drm_client_setup+0xac/0xe0
+Apr 27 19:48:56 krotoa kernel:  msm_drm_kms_post_init+0x28/0x40
+Apr 27 19:48:56 krotoa kernel:  msm_drm_init+0x15c/0x1d0
+Apr 27 19:48:56 krotoa kernel:  msm_drm_bind+0x48/0x60
+Apr 27 19:48:56 krotoa kernel:  try_to_bring_up_aggregate_device+0x240/0x328
+Apr 27 19:48:56 krotoa kernel:  __component_add+0xa4/0x198
+Apr 27 19:48:56 krotoa kernel:  component_add+0x14/0x20
+Apr 27 19:48:56 krotoa kernel:  dsi_dev_attach+0x20/0x38
+Apr 27 19:48:56 krotoa kernel:  dsi_host_attach+0xec/0x178
+Apr 27 19:48:56 krotoa kernel:  mipi_dsi_attach+0x2c/0x50
+Apr 27 19:48:56 krotoa kernel:  icnl9916_panel_probe+0x174/0x2c8
+Apr 27 19:48:56 krotoa kernel:  mipi_dsi_drv_probe+0x1c/0x28
+Apr 27 19:48:56 krotoa kernel:  really_probe+0xc0/0x3e0
+Apr 27 19:48:56 krotoa kernel:  __driver_probe_device+0x160/0x1bc
+Apr 27 19:48:56 krotoa kernel:  driver_probe_device+0xb4/0x118
+Apr 27 19:48:56 krotoa kernel:  __device_attach_driver+0xa4/0x184
+Apr 27 19:48:56 krotoa kernel:  bus_for_each_drv+0x84/0xe4
+Apr 27 19:48:56 krotoa kernel:  __device_attach+0x9c/0x1c4
+Apr 27 19:48:56 krotoa kernel:  device_initial_probe+0x54/0x60
+Apr 27 19:48:56 krotoa kernel:  bus_probe_device+0x34/0x9c
+Apr 27 19:48:56 krotoa kernel:  device_add+0x64c/0x8c0
+Apr 27 19:48:56 krotoa kernel:  mipi_dsi_device_register_full+0xd8/0x168
+Apr 27 19:48:56 krotoa kernel:  mipi_dsi_host_register+0xb8/0x178
+Apr 27 19:48:56 krotoa kernel:  msm_dsi_host_register+0x3c/0x58
+Apr 27 19:48:56 krotoa kernel:  msm_dsi_manager_register+0x148/0x220
+Apr 27 19:48:56 krotoa kernel:  dsi_dev_probe+0x18c/0x220
+Apr 27 19:48:56 krotoa kernel:  platform_probe+0x80/0xb8
+Apr 27 19:48:56 krotoa kernel:  really_probe+0xc0/0x3e0
+Apr 27 19:48:56 krotoa kernel:  __driver_probe_device+0x160/0x1bc
+Apr 27 19:48:56 krotoa kernel:  driver_probe_device+0xb4/0x118
+Apr 27 19:48:56 krotoa kernel:  __device_attach_driver+0xa4/0x184
+Apr 27 19:48:56 krotoa kernel:  bus_for_each_drv+0x84/0xe4
+Apr 27 19:48:56 krotoa kernel:  __device_attach+0x9c/0x1c4
+Apr 27 19:48:56 krotoa kernel:  device_initial_probe+0x54/0x60
+Apr 27 19:48:56 krotoa kernel:  bus_probe_device+0x34/0x9c
+Apr 27 19:48:56 krotoa kernel:  deferred_probe_work_func+0xa8/0x104
+Apr 27 19:48:56 krotoa kernel:  process_one_work+0x188/0x2e4
+Apr 27 19:48:56 krotoa kernel:  worker_thread+0x18c/0x2e0
+Apr 27 19:48:56 krotoa kernel:  kthread+0x11c/0x13c
+Apr 27 19:48:56 krotoa kernel:  ret_from_fork+0x10/0x20
+Apr 27 19:48:56 krotoa kernel: ---[ end trace 0000000000000000 ]---
+Apr 27 19:48:56 krotoa kernel: scsi 0:0:0:3: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:2: [sdc] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:2: [sdc] Write Protect is off
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:3: [sdd] 241664 4096-byte logical blocks: (990 MB/944 MiB)
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:3: [sdd] Write Protect is off
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+Apr 27 19:48:56 krotoa kernel: scsi 0:0:0:4: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+Apr 27 19:48:56 krotoa kernel: scsi 0:0:0:5: Direct-Access     KINGSTON TY7B-64G         0004 PQ: 0 ANSI: 6
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:4: [sde] 15133696 4096-byte logical blocks: (62.0 GB/57.7 GiB)
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:4: [sde] Write Protect is off
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+Apr 27 19:48:56 krotoa kernel: panel-icnl9916-720x1600 5e94000.dsi.0: panel init: supplies at prepare: vddio=1 avdd=1 avee=1
+Apr 27 19:48:56 krotoa kernel: dsi_err_worker: status=4
+Apr 27 19:48:56 krotoa kernel:  sda: sda1 sda2
+Apr 27 19:48:56 krotoa kernel:  sdb: sdb1 sdb2
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:0: [sda] Attached SCSI disk
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:5: [sdf] 241664 4096-byte logical blocks: (990 MB/944 MiB)
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:1: [sdb] Attached SCSI disk
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:5: [sdf] Write Protect is off
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+Apr 27 19:48:56 krotoa kernel:  sdc: sdc1 sdc2
+Apr 27 19:48:56 krotoa kernel:  sdd: sdd1 sdd2 sdd3 sdd4 sdd5 sdd6 sdd7 sdd8 sdd9 sdd10 sdd11 sdd12 sdd13 sdd14 sdd15 sdd16 sdd17 sdd18 sdd19 sdd20 sdd21 sdd22 sdd23 sdd24
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:2: [sdc] Attached SCSI disk
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:3: [sdd] Attached SCSI disk
+Apr 27 19:48:56 krotoa kernel:  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:4: [sde] Attached SCSI disk
+Apr 27 19:48:56 krotoa kernel:  sdf: sdf1 sdf2 sdf3 sdf4 sdf5 sdf6 sdf7 sdf8 sdf9 sdf10 sdf11 sdf12 sdf13 sdf14 sdf15 sdf16 sdf17 sdf18 sdf19 sdf20 sdf21 sdf22 sdf23 sdf24
+Apr 27 19:48:56 krotoa kernel: sd 0:0:0:5: [sdf] Attached SCSI disk
+Apr 27 19:48:56 krotoa kernel: panel-icnl9916-720x1600 5e94000.dsi.0: bl: set (fade under way) 1637 (0) -> 0x52=95 (0) 0x54=0x2c (1) 0x0a=0x9c (0)
+Apr 27 19:48:56 krotoa kernel: Console: switching to colour frame buffer device 90x100
+Apr 27 19:48:56 krotoa kernel: msm_dpu 5e01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+Apr 27 19:48:56 krotoa kernel: input: gpio-keys as /devices/platform/gpio-keys/input/input2
+Apr 27 19:48:56 krotoa kernel: clk: Not disabling unused clocks
+Apr 27 19:48:56 krotoa kernel: PM: genpd: Disabling unused power domains
+Apr 27 19:48:56 krotoa kernel: ALSA device list:
+Apr 27 19:48:56 krotoa kernel:   No soundcards found.
+Apr 27 19:48:56 krotoa kernel: EXT4-fs (sde27): mounted filesystem af94c728-09b0-42ef-a90a-499168586373 r/w with ordered data mode. Quota mode: none.
+Apr 27 19:48:56 krotoa kernel: VFS: Mounted root (ext4 filesystem) on device 259:20.
+Apr 27 19:48:56 krotoa kernel: devtmpfs: mounted
+Apr 27 19:48:56 krotoa kernel: VFS: Pivoted into new rootfs
+Apr 27 19:48:56 krotoa kernel: Freeing unused kernel memory: 2176K
+Apr 27 19:48:56 krotoa kernel: Run /sbin/init as init process
+Apr 27 19:48:56 krotoa kernel:   with arguments:
+Apr 27 19:48:56 krotoa kernel:     /sbin/init
+Apr 27 19:48:56 krotoa kernel:   with environment:
+Apr 27 19:48:56 krotoa kernel:     HOME=/
+Apr 27 19:48:56 krotoa kernel:     TERM=linux
+Apr 27 19:48:56 krotoa systemd[1]: System time before build time, advancing clock.
+Apr 27 19:48:56 krotoa systemd[1]: systemd 252.39-1~deb12u2 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+Apr 27 19:48:56 krotoa systemd[1]: Detected architecture arm64.
+Apr 27 19:48:56 krotoa systemd[1]: Hostname set to <krotoa>.
+Apr 27 19:48:56 krotoa systemd[1]: Queued start job for default target graphical.target.
+Apr 27 19:48:56 krotoa systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+Apr 27 19:48:56 krotoa systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+Apr 27 19:48:56 krotoa systemd[1]: Created slice user.slice - User and Session Slice.
+Apr 27 19:48:56 krotoa systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+Apr 27 19:48:56 krotoa systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+Apr 27 19:48:56 krotoa systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point was skipped because of an unmet condition check (ConditionPathExists=/proc/sys/fs/binfmt_misc).
+Apr 27 19:48:56 krotoa systemd[1]: Expecting device dev-rtc0.device - /dev/rtc0...
+Apr 27 19:48:56 krotoa systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+Apr 27 19:48:56 krotoa systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+Apr 27 19:48:56 krotoa systemd[1]: Reached target paths.target - Path Units.
+Apr 27 19:48:56 krotoa systemd[1]: Reached target remote-fs.target - Remote File Systems.
+Apr 27 19:48:56 krotoa systemd[1]: Reached target slices.target - Slice Units.
+Apr 27 19:48:56 krotoa systemd[1]: Reached target swap.target - Swaps.
+Apr 27 19:48:56 krotoa systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+Apr 27 19:48:56 krotoa systemd[1]: Listening on systemd-fsckd.socket - fsck to fsckd communication Socket.
+Apr 27 19:48:56 krotoa systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+Apr 27 19:48:56 krotoa systemd[1]: Listening on systemd-journald-audit.socket - Journal Audit Socket.
+Apr 27 19:48:56 krotoa systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+Apr 27 19:48:56 krotoa systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+Apr 27 19:48:56 krotoa systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+Apr 27 19:48:56 krotoa systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+Apr 27 19:48:56 krotoa systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+Apr 27 19:48:56 krotoa systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+Apr 27 19:48:56 krotoa systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+Apr 27 19:48:56 krotoa systemd[1]: sys-kernel-tracing.mount - Kernel Trace File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/tracing).
+Apr 27 19:48:56 krotoa systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+Apr 27 19:48:56 krotoa systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+Apr 27 19:48:56 krotoa systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+Apr 27 19:48:56 krotoa systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+Apr 27 19:48:56 krotoa systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+Apr 27 19:48:56 krotoa systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+Apr 27 19:48:56 krotoa systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+Apr 27 19:48:56 krotoa systemd[1]: systemd-fsck-root.service - File System Check on Root Device was skipped because of an unmet condition check (ConditionPathIsReadWrite=!/).
+Apr 27 19:48:56 krotoa systemd[1]: Starting systemd-journald.service - Journal Service...
+Apr 27 19:48:56 krotoa systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+Apr 27 19:48:56 krotoa systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+Apr 27 19:48:56 krotoa systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+Apr 27 19:48:56 krotoa systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+Apr 27 19:48:56 krotoa systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+Apr 27 19:48:56 krotoa systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+Apr 27 19:48:56 krotoa systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+Apr 27 19:48:56 krotoa systemd[1]: modprobe@configfs.service: Deactivated successfully.
+Apr 27 19:48:56 krotoa systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+Apr 27 19:48:56 krotoa kernel: cw2217_readonly: loading out-of-tree module taints kernel.
+Apr 27 19:48:56 krotoa systemd[1]: modprobe@dm_mod.service: Deactivated successfully.
+Apr 27 19:48:56 krotoa systemd[1]: Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+Apr 27 19:48:56 krotoa systemd[1]: modprobe@drm.service: Deactivated successfully.
+Apr 27 19:48:56 krotoa systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+Apr 27 19:48:56 krotoa systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+Apr 27 19:48:56 krotoa systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+Apr 27 19:48:56 krotoa systemd[1]: modprobe@fuse.service: Deactivated successfully.
+Apr 27 19:48:56 krotoa systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+Apr 27 19:48:56 krotoa systemd[1]: modprobe@loop.service: Deactivated successfully.
+Apr 27 19:48:56 krotoa systemd[1]: Finished modprobe@loop.service - Load Kernel Module loop.
+Apr 27 19:48:56 krotoa systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+Apr 27 19:48:56 krotoa systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+Apr 27 19:48:56 krotoa systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+Apr 27 19:48:56 krotoa systemd[1]: systemd-repart.service - Repartition Root Disk was skipped because no trigger condition checks were met.
+Apr 27 19:48:56 krotoa systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+Apr 27 19:48:56 krotoa systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+Apr 27 19:48:56 krotoa systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+Apr 27 19:48:56 krotoa systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+Apr 27 19:48:56 krotoa kernel: panel-icnl9916-720x1600 5e94000.dsi.0: bl: settled, want 1637 (0) -> 0x52=1423 (0) 0x54=0x2c (1) 0x0a=0x9c (0)
+Apr 27 19:48:56 krotoa systemd[1]: Started systemd-journald.service - Journal Service.
+Apr 27 19:48:56 krotoa kernel: EXT4-fs (sde27): re-mounted af94c728-09b0-42ef-a90a-499168586373.
+Apr 27 19:48:56 krotoa systemd-journald[209]: Received client request to flush runtime journal.
+Apr 27 19:48:56 krotoa systemd-journald[209]: File /var/log/journal/ba389aca4559419b85ef6241f43c6905/system.journal corrupted or uncleanly shut down, renaming and replacing.
+Apr 27 19:48:56 krotoa kernel: random: crng init done
+Apr 27 19:48:59 krotoa kernel: mc: Linux media interface: v0.10
+Apr 27 19:48:59 krotoa kernel: videodev: Linux video capture interface: v2.00
+Apr 27 19:48:59 krotoa kernel: sgm3140 led-controller: supply vin not found, using dummy regulator
+Apr 27 19:48:59 krotoa kernel: wcd937x_codec audio-codec: supply vdd-mic-bias not found, using dummy regulator
+Apr 27 19:48:59 krotoa kernel: wcd937x_codec audio-codec: missing qcom,mbhc-buttons-vthreshold-microvolt entry
+Apr 10 14:48:23 krotoa kernel: rtc-pm8xxx 1c40000.spmi:pmic@0:rtc@6000: registered as rtc0
+Apr 10 14:48:23 krotoa kernel: rtc-pm8xxx 1c40000.spmi:pmic@0:rtc@6000: setting system clock to 1970-04-10T14:48:23 UTC (8606903)
+Apr 10 14:48:23 krotoa kernel: geni_i2c 4a84000.i2c: Bus frequency not specified, default to 100kHz.
+Apr 10 14:48:23 krotoa kernel: ipa 5840000.ipa: IPA driver initialized
+Apr 10 14:48:23 krotoa systemd-journald[209]: Time jumped backwards, rotating.
+Apr 10 14:48:23 krotoa kernel: ipa 5840000.ipa: Direct firmware load for ipa_fws.mdt failed with error -2
+Apr 10 14:48:23 krotoa kernel: ipa 5840000.ipa: error -2 requesting "ipa_fws.mdt"
+Apr 10 14:48:23 krotoa kernel: NET: Registered PF_QIPCRTR protocol family
+Apr 10 14:48:23 krotoa kernel: remoteproc remoteproc0: modem is available
+Apr 10 14:48:23 krotoa kernel: ipa 5840000.ipa: probe with driver ipa failed with error -2
+Apr 10 14:48:23 krotoa kernel: cfg80211: Loading compiled-in X.509 certificates for regulatory database
+Apr 10 14:48:23 krotoa kernel: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+Apr 10 14:48:23 krotoa kernel: Bluetooth: Core ver 2.22
+Apr 10 14:48:23 krotoa kernel: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+Apr 10 14:48:23 krotoa kernel: NET: Registered PF_BLUETOOTH protocol family
+Apr 10 14:48:23 krotoa kernel: Bluetooth: HCI device and connection manager initialized
+Apr 10 14:48:23 krotoa kernel: Bluetooth: HCI socket layer initialized
+Apr 10 14:48:23 krotoa kernel: Bluetooth: L2CAP socket layer initialized
+Apr 10 14:48:23 krotoa kernel: Bluetooth: SCO socket layer initialized
+Apr 10 14:48:23 krotoa kernel: faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+Apr 10 14:48:23 krotoa kernel: cfg80211: failed to load regulatory.db
+Apr 10 14:48:23 krotoa kernel: chipone_icnl9916_spi spi0.0: Command 4003 bad reply CRC (calc 8607): 00 00 fe fc f8 f0 fe
+Apr 10 14:48:23 krotoa kernel: chipone_icnl9916_spi spi0.0: Failed to read device ID: -5
+Apr 10 14:48:23 krotoa kernel: remoteproc remoteproc1: adsp is available
+Apr 10 14:48:23 krotoa kernel: remoteproc remoteproc1: powering up adsp
+Apr 10 14:48:23 krotoa kernel: remoteproc remoteproc1: Booting fw image adsp.mdt, size 9580
+Apr 10 14:48:23 krotoa kernel: Bluetooth: HCI UART driver ver 2.3
+Apr 10 14:48:23 krotoa kernel: Bluetooth: HCI UART protocol H4 registered
+Apr 10 14:48:23 krotoa kernel: Bluetooth: HCI UART protocol LL registered
+Apr 10 14:48:23 krotoa kernel: Bluetooth: HCI UART protocol Broadcom registered
+Apr 10 14:48:23 krotoa kernel: Bluetooth: HCI UART protocol QCA registered
+Apr 10 14:48:23 krotoa kernel: Bluetooth: HCI UART protocol Marvell registered
+Apr 10 14:48:23 krotoa kernel: remoteproc remoteproc2: cdsp is available
+Apr 10 14:48:23 krotoa kernel: remoteproc remoteproc2: Direct firmware load for cdsp.mdt failed with error -2
+Apr 10 14:48:23 krotoa kernel: remoteproc remoteproc2: powering up cdsp
+Apr 10 14:48:23 krotoa kernel: remoteproc remoteproc2: Direct firmware load for cdsp.mdt failed with error -2
+Apr 10 14:48:23 krotoa kernel: remoteproc remoteproc2: request_firmware failed: -2
+Apr 10 14:48:23 krotoa kernel: geni_i2c 4a88000.i2c: Bus frequency not specified, default to 100kHz.
+Apr 10 14:48:23 krotoa kernel: at24 0-0050: 32768 byte gt24p256c EEPROM, read-only
+Apr 10 14:48:23 krotoa kernel: Bluetooth: hci0: setting up wcn399x
+Apr 10 14:48:23 krotoa kernel: cw2217-readonly 3-0064: CW2217 firmware 0x47: fresh read-only telemetry; existing profile matched
+Apr 10 14:48:23 krotoa kernel: qcom-iris 5a00000.video-codec: Direct firmware load for venus.mbn failed with error -2
+Apr 10 14:48:23 krotoa kernel: qcom-iris 5a00000.video-codec: firmware download failed -2
+Apr 10 14:48:23 krotoa kernel: qcom-iris 5a00000.video-codec: core init failed
+Apr 10 14:48:23 krotoa kernel: qcom-iris 5a00000.video-codec: core init failed
+Apr 10 14:48:23 krotoa kernel: krotoa-charger 2-006a: fresh-temperature charging=enabled temperature=300 read_status=0
+Apr 10 14:48:24 krotoa kernel: ath10k_snoc c800000.wifi: supply vdd-3.3-ch1 not found, using dummy regulator
+Apr 10 14:48:24 krotoa kernel: Bluetooth: hci0: QCA Product ID   :0x0000000a
+Apr 10 14:48:24 krotoa kernel: Bluetooth: hci0: QCA SOC Version  :0x40020150
+Apr 10 14:48:24 krotoa kernel: Bluetooth: hci0: QCA ROM Version  :0x00000201
+Apr 10 14:48:24 krotoa kernel: Bluetooth: hci0: QCA Patch Version:0x00000001
+Apr 10 14:48:24 krotoa kernel: Bluetooth: hci0: QCA controller version 0x01500201
+Apr 10 14:48:24 krotoa kernel: Bluetooth: hci0: QCA Downloading qca/apbtfw11.tlv
+Apr 10 14:48:24 krotoa kernel: bluetooth hci0: Direct firmware load for qca/apbtfw11.tlv failed with error -2
+Apr 10 14:48:24 krotoa kernel: Bluetooth: hci0: QCA Failed to request file: qca/apbtfw11.tlv (-2)
+Apr 10 14:48:24 krotoa kernel: Bluetooth: hci0: QCA Failed to request file: qca/apbtfw11.tlv (-2)
+Apr 10 14:48:24 krotoa kernel: aw88261 3-0034: chip id = 2113
+Apr 10 14:48:24 krotoa kernel: aw88261 3-0035: chip id = 2113
+Apr 10 14:48:24 krotoa kernel: ov08d10 1-0010: failed to find sensor: -6
+Apr 10 14:48:24 krotoa kernel: remoteproc remoteproc1: remote processor adsp is now up
+Apr 10 14:48:24 krotoa kernel: qcom,fastrpc a400000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1: assigned reserved memory node adsp-rpc-remote-heap
+Apr 10 14:48:24 krotoa kernel: platform a400000.remoteproc:glink-edge:fastrpc:compute-cb@3: Adding to iommu group 11
+Apr 10 14:48:24 krotoa kernel: platform a400000.remoteproc:glink-edge:fastrpc:compute-cb@4: Adding to iommu group 12
+Apr 10 14:48:24 krotoa kernel: platform a400000.remoteproc:glink-edge:fastrpc:compute-cb@5: Adding to iommu group 13
+Apr 10 14:48:24 krotoa kernel: platform a400000.remoteproc:glink-edge:fastrpc:compute-cb@6: Adding to iommu group 14
+Apr 10 14:48:24 krotoa kernel: platform a400000.remoteproc:glink-edge:fastrpc:compute-cb@7: Adding to iommu group 15
+Apr 10 14:48:24 krotoa kernel: chipone_icnl9916_spi spi0.0: Firmware running, id 9959
+Apr 10 14:48:24 krotoa kernel: input: ChipOne ICNL9916 Touchscreen as /devices/platform/soc@0/4ac0000.geniqup/4a80000.spi/spi_master/spi0/spi0.0/input/input3
+Apr 10 14:48:24 krotoa kernel: qcom,apr a400000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:1
+Apr 10 14:48:24 krotoa kernel: qcom,apr a400000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:2
+Apr 10 14:48:24 krotoa kernel: chipone_icnl9916_spi spi0.0: Command 4003 bad reply CRC (calc 8607): 00 00 fe fc f8 f0 fe
+Apr 10 14:48:24 krotoa kernel: chipone_icnl9916_spi spi0.0: Failed to read device ID: -5
+Apr 10 14:48:25 krotoa kernel: panel-icnl9916-720x1600 5e94000.dsi.0: bl: set (fade under way) 1637 (0) -> 0x52=1474 (0) 0x54=0x2c (1) 0x0a=0x9c (0)
+Apr 10 14:48:25 krotoa kernel: chipone_icnl9916_spi spi0.0: Firmware running, id 9959
+Dec 08 09:22:34 krotoa kernel: configfs-gadget.krotoa gadget.0: HOST MAC 02:4b:52:43:00:02
+Dec 08 09:22:34 krotoa kernel: configfs-gadget.krotoa gadget.0: MAC 02:4b:52:43:00:01
+Dec 08 09:22:35 krotoa kernel: Bluetooth: hci0: QCA preshutdown_cmd failed (-56)
+Dec 08 09:22:35 krotoa kernel: panel-icnl9916-720x1600 5e94000.dsi.0: bl: settled, want 1637 (0) -> 0x52=1385 (0) 0x54=0x2c (1) 0x0a=0x9c (0)
+Dec 08 09:22:38 krotoa kernel: qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+Dec 08 09:22:38 krotoa kernel: platform a400000.remoteproc:glink-edge:gpr:service@1:dais: Adding to iommu group 16
+Dec 08 09:22:39 krotoa kernel: va_macro a730000.codec: qcom,dmic-sample-rate dt entry missing
+Dec 08 09:22:39 krotoa kernel: qcom-soundwire a740000.soundwire: din-ports (3) mismatch with controller (4)
+Dec 08 09:22:39 krotoa kernel: wcd9370-codec sdw:3:0:0217:010a:00:3: Static channel mapping not specified using device channel maps
+Dec 08 09:22:39 krotoa kernel: rx_macro a600000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+Dec 08 09:22:39 krotoa kernel: qcom-soundwire a610000.soundwire: din-ports (0) mismatch with controller (1)
+Dec 08 09:22:39 krotoa kernel: qcom-soundwire a610000.soundwire: dout-ports (5) mismatch with controller (6)
+Dec 08 09:22:39 krotoa kernel: wcd9370-codec sdw:2:0:0217:010a:00:4: Static channel mapping not specified using device channel maps
+Dec 08 09:22:39 krotoa kernel: wcd937x_codec audio-codec: bound sdw:2:0:0217:010a:00:4 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+Dec 08 09:22:39 krotoa kernel: wcd937x_codec audio-codec: bound sdw:3:0:0217:010a:00:3 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+Dec 08 09:22:39 krotoa kernel: aw88261 3-0034: loaded aw882xx_acf.bin - size: 1504
+Dec 08 09:22:39 krotoa kernel: aw88261 3-0035: loaded aw882xx_acf.bin - size: 1504
+Dec 08 09:22:39 krotoa kernel: snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+Dec 08 09:22:39 krotoa kernel: q6apm-dai a400000.remoteproc:glink-edge:gpr:service@1:dais: KANGAROO_AUDIO_MAP graph=0 sid=1 dma=0x000000001ff00000 dsp=0x000000011ff00000 bytes=524288
+Dec 08 09:22:39 krotoa kernel: q6apm-dai a400000.remoteproc:glink-edge:gpr:service@1:dais: KANGAROO_AUDIO_MAP graph=1 sid=1 dma=0x000000001fe00000 dsp=0x000000011fe00000 bytes=524288
+Dec 08 09:22:39 krotoa kernel: aw88261 3-0035: already power off
+Dec 08 09:22:39 krotoa kernel: aw88261 3-0034: already power off
+Dec 08 09:22:49 krotoa kernel: gcc-sm6225 1400000.clock-controller: sync_state() pending due to 1b53000.rng
+Dec 08 09:22:49 krotoa kernel: qnoc-sm6115 1900000.interconnect: sync_state() pending due to 5840000.ipa
+Dec 08 09:22:49 krotoa kernel: qnoc-sm6115 4480000.interconnect: sync_state() pending due to 5840000.ipa
+Dec 08 09:22:49 krotoa kernel: qnoc-sm6115 1880000.interconnect: sync_state() pending due to 5840000.ipa
+Dec 08 09:22:49 krotoa kernel: sm6225-gpucc 5990000.clock-controller: sync_state() pending due to 596a000.gmu
+Dec 08 09:22:49 krotoa kernel: gcc-sm6225 1400000.clock-controller: sync_state() pending due to 1-0010
+Dec 08 09:23:13 krotoa kernel: i2c-qcom-cci 5c1b000.cci: master 0 queue 0 timeout
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+1637
+msmdrmfb
+active
+8b315fc0e980a9708c8ab73c255b1b68020e08135ba133e716aa9f0b8ea5b557  /boot/dtbs/sm6225-motorola-fogona-krotoa.dtb
+8e82c7b75fd6a0608a8cf74189d058d4797321110c0651613330344f984a3ba4  /lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/cw2217_readonly.ko
+bdad869b5189e37e013b6bb487cb51f4bc50aa878afe53c725758631aea23133  /lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/krotoa_charger.ko

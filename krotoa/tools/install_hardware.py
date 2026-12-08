@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the power/time candidate; installation held after incomplete boot test.
+"""Validate the power/time candidate; reuse held after an intermittent reset failure.
 
 Run on the workstation with a package directory and --install. The pre-change
 DT is preserved for RAM-rescue rollback. This does not restart the phone.
@@ -32,7 +32,7 @@ for name, info in m['files'].items():
 if not a.install:
     print('Local package hashes verified; no device changes (--install required).')
     raise SystemExit(0)
-raise SystemExit('Installation held: hardware R3 has not returned on USB after its clock-configuration restart. Recover and qualify startup before reusing this candidate; see README.md.')
+raise SystemExit('Installation held: R3 recovered and passed a later restart, but the earlier reset failure remains unexplained and its bundled read-charger assumes a fixed bus number. Use the separately tested diagnostic R2 on the existing installation; qualify a new package before further deployment. See README.md.')
 w = Path(__file__).resolve().parents[1]
 options = ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8',
            '-o', 'ServerAliveInterval=5', '-o', 'ServerAliveCountMax=3',
