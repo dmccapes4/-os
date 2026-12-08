@@ -1,0 +1,35 @@
+#!/bin/bash
+set -eu
+export LANG=C.UTF-8
+export BROWSER='w3m -o confirm_qq=false -o use_mouse=1 %s'
+export SDL_RENDER_DRIVER=software
+export PYGAME_HIDE_SUPPORT_PROMPT=1
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+openbox --config-file /etc/krotoa/openbox.xml &
+wm_pid=$!
+terminal_pid=
+panel_pid=
+cleanup() {
+    trap - EXIT INT TERM
+    test -z "$terminal_pid" || kill "$terminal_pid" 2>/dev/null || true
+    test -z "$panel_pid" || kill "$panel_pid" 2>/dev/null || true
+    kill "$wm_pid" 2>/dev/null || true
+}
+trap cleanup EXIT
+trap 'exit 0' TERM INT
+xset s off
+xset -dpms || true
+xsetroot -solid '#0f141e'
+xterm -name krotoa-search -title 'Krotoa Search' -geometry 70x34+0+0 \
+    -fa 'DejaVu Sans Mono' -fs 16 -b 10 -bw 0 -bg '#0f141e' -fg '#eef2f9' \
+    -xrm 'XTerm*selectToClipboard: true' -e /bin/bash -c '
+        while :; do
+            clear
+            printf "DuckDuckGo\n\nTap the keys below, then GO.\nTap 1–4 to open a result.\n\n"
+            ddgr --show-browser-logs -n 4
+        done' &
+terminal_pid=$!
+/opt/krotoa-ui/venv/bin/python /opt/krotoa-ui/pad/touch_terminal.py "$terminal_pid" &
+panel_pid=$!
+wait -n "$terminal_pid" "$panel_pid"

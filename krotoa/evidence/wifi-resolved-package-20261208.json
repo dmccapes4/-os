@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-08T09:59:20.251209+00:00",
+  "url": "https://deb.debian.org/debian/pool/main/s/systemd/systemd-resolved_252.39-1~deb12u2_arm64.deb",
+  "index_sha256": "c7c883a61f348283050d3a754e7c8119117c4019bf65da804c78fdae315866f1",
+  "fields": {
+    "Package": "systemd-resolved",
+    "Version": "252.39-1~deb12u2",
+    "Depends": "libc6 (>= 2.34), libssl3 (>= 3.0.0), libsystemd-shared (= 252.39-1~deb12u2), systemd (= 252.39-1~deb12u2), default-dbus-system-bus | dbus-system-bus",
+    "Filename": "pool/main/s/systemd/systemd-resolved_252.39-1~deb12u2_arm64.deb",
+    "Size": "282412",
+    "SHA256": "ba02bffe7dadef3dc68e725a3fea30b6b44529e4a7105f0d94223379d319bf5b"
+  }
+}

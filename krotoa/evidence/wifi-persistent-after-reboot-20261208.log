@@ -1,0 +1,51 @@
+Host UTC: 2026-12-08T10:06:59.302088+00:00
+83319ff9-9f49-47cb-b884-bace17336679
+ 10:06:30 up 0 min,  0 user,  load average: 0.41, 0.11, 0.04
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+active
+active
+active
+active
+ssid=Twinkle
+wpa_state=COMPLETED
+ip_address=10.0.0.241
+address=02:4b:52:43:00:03
+1.1.1.1 via 10.0.0.1 dev wlan0 src 10.0.0.241 uid 0 
+    cache 
+deb.debian.org: 151.101.198.132                             -- link: wlan0
+                2a04:4e42:2e::644                           -- link: wlan0
+                (debian.map.fastlydns.net)
+
+-- Information acquired via protocol DNS in 50.0ms.
+-- Data is authenticated: no; Data was acquired via local or encrypted transport: no
+-- Data from: network
+Get:1 https://deb.debian.org/debian/README [1197 B]
+Fetched 1197 B in 0s (3913 B/s)
+NTPSynchronized=no
+charger_adapter=/dev/i2c-2 address=0x6a
+00=08
+02=d0
+03=1a
+04=08
+05=11
+06=5e
+07=8d
+0b=34
+14=64
+charging_enabled=1 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+305
+-136000
+Dec 08 10:04:59 krotoa krotoa-radio[1563]: unable to open /readonly/vendor/fsg/mcfg_hw/mbn_hw.dig (2), reject
+Dec 08 10:04:59 krotoa krotoa-radio[1563]: invalid path /readonly/vendor/fsg/mcfg_sw/mbn_sw.dig, rejecting
+Dec 08 10:04:59 krotoa krotoa-radio[1563]: unable to open /readonly/vendor/fsg/mcfg_sw/mbn_sw.dig (2), reject
+Dec 08 10:05:45 krotoa systemd[1]: Stopping krotoa-radio.service - Krotoa Wi-Fi firmware support...
+Dec 08 10:05:48 krotoa krotoa-radio[1706]: /run/krotoa-radio/targets/fsc: OK
+Dec 08 10:05:48 krotoa krotoa-radio[1706]: /run/krotoa-radio/targets/fsg: OK
+Dec 08 10:05:49 krotoa krotoa-radio[1706]: /run/krotoa-radio/targets/modemst1: OK
+Dec 08 10:05:49 krotoa krotoa-radio[1706]: /run/krotoa-radio/targets/modemst2: OK
+Dec 08 10:05:49 krotoa krotoa-radio[1546]: Krotoa radio stopped; modem=offline
+Dec 08 10:05:49 krotoa systemd[1]: krotoa-radio.service: Deactivated successfully.
+Dec 08 10:05:49 krotoa systemd[1]: Stopped krotoa-radio.service - Krotoa Wi-Fi firmware support.
+Dec 08 10:05:49 krotoa systemd[1]: krotoa-radio.service: Consumed 2.953s CPU time.
+W: Download is performed unsandboxed as root as file '/run/krotoa-wifi-after-reboot-readme' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)

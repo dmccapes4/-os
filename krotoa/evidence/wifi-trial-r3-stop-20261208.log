@@ -1,0 +1,13 @@
+Dec 08 09:50:29 krotoa sh[424]: /root/krotoa-tqftpserv-1.1.1: OK
+Dec 08 09:50:32 krotoa sh[410]: Trial started modem=/sys/class/remoteproc/remoteproc0 duration=600s
+Dec 08 09:53:40 krotoa systemd[1]: Stopping krotoa-wifi-trial-r3.service - /bin/sh /root/krotoa-radio-runtime-trial-r3.sh 600...
+Dec 08 09:53:43 krotoa sh[626]: /root/krotoa-rmtfs-targets/fsc: OK
+Dec 08 09:53:44 krotoa sh[626]: /root/krotoa-rmtfs-targets/fsg: OK
+Dec 08 09:53:44 krotoa sh[626]: /root/krotoa-rmtfs-targets/modemst1: OK
+Dec 08 09:53:44 krotoa sh[626]: /root/krotoa-rmtfs-targets/modemst2: OK
+Dec 08 09:53:44 krotoa sh[410]: Trial cleanup modem_state=offline
+Dec 08 09:53:44 krotoa systemd[1]: krotoa-wifi-trial-r3.service: Main process exited, code=exited, status=143/n/a
+Dec 08 09:53:44 krotoa systemd[1]: krotoa-wifi-trial-r3.service: Failed with result 'exit-code'.
+Dec 08 09:53:44 krotoa systemd[1]: Stopped krotoa-wifi-trial-r3.service - /bin/sh /root/krotoa-radio-runtime-trial-r3.sh 600.
+Dec 08 09:53:44 krotoa systemd[1]: krotoa-wifi-trial-r3.service: Consumed 3.184s CPU time.
+offline

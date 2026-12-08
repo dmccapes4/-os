@@ -1,0 +1,10 @@
+Dec 08 10:25:09 krotoa wpa_supplicant[375]: wlan0: CTRL-EVENT-BEACON-LOSS
+Dec 08 10:25:10 krotoa systemd-networkd[239]: wlan0: Lost carrier
+Dec 08 10:25:10 krotoa systemd-networkd[239]: wlan0: DHCP lease lost
+Dec 08 10:25:10 krotoa wpa_supplicant[375]: wlan0: CTRL-EVENT-DISCONNECTED bssid=72:13:01:07:5c:72 reason=4 locally_generated=1
+Dec 08 10:25:10 krotoa wpa_supplicant[375]: wlan0: CTRL-EVENT-REGDOM-CHANGE init=CORE type=WORLD
+Dec 08 10:25:10 krotoa systemd-networkd[239]: wlan0: DHCPv6 lease lost
+Dec 08 10:25:11 krotoa wpa_supplicant[375]: wlan0: CTRL-EVENT-REGDOM-CHANGE init=BEACON_HINT type=UNKNOWN
+Dec 08 10:25:13 krotoa wpa_supplicant[375]: wlan0: SME: Trying to authenticate with 72:13:01:07:5c:72 (SSID='Twinkle' freq=5220 MHz)
+Dec 08 10:25:39 krotoa wpa_supplicant[375]: wlan0: CTRL-EVENT-REGDOM-CHANGE init=BEACON_HINT type=UNKNOWN
+Dec 08 10:26:02 krotoa wpa_supplicant[375]: wlan0: CTRL-EVENT-REGDOM-CHANGE init=BEACON_HINT type=UNKNOWN

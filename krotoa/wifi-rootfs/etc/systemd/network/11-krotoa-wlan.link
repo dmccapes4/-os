@@ -1,0 +1,7 @@
+[Match]
+Driver=ath10k_snoc
+
+[Link]
+Name=wlan0
+MACAddressPolicy=none
+MACAddress=02:4b:52:43:00:03

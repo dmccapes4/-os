@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-08T11:41:02.491166+00:00",
+  "supersedes_containment_status": "config/wifi-incident-20261208.json",
+  "serial": "ZL8324ZNRK",
+  "installed_radio_startup_disabled": true,
+  "method": "verified RAM rescue; userdata identity checked; original units backed up; krotoa-radio and both WPA units symlinked to /dev/null; synced and unmounted",
+  "backup_on_phone": "/root/wifi-quarantine-20261208",
+  "credentials_preserved": true,
+  "boot_image_written": false,
+  "calibration_written": false,
+  "no_home_network_retest": true,
+  "evidence_archive_sha256": "186a2bcf0874794bb748f0508a2b1a3f72e675f4105161a416b2f317e4202d3c",
+  "disconnect_timeline": {
+    "host_link_loss": "2026-12-08T10:25:05Z",
+    "phone_beacon_loss": "2026-12-08T10:25:09Z",
+    "phone_locally_generated_disconnect": "2026-12-08T10:25:10Z"
+  },
+  "driver_warnings": {
+    "count_in_main_boot": 139,
+    "first": "Dec 08 10:05:57 krotoa kernel: ath10k_snoc c800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)",
+    "last": "Dec 08 10:36:56 krotoa kernel: ath10k_snoc c800000.wifi: chan info: invalid frequency 0 (idx 41 out of bounds)",
+    "causal_significance": "not established; warnings alone do not prove gateway failure"
+  },
+  "installed_restart_after_quarantine": "requested with warm reset; USB has not returned; awaiting operator screen report",
+  "gateway_cause": "not established; operator separately reports Xfinity gateway deregistration and subsequent restoration"
+}

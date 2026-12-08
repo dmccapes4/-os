@@ -1,0 +1,19 @@
+[Unit]
+Description=Krotoa Wi-Fi firmware support
+After=local-fs.target systemd-modules-load.service
+Before=wpa_supplicant@wlan0.service
+StartLimitIntervalSec=300
+StartLimitBurst=2
+
+[Service]
+Type=exec
+ExecStart=/usr/local/sbin/krotoa-radio
+RuntimeDirectory=krotoa-radio
+RuntimeDirectoryMode=0700
+KillMode=mixed
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

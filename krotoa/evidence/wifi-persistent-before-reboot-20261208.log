@@ -1,0 +1,25 @@
+Host UTC: 2026-12-08T10:05:44.170147+00:00
+739e991d-f8d4-4735-bebd-09302c757800
+ssid=Twinkle
+wpa_state=COMPLETED
+ip_address=10.0.0.240
+address=02:4b:52:43:00:03
+active
+active
+active
+active
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+deb.debian.org: 2a04:4e42:87::644                           -- link: wlan0
+                146.75.94.132                               -- link: wlan0
+                (debian.map.fastlydns.net)
+
+-- Information acquired via protocol DNS in 58.6ms.
+-- Data is authenticated: no; Data was acquired via local or encrypted transport: no
+-- Data from: network
+Get:1 https://deb.debian.org/debian/README [1197 B]
+Fetched 1197 B in 0s (4297 B/s)
+krotoa/modem.mdt
+305
+43
+W: Download is performed unsandboxed as root as file '/run/krotoa-wifi-persistent-readme' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)

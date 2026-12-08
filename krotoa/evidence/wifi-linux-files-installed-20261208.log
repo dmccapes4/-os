@@ -1,0 +1,24 @@
+Selecting previously unselected package iw.
+(Reading database ... 8951 files and directories currently installed.)
+Preparing to unpack /root/iw_5.19-1_arm64.deb ...
+Unpacking iw (5.19-1) ...
+Selecting previously unselected package wireless-regdb.
+Preparing to unpack .../wireless-regdb_2026.05.30-1~deb12u1_all.deb ...
+Unpacking wireless-regdb (2026.05.30-1~deb12u1) ...
+Setting up iw (5.19-1) ...
+Setting up wireless-regdb (2026.05.30-1~deb12u1) ...
+update-alternatives: using /lib/firmware/regulatory.db-debian to provide /lib/firmware/regulatory.db (regulatory.db) in auto mode
+fef6539e0127579536bc977be57a90d018b83f2931fedc3a8870fbe38d6c4127  /root/krotoa-radio-test/ath10k/WCN3990/hw1.0/firmware-5.bin
+Dec 08 09:53:45 krotoa sh[675]: /root/krotoa-tqftpserv-1.1.1: OK
+Dec 08 09:53:49 krotoa sh[661]: Trial started modem=/sys/class/remoteproc/remoteproc0 duration=600s
+Dec 08 09:56:09 krotoa systemd[1]: Stopping krotoa-wifi-trial-r4.service - /bin/sh /root/krotoa-radio-runtime-trial-r3.sh 600...
+Dec 08 09:56:09 krotoa sh[877]: /root/krotoa-rmtfs-targets/fsc: OK
+Dec 08 09:56:10 krotoa sh[877]: /root/krotoa-rmtfs-targets/fsg: OK
+Dec 08 09:56:10 krotoa sh[877]: /root/krotoa-rmtfs-targets/modemst1: OK
+Dec 08 09:56:10 krotoa sh[877]: /root/krotoa-rmtfs-targets/modemst2: OK
+Dec 08 09:56:10 krotoa sh[661]: Trial cleanup modem_state=offline
+Dec 08 09:56:10 krotoa systemd[1]: krotoa-wifi-trial-r4.service: Main process exited, code=exited, status=143/n/a
+Dec 08 09:56:10 krotoa systemd[1]: krotoa-wifi-trial-r4.service: Failed with result 'exit-code'.
+Dec 08 09:56:10 krotoa systemd[1]: Stopped krotoa-wifi-trial-r4.service - /bin/sh /root/krotoa-radio-runtime-trial-r3.sh 600.
+Dec 08 09:56:10 krotoa systemd[1]: krotoa-wifi-trial-r4.service: Consumed 2.827s CPU time.
+offline

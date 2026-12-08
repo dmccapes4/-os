@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-08T09:58:28.247553+00:00",
+  "exit_code": 0,
+  "networks_with_ssid": 17,
+  "workstation_network_visible": true,
+  "interface": "wlan0",
+  "assigned_local_mac": "02:4b:52:43:00:03",
+  "reason_for_local_mac": "Driver initially exposed generic 00:03:7f:12:af:af; assign a distinct locally administered address for Krotoa"
+}

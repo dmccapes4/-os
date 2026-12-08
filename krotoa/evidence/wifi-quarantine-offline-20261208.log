@@ -1,0 +1,5 @@
+QUARANTINED: radio and Wi-Fi supplicant masked. Existing credentials preserved. No boot or calibration writes.
+lrwxrwxrwx    1 root     root             9 Jan  1 00:01 /mnt/krotoa/etc/systemd/system/krotoa-radio.service -> /dev/null
+lrwxrwxrwx    1 root     root             9 Jan  1 00:01 /mnt/krotoa/etc/systemd/system/wpa_supplicant.service -> /dev/null
+lrwxrwxrwx    1 root     root             9 Jan  1 00:01 /mnt/krotoa/etc/systemd/system/wpa_supplicant@wlan0.service -> /dev/null
+Wi-Fi held after operator-reported whole-home gateway disruption, 2026-12-08.

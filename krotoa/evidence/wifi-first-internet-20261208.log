@@ -1,0 +1,21 @@
+Host UTC: 2026-12-08T10:01:26.611558+00:00
+deb.debian.org: 2a04:4e42:87::644                           -- link: wlan0
+                146.75.94.132                               -- link: wlan0
+                (debian.map.fastlydns.net)
+
+-- Information acquired via protocol DNS in 37.2ms.
+-- Data is authenticated: no; Data was acquired via local or encrypted transport: no
+-- Data from: network
+Get:1 https://deb.debian.org/debian/README [1197 B]
+Fetched 1197 B in 0s (4573 B/s)
+195dbc91cad65088861fbf2dfea7dc645fd691a17d11f015db3663187d9086d1  /run/krotoa-wifi-https-readme
+1.1.1.1 via 10.0.0.1 dev wlan0 src 10.0.0.239 uid 0 
+    cache 
+NTPSynchronized=yes
+TimeUSec=Tue 2026-12-08 10:01:26 UTC
+freq=5220
+ssid=Twinkle
+wpa_state=COMPLETED
+ip_address=10.0.0.239
+address=02:4b:52:43:00:03
+W: Download is performed unsandboxed as root as file '/run/krotoa-wifi-https-readme' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)

@@ -1,0 +1,25 @@
+[Unit]
+Description=Krotoa touch search
+After=systemd-user-sessions.service krotoa-radio.service
+Wants=krotoa-radio.service
+Conflicts=getty@tty1.service
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+ExecStart=/usr/local/sbin/krotoa-ui
+RuntimeDirectory=krotoa-ui
+RuntimeDirectoryMode=0755
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+Restart=always
+RestartSec=2
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

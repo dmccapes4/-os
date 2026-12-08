@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-08T11:36:24.295493+00:00",
+  "serial": "ZL8324ZNRK",
+  "flash_writes": false,
+  "steps": [
+    {
+      "args": [
+        "getvar",
+        "product"
+      ],
+      "rc": 0,
+      "output": "product: fogona\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "getvar",
+        "serialno"
+      ],
+      "rc": 0,
+      "output": "serialno: ZL8324ZNRK\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "args": [
+        "boot",
+        "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/maintenance/boot-fogona-maintenance.img"
+      ],
+      "rc": 0,
+      "output": "Sending 'boot.img' (1444 KB)                       OKAY [  0.044s]\nBooting                                            OKAY [ 10.424s]\nFinished. Total time: 10.468s\n"
+    }
+  ]
+}

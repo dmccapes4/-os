@@ -1,0 +1,77 @@
+"""Snapshot the shared Gadget touch app; optionally install on verified Krotoa."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tarfile
+
+parser = argparse.ArgumentParser()
+parser.add_argument("release", help="New immutable artifact directory name")
+parser.add_argument("--install", action="store_true")
+args = parser.parse_args()
+if not args.release.startswith("touch-") or not all(c.isalnum() or c == "-" for c in args.release):
+    parser.error("release must start touch- and contain only letters, digits and hyphens")
+root = Path(__file__).resolve().parents[1]
+out = root / "artifacts" / args.release
+out.mkdir()  # Never replace an earlier candidate or its evidence.
+overlay = out / "rootfs"
+shutil.copytree(root / "ui-rootfs", overlay)
+pad = overlay / "opt/krotoa-ui/pad"
+pad.mkdir(parents=True)
+for name in ("osk_popup.py", "xterm_gamepad.py", "touch_keys.py", "touch_terminal.py"):
+    shutil.copy2(root.parent / "gadget/handheld/pad" / name, pad / name)
+files = {str(p.relative_to(overlay)): hashlib.sha256(p.read_bytes()).hexdigest()
+         for p in sorted(overlay.rglob("*")) if p.is_file()}
+manifest = {"serial": "ZL8324ZNRK", "release": args.release,
+            "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
+            "note": "Snapshot includes working-tree changes; per-file hashes identify exact content.",
+            "files": files}
+(out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+with tarfile.open(out / "rootfs.tar.gz", "w:gz") as archive:
+    archive.add(overlay, arcname=".")
+if not args.install:
+    print(out)
+    raise SystemExit(0)
+opts = ["-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "ServerAliveInterval=5",
+        "-o", "ServerAliveCountMax=3", "-o", "StrictHostKeyChecking=yes", "-o",
+        f"UserKnownHostsFile={root}/artifacts/installation/bookworm-known-hosts-20261208"]
+guard = r'''set -eu
+test "$(tr -d '\000' </sys/firmware/devicetree/base/serial-number)" = ZL8324ZNRK
+test "$(blkid -s PARTUUID -o value "$(findmnt -nro SOURCE /)")" = ca656aaf-7ddd-7711-dcdd-50735f45bdf1
+'''
+subprocess.run(["ssh", *opts, "root@172.16.43.1", "sh", "-s"], input=guard, text=True, check=True)
+subprocess.run(["scp", *opts, "-r", str(out), "root@172.16.43.1:/root/"], check=True)
+script = guard + f"release={args.release}\n" + r'''
+cd "/root/$release"
+python3 - <<'CHECK'
+import hashlib, json, pathlib
+for path, expected in json.loads(pathlib.Path('manifest.json').read_text())['files'].items():
+    assert hashlib.sha256((pathlib.Path('rootfs') / path).read_bytes()).hexdigest() == expected, path
+CHECK
+test ! -e "/root/$release/rollback.tar.gz"
+tar --ignore-failed-read -czf "/root/$release/rollback.tar.gz" \
+    /opt/krotoa-ui /etc/krotoa/openbox.xml /etc/systemd/system/krotoa-search.service \
+    /usr/local/sbin/krotoa-ui /usr/local/bin/krotoa-search-session 2>/dev/null
+systemctl stop krotoa-search.service 2>/dev/null || true
+if ! id krotoa >/dev/null 2>&1; then
+    useradd --create-home --shell /bin/bash krotoa
+fi
+cp -a rootfs/. /
+chmod 755 /usr/local/sbin/krotoa-ui /usr/local/bin/krotoa-search-session
+if test ! -x /opt/krotoa-ui/venv/bin/python; then
+    python3 -m venv --system-site-packages /opt/krotoa-ui/venv
+fi
+# R1 stopped at a missing uinput module. XTest uses the existing X server.
+rm -f /etc/udev/rules.d/71-krotoa-uinput.rules /etc/modules-load.d/krotoa-ui.conf
+gpasswd -d krotoa input >/dev/null 2>&1 || true
+systemctl daemon-reload
+systemd-analyze --man=no verify krotoa-search.service
+cp manifest.json /usr/local/share/krotoa/touch-addon-manifest.json
+systemctl start krotoa-search.service
+sleep 3
+systemctl is-active krotoa-search.service
+'''
+subprocess.run(["ssh", *opts, "root@172.16.43.1", "sh", "-s"], input=script, text=True, check=True)
+print("Installed for testing; autostart is enabled separately after validation.")

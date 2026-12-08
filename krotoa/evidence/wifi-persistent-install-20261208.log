@@ -1,0 +1,66 @@
+debian-firmware-provenance.json: OK
+firmware-5.bin: OK
+firmware-atheros-doc/changelog.Debian.gz: OK
+firmware-atheros-doc/copyright: OK
+install_wifi.py: OK
+libqrtr1_1.0-2_arm64.deb: OK
+package_wifi.py: OK
+prepare_wifi_board.sh: OK
+rmtfs: OK
+rootfs/etc/systemd/network/11-krotoa-wlan.link: OK
+rootfs/etc/systemd/network/20-krotoa-wlan.network: OK
+rootfs/etc/systemd/system/krotoa-radio.service: OK
+rootfs/etc/systemd/system/wpa_supplicant@wlan0.service.d/krotoa.conf: OK
+rootfs/usr/local/sbin/krotoa-radio: OK
+tqftpserv: OK
+/root/krotoa-radio-test/bdwlan_fogona_epa.bin: OK
+/root/krotoa-radio-test/bdwlan_fogona_ipa.bin: OK
+/root/krotoa-radio-test/modem.b00: OK
+/root/krotoa-radio-test/modem.b01: OK
+/root/krotoa-radio-test/modem.b02: OK
+/root/krotoa-radio-test/modem.b03: OK
+/root/krotoa-radio-test/modem.b04: OK
+/root/krotoa-radio-test/modem.b05: OK
+/root/krotoa-radio-test/modem.b06: OK
+/root/krotoa-radio-test/modem.b07: OK
+/root/krotoa-radio-test/modem.b08: OK
+/root/krotoa-radio-test/modem.b09: OK
+/root/krotoa-radio-test/modem.b10: OK
+/root/krotoa-radio-test/modem.b11: OK
+/root/krotoa-radio-test/modem.b12: OK
+/root/krotoa-radio-test/modem.b14: OK
+/root/krotoa-radio-test/modem.b15: OK
+/root/krotoa-radio-test/modem.b16: OK
+/root/krotoa-radio-test/modem.b17: OK
+/root/krotoa-radio-test/modem.b18: OK
+/root/krotoa-radio-test/modem.b19: OK
+/root/krotoa-radio-test/modem.b22: OK
+/root/krotoa-radio-test/modem.b23: OK
+/root/krotoa-radio-test/modem.b24: OK
+/root/krotoa-radio-test/modem.b25: OK
+/root/krotoa-radio-test/modem.b26: OK
+/root/krotoa-radio-test/modem.b27: OK
+/root/krotoa-radio-test/modem.b28: OK
+/root/krotoa-radio-test/modem.b29: OK
+/root/krotoa-radio-test/modem.mdt: OK
+/root/krotoa-radio-test/wlanmdsp.mbn: OK
+/root/krotoa-radio-test/bdwlan_fogona_epa.bin: OK
+carrier=retus selected=bdwlan_fogona_epa.bin device=c800000.wifi
+411677bd19a34eb9baba36ee5a70ac4b2192cad422defeb912bfae5422c87b8d  /root/krotoa-radio-test/ath10k/WCN3990/hw1.0/board-snoc-c800000.wifi.bin
+Selecting previously unselected package libqrtr1:arm64.
+(Reading database ... 8992 files and directories currently installed.)
+Preparing to unpack libqrtr1_1.0-2_arm64.deb ...
+Unpacking libqrtr1:arm64 (1.0-2) ...
+Setting up libqrtr1:arm64 (1.0-2) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+Created symlink /etc/systemd/system/dbus-org.freedesktop.network1.service → /lib/systemd/system/systemd-networkd.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/systemd-networkd.service → /lib/systemd/system/systemd-networkd.service.
+Created symlink /etc/systemd/system/sockets.target.wants/systemd-networkd.socket → /lib/systemd/system/systemd-networkd.socket.
+Created symlink /etc/systemd/system/sysinit.target.wants/systemd-network-generator.service → /lib/systemd/system/systemd-network-generator.service.
+Created symlink /etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service → /lib/systemd/system/systemd-networkd-wait-online.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/krotoa-radio.service → /etc/systemd/system/krotoa-radio.service.
+Created symlink /etc/systemd/system/multi-user.target.wants/wpa_supplicant@wlan0.service → /lib/systemd/system/wpa_supplicant@.service.
+active
+active
+active
+active

@@ -1,0 +1,3 @@
+/root/krotoa-radio-test/bdwlan_fogona_epa.bin: OK
+carrier=retus selected=bdwlan_fogona_epa.bin device=c800000.wifi
+411677bd19a34eb9baba36ee5a70ac4b2192cad422defeb912bfae5422c87b8d  /root/krotoa-radio-test/ath10k/WCN3990/hw1.0/board-snoc-c800000.wifi.bin

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <focus><focusNew>yes</focusNew><followMouse>no</followMouse></focus>
+  <desktops><number>1</number></desktops>
+  <applications>
+    <application name="krotoa-search">
+      <decor>no</decor><position force="yes"><x>0</x><y>0</y></position>
+    </application>
+    <application name="krotoa-touch">
+      <decor>no</decor><layer>above</layer><focus>no</focus>
+      <position force="yes"><x>0</x><y>920</y></position>
+    </application>
+  </applications>
+</openbox_config>

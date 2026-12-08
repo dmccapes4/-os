@@ -1,0 +1,38 @@
+{
+  "recorded_utc": "2026-12-08T11:29:26.214833+00:00",
+  "serial": "ZL8324ZNRK",
+  "status": "wifi_qualification_withdrawn_pending_incident_investigation",
+  "operator_reports": [
+    "Moto connection coincides with entire Twinkle gateway going down",
+    "Xfinity no longer had gateway registered; operator attempted setup as new",
+    "Twinkle is back"
+  ],
+  "independent_evidence": {
+    "host_ssid_loss_utc": "2026-12-08T10:25:05Z",
+    "host_ssid_not_found_utc": "2026-12-08T10:25:20Z",
+    "host_usb_profile": "manual 172.16.43.2/24; no gateway/routes/bridge; never-default=yes; IPv6 disabled",
+    "host_current_connection": "iPhone hotspot",
+    "host_clock_synchronized": true,
+    "phone_usb_visible": false
+  },
+  "cause_established": false,
+  "gateway_logs_available": false,
+  "containment": {
+    "operator_phone_state": "fastboot (operator report, not visible over USB)",
+    "host_wifi_installer_held": true,
+    "phone_radio_disabled": false,
+    "offline_quarantine_script": "tools/quarantine_wifi.sh",
+    "next_step": "Connect in Motorola fastboot, boot verified radio-free RAM rescue, preserve installed logs, mask radio/WPA startup offline; do not boot ordinary installed Linux first."
+  },
+  "no_router_changes_made_by_agent": true,
+  "no_new_radio_test_performed": true,
+  "prior_checks_scope": "One association/restart and DNS/HTTPS/NTP passed; did not establish whole-network stability.",
+  "app_status": "touch-20261208-r5 running before incident; automated typing/search/open/Save-form worked; bookmark persistence and physical taps not yet verified; autostart not enabled",
+  "private_host_evidence_sha256": {
+    "host-networkmanager.log": "c3f784b0af6f330f1e00ef3bb6a4501cb4029d83f0f4f349ec49b0e52cde659a",
+    "host-kernel.log": "d6b6369cc0b7970ec62f671ee0f323c77476c89e68c9b7ee251e806d482cddf6",
+    "usb-profile.txt": "f9c6a65eaf46318624e9a17cc6d46c3e2985ba906e3b053bd0c56215d803d52a",
+    "usb-inventory.txt": "b85b561a27a5dcbcd31c095c855444866bff57ba023d5302639ab3ec2771bab3",
+    "fastboot-inventory.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
