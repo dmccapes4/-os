@@ -1,0 +1,122 @@
+{
+  "factory_before": {
+    "modem_fs1": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+    "modem_fs2": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+    "modem_fsc": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "modem_fsg": "3069a3ed7f9d7af8b126e5d0822424bccd161af53a2f6c91032edab2102494d8"
+  },
+  "copy_before": {
+    "modem_fs1": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+    "modem_fs2": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+    "modem_fsc": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "modem_fsg": "b8d4c7eef11c18b484ab4b266af8bb97ceebf6d50aa760c5f8008139c4616165"
+  },
+  "restored": true,
+  "fsg_image": {
+    "source": "/mnt/krotoa-cellular-stock/fsg/fogona_ret.img.gz",
+    "compressed_sha256": "e296866d5c8880e7babb9c4175944fef631b33537c4330f7520ada7eb81db5df",
+    "bytes": 86952,
+    "sha256": "b8d4c7eef11c18b484ab4b266af8bb97ceebf6d50aa760c5f8008139c4616165",
+    "selection": "Exact handset: RET, single SIM; stock product-radio gzip path"
+  },
+  "online_request": {
+    "exit_code": 0,
+    "lines": []
+  },
+  "queries": {
+    "mode": {
+      "exit_code": 0,
+      "lines": [
+        "Mode: 'online'",
+        "HW restricted: 'no'"
+      ]
+    },
+    "sim": {
+      "exit_code": 0,
+      "lines": [
+        "Card state: 'present'",
+        "Application type:  'csim (4)'",
+        "Application state: 'ready'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'isim (5)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'usim (2)'",
+        "Application state: 'ready'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'unknown (0)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'not-initialized'"
+      ]
+    },
+    "registration": {
+      "exit_code": 0,
+      "lines": [
+        "Registration state: 'registered'",
+        "Selected network: '3gpp'"
+      ]
+    },
+    "carrier_configs": {
+      "exit_code": 0,
+      "lines": [
+        "Total configurations: 0"
+      ]
+    }
+  },
+  "fsg_report": [
+    "",
+    "Modem ver: HA12_26.35.01.60R",
+    "fs_tar.c, 1269: FSG authentication started",
+    "fs_tar.c, 1279: FSG fuse is blown",
+    "fs_tar.c, 1290: FSG trying root cert #0",
+    "fs_tar.c, 1323: Signature is not valid",
+    "fs_tar.c, 1377: ERORR: Image fails authentication with h/w and s/w keys"
+  ],
+  "restored_online_request": {
+    "exit_code": 0,
+    "lines": []
+  },
+  "wifi_restore": 0,
+  "factory_unchanged": {
+    "modem_fs1": true,
+    "modem_fs2": true,
+    "modem_fsc": true,
+    "modem_fsg": true
+  },
+  "copy_changed": {
+    "modem_fs1": true,
+    "modem_fs2": true,
+    "modem_fsc": false,
+    "modem_fsg": false
+  },
+  "final_sim": {
+    "exit_code": 0,
+    "lines": [
+      "Card state: 'present'",
+      "Application type:  'csim (4)'",
+      "Application state: 'detected'",
+      "PIN1 state: 'disabled'",
+      "Application type:  'isim (5)'",
+      "Application state: 'detected'",
+      "PIN1 state: 'disabled'",
+      "Application type:  'usim (2)'",
+      "Application state: 'detected'",
+      "PIN1 state: 'disabled'",
+      "Application type:  'unknown (0)'",
+      "Application state: 'detected'",
+      "PIN1 state: 'not-initialized'",
+      "Card state: 'error: no-atr-received (3)'"
+    ]
+  },
+  "final_registration": {
+    "exit_code": 0,
+    "lines": [
+      "Registration state: 'not-registered-searching'",
+      "Selected network: 'unknown'"
+    ]
+  },
+  "ui": [
+    "NRestarts=0",
+    "ActiveState=active"
+  ]
+}

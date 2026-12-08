@@ -1,5 +1,5 @@
 #!/bin/sh
-# Wi-Fi's modem firmware dependency. Calibration partitions remain read-only.
+# Shared Wi-Fi/cellular firmware. Factory partitions remain read-only.
 set -eu
 test "$(tr -d '\000' </sys/firmware/devicetree/base/serial-number)" = ZL8324ZNRK
 test "$(uname -r)" = 7.3.0-rc4-kangaroo-fogona+
@@ -13,6 +13,7 @@ for candidate in /sys/class/remoteproc/remoteproc*; do
 done
 test -n "$modem"
 test "$(cat "$modem/state")" = offline
+/usr/bin/python3 /usr/local/libexec/krotoa/validate_modem_storage.py
 work=/run/krotoa-radio
 mkdir -p "$work/targets"
 ln -s /dev/disk/by-partuuid/22f95e2a-ccc8-ebac-0dc1-a027179ac78c "$work/targets/fsg"
@@ -48,7 +49,7 @@ trap cleanup EXIT
 trap 'exit 0' TERM INT
 printf disabled >"$modem/recovery"
 printf krotoa/modem.mdt >"$modem/firmware"
-/usr/local/libexec/krotoa/rmtfs -r -P -o "$work/targets" &
+/usr/local/libexec/krotoa/rmtfs -o /var/lib/krotoa/modem-storage &
 rmtfs_pid=$!
 /usr/local/libexec/krotoa/tqftpserv &
 tftp_pid=$!
@@ -56,7 +57,7 @@ sleep 2
 kill -0 "$rmtfs_pid" "$tftp_pid"
 /usr/local/sbin/krotoa-load-modules wifi
 printf start >"$modem/state"
-printf 'Krotoa radio running with read-only calibration backing\n'
+printf 'Krotoa radio running with private writable modem storage; factory partitions unchanged\n'
 while :; do
     kill -0 "$rmtfs_pid" "$tftp_pid"
     test "$(cat "$modem/state")" = running

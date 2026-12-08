@@ -1,0 +1,318 @@
+{
+  "recorded_utc": "2026-12-08T20:09:49.132258+00:00",
+  "passed": true,
+  "phone": {
+    "device_verified": true,
+    "modem": {
+      "modem.generic.state": "connected",
+      "modem.3gpp.operator-name": "Verizon",
+      "modem.3gpp.registration-state": "home",
+      "modem.3gpp.packet-service-state": "attached"
+    },
+    "default_route_interfaces": [
+      "qmapmux0.0"
+    ],
+    "apn": "TRACFONE.VZWENTP",
+    "wifi_connection": "krotoa-hotspot",
+    "hotspot_service": "active",
+    "hotspot_enabled": "enabled",
+    "ui": [
+      "NRestarts=0",
+      "ActiveState=active"
+    ],
+    "factory_partitions_unchanged": true,
+    "nat": {
+      "nftables": [
+        {
+          "metainfo": {
+            "version": "1.0.6",
+            "release_name": "Lester Gooch #5",
+            "json_schema_version": 1
+          }
+        },
+        {
+          "table": {
+            "family": "ip",
+            "name": "nm-shared-wlan0",
+            "handle": 3
+          }
+        },
+        {
+          "chain": {
+            "family": "ip",
+            "table": "nm-shared-wlan0",
+            "name": "nat_postrouting",
+            "handle": 1,
+            "type": "nat",
+            "hook": "postrouting",
+            "prio": 100,
+            "policy": "accept"
+          }
+        },
+        {
+          "chain": {
+            "family": "ip",
+            "table": "nm-shared-wlan0",
+            "name": "filter_forward",
+            "handle": 3,
+            "type": "filter",
+            "hook": "forward",
+            "prio": 0,
+            "policy": "accept"
+          }
+        },
+        {
+          "rule": {
+            "family": "ip",
+            "table": "nm-shared-wlan0",
+            "chain": "nat_postrouting",
+            "handle": 2,
+            "expr": [
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "payload": {
+                      "protocol": "ip",
+                      "field": "saddr"
+                    }
+                  },
+                  "right": {
+                    "prefix": {
+                      "addr": "10.42.0.0",
+                      "len": 24
+                    }
+                  }
+                }
+              },
+              {
+                "match": {
+                  "op": "!=",
+                  "left": {
+                    "payload": {
+                      "protocol": "ip",
+                      "field": "daddr"
+                    }
+                  },
+                  "right": {
+                    "prefix": {
+                      "addr": "10.42.0.0",
+                      "len": 24
+                    }
+                  }
+                }
+              },
+              {
+                "masquerade": null
+              }
+            ]
+          }
+        },
+        {
+          "rule": {
+            "family": "ip",
+            "table": "nm-shared-wlan0",
+            "chain": "filter_forward",
+            "handle": 5,
+            "expr": [
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "payload": {
+                      "protocol": "ip",
+                      "field": "daddr"
+                    }
+                  },
+                  "right": {
+                    "prefix": {
+                      "addr": "10.42.0.0",
+                      "len": 24
+                    }
+                  }
+                }
+              },
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "meta": {
+                      "key": "oifname"
+                    }
+                  },
+                  "right": "wlan0"
+                }
+              },
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "ct": {
+                      "key": "state"
+                    }
+                  },
+                  "right": {
+                    "set": [
+                      "established",
+                      "related"
+                    ]
+                  }
+                }
+              },
+              {
+                "accept": null
+              }
+            ]
+          }
+        },
+        {
+          "rule": {
+            "family": "ip",
+            "table": "nm-shared-wlan0",
+            "chain": "filter_forward",
+            "handle": 6,
+            "expr": [
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "payload": {
+                      "protocol": "ip",
+                      "field": "saddr"
+                    }
+                  },
+                  "right": {
+                    "prefix": {
+                      "addr": "10.42.0.0",
+                      "len": 24
+                    }
+                  }
+                }
+              },
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "meta": {
+                      "key": "iifname"
+                    }
+                  },
+                  "right": "wlan0"
+                }
+              },
+              {
+                "accept": null
+              }
+            ]
+          }
+        },
+        {
+          "rule": {
+            "family": "ip",
+            "table": "nm-shared-wlan0",
+            "chain": "filter_forward",
+            "handle": 7,
+            "expr": [
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "meta": {
+                      "key": "iifname"
+                    }
+                  },
+                  "right": "wlan0"
+                }
+              },
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "meta": {
+                      "key": "oifname"
+                    }
+                  },
+                  "right": "wlan0"
+                }
+              },
+              {
+                "accept": null
+              }
+            ]
+          }
+        },
+        {
+          "rule": {
+            "family": "ip",
+            "table": "nm-shared-wlan0",
+            "chain": "filter_forward",
+            "handle": 8,
+            "expr": [
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "meta": {
+                      "key": "iifname"
+                    }
+                  },
+                  "right": "wlan0"
+                }
+              },
+              {
+                "reject": {
+                  "type": "icmp",
+                  "expr": "port-unreachable"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "rule": {
+            "family": "ip",
+            "table": "nm-shared-wlan0",
+            "chain": "filter_forward",
+            "handle": 9,
+            "expr": [
+              {
+                "match": {
+                  "op": "==",
+                  "left": {
+                    "meta": {
+                      "key": "oifname"
+                    }
+                  },
+                  "right": "wlan0"
+                }
+              },
+              {
+                "reject": {
+                  "type": "icmp",
+                  "expr": "port-unreachable"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "failed_units": [],
+    "full_phone_reboot_tested": false
+  },
+  "pi": {
+    "hostname": "adelaine",
+    "address": "10.42.0.199",
+    "default_route": "default via 10.42.0.1 dev wlan0",
+    "wifi": [
+      "ssid=Krotoa",
+      "id_str=krotoa-hotspot",
+      "wpa_state=COMPLETED",
+      "ip_address=10.42.0.199"
+    ],
+    "https": {
+      "http_code": 200,
+      "tls_verify": 0
+    }
+  }
+}

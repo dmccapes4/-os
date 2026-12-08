@@ -1,0 +1,4 @@
+# Approved EROFS reader, isolated from the workstation's installed packages.
+FROM sha256:59a360cc39b4ca586e4d1ff59ace5bd204ba9dc7d2323516b2dcbc9a9f1842cc
+RUN apt-get update && apt-get install -y --no-install-recommends erofs-utils \
+    && rm -rf /var/lib/apt/lists/*

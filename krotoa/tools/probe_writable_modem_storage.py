@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import time
 
 BASE = Path('/var/lib/krotoa/cellular-efs-probe-20261208')
@@ -50,6 +51,11 @@ def query(option):
 
 
 def main():
+    global BASE
+    assert sys.argv[1:] in ([], ['--stock-fsg'])
+    stock_fsg = sys.argv[1:] == ['--stock-fsg']
+    if stock_fsg:
+        BASE = Path('/var/lib/krotoa/cellular-fsg-image-probe-20261208')
     assert os.geteuid() == 0
     assert Path('/sys/firmware/devicetree/base/serial-number').read_bytes().rstrip(b'\0') == b'ZL8324ZNRK'
     assert os.uname().release == '7.3.0-rc4-kangaroo-fogona+'
@@ -71,6 +77,24 @@ def main():
             os.fsync(out.fileno())
         result['copy_before'][name] = digest(copies / name)
         assert result['copy_before'][name] == result['factory_before'][name]
+    if stock_fsg:
+        import gzip
+        mount = '/mnt/krotoa-cellular-stock/fsg'
+        info = json.loads(run('findmnt', '-J', '-T', mount, '-o', 'SOURCE,TARGET,OPTIONS').stdout)['filesystems'][0]
+        assert info['target'] == mount and 'ro' in info['options'].split(',')
+        assert run('blkid', '-s', 'PARTUUID', '-o', 'value', info['source']).stdout.strip() == PARTS['modem_fsg']
+        assert Path('/sys/bus/platform/devices/mmi-unit-info/radio').read_text().strip() == 'RET'
+        source = Path(mount) / 'fogona_ret.img.gz'
+        assert source.is_file() and not source.is_symlink()
+        with gzip.open(source, 'rb') as inp:
+            image = inp.read(1024 * 1024 + 1)
+        assert 0 < len(image) <= 1024 * 1024
+        result['fsg_image'] = {'source': str(source), 'compressed_sha256': digest(source),
+                               'bytes': len(image), 'sha256': hashlib.sha256(image).hexdigest(),
+                               'selection': 'Exact handset: RET, single SIM; stock product-radio gzip path'}
+        # Only replace a private copy, never the block-device backing.
+        (copies / 'modem_fsg').write_bytes(image)
+        result['copy_before']['modem_fsg'] = digest(copies / 'modem_fsg')
     test_script = BASE / 'radio-with-copies'
     test_script.write_text(original.replace(old,
         f'/usr/local/libexec/krotoa/rmtfs -o "{copies}" &').replace(
@@ -80,6 +104,8 @@ def main():
     try:
         DROP.write_text(f'[Service]\nExecStart=\nExecStart={test_script}\nRestart=no\n')
         run('systemctl', 'daemon-reload')
+        # Avoid retaining stale iwd device objects through WLAN recreation.
+        run('systemctl', 'stop', 'NetworkManager', 'iwd')
         run('systemctl', 'restart', 'krotoa-radio')
         time.sleep(20)
         result['online_request'] = query('--dms-set-operating-mode=online')
@@ -90,6 +116,8 @@ def main():
             'registration': '--nas-get-serving-system',
             'carrier_configs': '--pdc-list-configs=software',
         }.items()}
+        report = Path('/var/lib/tqftpserv/fsg_report.txt')
+        result['fsg_report'] = report.read_text(errors='replace').splitlines() if report.exists() else []
     except Exception as exc:
         result['error'] = str(exc)
     finally:
@@ -102,6 +130,7 @@ def main():
             run('systemctl', 'daemon-reload')
             run('systemctl', 'start', 'krotoa-radio')
         time.sleep(20)
+        run('systemctl', 'start', 'iwd', 'NetworkManager')
         result['restored_online_request'] = query('--dms-set-operating-mode=online')
         run('systemctl', 'restart', 'ModemManager')
         result['wifi_restore'] = run('nmcli', '--wait', '30', 'connection', 'up',

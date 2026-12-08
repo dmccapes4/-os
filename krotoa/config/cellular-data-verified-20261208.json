@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-08T20:08:01.663700+00:00",
+  "stage": "complete",
+  "https_succeeded": true,
+  "interface": "qmapmux0.0",
+  "bound_to_device": true,
+  "dns_server": "198.224.174.135",
+  "dns_succeeded": true,
+  "https_url": "https://deb.debian.org/debian/",
+  "http_status": "HTTP/1.1 200 OK",
+  "tls": "TLSv1.3",
+  "certificate_verification": true,
+  "interface_byte_delta": {"rx_bytes": 6329, "tx_bytes": 1286},
+  "delta_includes_other_interface_traffic": true,
+  "context": "After persistent modem radio restart and subsequent NetworkManager restart; phone hotspot active, sole IPv4 default via cellular."
+}

@@ -1,0 +1,59 @@
+{
+  "recorded_utc": "2026-12-08T20:10:52.708142+00:00",
+  "installed_files": {
+    "/usr/local/sbin/krotoa-radio": {
+      "source": "wifi-rootfs/usr/local/sbin/krotoa-radio",
+      "sha256": "6bbaf006d8cd9d204d338653a8c4b23dd8fe9992cb7416c5b5940477595b9fa7",
+      "matches_source": true
+    },
+    "/usr/local/libexec/krotoa/validate_modem_storage.py": {
+      "source": "network-rootfs/usr/local/libexec/krotoa/validate_modem_storage.py",
+      "sha256": "5d149765e8002b2b0d613a7f977e1506192ce7fe1123e965dc9ed93b09c7f920",
+      "matches_source": true
+    },
+    "/etc/systemd/system/krotoa-hotspot.service": {
+      "source": "network-rootfs/etc/systemd/system/krotoa-hotspot.service",
+      "sha256": "6b4ea84de2d2feb941d5ab611267e52e99f185daf880d21a100400660c85e8a0",
+      "matches_source": true
+    },
+    "/etc/NetworkManager/dnsmasq-shared.d/20-adelaine.conf": {
+      "source": "network-rootfs/etc/NetworkManager/dnsmasq-shared.d/20-adelaine.conf",
+      "sha256": "c05846223a847f8d8bb0fa3146ec191a5fc917824264d551f1e6c2e1ac73af70",
+      "matches_source": true
+    }
+  },
+  "private_modem_storage": "/var/lib/krotoa/modem-storage",
+  "seed": {
+    "fsg_source": "/mnt/krotoa-cellular-stock/fsg/fogona_ret.img.gz",
+    "fsg_compressed_sha256": "e296866d5c8880e7babb9c4175944fef631b33537c4330f7520ada7eb81db5df",
+    "files": {
+      "modem_fs1": {
+        "source_partuuid": "964166a1-e257-0cff-88c1-64009dfd7ce2",
+        "initial_sha256": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+        "bytes": 2621440
+      },
+      "modem_fs2": {
+        "source_partuuid": "f472a213-3d44-0eca-7a76-d6116fc8f5a3",
+        "initial_sha256": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+        "bytes": 2621440
+      },
+      "modem_fsc": {
+        "source_partuuid": "3e7f0f50-db6b-ab54-3c80-336996f525a5",
+        "initial_sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+        "bytes": 131072
+      },
+      "modem_fsg": {
+        "initial_sha256": "b8d4c7eef11c18b484ab4b266af8bb97ceebf6d50aa760c5f8008139c4616165",
+        "bytes": 86952
+      }
+    }
+  },
+  "factory_partitions_written": false,
+  "radio_restart_without_manual_online_request": "SIM registration and cellular connection returned automatically",
+  "networkmanager_restart": "saved hotspot reactivated by krotoa-hotspot.service",
+  "full_phone_reboot_tested": false,
+  "fsg_report_mtime": "2026-12-08 19:45:09.875719774 +0000",
+  "fsg_report_note": "Report timestamp predates persistent storage installation and successful subsequent service restarts; the original probe did not record a report timestamp.",
+  "privacy": "Factory file contents, SIM/account identifiers and Wi-Fi secrets excluded.",
+  "network_evidence": "hotspot-verified-20261208.json"
+}

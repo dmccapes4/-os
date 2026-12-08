@@ -1,0 +1,12 @@
+Dec 08 20:04:40 krotoa systemd[1]: krotoa-hotspot-persistence-check.service: Deactivated successfully.
+Dec 08 20:05:57 krotoa systemd[1]: Starting krotoa-hotspot.service - Start Krotoa's saved cellular-sharing hotspot...
+Dec 08 20:05:58 krotoa nmcli[7207]: Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
+Dec 08 20:05:58 krotoa systemd[1]: Finished krotoa-hotspot.service - Start Krotoa's saved cellular-sharing hotspot.
+Dec 08 20:06:38 krotoa systemd[1]: Started krotoa-hotspot-autostart-check.service - /usr/bin/systemctl restart NetworkManager.
+Dec 08 20:06:38 krotoa systemd[1]: krotoa-hotspot.service: Deactivated successfully.
+Dec 08 20:06:38 krotoa systemd[1]: Stopped krotoa-hotspot.service - Start Krotoa's saved cellular-sharing hotspot.
+Dec 08 20:06:38 krotoa systemd[1]: Stopping krotoa-hotspot.service - Start Krotoa's saved cellular-sharing hotspot...
+Dec 08 20:06:39 krotoa systemd[1]: krotoa-hotspot-autostart-check.service: Deactivated successfully.
+Dec 08 20:06:39 krotoa systemd[1]: Starting krotoa-hotspot.service - Start Krotoa's saved cellular-sharing hotspot...
+Dec 08 20:06:40 krotoa nmcli[7287]: Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/4)
+Dec 08 20:06:40 krotoa systemd[1]: Finished krotoa-hotspot.service - Start Krotoa's saved cellular-sharing hotspot.

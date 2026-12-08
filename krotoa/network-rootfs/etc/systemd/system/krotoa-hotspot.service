@@ -1,0 +1,20 @@
+[Unit]
+Description=Start Krotoa's saved cellular-sharing hotspot
+# NetworkManager 1.42's iwd backend intentionally skips AP autoconnect.
+After=NetworkManager.service iwd.service krotoa-radio.service
+Wants=iwd.service krotoa-radio.service
+PartOf=NetworkManager.service
+ConditionPathExists=/etc/NetworkManager/system-connections/krotoa-hotspot.nmconnection
+StartLimitIntervalSec=120
+StartLimitBurst=12
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nmcli --wait 30 connection up krotoa-hotspot
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=40
+
+[Install]
+WantedBy=NetworkManager.service
