@@ -1,0 +1,39 @@
+{
+  "source_partuuid": "0b4b5199-b7f7-7631-15ee-55b20d2a608c",
+  "persist_sha256": "3779249845dffc52516c740c1ef64381eb2f6da88056818ad101e91b98b63988",
+  "persist_unchanged": true,
+  "files": [
+    {
+      "name": "dhob.bin",
+      "bytes": 16384,
+      "sha256": "bca7694637642decc6c480e270d683911acefd0096b0c6d78d76d5dd1bb4d51e"
+    },
+    {
+      "name": "shob.bin",
+      "bytes": 73633,
+      "sha256": "c5ad7e00c791ceeb855cf6a75f1221d1c72977ad4f935fea11367cd00f563abc"
+    },
+    {
+      "name": "datablock/id_00",
+      "bytes": 2461,
+      "sha256": "3623f0a5328fb20c6bd28a2cdedaf213ec8b1cbf63bc6a1d9517ce16858adb88"
+    },
+    {
+      "name": "datablock/slid_00",
+      "bytes": 2755,
+      "sha256": "384fdb6b3fb0686a111ba190269706252be20692c14dd20891c5060c3c78e118"
+    },
+    {
+      "name": "ticf.bin",
+      "bytes": 324,
+      "sha256": "3dca5446694106e63ba8e578a6ff15e29a94fceb3b3e95127cda1f6ae530caef"
+    },
+    {
+      "name": "mot_rfs/imei_sv",
+      "bytes": 1,
+      "sha256": "36a9e7f1c95b82ffb99743e0c5c4ce95d83c9a430aac59f84ef3cbfab6145068"
+    }
+  ],
+  "qualification": "Copy and hashes verified; runtime test pending",
+  "private_backup": "/var/backups/krotoa/modem-factory-files-20261208"
+}

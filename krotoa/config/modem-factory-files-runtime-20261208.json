@@ -1,0 +1,73 @@
+{
+  "recorded_utc": "2026-12-08T19:40:58.964632+00:00",
+  "queries": {
+    "mode": {
+      "exit_code": 0,
+      "lines": [
+        "Mode: 'online'"
+      ]
+    },
+    "sim": {
+      "exit_code": 0,
+      "lines": [
+        "Card state: 'present'",
+        "Application type:  'csim (4)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'isim (5)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'usim (2)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'unknown (0)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'not-initialized'",
+        "Card state: 'error: no-atr-received (3)'"
+      ]
+    },
+    "registration": {
+      "exit_code": 0,
+      "lines": [
+        "Registration state: 'not-registered'",
+        "Selected network: 'unknown'"
+      ]
+    },
+    "carrier_configs": {
+      "exit_code": 0,
+      "lines": [
+        "Total configurations: 0"
+      ]
+    }
+  },
+  "modem_reports_15_digit_imei": false,
+  "ui": [
+    "NRestarts=0",
+    "ActiveState=active"
+  ],
+  "network": [
+    "wlan0:connected",
+    "lo:connected (externally)",
+    "/net/connman/iwd/4:disconnected",
+    "qrtr0:unavailable",
+    "usb0:unmanaged"
+  ],
+  "failed_services": [],
+  "factory_storage_checks": [
+    "/run/krotoa-radio/targets/fsc: OK",
+    "/run/krotoa-radio/targets/fsg: OK",
+    "/run/krotoa-radio/targets/modemst1: OK",
+    "/run/krotoa-radio/targets/modemst2: OK"
+  ],
+  "persist_unmounted": true,
+  "remaining_file_errors": [
+    "invalid path /readonly/vendor/fsg/mcfg_hw/mbn_hw.dig, rejecting",
+    "unable to open /readonly/vendor/fsg/mcfg_hw/mbn_hw.dig (2), reject",
+    "invalid path /readonly/vendor/fsg/mcfg_sw/mbn_sw.dig, rejecting",
+    "unable to open /readonly/vendor/fsg/mcfg_sw/mbn_sw.dig (2), reject"
+  ],
+  "factory_source_files_missing_in_new_log": false,
+  "data_session_attempted": false,
+  "voice_call_attempted": false,
+  "raw_factory_data_published": false
+}
