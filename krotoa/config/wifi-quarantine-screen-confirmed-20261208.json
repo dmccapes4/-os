@@ -1,0 +1,16 @@
+{
+  "recorded_utc": "2026-12-08T11:55:23.809391+00:00",
+  "extends": "config/wifi-quarantine-boot-verified-20261208.json",
+  "serial": "ZL8324ZNRK",
+  "boot_id": "ab35598a-7c34-4185-abd7-09640faae4f9",
+  "operator_screen_report": "booting text",
+  "usb_verified_system_state": "running",
+  "console_getty_state": "active",
+  "radio_and_wpa_services": "masked and inactive",
+  "modem_state": "offline",
+  "network_interfaces": [
+    "lo",
+    "usb0"
+  ],
+  "no_radio_retest_performed": true
+}
