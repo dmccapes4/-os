@@ -1,0 +1,34 @@
+{
+  "recorded_utc": "2026-12-08T11:48:44.996506+00:00",
+  "supersedes_runtime_status": "config/wifi-quarantined-20261208.json",
+  "serial": "ZL8324ZNRK",
+  "boot_id": "ab35598a-7c34-4185-abd7-09640faae4f9",
+  "installed_ssh_host_key_verified": true,
+  "usb_ssh_works": true,
+  "units": {
+    "krotoa-radio.service": {
+      "enabled": "masked",
+      "active": "inactive"
+    },
+    "wpa_supplicant@wlan0.service": {
+      "enabled": "masked",
+      "active": "inactive"
+    },
+    "wpa_supplicant.service": {
+      "enabled": "masked",
+      "active": "inactive"
+    }
+  },
+  "interfaces": [
+    "lo",
+    "usb0"
+  ],
+  "modem_state": "offline",
+  "failed_units": 0,
+  "battery_capacity_percent": 40,
+  "battery_temperature_c": 26.5,
+  "radio_test_performed": false,
+  "gateway_cause_established": false,
+  "operator_clarification": "Xfinity registration issue resolved itself",
+  "clock_note": "Phone is offline; saved time is a floor, not synchronized network time."
+}

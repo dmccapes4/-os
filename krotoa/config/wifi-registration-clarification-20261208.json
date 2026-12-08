@@ -1,0 +1,11 @@
+{
+  "recorded_utc": "2026-12-08T11:48:17.893355+00:00",
+  "clarifies": [
+    "config/wifi-incident-20261208.json",
+    "config/wifi-quarantined-20261208.json"
+  ],
+  "operator_statement": "the registration issue resolved itself",
+  "interpretation": "Reported recovery was spontaneous; do not attribute recovery to completed reactivation or treat actual ISP deregistration as independently proven.",
+  "gateway_outage_cause_established": false,
+  "radio_hold_changed": false
+}
