@@ -1,0 +1,22 @@
+Kbuild: OK
+board/manifest.json: OK
+board/sm6225-motorola-fogona-krotoa.dtb: OK
+board/sm6225-motorola-fogona-krotoa.dts: OK
+bq25890_charger.c: OK
+charging_policy.h: OK
+cw2217_readonly.c: OK
+cw2217_readonly.ko: OK
+kernel.config: OK
+krotoa_charger.ko: OK
+patch_charger.py: OK
+read-charger: OK
+read_charger.c: OK
+rootfs/etc/modprobe.d/krotoa-bringup.conf: OK
+rootfs/etc/modules-load.d/krotoa-power.conf: OK
+test_policy.c: OK
+/lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/cw2217_readonly.ko
+/lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/krotoa_charger.ko
+7df9f03116d5b92746b7afd31db17f51b216169c3d2d97434c4b8aada8e1f81c  /boot/dtbs/sm6225-motorola-fogona-krotoa.dtb
+8e82c7b75fd6a0608a8cf74189d058d4797321110c0651613330344f984a3ba4  /lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/cw2217_readonly.ko
+bdad869b5189e37e013b6bb487cb51f4bc50aa878afe53c725758631aea23133  /lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/krotoa_charger.ko
+Installed; rollback: /root/krotoa-hardware-rollback-20261208; restart not performed.

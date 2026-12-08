@@ -1,0 +1,88 @@
+700be69248209d27e58ee0736f1460bc8acb10c1e717efc985ebd23dd5fd7714  /root/systemd-timesyncd_252.39-1~deb12u2_arm64.deb
+Selecting previously unselected package systemd-timesyncd.
+(Reading database ... 8931 files and directories currently installed.)
+Preparing to unpack .../systemd-timesyncd_252.39-1~deb12u2_arm64.deb ...
+Unpacking systemd-timesyncd (252.39-1~deb12u2) ...
+Setting up systemd-timesyncd (252.39-1~deb12u2) ...
+Creating group 'systemd-timesync' with GID 997.
+Creating user 'systemd-timesync' (systemd Time Synchronization) with UID 997 and GID 997.
+Created symlink /etc/systemd/system/dbus-org.freedesktop.timesync1.service → /lib/systemd/system/systemd-timesyncd.service.
+Created symlink /etc/systemd/system/sysinit.target.wants/systemd-timesyncd.service → /lib/systemd/system/systemd-timesyncd.service.
+Processing triggers for dbus (1.14.10-1~deb12u1) ...
+ActiveState=inactive
+SubState=dead
+DEVPATH=/devices/platform/soc@0/1c40000.spmi/spmi-0/0-00/1c40000.spmi:pmic@0:rtc@6000/rtc/rtc0
+DEVNAME=/dev/rtc0
+MAJOR=250
+MINOR=0
+SUBSYSTEM=rtc
+USEC_INITIALIZED=6852457
+DEVLINKS=/dev/rtc
+#  SPDX-License-Identifier: LGPL-2.1-or-later
+#
+#  This file is part of systemd.
+#
+#  systemd is free software; you can redistribute it and/or modify it
+#  under the terms of the GNU Lesser General Public License as published by
+#  the Free Software Foundation; either version 2.1 of the License, or
+#  (at your option) any later version.
+
+[Unit]
+Description=Network Time Synchronization
+Documentation=man:systemd-timesyncd.service(8)
+ConditionCapability=CAP_SYS_TIME
+ConditionVirtualization=!container
+DefaultDependencies=no
+After=systemd-sysusers.service
+Before=time-set.target sysinit.target shutdown.target
+Conflicts=shutdown.target
+Wants=time-set.target
+
+[Service]
+AmbientCapabilities=CAP_SYS_TIME
+BusName=org.freedesktop.timesync1
+CapabilityBoundingSet=CAP_SYS_TIME
+# Turn off DNSSEC validation for hostname look-ups, since those need the
+# correct time to work, but we likely won't acquire that without NTP. Let's
+# break this chicken-and-egg cycle here.
+Environment=SYSTEMD_NSS_RESOLVE_VALIDATE=0
+ExecStart=!!/lib/systemd/systemd-timesyncd
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectProc=invisible
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectSystem=strict
+Restart=always
+RestartSec=0
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RuntimeDirectory=systemd/timesync
+StateDirectory=systemd/timesync
+SystemCallArchitectures=native
+SystemCallErrorNumber=EPERM
+SystemCallFilter=@system-service @clock
+Type=notify
+User=systemd-timesync
+WatchdogSec=3min
+
+[Install]
+WantedBy=sysinit.target
+Alias=dbus-org.freedesktop.timesync1.service
+  File: /var/lib/systemd/timesync/clock
+  Size: 0         	Blocks: 0          IO Block: 4096   regular empty file
+Device: 259,29	Inode: 131172      Links: 1
+Access: (0644/-rw-r--r--)  Uid: (  997/systemd-timesync)   Gid: (  997/systemd-timesync)
+Access: 2026-04-27 19:48:55.000000000 +0000
+Modify: 2026-04-27 19:48:55.000000000 +0000
+Change: 2026-12-08 08:54:31.245472712 +0000
+ Birth: 2026-12-08 08:54:31.239999952 +0000

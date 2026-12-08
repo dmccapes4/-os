@@ -1,0 +1,40 @@
+Tue Dec  8 08:54:41 UTC 2026
+enabled
+running
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+usb0             UP             02:4b:52:43:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+[    7.470246] qcom,apr a400000.remoteproc:glink-edge.adsp_apps.-1.-1: Adding APR/GPR dev: gprsvc:service:2:2
+[    7.835995] panel-icnl9916-720x1600 5e94000.dsi.0: bl: set (fade under way) 1637 (0) -> 0x52=1474 (0) 0x54=0x2c (1) 0x0a=0x9c (0)
+[    7.971093] chipone_icnl9916_spi spi0.0: Firmware running, id 9959
+[    8.970232] panel-icnl9916-720x1600 5e94000.dsi.0: bl: settled, want 1637 (0) -> 0x52=1385 (0) 0x54=0x2c (1) 0x0a=0x9c (0)
+[    9.231573] Bluetooth: hci0: QCA preshutdown_cmd failed (-56)
+[   12.509988] qcom-apm gprsvc:service:2:1: CMD timeout for [1001021] opcode
+[   12.510401] platform a400000.remoteproc:glink-edge:gpr:service@1:dais: Adding to iommu group 16
+[   12.550218] va_macro a730000.codec: qcom,dmic-sample-rate dt entry missing
+[   12.568438] rx_macro a600000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+[   12.579042] qcom-soundwire a610000.soundwire: din-ports (0) mismatch with controller (1)
+[   12.579320] qcom-soundwire a610000.soundwire: dout-ports (5) mismatch with controller (6)
+[   12.580610] wcd9370-codec sdw:2:0:0217:010a:00:4: Static channel mapping not specified using device channel maps
+[   12.589564] qcom-soundwire a740000.soundwire: din-ports (3) mismatch with controller (4)
+[   12.593665] wcd9370-codec sdw:3:0:0217:010a:00:3: Static channel mapping not specified using device channel maps
+[   12.598909] wcd937x_codec audio-codec: bound sdw:2:0:0217:010a:00:4 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   12.598939] wcd937x_codec audio-codec: bound sdw:3:0:0217:010a:00:3 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   12.605250] aw88261 3-0034: loaded aw882xx_acf.bin - size: 1504
+[   12.663412] aw88261 3-0035: loaded aw882xx_acf.bin - size: 1504
+[   12.727957] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[   12.753426] q6apm-dai a400000.remoteproc:glink-edge:gpr:service@1:dais: KANGAROO_AUDIO_MAP graph=0 sid=1 dma=0x000000001ff00000 dsp=0x000000011ff00000 bytes=524288
+[   12.755361] q6apm-dai a400000.remoteproc:glink-edge:gpr:service@1:dais: KANGAROO_AUDIO_MAP graph=1 sid=1 dma=0x000000001fe00000 dsp=0x000000011fe00000 bytes=524288
+[   12.771959] aw88261 3-0035: already power off
+[   12.773258] aw88261 3-0034: already power off
+[   22.750373] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 1b53000.rng
+[   22.750445] qnoc-sm6115 1900000.interconnect: sync_state() pending due to 5840000.ipa
+[   22.750489] qnoc-sm6115 4480000.interconnect: sync_state() pending due to 5840000.ipa
+[   22.750528] qnoc-sm6115 1880000.interconnect: sync_state() pending due to 5840000.ipa
+[   22.750568] sm6225-gpucc 5990000.clock-controller: sync_state() pending due to 596a000.gmu
+[   22.750770] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 2-0010
+[   58.957418] spmi spmi-0: disallowed SPMI write to sid=0, addr=0x6046
+[  160.172505] EXT4-fs (sdf13): mounted filesystem 1e434f5c-eee2-4749-912d-0067bf6f635d ro without journal. Quota mode: none.
+[  160.953074] EXT4-fs (sdf13): unmounting filesystem 1e434f5c-eee2-4749-912d-0067bf6f635d.
+[  193.397635] remoteproc remoteproc0: powering up modem
+[  193.397746] remoteproc remoteproc0: Booting fw image modem.mdt, size 9100
+[  193.957776] remoteproc remoteproc0: remote processor modem is now up

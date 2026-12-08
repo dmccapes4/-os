@@ -1,0 +1,2 @@
+# Let timesyncd wait until the RTC's late initial clock-setting has finished.
+SUBSYSTEM=="rtc", KERNEL=="rtc0", TAG+="systemd"

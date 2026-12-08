@@ -1,0 +1,7 @@
+Tue Dec  8 08:45:50 UTC 2026
+8e82c7b75fd6a0608a8cf74189d058d4797321110c0651613330344f984a3ba4  /root/cw2217_readonly.ko
+bdad869b5189e37e013b6bb487cb51f4bc50aa878afe53c725758631aea23133  /root/krotoa_charger.ko
+Traceback (most recent call last):
+  File "/root/read_charger.py", line 8, in <module>
+    import ctypes as c
+ModuleNotFoundError: No module named 'ctypes'

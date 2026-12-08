@@ -1,0 +1,31 @@
+{
+  "recorded_utc": "2026-12-08T09:08:31.127659+00:00",
+  "serial": "ZL8324ZNRK",
+  "status": "charging_initial_tests_passed_latest_restart_black_USB_absent_recovery_requested",
+  "base_receipt": "config/installed-20261208.json",
+  "hardware_package": "hardware-20261208-r3",
+  "hardware_package_manifest_sha256": "a38da1ec92acb8f98b724771ee26a2886e9270329f680a2fe2840b01d0a9e053",
+  "module_boot_verified": "283efd7c-c1a8-4f4d-840c-f769f9773539",
+  "temperature_policy_unit_cases": 15,
+  "telemetry_conversion_unit_cases": 7,
+  "charging_sample": "evidence/charging-observation-summary-20261208.json",
+  "old_sensor_rejected": true,
+  "sensor_unbind_disables_charging_verified": true,
+  "clock_hardware_write": "EPERM; SPMI write ownership denial at sid=0 addr=0x6046",
+  "clock_saved_time_restart": "unverified; no USB after last restart",
+  "radio": "modem running with read-only RMTFS; WLAN firmware pathname incompatibility identified; newer upstream TFTP helper built, not device-tested",
+  "calibration_partition_readback_matches": {
+    "/root/krotoa-rmtfs-targets/fsc": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "/root/krotoa-rmtfs-targets/fsg": "3069a3ed7f9d7af8b126e5d0822424bccd161af53a2f6c91032edab2102494d8",
+    "/root/krotoa-rmtfs-targets/modemst1": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a",
+    "/root/krotoa-rmtfs-targets/modemst2": "6de7493c5c90f643357c268fbaaf461c1567e0334e4948023ce17268403aa37a"
+  },
+  "boot_partition_written": false,
+  "partition_table_written": false,
+  "kernel_replaced": false,
+  "radio_autostart_installed": false,
+  "mobile_data_configured": false,
+  "screen_after_latest_restart": "operator reported black",
+  "next_action": "existing RAM rescue via Motorola fastboot; inspect boot evidence before reverting experimental clock startup settings",
+  "deployable": false
+}

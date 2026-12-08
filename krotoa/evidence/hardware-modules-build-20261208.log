@@ -1,0 +1,14 @@
+Pinned source sha256: b6e7d38711b2cf236c2e0c56479368034167142cbf39f59bf11bca5ee4c0b494
+Guarded source sha256: 77e1ea72fba33d01de23955012f28c3b23773f0c3857401509312a30d6273ec2
+make: Entering directory '/work/build/linux-hardware'
+make[1]: Entering directory '/work/build/krotoa-hardware-modules'
+  CC [M]  cw2217_readonly.o
+  CC [M]  bq25890_charger.o
+  LD [M]  krotoa_charger.o
+  MODPOST Module.symvers
+make[3]: *** No rule to make target 'cw2217_readonly.ko', needed by '__modfinal'.  Stop.
+make[2]: *** [/work/build/linux-hardware/Makefile:2160: modules] Error 2
+make[1]: *** [/work/build/linux-hardware/Makefile:248: __sub-make] Error 2
+make[1]: Leaving directory '/work/build/krotoa-hardware-modules'
+make: *** [Makefile:248: __sub-make] Error 2
+make: Leaving directory '/work/build/linux-hardware'

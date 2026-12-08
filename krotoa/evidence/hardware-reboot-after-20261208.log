@@ -1,0 +1,41 @@
+Fri Apr 10 14:17:22 UTC 1970
+283efd7c-c1a8-4f4d-840c-f769f9773539
+warm
+DEVTYPE=power_supply
+OF_NAME=fuel-gauge
+OF_FULLNAME=/soc@0/geniqup@4ac0000/i2c@4a88000/fuel-gauge@64
+OF_COMPATIBLE_0=cellwise,cw2217-readonly
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=cw2217-battery
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_VOLTAGE_MAX_DESIGN=4400000
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=3400000
+POWER_SUPPLY_VOLTAGE_NOW=3848125
+POWER_SUPPLY_CURRENT_NOW=-16960
+POWER_SUPPLY_CHARGE_FULL_DESIGN=5000000
+POWER_SUPPLY_CAPACITY=42
+POWER_SUPPLY_TEMP=305
+POWER_SUPPLY_TEMP_MAX=45
+POWER_SUPPLY_TEMP_MIN=0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_MODEL_NAME=CW2217 read-only
+00=08
+02=d0
+03=1a
+04=08
+05=11
+06=5e
+07=8d
+0b=34
+14=64
+charging_enabled=1 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+1970-04-10 14:17:22.591214+00:00
+  UNIT LOAD ACTIVE SUB DESCRIPTION
+0 loaded units listed.
+[    0.971105] WARNING: drivers/clk/qcom/clk-rcg2.c:136 at update_config+0xd4/0xe4, CPU#1: kworker/u34:0/56
+[    2.480876] cw2217_readonly: loading out-of-tree module taints kernel.
+[    6.395755] rtc-pm8xxx 1c40000.spmi:pmic@0:rtc@6000: registered as rtc0
+[    6.395814] rtc-pm8xxx 1c40000.spmi:pmic@0:rtc@6000: setting system clock to 1970-04-10T14:16:59 UTC (8605019)
+[    6.681590] cw2217-readonly 3-0064: CW2217 firmware 0x47: fresh read-only telemetry; existing profile matched
+[    6.717180] krotoa-charger 0-006a: fresh-temperature charging=enabled temperature=305 read_status=0

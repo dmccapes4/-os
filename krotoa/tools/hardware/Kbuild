@@ -1,0 +1,3 @@
+obj-m += cw2217_readonly.o
+obj-m += krotoa_charger.o
+krotoa_charger-y := bq25890_charger.o

@@ -1,0 +1,33 @@
+{
+  "index_sha256": "c7c883a61f348283050d3a754e7c8119117c4019bf65da804c78fdae315866f1",
+  "packages": [
+    {
+      "package": "rmtfs",
+      "version": "1.0-2",
+      "url": "https://deb.debian.org/debian/pool/main/r/rmtfs/rmtfs_1.0-2_arm64.deb",
+      "sha256": "9fd884441a99799043b060ede071459c6d60bad3944fcf9f9dd67a92f04be57c",
+      "bytes": 13240
+    },
+    {
+      "package": "libqrtr1",
+      "version": "1.0-2",
+      "url": "https://deb.debian.org/debian/pool/main/q/qrtr/libqrtr1_1.0-2_arm64.deb",
+      "sha256": "de7a0ea5380af5b0ff93d73a9ae833b0449c599afe2e67ffe04a5ed014135114",
+      "bytes": 9436
+    },
+    {
+      "package": "qrtr-tools",
+      "version": "1.0-2",
+      "url": "https://deb.debian.org/debian/pool/main/q/qrtr/qrtr-tools_1.0-2_arm64.deb",
+      "sha256": "bfac9d644c564cfe23ddd365dc39f04a10fa79f70459139ee4c17e1ba6535b34",
+      "bytes": 15672
+    },
+    {
+      "package": "tqftpserv",
+      "version": "1.0-4",
+      "url": "https://deb.debian.org/debian/pool/main/t/tqftpserv/tqftpserv_1.0-4_arm64.deb",
+      "sha256": "b63de11c8f87804915c83058c74624faaa519a85701111c781bbbe22af2deef1",
+      "bytes": 9276
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+Tue Dec  8 08:47:27 UTC 2026
+00=08
+02=d0
+03=0a
+04=08
+05=11
+06=5e
+07=8d
+0b=24
+14=64
+charging_enabled=0 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+charging_enabled=0 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+../../../../../../../bus/i2c/drivers/krotoa-charger
+00=08
+02=d0
+03=1a
+04=08
+05=11
+06=5e
+07=8d
+0b=34
+14=64
+charging_enabled=1 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+DEVTYPE=power_supply
+OF_NAME=fuel-gauge
+OF_FULLNAME=/soc@0/geniqup@4ac0000/i2c@4a88000/fuel-gauge@64
+OF_COMPATIBLE_0=cellwise,cw221X
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=cw2217-battery
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_PRESENT=1
+POWER_SUPPLY_VOLTAGE_MAX_DESIGN=4400000
+POWER_SUPPLY_VOLTAGE_MIN_DESIGN=3400000
+POWER_SUPPLY_VOLTAGE_NOW=3862812
+POWER_SUPPLY_CURRENT_NOW=112960
+POWER_SUPPLY_CHARGE_FULL_DESIGN=5000000
+POWER_SUPPLY_CAPACITY=42
+POWER_SUPPLY_TEMP=305
+POWER_SUPPLY_TEMP_MAX=45
+POWER_SUPPLY_TEMP_MIN=0
+POWER_SUPPLY_TYPE=Battery
+POWER_SUPPLY_MODEL_NAME=CW2217 read-only
+[   13.262051] q6apm-dai a400000.remoteproc:glink-edge:gpr:service@1:dais: KANGAROO_AUDIO_MAP graph=1 sid=1 dma=0x000000001fe00000 dsp=0x000000011fe00000 bytes=524288
+[   13.279916] aw88261 3-0035: already power off
+[   13.281301] aw88261 3-0034: already power off
+[   23.262502] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 1b53000.rng
+[   23.262565] qnoc-sm6115 1900000.interconnect: sync_state() pending due to 5840000.ipa
+[   23.262602] qnoc-sm6115 4480000.interconnect: sync_state() pending due to 5840000.ipa
+[   23.262635] qnoc-sm6115 1880000.interconnect: sync_state() pending due to 5840000.ipa
+[   23.262671] sm6225-gpucc 5990000.clock-controller: sync_state() pending due to 596a000.gmu
+[   23.262863] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 2-0010
+[ 1180.815269] EXT4-fs (sdf13): mounted filesystem 1e434f5c-eee2-4749-912d-0067bf6f635d ro without journal. Quota mode: none.
+[ 1180.834790] EXT4-fs (sdf14): mounted filesystem 81ad4d8a-a1e7-4911-a899-681bd2f85f03 ro without journal. Quota mode: none.
+[ 1568.351012] krotoa_charger: loading out-of-tree module taints kernel.
+[ 1591.473231] cw2217-readonly 3-0064: CW2217 firmware 0x47: fresh read-only telemetry; existing profile matched
+[ 1591.688989] krotoa-charger 0-006a: fresh-temperature charging=enabled temperature=305 read_status=0
+[ 1614.696020] cw2217-readonly 3-0064: CW2217 firmware 0x47: fresh read-only telemetry; existing profile matched
+[ 1617.819815] krotoa-charger 0-006a: fresh-temperature charging=enabled temperature=305 read_status=0

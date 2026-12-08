@@ -1,0 +1,20 @@
+Pinned source sha256: b6e7d38711b2cf236c2e0c56479368034167142cbf39f59bf11bca5ee4c0b494
+Guarded source sha256: 77e1ea72fba33d01de23955012f28c3b23773f0c3857401509312a30d6273ec2
+make: Entering directory '/work/build/linux-hardware'
+make[1]: Entering directory '/work/build/kernel-hardware'
+  LDS     scripts/module.lds
+make[1]: Leaving directory '/work/build/kernel-hardware'
+make: Leaving directory '/work/build/linux-hardware'
+make: Entering directory '/work/build/linux-hardware'
+make[1]: Entering directory '/work/build/krotoa-hardware-modules'
+  CC [M]  cw2217_readonly.o
+  CC [M]  bq25890_charger.o
+  LD [M]  krotoa_charger.o
+  MODPOST Module.symvers
+  CC [M]  cw2217_readonly.mod.o
+  CC [M]  .module-common.o
+  CC [M]  krotoa_charger.mod.o
+  LD [M]  cw2217_readonly.ko
+  LD [M]  krotoa_charger.ko
+make[1]: Leaving directory '/work/build/krotoa-hardware-modules'
+make: Leaving directory '/work/build/linux-hardware'

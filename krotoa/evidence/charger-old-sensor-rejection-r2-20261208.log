@@ -1,0 +1,47 @@
+Tue Dec  8 08:46:40 UTC 2026
+00=08
+02=11
+03=06
+04=08
+05=44
+06=5e
+07=8d
+0b=24
+14=64
+charging_enabled=0 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+../../../../../../../bus/i2c/drivers/krotoa-charger
+00=08
+02=d0
+03=0a
+04=08
+05=11
+06=5e
+07=8d
+0b=24
+14=64
+charging_enabled=0 input_limit_ua=500000 charge_current_ua=480000 regulation_uv=4208000
+305
+[   13.080922] qcom-soundwire a740000.soundwire: din-ports (3) mismatch with controller (4)
+[   13.082692] wcd9370-codec sdw:3:0:0217:010a:00:3: Static channel mapping not specified using device channel maps
+[   13.086968] rx_macro a600000.codec: Driver needs fixing: Unsorted reg_defaults, sorting the copy
+[   13.089731] qcom-soundwire a610000.soundwire: din-ports (0) mismatch with controller (1)
+[   13.089831] qcom-soundwire a610000.soundwire: dout-ports (5) mismatch with controller (6)
+[   13.091866] wcd9370-codec sdw:2:0:0217:010a:00:4: Static channel mapping not specified using device channel maps
+[   13.096945] wcd937x_codec audio-codec: bound sdw:2:0:0217:010a:00:4 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   13.096976] wcd937x_codec audio-codec: bound sdw:3:0:0217:010a:00:3 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   13.102695] aw88261 3-0034: loaded aw882xx_acf.bin - size: 1504
+[   13.143870] aw88261 3-0035: loaded aw882xx_acf.bin - size: 1504
+[   13.233662] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[   13.260121] q6apm-dai a400000.remoteproc:glink-edge:gpr:service@1:dais: KANGAROO_AUDIO_MAP graph=0 sid=1 dma=0x000000001ff00000 dsp=0x000000011ff00000 bytes=524288
+[   13.262051] q6apm-dai a400000.remoteproc:glink-edge:gpr:service@1:dais: KANGAROO_AUDIO_MAP graph=1 sid=1 dma=0x000000001fe00000 dsp=0x000000011fe00000 bytes=524288
+[   13.279916] aw88261 3-0035: already power off
+[   13.281301] aw88261 3-0034: already power off
+[   23.262502] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 1b53000.rng
+[   23.262565] qnoc-sm6115 1900000.interconnect: sync_state() pending due to 5840000.ipa
+[   23.262602] qnoc-sm6115 4480000.interconnect: sync_state() pending due to 5840000.ipa
+[   23.262635] qnoc-sm6115 1880000.interconnect: sync_state() pending due to 5840000.ipa
+[   23.262671] sm6225-gpucc 5990000.clock-controller: sync_state() pending due to 596a000.gmu
+[   23.262863] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 2-0010
+[ 1180.815269] EXT4-fs (sdf13): mounted filesystem 1e434f5c-eee2-4749-912d-0067bf6f635d ro without journal. Quota mode: none.
+[ 1180.834790] EXT4-fs (sdf14): mounted filesystem 81ad4d8a-a1e7-4911-a899-681bd2f85f03 ro without journal. Quota mode: none.
+[ 1568.351012] krotoa_charger: loading out-of-tree module taints kernel.

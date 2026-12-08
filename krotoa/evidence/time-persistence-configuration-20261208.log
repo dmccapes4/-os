@@ -1,0 +1,11 @@
+ActiveState=active
+active
+Tue Dec  8 08:56:51 UTC 2026
+  File: /var/lib/systemd/timesync/clock
+  Size: 0         	Blocks: 0          IO Block: 4096   regular empty file
+Device: 259,29	Inode: 131172      Links: 1
+Access: (0644/-rw-r--r--)  Uid: (  997/systemd-timesync)   Gid: (  997/systemd-timesync)
+Access: 2026-12-08 08:56:50.795999898 +0000
+Modify: 2026-12-08 08:56:50.795999898 +0000
+Change: 2026-12-08 08:56:50.795999898 +0000
+ Birth: 2026-12-08 08:54:31.239999952 +0000

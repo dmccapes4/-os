@@ -1,0 +1,43 @@
+In file included from /work/build/tqftpserv/translate.c:20:
+/work/build/tqftpserv/xz-decompress.h: In function 'xz_decompress_file':
+/work/build/tqftpserv/xz-decompress.h:15:43: warning: unused parameter 'filename' [-Wunused-parameter]
+   15 | static int xz_decompress_file(const char *filename)
+      |                               ~~~~~~~~~~~~^~~~~~~~
+In file included from /work/build/tqftpserv/translate.c:21:
+/work/build/tqftpserv/zstd-decompress.h: In function 'zstd_decompress_file':
+/work/build/tqftpserv/zstd-decompress.h:15:45: warning: unused parameter 'filename' [-Wunused-parameter]
+   15 | static int zstd_decompress_file(const char *filename)
+      |                                 ~~~~~~~~~~~~^~~~~~~~
+/work/build/tqftpserv/tqftpserv.c: In function 'tftp_send_data':
+/work/build/tqftpserv/tqftpserv.c:194:30: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'long int' [-Wsign-compare]
+  194 |                 if (send_len > p - buf) {
+      |                              ^
+/work/build/tqftpserv/tqftpserv.c: In function 'tftp_send_oack':
+/work/build/tqftpserv/tqftpserv.c:256:29: warning: comparison of integer expressions of different signedness: 'size_t' {aka 'long unsigned int'} and 'int' [-Wsign-compare]
+  256 |         if (tsize && *tsize != -1) {
+      |                             ^~
+
+Version symbols section '.gnu.version' contains 63 entries:
+ Addr: 0x0000000000000ae8  Offset: 0x00000ae8  Link: 4 (.dynsym)
+  000:   0 (*local*)       0 (*local*)       0 (*local*)       2 (GLIBC_2.17) 
+  004:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    3 (GLIBC_2.34)    0 (*local*)    
+  008:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    0 (*local*)       2 (GLIBC_2.17) 
+  00c:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  010:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  014:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  018:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  01c:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  020:   0 (*local*)       2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  024:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  028:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  02c:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  030:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    0 (*local*)       2 (GLIBC_2.17) 
+  034:   2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  038:   0 (*local*)       2 (GLIBC_2.17)    2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+  03c:   0 (*local*)       2 (GLIBC_2.17)    2 (GLIBC_2.17) 
+
+Version needs section '.gnu.version_r' contains 1 entry:
+ Addr: 0x0000000000000b68  Offset: 0x00000b68  Link: 5 (.dynstr)
+  000000: Version: 1  File: libc.so.6  Cnt: 2
+  0x0010:   Name: GLIBC_2.34  Flags: none  Version: 3
+  0x0020:   Name: GLIBC_2.17  Flags: none  Version: 2

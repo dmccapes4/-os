@@ -1,0 +1,31 @@
+Tue Dec  8 08:53:02 UTC 2026
+1970-04-10 14:18:27.843046+00:00
+rtc_time	: 14:18:29
+rtc_date	: 1970-04-10
+alrm_time	: 00:00:00
+alrm_date	: 1970-01-01
+alarm_IRQ	: no
+alrm_pending	: no
+update IRQ enabled	: no
+periodic IRQ enabled	: no
+periodic IRQ frequency	: 1
+max user IRQ frequency	: 64
+24hr		: yes
+[   12.598939] wcd937x_codec audio-codec: bound sdw:3:0:0217:010a:00:3 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   12.605250] aw88261 3-0034: loaded aw882xx_acf.bin - size: 1504
+[   12.663412] aw88261 3-0035: loaded aw882xx_acf.bin - size: 1504
+[   12.727957] snd-sc8280xp sound: ASoC: Parent card not yet available, widget card binding deferred
+[   12.753426] q6apm-dai a400000.remoteproc:glink-edge:gpr:service@1:dais: KANGAROO_AUDIO_MAP graph=0 sid=1 dma=0x000000001ff00000 dsp=0x000000011ff00000 bytes=524288
+[   12.755361] q6apm-dai a400000.remoteproc:glink-edge:gpr:service@1:dais: KANGAROO_AUDIO_MAP graph=1 sid=1 dma=0x000000001fe00000 dsp=0x000000011fe00000 bytes=524288
+[   12.771959] aw88261 3-0035: already power off
+[   12.773258] aw88261 3-0034: already power off
+[   22.750373] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 1b53000.rng
+[   22.750445] qnoc-sm6115 1900000.interconnect: sync_state() pending due to 5840000.ipa
+[   22.750489] qnoc-sm6115 4480000.interconnect: sync_state() pending due to 5840000.ipa
+[   22.750528] qnoc-sm6115 1880000.interconnect: sync_state() pending due to 5840000.ipa
+[   22.750568] sm6225-gpucc 5990000.clock-controller: sync_state() pending due to 596a000.gmu
+[   22.750770] gcc-sm6225 1400000.clock-controller: sync_state() pending due to 2-0010
+[   58.957418] spmi spmi-0: disallowed SPMI write to sid=0, addr=0x6046
+Unit systemd-timesyncd.service could not be found.
+systemd	252.39-1~deb12u2
+systemd-timesyncd	

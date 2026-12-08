@@ -1,0 +1,2 @@
+Tue Dec  8 08:52:26 UTC 2026
+hwclock: ioctl(RTC_SET_TIME) to /dev/rtc0 to set the time failed: Operation not permitted

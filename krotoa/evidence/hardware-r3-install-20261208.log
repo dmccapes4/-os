@@ -1,0 +1,36 @@
+Kbuild: OK
+board/manifest.json: OK
+board/sm6225-motorola-fogona-krotoa.dtb: OK
+board/sm6225-motorola-fogona-krotoa.dts: OK
+bq25890_charger.c: OK
+build_board_hardware.py: OK
+build_hardware_modules.sh: OK
+charging_policy.h: OK
+cw2217_readonly.c: OK
+cw2217_readonly.ko: OK
+install_hardware.py: OK
+kernel.config: OK
+krotoa_charger.ko: OK
+package_hardware.py: OK
+patch_charger.py: OK
+prepare_hardware_kernel.sh: OK
+read-charger: OK
+read_charger.c: OK
+rootfs/etc/modprobe.d/krotoa-bringup.conf: OK
+rootfs/etc/modules-load.d/krotoa-power.conf: OK
+rootfs/etc/systemd/system/systemd-timesyncd.service.d/krotoa.conf: OK
+rootfs/etc/udev/rules.d/70-krotoa-rtc.rules: OK
+systemd-timesyncd_252.39-1~deb12u2_arm64.deb: OK
+test_policy.c: OK
+(Reading database ... 8951 files and directories currently installed.)
+Preparing to unpack systemd-timesyncd_252.39-1~deb12u2_arm64.deb ...
+Unpacking systemd-timesyncd (252.39-1~deb12u2) over (252.39-1~deb12u2) ...
+Setting up systemd-timesyncd (252.39-1~deb12u2) ...
+Processing triggers for dbus (1.14.10-1~deb12u1) ...
+Tue Dec  8 08:59:06 UTC 2026
+/lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/cw2217_readonly.ko
+/lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/krotoa_charger.ko
+8b315fc0e980a9708c8ab73c255b1b68020e08135ba133e716aa9f0b8ea5b557  /boot/dtbs/sm6225-motorola-fogona-krotoa.dtb
+8e82c7b75fd6a0608a8cf74189d058d4797321110c0651613330344f984a3ba4  /lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/cw2217_readonly.ko
+bdad869b5189e37e013b6bb487cb51f4bc50aa878afe53c725758631aea23133  /lib/modules/7.3.0-rc4-kangaroo-fogona+/updates/krotoa/krotoa_charger.ko
+Installed; rollback: /root/krotoa-hardware-r3-rollback-20261208; restart not performed.

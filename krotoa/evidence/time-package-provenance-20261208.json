@@ -1,0 +1,9 @@
+{
+  "url": "https://deb.debian.org/debian/pool/main/s/systemd/systemd-timesyncd_252.39-1~deb12u2_arm64.deb",
+  "sha256": "700be69248209d27e58ee0736f1460bc8acb10c1e717efc985ebd23dd5fd7714",
+  "bytes": 62172,
+  "version": "252.39-1~deb12u2",
+  "package_index": "krotoa/build/rootfs/var/lib/apt/lists/deb.debian.org_debian_dists_bookworm_main_binary-arm64_Packages",
+  "package_index_sha256": "c7c883a61f348283050d3a754e7c8119117c4019bf65da804c78fdae315866f1",
+  "index_provenance": "APT-verified index from Bookworm base builder; matches installed libsystemd-shared"
+}

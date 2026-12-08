@@ -1,0 +1,40 @@
+[    0.821354] platform c800000.wifi: Adding to iommu group 9
+[    6.953239] remoteproc remoteproc0: modem is available
+[    7.191700] Bluetooth: hci0: setting up wcn399x
+[    7.425483] ath10k_snoc c800000.wifi: supply vdd-3.3-ch1 not found, using dummy regulator
+/sys/class/remoteproc/remoteproc0
+modem
+offline
+modem.mdt
+/sys/class/remoteproc/remoteproc1
+adsp
+running
+adsp.mdt
+/sys/class/remoteproc/remoteproc2
+cdsp
+offline
+cdsp.mdt
+of:NwifiT(null)Cqcom,wcn3990-wifi
+lrwxrwxrwx 1 root root 0 Dec  8 08:28 /sys/bus/platform/devices/c800000.wifi/driver -> ../../../../bus/platform/drivers/ath10k_snoc
+/sys/bus/i2c/devices/3-0064
+cw221X
+../../../../../../../bus/i2c/drivers/cw221X
+modalias
+name
+of_node
+power
+subsystem
+supplier:i2c:0-0047
+supplier:platform:500000.pinctrl
+uevent
+waiting_for_supplier
+DEVTYPE=power_supply
+OF_NAME=typec
+OF_FULLNAME=/soc@0/geniqup@4ac0000/i2c@4a84000/typec@47
+OF_COMPATIBLE_0=ti,tusb320
+OF_COMPATIBLE_N=1
+POWER_SUPPLY_NAME=tusb320-source-psy-0-0047
+POWER_SUPPLY_TYPE=USB
+POWER_SUPPLY_ONLINE=1
+POWER_SUPPLY_CURRENT_MAX=0
+POWER_SUPPLY_TYPE=USB

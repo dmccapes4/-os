@@ -1,0 +1,26 @@
+{
+  "serial": "ZL8324ZNRK",
+  "source": "krotoa/evidence/charging-observation-20261208.log",
+  "source_sha256": "86c19ed13acddd38758d5d01f9663fa7459e241ccab2a9490e3b508d85680846",
+  "sample_count": 24,
+  "current_ua": {
+    "min": -92480,
+    "max": 144000,
+    "mean": 107080,
+    "positive_samples": 23
+  },
+  "temperature_decicelsius": {
+    "min": 305,
+    "max": 310
+  },
+  "capacity_percent": {
+    "first": 42,
+    "last": 42
+  },
+  "limits": {
+    "input_ua": 500000,
+    "charge_ua": 480000,
+    "regulation_uv": 4208000
+  },
+  "interpretation": "Net positive average during two-minute console test; not a full charge-cycle or heavy-load power-budget qualification."
+}
