@@ -1,0 +1,149 @@
+{
+  "recorded_utc": "2026-12-08T13:49:54.138239+00:00",
+  "extends": [
+    "config/wifi-xfinity-gateway-listing-20261208.json",
+    "config/wifi-quarantine-boot-verified-20261208.json"
+  ],
+  "operator_update": {
+    "xfinity_device_name": "krotoa",
+    "device_type": "Misc Device",
+    "hostname": "krotoa",
+    "mac": "02:4b:52:43:00:03",
+    "ip": "NA",
+    "unavailable_fields": [
+      "brand",
+      "model",
+      "operating system",
+      "connection type",
+      "connection point"
+    ],
+    "no_motorola_under_connection_points_or_router": true,
+    "operator_had_xfinity_forget_device": true,
+    "desktop_prompts": "Different things. Connection failed usually. They pop up quickly."
+  },
+  "xfinity_interpretation": "The MAC matches the configured Krotoa Wi-Fi address. Current listing does not establish gateway operation. Reason for the earlier reported Motorola troubleshooting option remains unknown.",
+  "supplied_log": {
+    "path": "artifacts/workstation-review-20261208/supplied-dmesg.txt",
+    "sha256": "19218cc5588fa70ad03ba33ed0c75de392d8c51cd1925293ec97e2c9bf2fdcdb",
+    "bytes": 85059,
+    "logical_lines": 1119,
+    "machine": "heuristic-friction",
+    "architecture": "x86_64",
+    "kernel": "7.2.15-76070215-generic",
+    "boot_rtc_utc": "2026-12-08T13:33:56Z",
+    "last_message_seconds_after_boot": 106.08628,
+    "review_scope": "All supplied lines; supplemented with read-only host service journals, device identities and route inspection."
+  },
+  "host_boot_id": "e26a7a87-0567-461a-ad8b-5d470ccfdded",
+  "findings": {
+    "modprobe": "All six listed modprobe@ startup jobs succeeded. systemd-modules-load Result=success, ExecMainStatus=0. No libkmod failure found in reviewed current-boot service messages.",
+    "system76": "External DKMS system76 module has no signer; supplied log marks out-of-tree/unsigned taint then says this model does not use the driver. Runtime taint 12288 (O and E). This is not by itself evidence of a kernel crash or Krotoa involvement.",
+    "journals": "system.journal and user-1000.journal reported corrupted OR uncleanly shut down, renamed and replaced. The log does not distinguish which cause.",
+    "fat_filesystems": [
+      {
+        "device": "/dev/nvme0n1p1",
+        "mount": "/boot/efi",
+        "role": "workstation EFI",
+        "warning": "not properly unmounted"
+      },
+      {
+        "device": "/dev/nvme0n1p2",
+        "mount": "/recovery",
+        "role": "workstation recovery",
+        "warning": "not properly unmounted"
+      },
+      {
+        "device": "/dev/sdb1",
+        "mount": "/media/dylanmccapes/bootfs",
+        "role": "31.9 GB card in USB card reader",
+        "warning": "not properly unmounted"
+      }
+    ],
+    "ext4_card": "sdb2/rootfs journal recovery completed and filesystem mounted. This card is not Krotoa userdata.",
+    "pci_resource": "Initial 00:1f.5 BAR allocation failed; later assigned 0x71224000 and BIOS SPI flash driver initialized. ACPI reservation notices refer to host firmware resources.",
+    "usb_power_notice": "Generic host USB port power-management warning; no USB reset/disconnect/over-current in supplied excerpt. Does not establish phone charging performance.",
+    "workstation_wifi": "Realtek rtw88_8821au successfully associated; supplied excerpt contains no later disconnect. Final ThreadPoolForeg warning concerns deprecated wireless extensions and future Wi-Fi 7 compatibility.",
+    "usb_identity": "1-2.2 identifies fogona Linux maintenance / Krotoa / ZL8324ZNRK. CDC ACM is the serial console; CDC NCM is the cable-only Ethernet interface.",
+    "modem_manager": "Host service tried generic modem creation for 1-2.2 at 05:34:53 PST, failed to find a primary AT port. mmcli -L reports no modems. No rule/service change applied.",
+    "connection_failures": "NetworkManager created a default DHCP Wired connection 3 for enx024b52430002 at 05:34:05 PST and repeatedly timed out after 45 seconds. Previous fixed-address profile absent after host reboot. This matches the reported Connection failed notifications; does not explain every unspecified prompt.",
+    "wait_online": "NetworkManager-wait-online failed at 05:35:05 PST. This startup failure remains in service history; current Twinkle connectivity is working.",
+    "docker_bridge": "br-a7db6532c6ce is crypto-crawler_default; its member interfaces are container veths, not Krotoa USB or host Wi-Fi.",
+    "other_desktop_messages": "Supplemental journal contains GNOME/Xsession startup warnings (including has_option missing). Existing /var/crash reports are bluetoothctl dated Nov 30 and execsnoop-bpfcc dated Dec 1; no new modprobe crash file observed. No causal attribution to Krotoa established.",
+    "absence_limit": "No kernel panic, Oops, OOM kill, disk I/O error or NVIDIA Xid appears in the supplied excerpt. This is a bounded startup log, not proof all hardware is healthy."
+  },
+  "usb_correction": {
+    "applied_utc": "2026-12-08T13:48:06Z",
+    "profile_uuid": "9b189965-0c41-3271-99a2-e1b9dec5039e",
+    "before": "Wired connection 3: auto IPv4/IPv6, autoconnect=yes; no successful lease",
+    "after_name": "krotoa-usb-local",
+    "interface": "enx024b52430002",
+    "mac_match": "02:4b:52:43:00:02",
+    "address": "172.16.43.2/24",
+    "ipv4_method": "manual",
+    "gateway": null,
+    "dns": [],
+    "never_default": true,
+    "ignore_auto_routes": true,
+    "ignore_auto_dns": true,
+    "ipv6_method": "disabled",
+    "autoconnect": true,
+    "persisted_netplan_file": "/etc/netplan/90-NM-9b189965-0c41-3271-99a2-e1b9dec5039e.yaml",
+    "netplan_file_existence_verified": true,
+    "reboot_persistence_tested": false,
+    "default_route_after": "10.0.0.1 via workstation Wi-Fi; unchanged",
+    "result": "Activated successfully; SSH host key matched and phone identity verified.",
+    "rollback_reference": "artifacts/workstation-review-20261208/usb-profile-before.txt",
+    "observation_seconds_at_record": 108
+  },
+  "phone_reverified": {
+    "hostname": "krotoa",
+    "boot_id": "ab35598a-7c34-4185-abd7-09640faae4f9",
+    "ssh_host_key_verified": true,
+    "radio_and_wpa_units": "all three masked and inactive",
+    "interfaces": [
+      "lo",
+      "usb0"
+    ],
+    "route": "172.16.43.0/24 on usb0 only",
+    "modem": "offline",
+    "ipv4_forwarding": 0,
+    "ipv6_forwarding": 0,
+    "failed_units": 0
+  },
+  "boundaries": {
+    "host_sudo_used": false,
+    "radio_configuration_changed": false,
+    "home_wifi_retest": false,
+    "phone_rebooted": false,
+    "filesystem_repair_performed": false,
+    "modprobe_modules_changed": false
+  },
+  "remaining": [
+    "Safely check the three FAT volumes while unmounted; do not run repairs on mounted filesystems.",
+    "Consider a serial-specific ModemManager ignore rule for this console.",
+    "Exact wording of any other prompt is still needed.",
+    "Home gateway disruption cause remains unestablished."
+  ],
+  "evidence": [
+    {
+      "path": "artifacts/workstation-review-20261208/usb-profile-after.txt",
+      "sha256": "17c10d9229387c4e66405d25f4016203ed640c8895000a3b801f0a311e205652",
+      "exit_code": 0
+    },
+    {
+      "path": "artifacts/workstation-review-20261208/network-after.log",
+      "sha256": "fa16cd56a9ec162bde89a5b8f996145c1fcace7ee9e9ac5c89aff86e04f468d0",
+      "exit_code": 0
+    },
+    {
+      "path": "artifacts/workstation-review-20261208/routes-after.txt",
+      "sha256": "46af53f68d657e357c9fa59f51c65595eaa5cf4dee8c20245ad9ef7ca77fc467",
+      "exit_code": 0
+    },
+    {
+      "path": "artifacts/workstation-review-20261208/modem-manager.log",
+      "sha256": "fca809f5f0b01ab6cca8468312f7f037005b1b96991fbd32f2393242808924b2",
+      "exit_code": 0
+    }
+  ]
+}
