@@ -34,6 +34,8 @@ Hardware-verified KMS boot configuration, minimal English X11 launcher, and **64
 | [`images/ui-04-study-feed-accent-drills.png`](images/ui-04-study-feed-accent-drills.png) | Study Feed & Ottentos `KP_*` accent/breathing drill cards (`φῶς`, `ζωή`, `ἀρχή`, `λόγος`, `KP_2`, `KP_4`, `KP_6`, `KP_8`). |
 | [`images/ui-05-polytonic-3x3-lattice-search.png`](images/ui-05-polytonic-3x3-lattice-search.png) | `3×3` Breath × Cadence polytonic composition lattice (`ἥ` selected) with live search across `5,466` Greek NT lemmas. |
 | [`images/ui-06-sblgnt-chapter-selector.png`](images/ui-06-sblgnt-chapter-selector.png) | SBLGNT chapter selector (`John 1–4`, `1 John 1–5`, `Matthew 4–7`, `Mark 1`). |
+| [`images/ui-07-ddgr-dpad-keyboard-popup.png`](images/ui-07-ddgr-dpad-keyboard-popup.png) | Floating `624×294` D-Pad QWERTY Keyboard Popup over `ddgr` (`Select` summons, `Flag` enters query & drops). |
+| [`images/ui-08-ddgr-retro-thumbwheel-popup.png`](images/ui-08-ddgr-retro-thumbwheel-popup.png) | RetroFlag contrast-wheel-inspired Dual-Drum Text Wheel (`CHAR WHEEL` + `WORD / !BANG / RECENT HISTORY DRUM`). |
 
 ![UI — Koine Greek Reader (John 1)](images/ui-02-koine-reader-john-1-logos.png)
 
@@ -62,6 +64,8 @@ images/
   ui-04-study-feed-accent-drills.png     Native 640x480 capture: Study Feed & KP_* accent drills
   ui-05-polytonic-3x3-lattice-search.png Native 640x480 capture: 3x3 Breath x Cadence Lattice & search
   ui-06-sblgnt-chapter-selector.png      Native 640x480 capture: SBLGNT passage picker
+  ui-07-ddgr-dpad-keyboard-popup.png     Native 624x294 capture: ddgr D-Pad QWERTY Keyboard Popup
+  ui-08-ddgr-retro-thumbwheel-popup.png  Native 624x294 capture: ddgr Retro Thumbwheel & History Drum
 on-device/
   install-gpi-lite.sh         Installs base audio/sync packages and gpi-sync.timer on the booted Pi
   safe-shutdown-gpi2w.py      Optional userspace fallback if kernel gpio-shutdown is not enabled
@@ -79,10 +83,12 @@ handheld/
     sync_client.py            SQLite + JSON offline store (/var/lib/gpi-reader/) & optional HTTPS bundle sync
     audio.py                  Cached ElevenLabs audio playback + offline espeak-ng (-v grc / -v el) fallback
   pad/
-    ddgr_session.sh           Borderless 640x480 English xterm running BROWSER=w3m ddgr -n 4
-    xterm_gamepad.py          Lightweight evdev -> uinput mapper driving ddgr + w3m with GPi controls
+    ddgr_session.sh           Borderless 640x480 English xterm running BROWSER="w3m -o confirm_qq=false" ddgr -n 4
+    osk_popup.py              624x294 floating D-Pad Keyboard & Retro Thumbwheel popup (Select opens, Flag enters)
+    xterm_gamepad.py          evdev -> uinput ASCII keyboard emitter & context-aware ddgr / w3m controller
   tests/
     test_lattice.py           Unit tests for NFC polytonic Greek composition & phonotactic constraints
+    test_osk_popup.py         Unit tests for D-Pad keyboard, Retro Thumbwheel drums, and query history
     test_sync_and_morph.py    Unit tests for English morphology decoder, diacritic notes & SQLite store
 sync.env.example              Template for /etc/gpi-reader/sync.env (bundle URL + target directory)
 cache/                        Gitignored local OS image cache (*.img.xz)

@@ -1,11 +1,11 @@
 #!/bin/bash
-# Launch borderless 640x480 English xterm running ddgr + w3m with GPi gamepad mapping.
+# Launch borderless 640x480 English xterm running ddgr + w3m with GPi popup keyboard & wheel.
 set -euo pipefail
 
 export LANG=en_US.UTF-8
-export BROWSER=w3m
+export BROWSER="w3m -o confirm_qq=false"
 
-INNER_CMD='echo "=== DuckDuckGo Search (English · 4 results/page) ==="; echo "Gamepad: Y/X/L/R = Open result 1..4 | A = Enter | B = Quit/Back | Home = Exit"; echo ""; ddgr -n 4'
+INNER_CMD='echo "=== DuckDuckGo Search (English · 4 results/page) ==="; echo "Select (or tap Flag): Keyboard / Wheel Popup  |  Flag in Popup: Enter & Drop"; echo "Results: Y/X/L/R = Open 1..4 | Start = Next 4 | B = Back/Quit | Hold Flag = Exit"; echo ""; ddgr -n 4'
 
 xterm \
   -title "DuckDuckGo Search" \

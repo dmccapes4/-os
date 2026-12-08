@@ -61,6 +61,7 @@ elif [[ -d "$HANDHELD_SRC/../../ottentos/editor/rules" ]]; then
   install -m 0644 "$HANDHELD_SRC/../../ottentos/editor/rules/"*.jsonl /opt/gpi-reader/rules/
 fi
 
+install -m 0755 "$HANDHELD_SRC/pad/osk_popup.py" /opt/gpi-pad/osk_popup.py
 install -m 0755 "$HANDHELD_SRC/pad/xterm_gamepad.py" /opt/gpi-pad/xterm_gamepad.py
 install -m 0755 "$HANDHELD_SRC/pad/ddgr_session.sh" /opt/gpi-pad/ddgr_session.sh
 
@@ -81,6 +82,26 @@ cat > "$TARGET_HOME/.config/openbox/rc.xml" <<'EOF'
     <application class="*">
       <decor>no</decor>
       <maximized>true</maximized>
+    </application>
+    <application title="GPi Keyboard Popup">
+      <decor>no</decor>
+      <maximized>no</maximized>
+      <layer>above</layer>
+      <position force="yes">
+        <x>8</x>
+        <y>178</y>
+      </position>
+      <focus>no</focus>
+    </application>
+    <application class="gpi-osk">
+      <decor>no</decor>
+      <maximized>no</maximized>
+      <layer>above</layer>
+      <position force="yes">
+        <x>8</x>
+        <y>178</y>
+      </position>
+      <focus>no</focus>
     </application>
   </applications>
 </openbox_config>
@@ -128,6 +149,9 @@ ExecStart=-/sbin/agetty --autologin ${TARGET_USER} --noclear %I \$TERM
 EOF
 
 systemctl daemon-reload
-systemctl restart getty@tty1.service
+systemctl stop getty@tty1.service || true
+sleep 1.5
+rm -f "$TARGET_HOME/.Xauthority" /tmp/serverauth.* 2>/dev/null || true
+systemctl start getty@tty1.service
 
 echo "Handheld English X11 stack deployed and started on tty1 for user '${TARGET_USER}'."

@@ -115,7 +115,14 @@ def run_sync_and_status_modal(screen: pygame.Surface) -> None:
     msg = "Press A to run HTTPS bundle sync, X to Safely Power Off, or B to return."
 
     clock = pygame.time.Clock()
+    dirty = True
+    last_refresh_ms = -5000
     while True:
+        now_ms = pygame.time.get_ticks()
+        if now_ms - last_refresh_ms >= 5000:
+            dirty = True
+            last_refresh_ms = now_ms
+
         for ev in pygame.event.get():
             if ev.type == pygame.QUIT:
                 return
@@ -124,7 +131,7 @@ def run_sync_and_status_modal(screen: pygame.Surface) -> None:
                     return
                 if ev.button == BTN_A:
                     msg = "Running sync..."
-                    pygame.display.flip()
+                    dirty = True
                     res = subprocess.run(
                         ["/opt/gpi-reader/sync.sh"],
                         capture_output=True,
@@ -135,39 +142,43 @@ def run_sync_and_status_modal(screen: pygame.Surface) -> None:
                 elif ev.button == BTN_X:
                     subprocess.Popen(["sudo", "systemctl", "poweroff"])
                     msg = "Shutting down gadget safely..."
+                    dirty = True
             elif ev.type == pygame.KEYDOWN:
                 if ev.key in (pygame.K_ESCAPE, pygame.K_BACKSPACE):
                     return
                 if ev.key == pygame.K_RETURN:
                     subprocess.run(["/opt/gpi-reader/sync.sh"], check=False)
                     msg = "Sync check complete."
+                    dirty = True
 
-        screen.fill(COL_BG)
-        pygame.draw.rect(screen, COL_HEADER, (0, 0, SCREEN_W, 38))
-        screen.blit(f_lg.render("System Status & HTTPS Sync (English)", True, COL_GOLD), (14, 8))
+        if dirty:
+            screen.fill(COL_BG)
+            pygame.draw.rect(screen, COL_HEADER, (0, 0, SCREEN_W, 38))
+            screen.blit(f_lg.render("System Status & HTTPS Sync (English)", True, COL_GOLD), (14, 8))
 
-        rows = [
-            f"Hostname: {socket.gethostname()}",
-            f"Wi-Fi IPv4: {local_ipv4()}",
-            f"Memory: {mem_summary_mb()}",
-            "Safe Shutdown: Active (GPIO 26 KEY_POWER + GPIO 27 Latch)",
-            "Audio Output: PWM Stereo (GPIO 18/19 · ALSA plughw:0,0)",
-            "Sync Config: /etc/gpi-reader/sync.env",
-        ]
-        y = 58
-        for r in rows:
-            pygame.draw.rect(screen, COL_CARD, (16, y, 608, 42), border_radius=6)
-            screen.blit(f_sm.render(r, True, COL_TEXT), (28, y + 11))
-            y += 50
+            rows = [
+                f"Hostname: {socket.gethostname()}",
+                f"Wi-Fi IPv4: {local_ipv4()}",
+                f"Memory: {mem_summary_mb()}",
+                "Safe Shutdown: Active (GPIO 26 KEY_POWER + GPIO 27 Latch)",
+                "Audio Output: PWM Stereo (GPIO 18/19 · ALSA plughw:0,0)",
+                "Sync Config: /etc/gpi-reader/sync.env",
+            ]
+            y = 58
+            for r in rows:
+                pygame.draw.rect(screen, COL_CARD, (16, y, 608, 42), border_radius=6)
+                screen.blit(f_sm.render(r, True, COL_TEXT), (28, y + 11))
+                y += 50
 
-        pygame.draw.rect(screen, COL_HEADER, (0, SCREEN_H - 48, SCREEN_W, 48))
-        screen.blit(f_b.render(msg[:76], True, COL_TEAL), (14, SCREEN_H - 42))
-        screen.blit(
-            f_sm.render("A: Sync Now · X: Safe Power Off · B: Back to Launcher", True, COL_MUTED),
-            (14, SCREEN_H - 22),
-        )
-        pygame.display.flip()
-        clock.tick(25)
+            pygame.draw.rect(screen, COL_HEADER, (0, SCREEN_H - 48, SCREEN_W, 48))
+            screen.blit(f_b.render(msg[:76], True, COL_TEAL), (14, SCREEN_H - 42))
+            screen.blit(
+                f_sm.render("A: Sync Now · X: Safe Power Off · B: Back to Launcher", True, COL_MUTED),
+                (14, SCREEN_H - 22),
+            )
+            pygame.display.flip()
+            dirty = False
+        clock.tick(20)
 
 
 def main() -> int:
