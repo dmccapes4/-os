@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-12-08T12:24:28.106334+00:00",
+  "extends": [
+    "config/wifi-incident-20261208.json",
+    "config/wifi-registration-clarification-20261208.json"
+  ],
+  "operator_statement": "It showed a motorola device in options to select the modem/gateway in troubleshooting. So entirely sure",
+  "evidence_type": "operator observation of Xfinity troubleshooting UI",
+  "observation": "Motorola device offered in the modem/gateway selection options",
+  "interpretation_limit": "This establishes the reported UI behavior. It does not yet establish why Xfinity listed that device, whether its network identity matched Krotoa, or whether Krotoa forwarded traffic. Client-only Linux configuration does not explain or negate the observation.",
+  "krotoa_configured_wifi_mac": "02:4b:52:43:00:03",
+  "xfinity_entry_mac": "not yet captured",
+  "radio_hold_changed": false,
+  "home_network_retest_performed": false
+}
