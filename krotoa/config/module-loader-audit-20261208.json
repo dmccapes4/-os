@@ -1,0 +1,42 @@
+{
+  "recorded_utc": "2026-12-08T14:34:27.555702+00:00",
+  "target_serial": "ZL8324ZNRK",
+  "distribution": "Debian 12.15 (Bookworm), ARM64",
+  "package_index_current": true,
+  "pending_apt_upgrades": [],
+  "kmod_package": "30+20221128-1",
+  "libkmod2_package": "30+20221128-1",
+  "dpkg_verify_kmod_libkmod2_exit": 0,
+  "dpkg_verify_output": "empty; no discrepancies reported",
+  "modprobe_and_insmod_resolve_to": "/usr/bin/kmod",
+  "packaged_kmod_path": "/bin/kmod (merged usr)",
+  "kernel_module_helper": "/sbin/modprobe",
+  "generic_hardware_loading_rule": "/usr/lib/udev/rules.d/80-drivers.rules: ENV{MODALIAS}==\"?*\", RUN{builtin}+=\"kmod load\"",
+  "explicit_boot_power_list": {
+    "path": "/etc/modules-load.d/krotoa-power.conf",
+    "ordered_names": [
+      "cw2217_readonly",
+      "krotoa_charger"
+    ]
+  },
+  "wifi_startup": "/usr/local/sbin/krotoa-radio explicitly requests ath10k_snoc after firmware helper startup",
+  "wifi_dependency_expansion": [
+    "qmi_helpers",
+    "rfkill",
+    "cfg80211",
+    "libarc4",
+    "mac80211",
+    "ath",
+    "ath10k_core",
+    "qcom_glink_smem",
+    "qcom_common",
+    "ath10k_snoc"
+  ],
+  "module_loader_fault_established": false,
+  "loader_or_automatic_loading_policy_changed": false,
+  "custom_kernel": "7.3.0-rc4-kangaroo-fogona+; recovered kernel is separate from Debian userspace package updates",
+  "debian_support_source": "https://www.debian.org/News/2026/20260831",
+  "arm64_bookworm_lts_end": "2028-06-30",
+  "current_debian_stable": "13 (Trixie)",
+  "existing_unprivileged_application_account": "krotoa (uid 1000); no personal administrator account created in this audit"
+}
