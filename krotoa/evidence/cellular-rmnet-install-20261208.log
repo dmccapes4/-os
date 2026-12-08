@@ -1,0 +1,6 @@
+Loaded kernel/drivers/net/ethernet/qualcomm/rmnet/rmnet.ko
+boot: 73 exact module files verified
+6: krotoa-test0@rmnet_ipa0: <,M-DOWN> mtu 1496 qdisc noop state DOWN mode DEFAULT group default qlen 1000
+    link/[519]  promiscuity 0  allmulti 0 minmtu 0 maxmtu 0 
+    rmnet mux_id 254 addrgenmode eui64 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 
+Exact rmnet module loaded; virtual link creation/deletion passed; no data session started.

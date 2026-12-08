@@ -1,0 +1,128 @@
+{
+  "serial": "ZL8324ZNRK",
+  "boot_id": "81f9a9dd-054c-47fe-a31a-c0138298febb",
+  "radio_variant": "RET",
+  "modem_processor": "running",
+  "queries": {
+    "operating_mode": {
+      "exit_code": 0,
+      "lines": [
+        "Mode: 'online'",
+        "HW restricted: 'no'"
+      ]
+    },
+    "sim_application": {
+      "exit_code": 0,
+      "lines": [
+        "Slot [1]:",
+        "Card state: 'present'",
+        "Application type:  'csim (4)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'isim (5)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'usim (2)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'disabled'",
+        "Application type:  'unknown (0)'",
+        "Application state: 'detected'",
+        "PIN1 state: 'not-initialized'",
+        "Slot [2]:",
+        "Card state: 'error: no-atr-received (3)'"
+      ]
+    },
+    "registration": {
+      "exit_code": 0,
+      "lines": [
+        "Registration state: 'not-registered'",
+        "Selected network: 'unknown'"
+      ]
+    },
+    "carrier_configs": {
+      "exit_code": 0,
+      "lines": [
+        "Total configurations: 0"
+      ]
+    }
+  },
+  "modemmanager_state": [
+    "modem.generic.state                             : failed",
+    "modem.generic.state-failed-reason               : sim-missing",
+    "modem.generic.power-state                       : on"
+  ],
+  "network": [
+    "wlan0:connected",
+    "lo:connected (externally)",
+    "/net/connman/iwd/0:disconnected",
+    "/net/connman/iwd/1:disconnected",
+    "qrtr0:unavailable",
+    "usb0:unmanaged"
+  ],
+  "profiles": [
+    "krotoa-home:802-11-wireless",
+    "lo:loopback"
+  ],
+  "ui": [
+    "NRestarts=0",
+    "ActiveState=active"
+  ],
+  "failed_services": [],
+  "installed_hashes": {
+    "/etc/krotoa/modules.json": "2f887df99ca518886408ce0c246be3ff80198f55feab22faabb86ce10d70ba47",
+    "/etc/systemd/system/krotoa-radio.service": "61742e8baf78d32ef5f1cb399dd51e22f42e0bc4b90c44139fce8919736bac80",
+    "/usr/local/libexec/krotoa/publish_radio_variant.py": "b30fb3cb3c7dd43e965ea76422e98b4cb5511347d8a26b3370d2a61fce54a969"
+  },
+  "calibration_verification": [
+    "/run/krotoa-radio/targets/fsc: OK",
+    "/run/krotoa-radio/targets/fsg: OK",
+    "/run/krotoa-radio/targets/modemst1: OK",
+    "/run/krotoa-radio/targets/modemst2: OK"
+  ],
+  "rmnet_loaded": true,
+  "test_interface_removed": true,
+  "kernel_module_autoload_helper": "",
+  "modprobe_on_standard_path": false,
+  "stock_mounts_removed": true,
+  "fsg_report": [
+    "Modem ver: HA12_26.35.01.60R",
+    "fs_tar.c, 1269: FSG authentication started",
+    "fs_tar.c, 1279: FSG fuse is blown",
+    "fs_tar.c, 1290: FSG trying root cert #0",
+    "fs_tar.c, 1323: Signature is not valid",
+    "fs_tar.c, 1377: ERORR: Image fails authentication with h/w and s/w keys"
+  ],
+  "recorded_at": "2026-12-08T10:20:42.559243-08:00",
+  "initial_observation": {
+    "radio_variant_attribute": "empty",
+    "hardware_record": "RET",
+    "operating_mode": "factory-test",
+    "online_request": "DeviceNotReady (QMI 52)",
+    "sim_slot_1": "present",
+    "sim_pin1": "disabled",
+    "carrier_configs": 0
+  },
+  "verification": {
+    "radio_service_restart": "passed",
+    "full_reboot_with_r3": "not tested",
+    "parser_fixture_tests": 6,
+    "rmnet_link_create_delete": "passed; no address or bearer",
+    "carrier_registration": "not achieved",
+    "cellular_data": "not attempted",
+    "modem_storage_partition_writes": false,
+    "carrier_profile_activation": false,
+    "carrier_purchase": false
+  },
+  "next_prerequisites": [
+    "Carrier name, activation status and official APN information from operator.",
+    "Complete handset-specific modem configuration so USIM changes from detected to ready.",
+    "Verify carrier registration before attempting a paid data bearer."
+  ],
+  "references": [
+    "https://modemmanager.org/docs/modemmanager/wwan-device-types/",
+    "https://docs.kernel.org/networking/device_drivers/cellular/qualcomm/rmnet.html",
+    "https://freedesktop.org/software/libqmi/man/1.32.0/qmicli.1.html",
+    "https://raw.githubusercontent.com/W-Floyd/pmaports/3893b684538f28fa85656dda38a412f4b31fb774/device/testing/device-motorola-fogona/fogona-mmi-radio.py",
+    "https://raw.githubusercontent.com/W-Floyd/pmaports/3893b684538f28fa85656dda38a412f4b31fb774/device/testing/device-motorola-fogona/fogona-modem-efs.sh"
+  ]
+}

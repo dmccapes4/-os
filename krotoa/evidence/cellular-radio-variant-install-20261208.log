@@ -1,0 +1,2 @@
+{"radio_from_hardware": "RET", "helper_sha256": "b30fb3cb3c7dd43e965ea76422e98b4cb5511347d8a26b3370d2a61fce54a969"}
+Radio service restart requested with board-variant preflight; no modem partition writes.

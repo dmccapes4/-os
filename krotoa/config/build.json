@@ -14,7 +14,7 @@
   "root_partuuid": "ca656aaf-7ddd-7711-dcdd-50735f45bdf1",
   "kernel_release": "7.3.0-rc4-kangaroo-fogona+",
   "kernel_provenance": "Recovered verified binary baseline; complete additional hardware patch source is not yet reproduced.",
-  "packages": ["busybox-static", "udev", "systemd-sysv", "dbus", "libpam-systemd", "openssh-server", "iproute2", "iputils-ping", "kmod", "ca-certificates", "e2fsprogs", "python3-minimal", "iwd", "network-manager", "systemd-resolved", "systemd-timesyncd", "nano", "sudo"],
+  "packages": ["busybox-static", "udev", "systemd-sysv", "dbus", "libpam-systemd", "openssh-server", "iproute2", "iputils-ping", "kmod", "ca-certificates", "e2fsprogs", "python3-minimal", "iwd", "network-manager", "modemmanager", "libqmi-utils", "systemd-resolved", "systemd-timesyncd", "nano", "sudo"],
   "usb_device_address": "172.16.43.1/24",
   "usb_host_address": "172.16.43.2/24",
   "hardware_tested_on_krotoa": false

@@ -39,6 +39,8 @@ roots = {
         'snd_soc_sc8280xp', 'q6apm_lpass_dais', 'q6apm_dai', 'q6prm_clocks',
         # Requested firmware consumers. Cameras remain outside this base list.
         'hci_uart', 'qcom_iris', 'ipa',
+        # Cellular packet multiplexing over the IPA network interface.
+        'rmnet',
     ],
     'crypto': ['af_alg', 'algif_hash', 'algif_skcipher', 'md5', 'des_generic'],
     'wifi': ['ath10k_snoc'],

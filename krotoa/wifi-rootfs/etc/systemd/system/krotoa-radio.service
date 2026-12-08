@@ -1,5 +1,5 @@
 [Unit]
-Description=Krotoa Wi-Fi firmware support
+Description=Krotoa Qualcomm radio firmware support
 Requires=krotoa-modules.service
 After=local-fs.target krotoa-modules.service
 Before=NetworkManager.service
@@ -8,6 +8,7 @@ StartLimitBurst=2
 
 [Service]
 Type=exec
+ExecStartPre=/usr/bin/python3 /usr/local/libexec/krotoa/publish_radio_variant.py
 ExecStart=/usr/local/sbin/krotoa-radio
 RuntimeDirectory=krotoa-radio
 RuntimeDirectoryMode=0700
