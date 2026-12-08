@@ -1,0 +1,7 @@
+{
+  "id": "ddgr-search",
+  "badge": "WWW",
+  "name": "3. DuckDuckGo Web Search (ddgr + w3m)",
+  "subtitle": "English Text Browser · 4 Results/Page · Gamepad Mapped",
+  "exec": ["/bin/bash", "/opt/gpi-pad/ddgr_session.sh"]
+}

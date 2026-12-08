@@ -11,7 +11,7 @@ Bare-metal ARM64 intelligence-graph operating system (`kyrios`), audit superviso
 | **poetry_journal** (bench → `kyrios`) | OCR ingestion, five-role local Llama 3.2 enrichment pipeline, native tool-port bridge (`7040`–`7044`), and verified host/SSH run exports. | [`poetry_journal/`](poetry_journal/README.md) |
 | **ottentos** (desktop / peripheral bench) | Standalone SDL2 (`pygame`) polytonic Greek editor, 3×3 Onset × Cadence JSONL phonotactic engine, spoken 15-accent tutorial, and Logeion / MorphGNT / local-LLM study workbench. | [`ottentos/`](ottentos/README.md) · [`ottentos/BREATH_CADENCE_MATRIX.md`](ottentos/BREATH_CADENCE_MATRIX.md) |
 | **pico2w-meter** (`herrij`, Pico 2 W `RP2350`) | Freestanding `ROSC`-clocked BLE 5.2 / `UART0` 3-channel ADC voltmeter whose internal ring oscillator is disciplined in Q28 fixed-point against `CYW43439` `37.4 MHz` BLE connection events. | [`pico2w-meter/`](pico2w-meter/README.md) |
-| **gadget** (RetroFlag GPi Case 2W, Pi Zero 2 W) | Boot overlay configuration (`vc4-kms-dpi-generic`, GPIO 26 shutdown) and minimal on-device systemd services for Raspberry Pi OS Lite arm64. | [`gadget/`](gadget/README.md) |
+| **gadget** (RetroFlag GPi Case 2W, Pi Zero 2 W) | Hardware-verified KMS DPI/audio/shutdown config, English X11 launcher, and 640×480 gamepad Koine Greek Reader (`SBLGNT` + MorphGNT English lexicon + spoken audio + `ddgr`/`w3m`) on Debian 12 arm64. | [`gadget/`](gadget/README.md) |
 
 ## Repository layout
 
@@ -21,7 +21,7 @@ kyrios/          Standalone Pi 5 bare-metal OS (C graph core, ARM64 kernel, Circ
 poetry_journal/  Journal OCR corpus, kyrios loader, Llama 3.2 tool-space enrichment, and verified graph exports
 ottentos/        Polytonic Greek Pygame editor, JSONL phonotactic rules, audio/lexicon workbench, and matrix spec
 pico2w-meter/    RP2350 crystal-less ROSC BLE 5.2 voltmeter & BLE connection-interval clock discipline firmware
-gadget/          GPi Case 2W (Pi Zero 2 W) DPI boot overlay and on-device safe-shutdown / sync scripts
+gadget/          GPi Case 2W (Pi Zero 2 W) KMS config, English X11 launcher, Koine Greek Reader, and labeled images
 fleet/           Hardware debug configurations (OpenOCD BCM2712 SWD config for DAP-Link V2)
 tools/           Bench provisioning, network bridge, serial, and SD utility scripts
 kernel/          Earlier Rung B0/B1 BCM2711 bare-metal UART prototype (superseded on Pi 5 by kyrios/)

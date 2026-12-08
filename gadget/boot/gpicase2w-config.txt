@@ -1,13 +1,36 @@
-# GPi Case 2W — append to /boot/firmware/config.txt
-# Uses standard Bookworm overlays only (no dpi-pizero-gpicase, no FKMS).
-# Source: trya/gpi-case-overlays, verified working on Pi OS Bookworm arm64.
+# Raspberry Pi OS Bookworm (arm64) — RetroFlag GPi Case 2W (Pi Zero 2 W)
+# Hardware-verified on Linux 6.12.119+rpt-rpi-v8 aarch64 (gadget).
+# Reference: stock Bookworm config.txt + Lakka RPiZero2-GPiCASE2W KMS timings.
 
-# DPI display: 640x480, RGB666 padhi (skips GPIO 10,11,18,19,26,27)
-dtoverlay=vc4-kms-dpi-generic
-dtparam=hactive=640,hfp=41,hsync=40,hbp=41
-dtparam=vactive=480,vfp=18,vsync=9,vbp=18
-dtparam=clock-frequency=24000000,rgb666-padhi
+auto_initramfs=1
+arm_64bit=1
+arm_boost=1
+disable_overscan=1
+disable_fw_kms_setup=1
+
+# Base DTB parameters (audio + disable internal Pi Zero 2 W ACT LED inside cartridge)
+dtparam=audio=on
+dtparam=act_led_trigger=none
+dtparam=act_led_activelow=on
+
+# KMS display driver (HDMI disabled; full 512 MB RAM available to Linux/CMA)
+dtoverlay=vc4-kms-v3d,nohdmi
+max_framebuffers=2
+
+# GPi Case 2W 640x480 IPS DPI panel (RGB666 padhi: GPIOs 0-9, 12-17, 20-25)
+dtoverlay=vc4-kms-dpi-generic,hactive=640,hfp=20,hsync=2,hbp=20
+dtparam=vactive=480,vfp=1,vsync=1,vbp=2,rgb666-padhi
+dtparam=clock-frequency=19200000
 dtparam=width-mm=60,height-mm=45
+extra_transpose_buffer=2
 
-# Safe shutdown: GPIO 26 power switch -> KEY_POWER -> systemd poweroff
+# GPi Case 2W PWM audio on GPIOs 18 & 19
+dtoverlay=audremap,pins_18_19,swap_lr
+disable_pvt=1
+disable_audio_dither=1
+audio_pwm_mode=2
+
+# GPi Case 2W safe shutdown: GPIO 27 high enables case MCU shutdown sense;
+# GPIO 26 falling edge emits KEY_POWER -> systemd-logind clean poweroff
+gpio=27=op,dh
 dtoverlay=gpio-shutdown,gpio_pin=26

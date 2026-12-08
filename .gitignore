@@ -8,6 +8,7 @@ __pycache__/
 *.xz
 _build/
 gadget/cache/
+gadget/handheld/seed_data/
 tools/pylibs/
 ottentos/krotoa/
 tools/herrij/

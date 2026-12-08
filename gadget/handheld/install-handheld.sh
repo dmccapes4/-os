@@ -1,0 +1,133 @@
+#!/bin/bash
+# Deploy English X11 Boot + Launcher + Koine Greek Reader + ddgr/w3m stack on GPi Case 2W.
+set -euo pipefail
+
+if [[ "$(id -u)" -ne 0 ]]; then
+  echo "Usage: sudo bash $0 [target_user]" >&2
+  exit 1
+fi
+
+TARGET_USER="${1:-${SUDO_USER:-dylan}}"
+TARGET_HOME="$(getent passwd "$TARGET_USER" | cut -d: -f6)"
+if [[ -z "$TARGET_HOME" || ! -d "$TARGET_HOME" ]]; then
+  echo "Target user '$TARGET_USER' home directory not found." >&2
+  exit 1
+fi
+
+HANDHELD_SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# 1. Ensure US English UTF-8 locale (en_US.UTF-8) for X11 and all handheld apps
+if ! locale -a 2>/dev/null | grep -qi '^en_us\.utf-\?8$'; then
+  sed -i 's/^# *\(en_US\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+  locale-gen en_US.UTF-8
+fi
+update-locale LANG=en_US.UTF-8 LC_MESSAGES=en_US.UTF-8
+
+# 2. Ensure minimal X11, Pygame, Greek fonts, espeak-ng, and ddgr/w3m are installed
+export DEBIAN_FRONTEND=noninteractive
+apt-get install -y --no-install-recommends \
+  python3-pygame python3-requests python3-evdev \
+  fonts-dejavu-core fonts-dejavu-extra fonts-noto-core \
+  alsa-utils espeak-ng mpg123 \
+  ddgr w3m \
+  xserver-xorg-core xserver-xorg-input-libinput x11-xserver-utils x11-xkb-utils xinit openbox xterm
+
+# 3. Enable /dev/uinput for 'input' group (used by xterm_gamepad.py in ddgr/w3m)
+echo "uinput" > /etc/modules-load.d/gpi-uinput.conf
+cat > /etc/udev/rules.d/99-gpi-uinput.rules <<'EOF'
+KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"
+EOF
+modprobe uinput || true
+udevadm control --reload-rules && udevadm trigger --sysname-match=uinput || true
+chgrp input /dev/uinput 2>/dev/null || true
+chmod 0660 /dev/uinput 2>/dev/null || true
+
+# 4. Install /opt/gpi-menu, /opt/gpi-reader, /opt/gpi-pad
+install -d -m 0755 /opt/gpi-menu/apps /opt/gpi-reader/rules /opt/gpi-pad
+install -m 0755 "$HANDHELD_SRC/menu/launcher.py" /opt/gpi-menu/launcher.py
+install -m 0644 "$HANDHELD_SRC/menu/apps/"*.json /opt/gpi-menu/apps/
+
+install -m 0755 "$HANDHELD_SRC/reader/main.py" /opt/gpi-reader/main.py
+install -m 0644 \
+  "$HANDHELD_SRC/reader/morphology.py" \
+  "$HANDHELD_SRC/reader/lattice.py" \
+  "$HANDHELD_SRC/reader/audio.py" \
+  "$HANDHELD_SRC/reader/sync_client.py" \
+  /opt/gpi-reader/
+
+if [[ -d "$HANDHELD_SRC/rules" ]]; then
+  install -m 0644 "$HANDHELD_SRC/rules/"*.jsonl /opt/gpi-reader/rules/
+elif [[ -d "$HANDHELD_SRC/../../ottentos/editor/rules" ]]; then
+  install -m 0644 "$HANDHELD_SRC/../../ottentos/editor/rules/"*.jsonl /opt/gpi-reader/rules/
+fi
+
+install -m 0755 "$HANDHELD_SRC/pad/xterm_gamepad.py" /opt/gpi-pad/xterm_gamepad.py
+install -m 0755 "$HANDHELD_SRC/pad/ddgr_session.sh" /opt/gpi-pad/ddgr_session.sh
+
+# 5. Seed /var/lib/gpi-reader/ corpus & lexicon (writable by TARGET_USER for bookmarks/Study Feed)
+install -d -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" /var/lib/gpi-reader /var/lib/gpi-reader/texts /var/lib/gpi-reader/audio
+if [[ -d "$HANDHELD_SRC/seed_data" ]]; then
+  cp -rf "$HANDHELD_SRC/seed_data/." /var/lib/gpi-reader/
+fi
+chown -R "$TARGET_USER:$TARGET_USER" /var/lib/gpi-reader
+
+# 6. Configure borderless maximized Openbox + English .xinitrc + tty1 auto-startx
+install -d -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" "$TARGET_HOME/.config/openbox"
+cat > "$TARGET_HOME/.config/openbox/rc.xml" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <desktops><number>1</number></desktops>
+  <applications>
+    <application class="*">
+      <decor>no</decor>
+      <maximized>true</maximized>
+    </application>
+  </applications>
+</openbox_config>
+EOF
+
+cat > "$TARGET_HOME/.xinitrc" <<'EOF'
+#!/bin/sh
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+setxkbmap -layout us 2>/dev/null || true
+xset s off 2>/dev/null || true
+xset s noblank 2>/dev/null || true
+xset -dpms 2>/dev/null || true
+
+openbox --config-file "$HOME/.config/openbox/rc.xml" &
+exec /usr/bin/python3 /opt/gpi-menu/launcher.py
+EOF
+chmod 0755 "$TARGET_HOME/.xinitrc"
+
+# Add tty1 auto-startx guard to .bash_profile (idempotent, never affects SSH sessions)
+TOUCH_PROFILE="$TARGET_HOME/.bash_profile"
+if [[ ! -f "$TOUCH_PROFILE" ]]; then
+  cat > "$TOUCH_PROFILE" <<'EOF'
+[[ -f ~/.bashrc ]] && . ~/.bashrc
+EOF
+fi
+if ! grep -q "gpi-x11-autostart" "$TOUCH_PROFILE"; then
+  cat >> "$TOUCH_PROFILE" <<'EOF'
+
+# gpi-x11-autostart: launch English X11 handheld UI automatically on physical screen (tty1)
+if [[ -z "${DISPLAY:-}" && "$(tty 2>/dev/null)" == "/dev/tty1" ]]; then
+  export LANG=en_US.UTF-8
+  exec startx -- -nocursor >/tmp/gpi-startx.log 2>&1
+fi
+EOF
+fi
+chown -R "$TARGET_USER:$TARGET_USER" "$TARGET_HOME/.config" "$TARGET_HOME/.xinitrc" "$TOUCH_PROFILE"
+
+# 7. Enable systemd getty@tty1 auto-login and start the X11 handheld UI immediately
+install -d -m 0755 /etc/systemd/system/getty@tty1.service.d
+cat > /etc/systemd/system/getty@tty1.service.d/autologin.conf <<EOF
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin ${TARGET_USER} --noclear %I \$TERM
+EOF
+
+systemctl daemon-reload
+systemctl restart getty@tty1.service
+
+echo "Handheld English X11 stack deployed and started on tty1 for user '${TARGET_USER}'."

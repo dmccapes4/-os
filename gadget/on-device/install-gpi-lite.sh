@@ -7,20 +7,26 @@ if [[ "$(id -u)" -ne 0 ]]; then
   exit 1
 fi
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends \
-  python3 python3-gpiozero python3-rpi.gpio \
   alsa-utils \
   rsync wget ca-certificates
 
+# If boot/gpicase2w-config.txt is active, kernel gpio-shutdown (soc:shutdown_button@1a)
+# and gpio=27=op,dh already manage GPIO 26/27 safe shutdown with 0 MB daemon overhead.
+if grep -q "shutdown_button" /proc/bus/input/devices 2>/dev/null; then
+  echo "Kernel gpio-shutdown active on GPIO 26; skipping userspace retroflag-safe-shutdown.service."
+else
+  apt-get install -y --no-install-recommends python3 python3-rpi.gpio
+  install -d -m 0755 /opt/retroflag
+  SCRIPT_SRC="$SCRIPT_DIR/safe-shutdown-gpi2w.py"
+  [[ -f "$SCRIPT_SRC" ]] || SCRIPT_SRC=/boot/firmware/gpi/safe-shutdown-gpi2w.py
+  install -m 0755 "$SCRIPT_SRC" /opt/retroflag/safe-shutdown-gpi2w.py
 
-install -d -m 0755 /opt/retroflag
-SCRIPT_SRC=/boot/firmware/gpi/safe-shutdown-gpi2w.py
-[[ -f "$SCRIPT_SRC" ]] || SCRIPT_SRC=/boot/gpi/safe-shutdown-gpi2w.py
-install -m 0755 "$SCRIPT_SRC" /opt/retroflag/safe-shutdown-gpi2w.py
-
-cat > /etc/systemd/system/retroflag-safe-shutdown.service <<'EOF'
+  cat > /etc/systemd/system/retroflag-safe-shutdown.service <<'EOF'
 [Unit]
 Description=RetroFlag GPi CASE 2W safe shutdown (GPIO 26)
 After=local-fs.target
@@ -34,6 +40,9 @@ RestartSec=2
 [Install]
 WantedBy=multi-user.target
 EOF
+  systemctl daemon-reload
+  systemctl enable --now retroflag-safe-shutdown.service
+fi
 
 install -d -m 0755 /opt/gpi-reader
 install -d -m 0755 /var/lib/gpi-reader
@@ -81,8 +90,7 @@ SYNC
 chmod 0755 /opt/gpi-reader/sync.sh
 
 systemctl daemon-reload
-systemctl enable retroflag-safe-shutdown.service gpi-sync.timer
-systemctl start retroflag-safe-shutdown.service gpi-sync.timer
+systemctl enable --now gpi-sync.timer
 
-echo "GPi lite stack: safe shutdown + sync timer. Reader app: ship separately (native/SDL)."
+echo "GPi lite stack installed: sync timer active. Reader app: ship separately (native/SDL)."
 echo "Enable sync: cp sync.env.example to /etc/gpi-reader/sync.env"

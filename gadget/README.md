@@ -1,35 +1,119 @@
-# `gadget/` — RetroFlag GPi Case 2W (Raspberry Pi Zero 2 W)
+# `gadget/` — RetroFlag GPi Case 2W Koine Greek Handheld (Raspberry Pi Zero 2 W)
 
-Minimal boot overlay configuration and on-device service scripts for running **Raspberry Pi OS Lite (64-bit)** on a Raspberry Pi Zero 2 W (512 MB RAM, 2.4 GHz Wi-Fi) inside a RetroFlag GPi Case 2W.
+Hardware-verified KMS boot configuration, minimal English X11 launcher, and **640×480 Koine Greek Reader** (`SBLGNT` + `5,466`-lemma MorphGNT English lexicon + spoken audio + `3×3` polytonic lattice + `ddgr`/`w3m`) running on **Debian 12 (Raspberry Pi OS Lite arm64)** inside a RetroFlag GPi Case 2W (`512 MB` RAM, 2.4 GHz Wi-Fi).
+
+## Hardware photographs (`images/gadget-*.jpg`)
+
+| File | Description |
+| --- | --- |
+| [`images/gadget-01-koine-reader-john-1.jpg`](images/gadget-01-koine-reader-john-1.jpg) | **Koine Greek Reader (John 1:1–5)** running on the GPi Case 2W 3.0" `640×480` IPS panel in `WORD MODE`, highlighting `«ἦν»` (`Verb · 3rd person · Imperfect · Active · Indicative · Singular`). |
+| [`images/gadget-02-english-lexicon-arche.jpg`](images/gadget-02-english-lexicon-arche.jpg) | **English Lexicon, Grammar & Pronunciation Modal** inspecting `ἀρχῇ` (`John 1:2`, `Noun · Dative · Singular · Feminine`, `[arkhĒ]`, Strong's `G746`, smooth breathing + circumflex + iota subscript `KP_2`). |
+| [`images/gadget-03-english-app-launcher.jpg`](images/gadget-03-english-app-launcher.jpg) | **English Scroll-Wheel App Launcher** (`10.0.0.159 · RAM 197/416 MB`) listing Koine Greek Reader, Study Feed & Accent Drills, DuckDuckGo Web Search (`ddgr + w3m`), and Sync & System Status. |
+| [`images/gadget-04-ddgr-duckduckgo-terminal.jpg`](images/gadget-04-ddgr-duckduckgo-terminal.jpg) | **DuckDuckGo Terminal Search (`ddgr -n 4` + `w3m`)** in borderless `640×480` X11 `xterm` with `evdev` → `uinput` gamepad mapping. |
+| [`images/gadget-05-system-status-https-sync.jpg`](images/gadget-05-system-status-https-sync.jpg) | **System Status & HTTPS Sync** screen showing `Hostname: gadget`, `Wi-Fi IPv4: 10.0.0.159`, `RAM 196/416 MB`, `GPIO 26/27` safe shutdown, and `GPIO 18/19` PWM stereo audio. |
+
+![GPi Case 2W — Koine Greek Reader (John 1)](images/gadget-01-koine-reader-john-1.jpg)
+
+![GPi Case 2W — English Lexicon & Grammar Modal (ἀρχῇ)](images/gadget-02-english-lexicon-arche.jpg)
+
+![GPi Case 2W — English App Launcher](images/gadget-03-english-app-launcher.jpg)
+
+![GPi Case 2W — DuckDuckGo Terminal Search (ddgr + w3m)](images/gadget-04-ddgr-duckduckgo-terminal.jpg)
+
+![GPi Case 2W — System Status & HTTPS Sync](images/gadget-05-system-status-https-sync.jpg)
+
+---
+
+## Direct `640×480` UI captures (`images/ui-*.png`)
+
+| File | Description |
+| --- | --- |
+| [`images/ui-01-english-app-launcher.png`](images/ui-01-english-app-launcher.png) | English Scroll-Wheel App Launcher (`640×480`, **1. Koine Greek Reader** selected). |
+| [`images/ui-02-koine-reader-john-1-logos.png`](images/ui-02-koine-reader-john-1-logos.png) | Koine Greek Reader on John 1:1 with `λόγος` highlighted and live English gloss/parse in the footer. |
+| [`images/ui-03-english-lexicon-grammar-logos.png`](images/ui-03-english-lexicon-grammar-logos.png) | English Lexicon, Grammar & Pronunciation card for `λόγος` (`λόγος, ου, ὁ`, Strong's `G3056`, Danker/BDAG & Dodson entries). |
+| [`images/ui-04-study-feed-accent-drills.png`](images/ui-04-study-feed-accent-drills.png) | Study Feed & Ottentos `KP_*` accent/breathing drill cards (`φῶς`, `ζωή`, `ἀρχή`, `λόγος`, `KP_2`, `KP_4`, `KP_6`, `KP_8`). |
+| [`images/ui-05-polytonic-3x3-lattice-search.png`](images/ui-05-polytonic-3x3-lattice-search.png) | `3×3` Breath × Cadence polytonic composition lattice (`ἥ` selected) with live search across `5,466` Greek NT lemmas. |
+| [`images/ui-06-sblgnt-chapter-selector.png`](images/ui-06-sblgnt-chapter-selector.png) | SBLGNT chapter selector (`John 1–4`, `1 John 1–5`, `Matthew 4–7`, `Mark 1`). |
+
+![UI — Koine Greek Reader (John 1)](images/ui-02-koine-reader-john-1-logos.png)
+
+![UI — English Lexicon & Grammar (λόγος)](images/ui-03-english-lexicon-grammar-logos.png)
+
+![UI — Study Feed & Accent Drills](images/ui-04-study-feed-accent-drills.png)
+
+![UI — 3x3 Breath x Cadence Lattice & Search](images/ui-05-polytonic-3x3-lattice-search.png)
+
+---
 
 ## Directory layout
 
 ```text
 boot/
-  gpicase2w-config.txt        DPI 640x480 RGB666 display timings + GPIO 26 shutdown overlay
+  gpicase2w-config.txt        Complete KMS /boot/firmware/config.txt (640x480 19.2 MHz DPI, PWM audio, GPIO 26/27 shutdown)
+images/
+  gadget-01-koine-reader-john-1.jpg      Hardware photo: Koine Greek Reader on John 1:1–5
+  gadget-02-english-lexicon-arche.jpg    Hardware photo: English Lexicon & Grammar card (ἀρχῇ)
+  gadget-03-english-app-launcher.jpg     Hardware photo: English Scroll-Wheel App Launcher
+  gadget-04-ddgr-duckduckgo-terminal.jpg Hardware photo: DuckDuckGo terminal search (ddgr + w3m)
+  gadget-05-system-status-https-sync.jpg Hardware photo: System Status & HTTPS Sync screen
+  ui-01-english-app-launcher.png         Native 640x480 capture: English App Launcher
+  ui-02-koine-reader-john-1-logos.png    Native 640x480 capture: Koine Reader on John 1:1 (λόγος)
+  ui-03-english-lexicon-grammar-logos.png Native 640x480 capture: English Lexicon & Grammar modal
+  ui-04-study-feed-accent-drills.png     Native 640x480 capture: Study Feed & KP_* accent drills
+  ui-05-polytonic-3x3-lattice-search.png Native 640x480 capture: 3x3 Breath x Cadence Lattice & search
+  ui-06-sblgnt-chapter-selector.png      Native 640x480 capture: SBLGNT passage picker
 on-device/
-  install-gpi-lite.sh         Installs retroflag-safe-shutdown.service and gpi-sync.timer on the Pi
-  safe-shutdown-gpi2w.py      GPIO 26 power-switch listener + GPIO 27 power-enable hold
+  install-gpi-lite.sh         Installs base audio/sync packages and gpi-sync.timer on the booted Pi
+  safe-shutdown-gpi2w.py      Optional userspace fallback if kernel gpio-shutdown is not enabled
   wifi-fix-on-pi.sh           Diagnostic & NetworkManager reload helper for 2.4 GHz Wi-Fi on the Pi
+handheld/
+  install-handheld.sh         Configures en_US.UTF-8 X11 auto-boot on tty1, Openbox, /opt/gpi-menu, /opt/gpi-reader, /opt/gpi-pad
+  build_seed_bundle.py        Compiles SBLGNT chapters + 5,466-lemma MorphGNT English lexicon into seed_data/
+  menu/
+    launcher.py               640x480 English Scroll-Wheel App Launcher (1. Koine Reader, 2. Study Feed, 3. ddgr+w3m, 4. System)
+    apps/*.json               Extensible launcher plugin manifests
+  reader/
+    main.py                   640x480 Gamepad-first Koine Greek Reader, English Lexicon/Grammar Modal, Study Feed & 3x3 Lattice
+    morphology.py             Plain-English MorphGNT parse decoder, Koine pronunciation cues & diacritic guide
+    lattice.py                3x3 Breath x Cadence + KP_2 Iota Subscript composition engine (ottentos rules/*.jsonl)
+    sync_client.py            SQLite + JSON offline store (/var/lib/gpi-reader/) & optional HTTPS bundle sync
+    audio.py                  Cached ElevenLabs audio playback + offline espeak-ng (-v grc / -v el) fallback
+  pad/
+    ddgr_session.sh           Borderless 640x480 English xterm running BROWSER=w3m ddgr -n 4
+    xterm_gamepad.py          Lightweight evdev -> uinput mapper driving ddgr + w3m with GPi controls
+  tests/
+    test_lattice.py           Unit tests for NFC polytonic Greek composition & phonotactic constraints
+    test_sync_and_morph.py    Unit tests for English morphology decoder, diacritic notes & SQLite store
 sync.env.example              Template for /etc/gpi-reader/sync.env (bundle URL + target directory)
 cache/                        Gitignored local OS image cache (*.img.xz)
 ```
 
-## Provisioning workflow
+## Provisioning & deployment workflow
 
-1. **Flash standard Raspberry Pi OS Lite (arm64)** using **Raspberry Pi Imager**, configuring hostname, SSH, user credentials, and 2.4 GHz Wi-Fi directly in Imager's OS customization settings.
-2. **Enable the GPi Case 2W LCD & power switch** (only when moving the Zero 2 W into the GPi Case — do not enable DPI routing while testing on bare-board HDMI):
-   - Comment out `dtoverlay=vc4-kms-v3d` in `/boot/firmware/config.txt` if present.
-   - Append the contents of [`boot/gpicase2w-config.txt`](boot/gpicase2w-config.txt) (`vc4-kms-dpi-generic` 640×480 timings and `gpio-shutdown` on GPIO 26) to `/boot/firmware/config.txt`.
-3. **Install on-device services over SSH:**
-   Copy `on-device/` and `sync.env.example` to the booted Pi and run:
+1. **Flash standard Raspberry Pi OS Lite (arm64)** using **Raspberry Pi Imager**, configuring hostname (`gadget`), SSH, user credentials, and 2.4 GHz Wi-Fi directly in Imager's OS customization settings.
+2. **Apply `/boot/firmware/config.txt` over SSH** (or on the boot partition) and reboot:
+   - Replace `/boot/firmware/config.txt` with [`boot/gpicase2w-config.txt`](boot/gpicase2w-config.txt).
+   - Keeps `dtoverlay=vc4-kms-v3d,nohdmi` enabled, drives the GPi Case 2W panel at `19.2 MHz` (`rgb666-padhi`), leaves all ~416 MiB Linux RAM intact, routes stereo PWM audio to `GPIO 18/19`, and enables kernel safe shutdown on `GPIO 26` + `GPIO 27`.
+3. **Build the offline Koine Greek seed bundle (on host) and deploy over SSH:**
    ```sh
-   sudo bash install-gpi-lite.sh
+   ./.venv/bin/python gadget/handheld/build_seed_bundle.py
+   scp -r gadget/on-device gadget/handheld gadget/sync.env.example dylan@gadget.local:~/gpi/
+   scp ottentos/editor/rules/*.jsonl dylan@gadget.local:~/gpi/handheld/rules/
+   ssh dylan@gadget.local 'sudo bash ~/gpi/on-device/install-gpi-lite.sh && sudo bash ~/gpi/handheld/install-handheld.sh dylan'
    ```
-   To enable periodic bundle pulls (`gpi-sync.timer`), copy `sync.env.example` to `/etc/gpi-reader/sync.env` on the Pi and set `GPI_SYNC_URL`.
 
-## Hardware notes
+## Verified GPi Case 2W controls
 
-- **512 MB RAM budget:** Do not install Chromium, Electron, or heavy desktop environments; target apps render directly via framebuffer/SDL2 or lightweight X11 + `xterm`.
-- **2.4 GHz Wi-Fi only:** The Pi Zero 2 W radio does not support 5 GHz SSIDs. Use `on-device/wifi-fix-on-pi.sh` and `nmcli` to inspect NetworkManager state if association fails.
-- **Battery-bay micro-USB:** Wired exclusively to the RetroFlag case gamepad MCU (`045e:028e`), not to the Pi's USB OTG data lines.
+- **D-Pad (Hat mode):** `AXIS 6` (`Hat0X`), `AXIS 7` (`Hat0Y`) — Navigate words/letters, scroll modals, or move across the 3×3 Lattice.
+- **Face buttons (`045e:028e` Xbox `xpad` vs Game Boy faceplate):**
+  - `A` (`BTN 1`, East): Open English Lexicon & Grammar card / Confirm / Speak in modal
+  - `B` (`BTN 0`, South): Back / Dismiss modal / Clear selection
+  - `Y` (`BTN 2`, West): Toggle `WORD` ↔ `CHAR` cursor mode (in modal: Save card to Study Feed; in Lattice: Toggle `KP_2` Iota Subscript)
+  - `X` (`BTN 3`, North): Toggle `PICK WORDS` multi-word phrase mode (in modal: Hellenistic TTS)
+- **Shoulders & system:**
+  - `L` / `R` (`BTN 4` / `BTN 5`): Previous / Next Greek chapter (or cycle base vowel in 3×3 Lattice)
+  - `Start` (`BTN 7`): Speak highlighted Greek word, letter, or phrase immediately
+  - `Select` (`BTN 6`): Open English Quick Menu (`Passages`, `Study Feed`, `3x3 Lattice Search`, `HTTPS Sync`, `Exit to Launcher`)
+  - `Home` (`BTN 8`): Return directly to English App Launcher
+- **Side wheels:** Left-edge wheel adjusts LCD backlight brightness; right-edge wheel adjusts speaker/headphone analog volume.
+- **Battery-bay micro-USB:** Wired exclusively to the RetroFlag case gamepad MCU, not to the Pi's USB OTG data lines.

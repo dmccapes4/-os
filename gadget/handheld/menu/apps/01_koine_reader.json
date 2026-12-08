@@ -1,0 +1,7 @@
+{
+  "id": "koine-reader",
+  "badge": "ΑΩ",
+  "name": "1. Koine Greek Reader",
+  "subtitle": "SBLGNT Passages · English Grammar, Lexicon & Spoken Audio",
+  "exec": ["/usr/bin/python3", "/opt/gpi-reader/main.py", "--mode", "reader"]
+}

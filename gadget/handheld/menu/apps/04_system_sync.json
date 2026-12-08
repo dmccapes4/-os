@@ -1,0 +1,7 @@
+{
+  "id": "system-sync",
+  "badge": "SYS",
+  "name": "4. Sync & System Status",
+  "subtitle": "HTTPS Bundle Sync, Wi-Fi IP, RAM Budget & Safe Power Off",
+  "exec": []
+}

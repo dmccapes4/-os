@@ -1,0 +1,7 @@
+{
+  "id": "study-feed",
+  "badge": "ῆ",
+  "name": "2. Study Feed & Accent Drills",
+  "subtitle": "Saved Greek Words, Letters & Ottentos KP_* Diacritic Cards",
+  "exec": ["/usr/bin/python3", "/opt/gpi-reader/main.py", "--mode", "study"]
+}
