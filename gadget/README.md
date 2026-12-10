@@ -91,6 +91,7 @@ handheld/
     script_makefile.py        Discovers /scripts (+x), syncs /scripts/Makefile, and manages [A,B,X,Y,R,L] -> Make targets
     script_deck.py            624x294 floating RetroFlag Script Deck overlay for binding [A,B,X,Y,R,L] to /scripts targets
     xterm_gamepad.py          evdev -> uinput ASCII emitter, ddgr/w3m controller, and Terminal /scripts/Makefile dispatcher
+    gpi_video.py              Async polling & fullscreen MP4 client for gadget.dylanmccapes.systems/video
   scripts/
     Makefile                  Default /scripts/Makefile binding B -> hello_gadget (make -s -C /scripts btn-B)
     hello_gadget.sh           Starter executable script bound to B in Terminal mode
@@ -101,6 +102,11 @@ handheld/
     test_sync_and_morph.py    Unit tests for English morphology decoder, diacritic notes & SQLite store
     test_system_ops.py        Unit tests for BlueZ BLE device parsing and vcgencmd throttle bitmask decoding
     test_wifi_nm.py           Unit tests for NetworkManager boot-priority ordering, nmcli argv safety & Wi-Fi keyboard
+video_service/
+  server.py                   gadget.dylanmccapes.systems/video YouTube -> 640x480 H.264/AAC MP4 service
+  gadget-video.service        User systemd unit (127.0.0.1:8778, 4 GiB LRU cache)
+  nginx-gadget.conf           Cloudflare Origin TLS nginx vhost for gadget.dylanmccapes.systems
+  deploy.sh                   Installs nginx vhost and reloads nginx
 sync.env.example              Template for /etc/gpi-reader/sync.env (bundle URL + target directory)
 cache/                        Gitignored local OS image cache (*.img.xz)
 ```

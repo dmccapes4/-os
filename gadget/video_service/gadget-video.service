@@ -1,0 +1,28 @@
+# systemd USER unit for gadget.dylanmccapes.systems/video
+#
+# Install & start (no sudo needed):
+#   mkdir -p ~/.config/systemd/user
+#   cp /home/dylanmccapes/dev/kyrios-os/gadget/video_service/gadget-video.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now gadget-video.service
+
+[Unit]
+Description=Gadget YouTube -> 640x480 MP4 service (gadget.dylanmccapes.systems/video)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/dev/kyrios-os/gadget/video_service
+Environment=PYTHONUNBUFFERED=1
+Environment=GADGET_VIDEO_HOST=127.0.0.1
+Environment=GADGET_VIDEO_PORT=8778
+Environment=GADGET_VIDEO_CACHE_DIR=%h/.cache/gadget-video
+Environment=GADGET_VIDEO_MAX_CACHE_BYTES=4294967296
+EnvironmentFile=-%h/.config/gadget-video/config.env
+ExecStart=/usr/bin/python3 %h/dev/kyrios-os/gadget/video_service/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
