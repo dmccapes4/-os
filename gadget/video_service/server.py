@@ -24,6 +24,8 @@ import tempfile
 import threading
 import time
 from urllib.parse import parse_qs, quote, urlparse
+import urllib.error
+import urllib.request
 
 HOST = os.environ.get("GADGET_VIDEO_HOST", "127.0.0.1")
 PORT = int(os.environ.get("GADGET_VIDEO_PORT", "8778"))
@@ -40,6 +42,11 @@ MAX_CACHE_BYTES = int(
 MAX_DURATION_SEC = int(os.environ.get("GADGET_VIDEO_MAX_DURATION_SEC", str(4 * 3600)))
 SYNC_WAIT_SEC = float(os.environ.get("GADGET_VIDEO_SYNC_WAIT_SEC", "75.0"))
 API_TOKEN = os.environ.get("GADGET_VIDEO_TOKEN", "").strip()
+
+OLLAMA_BASE_URL = os.environ.get("GADGET_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+DEFAULT_CHAT_MODEL = os.environ.get("GADGET_CHAT_MODEL", "qwen3:8b").strip() or "qwen3:8b"
+CHAT_TIMEOUT_SEC = float(os.environ.get("GADGET_CHAT_TIMEOUT_SEC", "180.0"))
+MODEL_NAME_RE = re.compile(r"^[A-Za-z0-9._:/-]{1,80}$")
 
 YT_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 ALLOWED_YT_HOSTS = {
@@ -860,6 +867,244 @@ class GadgetVideoHandler(BaseHTTPRequestHandler):
         # Still processing after SYNC_WAIT_SEC: return browser auto-refresh page
         self._send_bytes(HTTPStatus.ACCEPTED, render_wait_html(job), "text/html; charset=utf-8", head_only=head_only)
 
+    def _handle_chat_health(self, head_only: bool = False) -> None:
+        try:
+            req = urllib.request.Request(f"{OLLAMA_BASE_URL}/api/tags", method="GET")
+            with urllib.request.urlopen(req, timeout=4.0) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="replace"))
+            models = [
+                str(m.get("name") or "")
+                for m in (data.get("models") or [])
+                if isinstance(m, dict) and m.get("name")
+            ]
+            self._send_json(
+                HTTPStatus.OK,
+                {
+                    "ok": True,
+                    "service": "gadget-chat",
+                    "default_model": DEFAULT_CHAT_MODEL,
+                    "model_ready": DEFAULT_CHAT_MODEL in models,
+                    "models": models,
+                },
+                head_only=head_only,
+            )
+        except Exception as exc:
+            self._send_json(
+                HTTPStatus.BAD_GATEWAY,
+                {
+                    "ok": False,
+                    "service": "gadget-chat",
+                    "default_model": DEFAULT_CHAT_MODEL,
+                    "error": f"Ollama unreachable: {exc}",
+                },
+                head_only=head_only,
+            )
+
+    def _handle_chat_post(self, qs: dict[str, list[str]]) -> None:
+        length = int(self.headers.get("Content-Length") or "0")
+        if length > 256 * 1024:
+            self._send_json(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "Chat request body too large (max 256 KiB)"})
+            return
+
+        raw_body = self.rfile.read(length).decode("utf-8", errors="replace") if length > 0 else ""
+        ctype = (self.headers.get("Content-Type") or "").lower()
+
+        model = (qs.get("model") or [DEFAULT_CHAT_MODEL])[0].strip() or DEFAULT_CHAT_MODEL
+        stream = (qs.get("stream") or ["0"])[0].lower() in ("1", "true", "yes")
+        think = (qs.get("think") or ["0"])[0].lower() in ("1", "true", "yes")
+        plain_text = (qs.get("format") or [""])[0].lower() == "text"
+        system_prompt = (qs.get("system") or [""])[0].strip()
+        options: dict[str, object] | None = None
+        messages: list[dict[str, str]] = []
+
+        if raw_body:
+            if "application/json" in ctype or raw_body.lstrip().startswith("{"):
+                try:
+                    data = json.loads(raw_body)
+                except Exception:
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid JSON body"})
+                    return
+                if not isinstance(data, dict):
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "JSON body must be an object"})
+                    return
+                if data.get("model"):
+                    model = str(data["model"]).strip()
+                if "stream" in data:
+                    stream = bool(data["stream"])
+                if "think" in data:
+                    think = bool(data["think"])
+                if data.get("format") == "text":
+                    plain_text = True
+                if isinstance(data.get("options"), dict):
+                    options = data["options"]
+                if data.get("system") and isinstance(data["system"], str):
+                    system_prompt = data["system"].strip()
+
+                raw_msgs = data.get("messages")
+                if isinstance(raw_msgs, list):
+                    for item in raw_msgs:
+                        if isinstance(item, dict):
+                            role = str(item.get("role") or "user").strip().lower()
+                            content = str(item.get("content") or "")
+                            if role in ("system", "user", "assistant", "tool") and content != "":
+                                messages.append({"role": role, "content": content})
+
+                if not messages:
+                    prompt = str(data.get("prompt") or data.get("q") or data.get("message") or "").strip()
+                    if prompt:
+                        if system_prompt:
+                            messages.append({"role": "system", "content": system_prompt})
+                        messages.append({"role": "user", "content": prompt})
+            elif "application/x-www-form-urlencoded" in ctype:
+                fqs = parse_qs(raw_body)
+                prompt = (fqs.get("prompt") or fqs.get("q") or [""])[0].strip()
+                if fqs.get("model"):
+                    model = fqs["model"][0].strip() or model
+                if fqs.get("think"):
+                    think = fqs["think"][0].lower() in ("1", "true", "yes")
+                if prompt:
+                    if system_prompt:
+                        messages.append({"role": "system", "content": system_prompt})
+                    messages.append({"role": "user", "content": prompt})
+            else:
+                prompt = raw_body.strip()
+                if prompt:
+                    if system_prompt:
+                        messages.append({"role": "system", "content": system_prompt})
+                    messages.append({"role": "user", "content": prompt})
+
+        if not messages:
+            q_fallback = (qs.get("q") or qs.get("prompt") or [""])[0].strip()
+            if q_fallback:
+                if system_prompt:
+                    messages.append({"role": "system", "content": system_prompt})
+                messages.append({"role": "user", "content": q_fallback})
+
+        if not messages:
+            self._send_json(
+                HTTPStatus.BAD_REQUEST,
+                {"error": "Provide 'messages' list or 'prompt' string in POST /chat."},
+            )
+            return
+
+        if not MODEL_NAME_RE.fullmatch(model):
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid model name"})
+            return
+
+        self._proxy_ollama_chat(
+            model=model,
+            messages=messages,
+            stream=stream,
+            think=think,
+            options=options,
+            plain_text=plain_text,
+            head_only=False,
+        )
+
+    def _proxy_ollama_chat(
+        self,
+        *,
+        model: str,
+        messages: list[dict[str, str]],
+        stream: bool,
+        think: bool,
+        options: dict[str, object] | None,
+        plain_text: bool = False,
+        head_only: bool = False,
+    ) -> None:
+        if not MODEL_NAME_RE.fullmatch(model):
+            self._send_json(HTTPStatus.BAD_REQUEST, {"error": "Invalid model name"}, head_only=head_only)
+            return
+
+        payload: dict[str, object] = {
+            "model": model,
+            "messages": messages,
+            "stream": bool(stream and not head_only),
+            "think": bool(think),
+        }
+        if options:
+            payload["options"] = options
+
+        body_bytes = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(
+            f"{OLLAMA_BASE_URL}/api/chat",
+            data=body_bytes,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+
+        try:
+            upstream = urllib.request.urlopen(req, timeout=CHAT_TIMEOUT_SEC)
+        except urllib.error.HTTPError as exc:
+            err_raw = ""
+            try:
+                err_raw = exc.read().decode("utf-8", errors="replace")[:500]
+            except Exception:
+                pass
+            self._send_json(
+                HTTPStatus.BAD_GATEWAY,
+                {"ok": False, "error": f"Ollama HTTP {exc.code}", "detail": err_raw},
+                head_only=head_only,
+            )
+            return
+        except Exception as exc:
+            self._send_json(
+                HTTPStatus.BAD_GATEWAY,
+                {"ok": False, "error": f"Ollama request failed: {exc}"},
+                head_only=head_only,
+            )
+            return
+
+        with upstream:
+            if stream and not head_only:
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+                self.send_header("Cache-Control", "no-store")
+                self.send_header("X-Accel-Buffering", "no")
+                self.end_headers()
+                try:
+                    for raw_line in upstream:
+                        if not raw_line:
+                            continue
+                        self.wfile.write(raw_line if raw_line.endswith(b"\n") else raw_line + b"\n")
+                        self.wfile.flush()
+                except (BrokenPipeError, ConnectionResetError):
+                    return
+                return
+
+            raw_resp = upstream.read().decode("utf-8", errors="replace")
+            try:
+                parsed = json.loads(raw_resp)
+            except Exception:
+                self._send_json(
+                    HTTPStatus.BAD_GATEWAY,
+                    {"ok": False, "error": "Invalid JSON returned from Ollama"},
+                    head_only=head_only,
+                )
+                return
+
+            msg = parsed.get("message") if isinstance(parsed, dict) else {}
+            if not isinstance(msg, dict):
+                msg = {}
+            reply = str(msg.get("content") or "")
+
+            if plain_text:
+                out = (reply + ("\n" if not reply.endswith("\n") else "")).encode("utf-8")
+                self._send_bytes(HTTPStatus.OK, out, "text/plain; charset=utf-8", head_only=head_only)
+                return
+
+            result: dict[str, object] = {
+                "ok": True,
+                "model": parsed.get("model") or model,
+                "reply": reply,
+                "message": msg,
+                "done": bool(parsed.get("done", True)),
+            }
+            for k in ("done_reason", "total_duration", "eval_count", "eval_duration"):
+                if isinstance(parsed, dict) and k in parsed:
+                    result[k] = parsed[k]
+            self._send_json(HTTPStatus.OK, result, head_only=head_only)
+
     def _dispatch(self, head_only: bool = False) -> None:
         parsed = urlparse(self.path)
         path = parsed.path.rstrip("/") or "/"
@@ -875,6 +1120,46 @@ class GadgetVideoHandler(BaseHTTPRequestHandler):
                 {"ok": True, "service": "gadget-video", **JOBS.cache_stats()},
                 head_only=head_only,
             )
+            return
+
+        if path in ("/chat/health", "/video/chat/health"):
+            self._handle_chat_health(head_only=head_only)
+            return
+
+        if path in ("/chat", "/video/chat"):
+            raw_prompt = (qs.get("q") or qs.get("prompt") or [""])[0].strip()
+            if raw_prompt:
+                model = (qs.get("model") or [DEFAULT_CHAT_MODEL])[0].strip() or DEFAULT_CHAT_MODEL
+                think = (qs.get("think") or ["0"])[0].lower() in ("1", "true", "yes")
+                system_prompt = (qs.get("system") or [""])[0].strip()
+                msgs: list[dict[str, str]] = []
+                if system_prompt:
+                    msgs.append({"role": "system", "content": system_prompt})
+                msgs.append({"role": "user", "content": raw_prompt})
+                self._proxy_ollama_chat(
+                    model=model,
+                    messages=msgs,
+                    stream=False,
+                    think=think,
+                    options=None,
+                    plain_text=(qs.get("format") or [""])[0].lower() == "text",
+                    head_only=head_only,
+                )
+            else:
+                self._send_json(
+                    HTTPStatus.OK,
+                    {
+                        "ok": True,
+                        "service": "gadget.dylanmccapes.systems/chat",
+                        "default_model": DEFAULT_CHAT_MODEL,
+                        "usage": {
+                            "post_json": 'POST /chat {"messages":[{"role":"user","content":"..."}], "model":"qwen3:8b", "stream":false}',
+                            "post_prompt": 'POST /chat {"prompt":"...", "model":"qwen3:8b"}',
+                            "get_quick": "GET /chat?q=hello",
+                        },
+                    },
+                    head_only=head_only,
+                )
             return
 
         if path in ("/", "/video"):
@@ -950,8 +1235,12 @@ class GadgetVideoHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.UNAUTHORIZED, {"error": "Unauthorized"})
             return
 
+        if path in ("/chat", "/video/chat"):
+            self._handle_chat_post(qs)
+            return
+
         if path not in ("/", "/video"):
-            self._send_json(HTTPStatus.NOT_FOUND, {"error": "POST only supported on /video"})
+            self._send_json(HTTPStatus.NOT_FOUND, {"error": "POST only supported on /video or /chat"})
             return
 
         length = int(self.headers.get("Content-Length") or "0")

@@ -15,13 +15,28 @@ import select
 import signal
 import sys
 import time
+import traceback
 
 import evdev
 from evdev import UInput, ecodes as e
 
+from clipboard_io import (
+    get_tmux_state,
+    read_clipboard,
+    tmux_cancel_copy_mode,
+    tmux_copy_and_paste_active,
+    tmux_copy_current_line,
+    tmux_jump_line_edge,
+    tmux_move_copy_cursor,
+    tmux_paste_text,
+    tmux_scroll_down,
+    tmux_scroll_up,
+    tmux_toggle_mark_or_copy,
+)
 from osk_popup import (
     ABS_HAT0X,
     ABS_HAT0Y,
+    DEFAULT_QUICK_TOKENS,
     EV_BTN_A,
     EV_BTN_B,
     EV_BTN_FLAG,
@@ -31,6 +46,8 @@ from osk_popup import (
     EV_BTN_START,
     EV_BTN_X,
     EV_BTN_Y,
+    SHELL_QUICK_TOKENS,
+    close_popup_window,
     get_fonts,
     run_popup_on_evdev,
 )
@@ -49,6 +66,8 @@ _SLOT_BY_EV: dict[int, str] = {
 # US QWERTY ASCII -> (evdev keycode, shift_required)
 _UNSHIFTED_MAP: dict[str, int] = {
     " ": e.KEY_SPACE,
+    "\n": e.KEY_ENTER,
+    "\t": e.KEY_TAB,
     "0": e.KEY_0,
     "1": e.KEY_1,
     "2": e.KEY_2,
@@ -190,6 +209,63 @@ def is_w3m_active(root_pid: int) -> bool:
     return False
 
 
+_SHELL_COMMS = {"bash", "sh", "dash", "zsh", "ash", "fish"}
+
+
+def shell_foreground_state(root_pid: int) -> tuple[bool, bool]:
+    """Return (shell_idle, in_qwen_chat) for active tmux pane or xterm descendants."""
+    tmux_st = get_tmux_state()
+    walk_root = tmux_st.pane_pid if (tmux_st.active and tmux_st.pane_pid > 0) else root_pid
+    if walk_root <= 0:
+        return (True, False)
+    children_by_ppid: dict[int, list[tuple[int, str]]] = {}
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            stat = (entry / "stat").read_text(encoding="utf-8", errors="ignore")
+            lparen = stat.find("(")
+            rparen = stat.rfind(")")
+            if lparen < 0 or rparen < 0:
+                continue
+            pid = int(stat[:lparen].strip())
+            comm = stat[lparen + 1 : rparen]
+            rest = stat[rparen + 2 :].split()
+            ppid = int(rest[1])
+            children_by_ppid.setdefault(ppid, []).append((pid, comm))
+        except Exception:
+            continue
+
+    descendants: list[tuple[int, str]] = []
+    stack = [walk_root]
+    seen: set[int] = set()
+    while stack:
+        cur = stack.pop()
+        if cur in seen:
+            continue
+        seen.add(cur)
+        for cpid, comm in children_by_ppid.get(cur, ()):
+            descendants.append((cpid, comm))
+            stack.append(cpid)
+
+    if not descendants:
+        return (True, False)
+
+    in_qwen_chat = False
+    for dpid, _comm in descendants:
+        try:
+            cmdline = Path(f"/proc/{dpid}/cmdline").read_bytes().decode("utf-8", errors="ignore")
+            if "qwen_chat" in cmdline:
+                in_qwen_chat = True
+                break
+        except Exception:
+            continue
+
+    leaves = [(dpid, comm) for dpid, comm in descendants if not children_by_ppid.get(dpid)]
+    shell_idle = all(comm in _SHELL_COMMS for _dpid, comm in leaves) if leaves else True
+    return (shell_idle, in_qwen_chat)
+
+
 def emit_tap(ui: UInput, keycode: int, shift: bool = False, ctrl: bool = False, hold_s: float = 0.010) -> None:
     if ctrl:
         ui.write(e.EV_KEY, e.KEY_LEFTCTRL, 1)
@@ -282,11 +358,43 @@ def main() -> int:
     hat_x = 0
     hat_y = 0
     hat_repeat_at = 0.0
-    turbo_code = 0
-    turbo_hits: list[float] = []
-    pending_slot: tuple[str, float] | None = None
+    scroll_dir = 0
+    scroll_repeat_at = 0.0
+
+    def move_dpad_step(ui: UInput, dx: int, dy: int) -> None:
+        if shell_mode and tmux_move_copy_cursor(dx, dy):
+            return
+        if dx < 0:
+            emit_tap(ui, e.KEY_LEFT)
+        elif dx > 0:
+            emit_tap(ui, e.KEY_RIGHT)
+        if dy < 0:
+            emit_tap(ui, e.KEY_UP)
+        elif dy > 0:
+            emit_tap(ui, e.KEY_DOWN)
+
+    def do_scroll(ui: UInput, direction: int) -> None:
+        if direction < 0:
+            if not tmux_scroll_up():
+                emit_tap(ui, e.KEY_PAGEUP, shift=True)
+        elif direction > 0:
+            if not tmux_scroll_down():
+                emit_tap(ui, e.KEY_PAGEDOWN, shift=True)
+
+    def paste_into_terminal(ui: UInput, text: str, press_enter: bool = False) -> None:
+        if not text:
+            return
+        if tmux_paste_text(text):
+            if press_enter:
+                time.sleep(0.025)
+                emit_tap(ui, e.KEY_ENTER)
+        else:
+            emit_text(ui, text, clear_line=False, press_enter=press_enter)
 
     def run_bound_slot(ui: UInput, slot: str) -> None:
+        shell_idle, _in_chat = shell_foreground_state(target_pid)
+        if not shell_idle:
+            return
         cmd = bound_make_command(slot, DEFAULT_SCRIPTS_DIR)
         if cmd:
             time.sleep(0.03)
@@ -294,22 +402,31 @@ def main() -> int:
 
     def summon_popup(ui: UInput, prefix_slash: bool = False) -> bool:
         """Open keyboard/wheel popup; return True if user requested full app exit."""
-        nonlocal preferred_mode, debounce_until, flag_down_at, hat_x, hat_y, pending_slot
+        nonlocal preferred_mode, debounce_until, flag_down_at, hat_x, hat_y, scroll_dir
         flag_down_at = None
         hat_x = 0
         hat_y = 0
-        pending_slot = None
-        turbo_hits.clear()
+        scroll_dir = 0
+        if shell_mode:
+            tmux_cancel_copy_mode(clear_selection_first=False)
         in_w3m_before = (not shell_mode) and is_w3m_active(target_pid)
         if prefix_slash and in_w3m_before:
             emit_tap(ui, e.KEY_SLASH)
             time.sleep(0.03)
 
-        res = run_popup_on_evdev(
-            dev,
-            initial_mode=preferred_mode,
-            history_path=shell_hist if shell_mode else ddgr_hist,
-        )
+        try:
+            res = run_popup_on_evdev(
+                dev,
+                initial_mode=preferred_mode,
+                history_path=shell_hist if shell_mode else ddgr_hist,
+                quick_tokens=SHELL_QUICK_TOKENS if shell_mode else DEFAULT_QUICK_TOKENS,
+            )
+        except Exception:
+            traceback.print_exc()
+            close_popup_window()
+            debounce_until = time.monotonic() + 0.28
+            return False
+
         preferred_mode = res.mode
         debounce_until = time.monotonic() + 0.28
 
@@ -320,8 +437,10 @@ def main() -> int:
         if res.submitted and res.text.strip():
             # Let Openbox settle focus back onto xterm after popup window unmaps
             time.sleep(0.055)
-            if shell_mode:
-                emit_text(ui, res.text, clear_line=False, press_enter=True)
+            if shell_mode and res.text.strip() == "^C":
+                emit_tap(ui, e.KEY_C, ctrl=True)
+            elif shell_mode:
+                paste_into_terminal(ui, res.text, press_enter=True)
             else:
                 in_w3m_now = is_w3m_active(target_pid)
                 emit_text(ui, res.text.strip(), clear_line=not in_w3m_now, press_enter=True)
@@ -329,14 +448,20 @@ def main() -> int:
 
     def summon_script_deck(ui: UInput) -> bool:
         """Open RetroFlag Script Deck over xterm; return True if exiting terminal."""
-        nonlocal debounce_until, flag_down_at, hat_x, hat_y, pending_slot
+        nonlocal debounce_until, flag_down_at, hat_x, hat_y, scroll_dir
         flag_down_at = None
         hat_x = 0
         hat_y = 0
-        pending_slot = None
-        turbo_hits.clear()
+        scroll_dir = 0
 
-        deck_res = run_script_deck_on_evdev(dev, DEFAULT_SCRIPTS_DIR)
+        try:
+            deck_res = run_script_deck_on_evdev(dev, DEFAULT_SCRIPTS_DIR)
+        except Exception:
+            traceback.print_exc()
+            close_popup_window()
+            debounce_until = time.monotonic() + 0.28
+            return False
+
         debounce_until = time.monotonic() + 0.28
 
         if deck_res.exit_app:
@@ -344,6 +469,10 @@ def main() -> int:
             return True
         if deck_res.open_keyboard:
             return summon_popup(ui)
+        if deck_res.paste_clipboard:
+            time.sleep(0.055)
+            paste_into_terminal(ui, read_clipboard(), press_enter=False)
+            return False
         if deck_res.run_slot:
             time.sleep(0.055)
             run_bound_slot(ui, deck_res.run_slot)
@@ -358,28 +487,18 @@ def main() -> int:
                 return 0
 
             if (hat_x != 0 or hat_y != 0) and now >= hat_repeat_at:
-                if hat_x < 0:
-                    emit_tap(ui, e.KEY_LEFT)
-                elif hat_x > 0:
-                    emit_tap(ui, e.KEY_RIGHT)
-                if hat_y < 0:
-                    emit_tap(ui, e.KEY_UP)
-                elif hat_y > 0:
-                    emit_tap(ui, e.KEY_DOWN)
-                hat_repeat_at = now + 0.095
+                move_dpad_step(ui, hat_x, hat_y)
+                hat_repeat_at = now + 0.085
 
-            if pending_slot is not None and now >= pending_slot[1]:
-                slot_to_run = pending_slot[0]
-                pending_slot = None
-                turbo_hits.clear()
-                run_bound_slot(ui, slot_to_run)
+            if shell_mode and scroll_dir != 0 and now >= scroll_repeat_at:
+                do_scroll(ui, scroll_dir)
+                scroll_repeat_at = now + 0.14
 
-            if pending_slot is not None:
-                timeout = 0.025
-            elif hat_x != 0 or hat_y != 0 or flag_down_at is not None:
-                timeout = 0.04
-            else:
-                timeout = 0.25
+            timeout = (
+                0.04
+                if (hat_x != 0 or hat_y != 0 or flag_down_at is not None or scroll_dir != 0)
+                else 0.25
+            )
             rlist, _, _ = select.select([dev.fd], [], [], timeout)
             if not rlist:
                 continue
@@ -394,22 +513,16 @@ def main() -> int:
                         nx = -1 if ev.value < 0 else (1 if ev.value > 0 else 0)
                         if nx != hat_x:
                             hat_x = nx
-                            if nx < 0:
-                                emit_tap(ui, e.KEY_LEFT)
-                                hat_repeat_at = now + 0.25
-                            elif nx > 0:
-                                emit_tap(ui, e.KEY_RIGHT)
-                                hat_repeat_at = now + 0.25
+                            if nx != 0:
+                                move_dpad_step(ui, nx, 0)
+                                hat_repeat_at = now + 0.24
                     elif ev.code == ABS_HAT0Y:
                         ny = -1 if ev.value < 0 else (1 if ev.value > 0 else 0)
                         if ny != hat_y:
                             hat_y = ny
-                            if ny < 0:
-                                emit_tap(ui, e.KEY_UP)
-                                hat_repeat_at = now + 0.24
-                            elif ny > 0:
-                                emit_tap(ui, e.KEY_DOWN)
-                                hat_repeat_at = now + 0.24
+                            if ny != 0:
+                                move_dpad_step(ui, 0, ny)
+                                hat_repeat_at = now + 0.22
 
                 elif ev.type == e.EV_KEY:
                     if ev.code == EV_BTN_FLAG:
@@ -429,46 +542,66 @@ def main() -> int:
                                     return 0
                         continue
 
-                    if shell_mode:
-                        # Star / Turbo MCU button: direct 317/318 if emitted, or Star+Button rapid turbo burst
-                        if ev.code in (EV_BTN_THUMBL, EV_BTN_THUMBR) and ev.value == 1:
-                            if summon_popup(ui):
-                                return 0
-                            continue
-
-                        if ev.code in _SLOT_BY_EV:
-                            slot = _SLOT_BY_EV[ev.code]
-                            if ev.value == 1:
-                                if turbo_code != ev.code or (turbo_hits and (now - turbo_hits[-1]) > 0.125):
-                                    turbo_code = ev.code
-                                    turbo_hits = [now]
-                                else:
-                                    pending_slot = None
-                                    turbo_hits.append(now)
-                                if len(turbo_hits) >= 3:
-                                    turbo_hits.clear()
-                                    pending_slot = None
-                                    if summon_popup(ui):
-                                        return 0
-                            elif ev.value == 0 and len(turbo_hits) == 1 and turbo_code == ev.code:
-                                pending_slot = (slot, now + 0.095)
-                            continue
-
-                        if ev.value != 1:
-                            continue
-
-                        if ev.code == EV_BTN_SELECT:
-                            emit_tap(ui, e.KEY_C, ctrl=True)
-                        elif ev.code == EV_BTN_START:
-                            emit_tap(ui, e.KEY_ENTER)
+                    if shell_mode and ev.code in (EV_BTN_L, EV_BTN_R):
+                        if ev.value == 1:
+                            scroll_dir = -1 if ev.code == EV_BTN_L else 1
+                            do_scroll(ui, scroll_dir)
+                            scroll_repeat_at = now + 0.28
+                        elif ev.value == 0:
+                            if (ev.code == EV_BTN_L and scroll_dir < 0) or (ev.code == EV_BTN_R and scroll_dir > 0):
+                                scroll_dir = 0
                         continue
 
                     if ev.value != 1:
                         continue
 
+                    # Dedicated Keyboard button (Select = 314): never overloaded anywhere.
                     if ev.code == EV_BTN_SELECT:
                         if summon_popup(ui):
                             return 0
+                        continue
+
+                    if shell_mode:
+                        if ev.code in (EV_BTN_THUMBL, EV_BTN_THUMBR):
+                            if summon_popup(ui):
+                                return 0
+                            continue
+
+                        tmux_st = get_tmux_state()
+                        if tmux_st.active and tmux_st.in_copy_mode:
+                            if ev.code == EV_BTN_A:
+                                tmux_toggle_mark_or_copy()
+                            elif ev.code == EV_BTN_X:
+                                tmux_copy_and_paste_active()
+                            elif ev.code == EV_BTN_Y:
+                                tmux_copy_current_line()
+                            elif ev.code == EV_BTN_START:
+                                tmux_jump_line_edge()
+                            elif ev.code == EV_BTN_B:
+                                tmux_cancel_copy_mode(clear_selection_first=True)
+                            continue
+
+                        if ev.code == EV_BTN_START:
+                            emit_tap(ui, e.KEY_ENTER)
+                            continue
+
+                        if ev.code == EV_BTN_X:
+                            x_cmd = bound_make_command("X", DEFAULT_SCRIPTS_DIR)
+                            shell_idle, _in_qwen_chat = shell_foreground_state(target_pid)
+                            if x_cmd and shell_idle:
+                                run_bound_slot(ui, "X")
+                            else:
+                                paste_into_terminal(ui, read_clipboard(), press_enter=False)
+                            continue
+
+                        if ev.code in _SLOT_BY_EV:
+                            shell_idle, _in_qwen_chat = shell_foreground_state(target_pid)
+                            if shell_idle:
+                                run_bound_slot(ui, _SLOT_BY_EV[ev.code])
+                            elif ev.code == EV_BTN_B:
+                                emit_tap(ui, e.KEY_C, ctrl=True)
+                            continue
+
                         continue
 
                     w3m = is_w3m_active(target_pid)

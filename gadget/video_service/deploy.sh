@@ -38,6 +38,7 @@ nginx -t
 systemctl reload nginx
 
 echo ""
-echo "✓ https://gadget.dylanmccapes.systems/video is live!"
-echo "  Verify health:  curl -s https://gadget.dylanmccapes.systems/video/health"
+echo "✓ https://gadget.dylanmccapes.systems/video and /chat are live!"
+echo "  Verify video:   curl -s https://gadget.dylanmccapes.systems/video/health"
+echo "  Verify chat:    curl -s https://gadget.dylanmccapes.systems/chat/health"
 echo "  Stream on GPi:  mpv \"https://gadget.dylanmccapes.systems/video?url=https://www.youtube.com/watch?v=jNQXAC9IVRw\""

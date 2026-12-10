@@ -69,6 +69,7 @@ COL_MUTED = (132, 166, 146)
 class DeckResult:
     open_keyboard: bool = False
     run_slot: str | None = None
+    paste_clipboard: bool = False
     exit_app: bool = False
 
 
@@ -213,7 +214,7 @@ def render_deck(screen: "pygame.Surface", state: DeckState) -> None:
     pygame.draw.rect(screen, COL_HEADER, (2, POPUP_H - 40, POPUP_W - 4, 38), border_radius=6)
     screen.blit(f_sm.render(state.status[:74], True, COL_GREEN), (10, POPUP_H - 37))
     legend = (
-        "A/Right: Pick Script · Y: Run Now · X: Unbind · Select: Keyboard · B/Flag: Close"
+        "A: Bind · Y: Run · Start: Paste Clip · X: Unbind · Select: OSK · B: Close"
         if state.pane == 0
         else "Up/Down: Script · A/Start: Bind to Button · Left/B: Back · Select: Keyboard"
     )
@@ -221,6 +222,8 @@ def render_deck(screen: "pygame.Surface", state: DeckState) -> None:
 
 
 def _open_deck_window() -> "pygame.Surface":
+    if os.environ.get("DISPLAY") and os.environ.get("SDL_VIDEODRIVER") != "dummy":
+        os.environ["SDL_VIDEODRIVER"] = "x11"
     os.environ["SDL_VIDEO_WINDOW_POS"] = f"{POPUP_X},{POPUP_Y}"
     os.environ["SDL_VIDEO_X11_WMCLASS"] = "gpi-osk"
     pygame.display.init()
@@ -337,7 +340,11 @@ def run_script_deck_on_evdev(
                         elif ev.code == EV_BTN_X:
                             state.clear_current_slot()
                             dirty = True
-                        elif ev.code in (EV_BTN_Y, EV_BTN_START):
+                        elif ev.code == EV_BTN_START:
+                            res.paste_clipboard = True
+                            done = True
+                            break
+                        elif ev.code == EV_BTN_Y:
                             slot = state.current_slot()
                             if state.bindings.get(slot):
                                 res.run_slot = slot

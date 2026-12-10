@@ -1,11 +1,18 @@
 #!/bin/bash
-# Launch borderless 640x480 interactive shell in xterm with GPi Script Deck + OSK bridge.
+# Launch borderless 640x480 interactive shell in xterm + tmux (scroll & copy/paste) + OSK bridge.
 set -euo pipefail
 
 export LANG=en_US.UTF-8
 export TERM=xterm-256color
 
-BANNER='printf "\033[1;32m[gadget shell]\033[0m \033[0;36m[A,B,X,Y,R,L]:\033[0m /scripts/Makefile  \033[0;36mSelect:\033[0m Ctrl+C  \033[0;36mStart:\033[0m Enter\n\033[0;36mTap RetroFlag:\033[0m Script Deck  \033[0;36mStar+Btn:\033[0m Keyboard  \033[1;33mHold RetroFlag:\033[0m Exit\n"; exec bash -l'
+INNER_CMD='printf "\033[1;32m[gadget shell]\033[0m \033[1;33mSelect:\033[0m Keyboard  \033[0;36mL/R:\033[0m Scroll/Copy  \033[1;33mX:\033[0m Paste  \033[1;33mY:\033[0m Chat\n\033[0;36mCopy mode:\033[0m A=Select Start -> D-Pad multi-line -> A=Copy (X=Paste)  \033[1;33mHold Flag:\033[0m Exit\n"; exec bash -l'
+
+if command -v tmux >/dev/null 2>&1; then
+  tmux -L gpi kill-server 2>/dev/null || true
+  SHELL_LAUNCH=(tmux -L gpi -f /opt/gpi-pad/tmux.conf new-session -s main "$INNER_CMD")
+else
+  SHELL_LAUNCH=(bash -c "$INNER_CMD")
+fi
 
 xterm \
   -title "Gadget Terminal" \
@@ -15,12 +22,20 @@ xterm \
   -bg "#050a07" \
   -fg "#58f08a" \
   -cr "#f0bc54" \
-  -sb +si -sl 2000 \
-  -e bash -c "$BANNER" &
+  -sb +si -sl 5000 \
+  -e "${SHELL_LAUNCH[@]}" &
 XTERM_PID=$!
 
-/usr/bin/python3 /opt/gpi-pad/xterm_gamepad.py "$XTERM_PID" --shell &
-PAD_PID=$!
+# Supervise xterm_gamepad.py so any unexpected error never leaves Terminal without controls
+(
+  while kill -0 "$XTERM_PID" 2>/dev/null; do
+    /usr/bin/python3 /opt/gpi-pad/xterm_gamepad.py "$XTERM_PID" --shell || true
+    sleep 0.25
+  done
+) &
+SUP_PID=$!
 
 wait "$XTERM_PID" || true
-kill "$PAD_PID" 2>/dev/null || true
+tmux -L gpi kill-server 2>/dev/null || true
+kill "$SUP_PID" 2>/dev/null || true
+pkill -P "$SUP_PID" 2>/dev/null || true

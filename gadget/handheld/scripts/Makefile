@@ -8,11 +8,11 @@ SCRIPTS_DIR := /scripts
 BIND_A :=
 BIND_B := hello_gadget
 BIND_X :=
-BIND_Y :=
+BIND_Y := qwen_chat
 BIND_R :=
 BIND_L :=
 
-.PHONY: list chmod-scripts btn-A btn-B btn-X btn-Y btn-R btn-L hello_gadget
+.PHONY: list chmod-scripts btn-A btn-B btn-X btn-Y btn-R btn-L hello_gadget qwen_chat sync_ggsd
 
 list:
 	@printf "A=%s\nB=%s\nX=%s\nY=%s\nR=%s\nL=%s\n" "$(BIND_A)" "$(BIND_B)" "$(BIND_X)" "$(BIND_Y)" "$(BIND_R)" "$(BIND_L)"
@@ -30,3 +30,9 @@ btn-L: $(BIND_L)
 # --- Script Targets ---
 hello_gadget:
 	@"$(SCRIPTS_DIR)/hello_gadget.sh"
+
+qwen_chat:
+	@"$(SCRIPTS_DIR)/qwen_chat.py"
+
+sync_ggsd:
+	@"$(SCRIPTS_DIR)/sync_ggsd.sh"

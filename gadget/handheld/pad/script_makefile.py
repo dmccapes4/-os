@@ -180,6 +180,8 @@ def sync_makefile(
         bindings = {slot: "" for slot in BUTTON_SLOTS}
         if any(t == "hello_gadget" for t, _ in entries):
             bindings["B"] = "hello_gadget"
+        if any(t == "qwen_chat" for t, _ in entries):
+            bindings["Y"] = "qwen_chat"
 
     if bindings_override is not None:
         for slot in BUTTON_SLOTS:

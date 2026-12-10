@@ -21,6 +21,8 @@ try:
 except ImportError:  # pragma: no cover - allows headless host .venv state unit tests
     pygame = None  # type: ignore[assignment]
 
+from clipboard_io import read_clipboard, write_clipboard
+
 POPUP_W = 624
 POPUP_H = 294
 POPUP_X = 8
@@ -87,11 +89,12 @@ GRID_SHIFT: tuple[tuple[str, ...], ...] = (
 
 # Row 4 action buttons: (id, label, start_col, end_col_inclusive)
 ACTION_KEYS: tuple[tuple[str, str, int, int], ...] = (
-    ("SHIFT", "SHIFT", 0, 1),
-    ("SPACE", "SPACE", 2, 5),
-    ("BKSP", "BKSP", 6, 7),
-    ("CLEAR", "CLR", 8, 8),
-    ("ENTER", "GO", 9, 9),
+    ("SHIFT", "SHF", 0, 1),
+    ("SPACE", "SPACE", 2, 4),
+    ("BKSP", "BKSP", 5, 6),
+    ("CLEAR", "CLR", 7, 7),
+    ("ENTER", "GO", 8, 8),
+    ("PASTE", "PST", 9, 9),
 )
 
 WHEEL_LOWER: tuple[str, ...] = (
@@ -124,6 +127,20 @@ DEFAULT_QUICK_TOKENS: tuple[str, ...] = (
     "site:github.com ",
     ".org",
     ".com",
+)
+
+SHELL_QUICK_TOKENS: tuple[str, ...] = (
+    "^C",
+    "su -",
+    "sudo -i",
+    "sudo ",
+    "ls -la",
+    "/scripts/qwen_chat.py",
+    "/clear",
+    "exit",
+    "systemctl status ",
+    "ip a",
+    "df -h",
 )
 
 _FONTS: dict[str, object] = {}
@@ -197,16 +214,22 @@ class PopupState:
     char_idx: int = 1  # starts on 'a' (index 0 is space)
     token_idx: int = 0
     history: list[str] = field(default_factory=list)
+    quick_tokens: tuple[str, ...] = DEFAULT_QUICK_TOKENS
+    clipboard_text: str = ""
     submitted: bool = False
     cancelled: bool = False
     exit_app: bool = False
 
     def tokens(self) -> list[tuple[str, str]]:
-        """Return (badge, value) pairs combining recent history and quick search tokens."""
+        """Return (badge, value) pairs combining clipboard, history, and quick tokens."""
         out: list[tuple[str, str]] = []
+        if self.clipboard_text.strip():
+            out.append(("CLIP", self.clipboard_text))
+        if self.text.strip():
+            out.append(("COPY", self.text))
         for h in self.history[:6]:
             out.append(("HIST", h))
-        for t in DEFAULT_QUICK_TOKENS:
+        for t in self.quick_tokens:
             out.append(("TOKEN", t))
         return out
 
@@ -285,6 +308,11 @@ class PopupState:
                     self.clear()
                 elif aid == "ENTER":
                     self.submitted = True
+                elif aid == "PASTE":
+                    clip = self.clipboard_text or read_clipboard()
+                    if clip:
+                        self.clipboard_text = clip
+                        self.insert(clip)
         else:
             if self.drum == 0:
                 ring = WHEEL_SHIFT if self.shifted else WHEEL_LOWER
@@ -293,7 +321,10 @@ class PopupState:
                 toks = self.tokens()
                 if toks:
                     badge, val = toks[self.token_idx % len(toks)]
-                    if badge == "HIST" and not self.text.strip():
+                    if badge == "COPY":
+                        write_clipboard(self.text)
+                        self.clipboard_text = self.text
+                    elif badge in ("HIST", "CLIP") and not self.text.strip():
                         self.text = val
                         self.cursor = len(val)
                     else:
@@ -328,11 +359,11 @@ def render_popup(screen: pygame.Surface, state: PopupState) -> None:
     screen.blit(fonts["input"].render(">", True, COL_GOLD), (18, 36))
 
     if state.text:
-        # Keep tail/cursor visible inside 560px text viewport
+        # Keep tail/cursor visible inside 560px text viewport (render \n as ↵ cleanly)
         max_chars = 52
         start = max(0, state.cursor - max_chars + 8)
-        vis_before = state.text[start : state.cursor]
-        vis_after = state.text[state.cursor : start + max_chars]
+        vis_before = state.text[start : state.cursor].replace("\n", "↵").replace("\r", "")
+        vis_after = state.text[state.cursor : start + max_chars].replace("\n", "↵").replace("\r", "")
         b_surf = fonts["input"].render(vis_before, True, COL_TEXT)
         screen.blit(b_surf, (34, 36))
         cx = 34 + b_surf.get_width()
@@ -340,8 +371,12 @@ def render_popup(screen: pygame.Surface, state: PopupState) -> None:
         if vis_after:
             screen.blit(fonts["input"].render(vis_after, True, COL_TEXT), (cx + 3, 36))
     else:
-        placeholder = "Navigate & press A to type... (Flag = Search, B = Close)"
-        screen.blit(fonts["xs"].render(placeholder, True, COL_MUTED), (34, 39))
+        clip_hint = ""
+        if state.clipboard_text.strip():
+            preview = state.clipboard_text.strip().replace("\n", "↵")[:20]
+            clip_hint = f" · PST=\"{preview}\""
+        placeholder = f"D-Pad + A to type · Start/Flag = Send · B = Close{clip_hint}"
+        screen.blit(fonts["xs"].render(placeholder[:68], True, COL_MUTED), (34, 39))
         pygame.draw.rect(screen, COL_GOLD, (34, 35, 2, 22))
 
     if state.mode == "grid":
@@ -490,7 +525,7 @@ def _render_wheel(screen: pygame.Surface, state: PopupState, fonts: dict[str, py
             tidx = (state.token_idx + offset) % len(toks)
             badge, val = toks[tidx]
             row_y = center_y + offset * 22
-            shown = val[:34]
+            shown = val.replace("\n", "↵").replace("\r", "")[:34]
             if offset == 0:
                 lens = pygame.Rect(242, row_y - 12, 362, 26)
                 pygame.draw.rect(screen, COL_KEY_SEL if state.drum == 1 else COL_KEY_ACT, lens, border_radius=5)
@@ -507,6 +542,8 @@ def _render_wheel(screen: pygame.Surface, state: PopupState, fonts: dict[str, py
 
 
 def open_popup_window() -> pygame.Surface:
+    if os.environ.get("DISPLAY") and os.environ.get("SDL_VIDEODRIVER") != "dummy":
+        os.environ["SDL_VIDEODRIVER"] = "x11"
     os.environ["SDL_VIDEO_WINDOW_POS"] = f"{POPUP_X},{POPUP_Y}"
     os.environ["SDL_VIDEO_X11_WMCLASS"] = "gpi-osk"
     pygame.display.init()
@@ -529,6 +566,7 @@ def run_popup_on_evdev(
     dev: object,
     initial_mode: str = "grid",
     history_path: Path = Path("/var/lib/gpi-reader/ddgr_history.json"),
+    quick_tokens: tuple[str, ...] | None = None,
 ) -> PopupResult:
     """Display the floating popup and process evdev events until Flag submits or B cancels."""
     import evdev  # imported lazily so unit tests can import pure state/render without /dev/input
@@ -545,6 +583,8 @@ def run_popup_on_evdev(
     state = PopupState(
         mode=initial_mode if initial_mode in ("grid", "wheel") else "grid",
         history=load_history(history_path),
+        quick_tokens=quick_tokens if quick_tokens is not None else DEFAULT_QUICK_TOKENS,
+        clipboard_text=read_clipboard(),
     )
 
     screen = open_popup_window()

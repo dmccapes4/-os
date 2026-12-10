@@ -29,7 +29,7 @@ apt-get install -y --no-install-recommends \
   python3-pygame python3-requests python3-evdev \
   fonts-dejavu-core fonts-dejavu-extra fonts-noto-core \
   alsa-utils espeak-ng mpg123 mpv \
-  ddgr w3m \
+  ddgr w3m tmux xclip \
   xserver-xorg-core xserver-xorg-input-libinput x11-xserver-utils x11-xkb-utils xinit openbox xterm
 
 # 3. Enable /dev/uinput for 'input' group (used by xterm_gamepad.py in ddgr/w3m)
@@ -42,10 +42,21 @@ udevadm control --reload-rules && udevadm trigger --sysname-match=uinput || true
 chgrp input /dev/uinput 2>/dev/null || true
 chmod 0660 /dev/uinput 2>/dev/null || true
 
-# Ensure target user can access uinput and BlueZ peripheral management without prompts
-usermod -aG input,netdev,sudo "$TARGET_USER" 2>/dev/null || true
+# Ensure target user can access uinput, BlueZ peripheral management, and passwordless root (sudo + su)
+usermod -aG input,netdev,sudo,adm "$TARGET_USER" 2>/dev/null || true
 if getent group bluetooth >/dev/null 2>&1; then
   usermod -aG bluetooth "$TARGET_USER" 2>/dev/null || true
+fi
+SUDO_DROPIN="/etc/sudoers.d/90-${TARGET_USER}-root"
+printf "%s ALL=(ALL:ALL) NOPASSWD: ALL\n" "$TARGET_USER" > "${SUDO_DROPIN}.tmp"
+chmod 0440 "${SUDO_DROPIN}.tmp"
+if visudo -cf "${SUDO_DROPIN}.tmp" >/dev/null 2>&1; then
+  mv -f "${SUDO_DROPIN}.tmp" "$SUDO_DROPIN"
+else
+  rm -f "${SUDO_DROPIN}.tmp"
+fi
+if [[ -f /etc/pam.d/su ]] && ! grep -Eq '^[[:space:]]*auth[[:space:]]+sufficient[[:space:]]+pam_wheel\.so[[:space:]]+trust[[:space:]]+group=sudo' /etc/pam.d/su; then
+  sed -i '/pam_rootok\.so/a auth       sufficient pam_wheel.so trust group=sudo' /etc/pam.d/su
 fi
 
 # 4. Install /opt/gpi-menu, /opt/gpi-reader, /opt/gpi-video, /opt/gpi-pad
@@ -65,6 +76,8 @@ install -m 0644 \
   "$HANDHELD_SRC/reader/morphology.py" \
   "$HANDHELD_SRC/reader/lattice.py" \
   "$HANDHELD_SRC/reader/audio.py" \
+  "$HANDHELD_SRC/reader/logeion_sync.py" \
+  "$HANDHELD_SRC/reader/ggsd_sync.py" \
   "$HANDHELD_SRC/reader/sync_client.py" \
   /opt/gpi-reader/
 
@@ -74,6 +87,8 @@ elif [[ -d "$HANDHELD_SRC/../../ottentos/editor/rules" ]]; then
   install -m 0644 "$HANDHELD_SRC/../../ottentos/editor/rules/"*.jsonl /opt/gpi-reader/rules/
 fi
 
+install -m 0644 "$HANDHELD_SRC/pad/clipboard_io.py" /opt/gpi-pad/clipboard_io.py
+install -m 0644 "$HANDHELD_SRC/pad/tmux.conf" /opt/gpi-pad/tmux.conf
 install -m 0755 "$HANDHELD_SRC/pad/osk_popup.py" /opt/gpi-pad/osk_popup.py
 install -m 0644 "$HANDHELD_SRC/pad/script_makefile.py" /opt/gpi-pad/script_makefile.py
 install -m 0755 "$HANDHELD_SRC/pad/script_deck.py" /opt/gpi-pad/script_deck.py
@@ -97,12 +112,21 @@ if [[ -d "$HANDHELD_SRC/scripts" ]]; then
   done
 fi
 find /scripts -maxdepth 1 -type f ! -name Makefile ! -name '.*' -exec chmod 0755 {} +
+python3 - <<'PY' || true
+import sys
+sys.path.insert(0, "/opt/gpi-pad")
+from script_makefile import sync_makefile
+entries, current = sync_makefile()
+if not current.get("Y") and any(t == "qwen_chat" for t, _ in entries):
+    current["Y"] = "qwen_chat"
+    sync_makefile(bindings_override=current)
+PY
 chown -R "$TARGET_USER:$TARGET_USER" /scripts
 ln -sfn /scripts "$TARGET_HOME/scripts"
 chown -h "$TARGET_USER:$TARGET_USER" "$TARGET_HOME/scripts"
 
 # 5. Seed /var/lib/gpi-reader/ corpus & lexicon (writable by TARGET_USER for bookmarks/Study Feed)
-install -d -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" /var/lib/gpi-reader /var/lib/gpi-reader/texts /var/lib/gpi-reader/audio
+install -d -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" /var/lib/gpi-reader /var/lib/gpi-reader/texts /var/lib/gpi-reader/audio /var/lib/gpi-reader/notes
 if [[ -d "$HANDHELD_SRC/seed_data" ]]; then
   cp -rf "$HANDHELD_SRC/seed_data/." /var/lib/gpi-reader/
 fi
@@ -120,6 +144,16 @@ cat > "$TARGET_HOME/.config/openbox/rc.xml" <<'EOF'
       <maximized>true</maximized>
     </application>
     <application title="GPi Keyboard Popup">
+      <decor>no</decor>
+      <maximized>no</maximized>
+      <layer>above</layer>
+      <position force="yes">
+        <x>8</x>
+        <y>178</y>
+      </position>
+      <focus>no</focus>
+    </application>
+    <application title="GPi Script Deck">
       <decor>no</decor>
       <maximized>no</maximized>
       <layer>above</layer>
