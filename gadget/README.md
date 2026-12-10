@@ -77,7 +77,9 @@ handheld/
     launcher.py               640x480 English Scroll-Wheel App Launcher (Select: Terminal, Start: Reboot, RetroFlag: Raw Stats)
     wifi_nm.py                NetworkManager multi-profile Wi-Fi priority manager (Twinkle -> iPhone -> Krotoa) & D-Pad keyboard
     system_ops.py             BlueZ BLE/Bluetooth pairing, Mobile Networking (hotspot/USB/BT PAN), and raw hardware telemetry
-    apps/*.json               Extensible launcher plugin manifests
+    apps/*.json               Extensible launcher plugin manifests (1. Koine, 2. Study, 3. ddgr, 4. Video, 5. System)
+  video/
+    main.py                   640x480 Handheld Video App (gadget.dylanmccapes.systems/video stream, YouTube search & offline MP4s)
   reader/
     main.py                   640x480 Gamepad-first Koine Greek Reader, English Lexicon/Grammar Modal, Study Feed & 3x3 Lattice
     morphology.py             Plain-English MorphGNT parse decoder, Koine pronunciation cues & diacritic guide
@@ -88,15 +90,16 @@ handheld/
     ddgr_session.sh           Borderless 640x480 English xterm running BROWSER="w3m -o confirm_qq=false" ddgr -n 4
     terminal_session.sh       Borderless 640x480 green-on-black xterm login shell launched by Select on the App Launcher
     osk_popup.py              624x294 floating D-Pad Keyboard & Retro Thumbwheel popup
+    gpi_video.py              CLI & client library for gadget.dylanmccapes.systems/video + mpv gamepad IPC controller
     script_makefile.py        Discovers /scripts (+x), syncs /scripts/Makefile, and manages [A,B,X,Y,R,L] -> Make targets
     script_deck.py            624x294 floating RetroFlag Script Deck overlay for binding [A,B,X,Y,R,L] to /scripts targets
     xterm_gamepad.py          evdev -> uinput ASCII emitter, ddgr/w3m controller, and Terminal /scripts/Makefile dispatcher
-    gpi_video.py              Async polling & fullscreen MP4 client for gadget.dylanmccapes.systems/video
   scripts/
     Makefile                  Default /scripts/Makefile binding B -> hello_gadget (make -s -C /scripts btn-B)
     hello_gadget.sh           Starter executable script bound to B in Terminal mode
   tests/
     test_lattice.py           Unit tests for NFC polytonic Greek composition & phonotactic constraints
+    test_gpi_video.py         Unit + HTTP server tests for gadget.dylanmccapes.systems/video client, search & offline store
     test_osk_popup.py         Unit tests for D-Pad keyboard, Retro Thumbwheel drums, and query history
     test_script_makefile.py   Unit + GNU Make execution tests for /scripts/Makefile and Script Deck bindings
     test_sync_and_morph.py    Unit tests for English morphology decoder, diacritic notes & SQLite store

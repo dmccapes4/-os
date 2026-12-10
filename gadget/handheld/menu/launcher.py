@@ -1360,9 +1360,10 @@ def main() -> int:
     if "--selfcheck" in sys.argv:
         out_idx = sys.argv.index("--selfcheck") + 1
         out_png = Path(sys.argv[out_idx])
+        chk_sel = int(sys.argv[sys.argv.index("--sel") + 1]) if "--sel" in sys.argv else 0
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         screen = init_display()
-        _render_wheel(screen, apps, 0, "Ready")
+        _render_wheel(screen, apps, chk_sel % len(apps), "A: Open App  ·  Select: Terminal  ·  RetroFlag: Raw Stats  ·  Start: Reboot")
         out_png.parent.mkdir(parents=True, exist_ok=True)
         pygame.image.save(screen, str(out_png))
         pygame.quit()
@@ -1415,7 +1416,7 @@ def main() -> int:
 
     screen = init_display()
     sel_idx = 0  # Item 0 = Koine Greek Reader (first & primary app!)
-    status = "A: Open App  ·  Star: Terminal  ·  RetroFlag: Raw Stats  ·  Start: Reboot"
+    status = "A: Open App  ·  Select: Terminal  ·  RetroFlag: Raw Stats  ·  Start: Reboot"
     hat_prev = (0, 0)
     hat_repeat_ms = 0
     last_hdr_ms = -5000
@@ -1560,11 +1561,21 @@ def _render_wheel(
     ri_surf = f_xs.render(right_info, True, COL_TEAL)
     screen.blit(ri_surf, (SCREEN_W - ri_surf.get_width() - 14, 13))
 
-    # Scroll-wheel cards
-    y = 54
-    for idx, app in enumerate(apps):
+    # Scroll-wheel cards (up to 5 visible so 5+ apps never overflow into footer)
+    max_vis = 5
+    start_idx = max(0, min(sel_idx - max_vis // 2, max(0, len(apps) - max_vis)))
+    visible = apps[start_idx : start_idx + max_vis]
+    compact = len(visible) >= 5
+    y = 47 if compact else 54
+    gap = 7 if compact else 10
+
+    for off, app in enumerate(visible):
+        idx = start_idx + off
         is_sel = idx == sel_idx
-        card_h = 84 if is_sel else 72
+        if compact:
+            card_h = 76 if is_sel else 64
+        else:
+            card_h = 84 if is_sel else 72
         rect = pygame.Rect(18 if is_sel else 30, y, 604 if is_sel else 580, card_h)
         pygame.draw.rect(screen, COL_CARD_SEL if is_sel else COL_CARD, rect, border_radius=9)
         pygame.draw.rect(
@@ -1577,9 +1588,13 @@ def _render_wheel(
 
         # Left icon pill
         icon_txt = str(app.get("badge", f"{idx + 1}"))
-        pill = pygame.Rect(rect.x + 12, rect.y + 12, 54, card_h - 24)
+        pill_pad = 9 if compact else 12
+        pill = pygame.Rect(rect.x + 12, rect.y + pill_pad, 54, card_h - 2 * pill_pad)
         pygame.draw.rect(screen, COL_GOLD if is_sel else COL_HEADER, pill, border_radius=7)
-        ic_surf = f_badge.render(icon_txt, True, (14, 18, 28) if is_sel else COL_GOLD)
+        ic_col = (14, 18, 28) if is_sel else COL_GOLD
+        ic_surf = f_badge.render(icon_txt, True, ic_col)
+        if ic_surf.get_width() > pill.w - 6:
+            ic_surf = f_card.render(icon_txt, True, ic_col)
         screen.blit(
             ic_surf,
             (pill.x + (pill.w - ic_surf.get_width()) // 2, pill.y + (pill.h - ic_surf.get_height()) // 2),
@@ -1587,22 +1602,24 @@ def _render_wheel(
 
         name = str(app.get("name", "Application"))
         subtitle = str(app.get("subtitle", ""))
+        title_y = (11 if is_sel else 9) if compact else (14 if is_sel else 11)
+        sub_y = (41 if is_sel else 35) if compact else (44 if is_sel else 39)
         screen.blit(
             f_card.render(name, True, COL_GOLD if is_sel else COL_TEXT),
-            (rect.x + 80, rect.y + (14 if is_sel else 11)),
+            (rect.x + 80, rect.y + title_y),
         )
         screen.blit(
             f_sub.render(subtitle, True, COL_TEXT if is_sel else COL_MUTED),
-            (rect.x + 80, rect.y + (44 if is_sel else 39)),
+            (rect.x + 80, rect.y + sub_y),
         )
-        y += card_h + 10
+        y += card_h + gap
 
     # Bottom English controls legend
     pygame.draw.rect(screen, COL_HEADER, (0, SCREEN_H - 46, SCREEN_W, 46))
     pygame.draw.line(screen, COL_BORDER, (0, SCREEN_H - 46), (SCREEN_W, SCREEN_H - 46), 1)
     screen.blit(f_sub.render(status[:76], True, COL_GREEN), (14, SCREEN_H - 41))
     screen.blit(
-        f_xs.render("Up/Down: Select · A: Open · Star: Terminal · RetroFlag: Raw Stats · Start: Reboot", True, COL_MUTED),
+        f_xs.render("Up/Down: Pick · A: Open · Select: Terminal · RetroFlag: Raw Stats · Start: Reboot", True, COL_MUTED),
         (14, SCREEN_H - 20),
     )
 

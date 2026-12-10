@@ -23,12 +23,12 @@ if ! locale -a 2>/dev/null | grep -qi '^en_us\.utf-\?8$'; then
 fi
 update-locale LANG=en_US.UTF-8 LC_MESSAGES=en_US.UTF-8
 
-# 2. Ensure minimal X11, Pygame, Greek fonts, espeak-ng, and ddgr/w3m are installed
+# 2. Ensure minimal X11, Pygame, Greek fonts, espeak-ng, mpv, and ddgr/w3m are installed
 export DEBIAN_FRONTEND=noninteractive
 apt-get install -y --no-install-recommends \
   python3-pygame python3-requests python3-evdev \
   fonts-dejavu-core fonts-dejavu-extra fonts-noto-core \
-  alsa-utils espeak-ng mpg123 \
+  alsa-utils espeak-ng mpg123 mpv \
   ddgr w3m \
   xserver-xorg-core xserver-xorg-input-libinput x11-xserver-utils x11-xkb-utils xinit openbox xterm
 
@@ -48,12 +48,17 @@ if getent group bluetooth >/dev/null 2>&1; then
   usermod -aG bluetooth "$TARGET_USER" 2>/dev/null || true
 fi
 
-# 4. Install /opt/gpi-menu, /opt/gpi-reader, /opt/gpi-pad
-install -d -m 0755 /opt/gpi-menu/apps /opt/gpi-reader/rules /opt/gpi-pad
+# 4. Install /opt/gpi-menu, /opt/gpi-reader, /opt/gpi-video, /opt/gpi-pad
+install -d -m 0755 /opt/gpi-menu/apps /opt/gpi-reader/rules /opt/gpi-video /opt/gpi-pad
 install -m 0755 "$HANDHELD_SRC/menu/launcher.py" /opt/gpi-menu/launcher.py
 install -m 0644 "$HANDHELD_SRC/menu/wifi_nm.py" /opt/gpi-menu/wifi_nm.py
 install -m 0644 "$HANDHELD_SRC/menu/system_ops.py" /opt/gpi-menu/system_ops.py
+rm -f /opt/gpi-menu/apps/*.json
 install -m 0644 "$HANDHELD_SRC/menu/apps/"*.json /opt/gpi-menu/apps/
+
+install -m 0755 "$HANDHELD_SRC/video/main.py" /opt/gpi-video/main.py
+install -d -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" /var/lib/gpi-video /var/lib/gpi-video/downloads
+chown -R "$TARGET_USER:$TARGET_USER" /var/lib/gpi-video
 
 install -m 0755 "$HANDHELD_SRC/reader/main.py" /opt/gpi-reader/main.py
 install -m 0644 \
@@ -72,6 +77,8 @@ fi
 install -m 0755 "$HANDHELD_SRC/pad/osk_popup.py" /opt/gpi-pad/osk_popup.py
 install -m 0644 "$HANDHELD_SRC/pad/script_makefile.py" /opt/gpi-pad/script_makefile.py
 install -m 0755 "$HANDHELD_SRC/pad/script_deck.py" /opt/gpi-pad/script_deck.py
+install -m 0755 "$HANDHELD_SRC/pad/gpi_video.py" /opt/gpi-pad/gpi_video.py
+ln -sfn /opt/gpi-pad/gpi_video.py /usr/local/bin/gpi-video
 install -m 0755 "$HANDHELD_SRC/pad/xterm_gamepad.py" /opt/gpi-pad/xterm_gamepad.py
 install -m 0755 "$HANDHELD_SRC/pad/ddgr_session.sh" /opt/gpi-pad/ddgr_session.sh
 install -m 0755 "$HANDHELD_SRC/pad/terminal_session.sh" /opt/gpi-pad/terminal_session.sh

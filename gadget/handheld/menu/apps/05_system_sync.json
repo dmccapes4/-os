@@ -1,7 +1,7 @@
 {
   "id": "system-sync",
   "badge": "SYS",
-  "name": "4. System, Wi-Fi, BLE & Mobile",
+  "name": "5. System, Wi-Fi, BLE & Mobile",
   "subtitle": "Wi-Fi Priority, BLE Pairing, Mobile Tether, Sync & Power",
   "exec": []
 }

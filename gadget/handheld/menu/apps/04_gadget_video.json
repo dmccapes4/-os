@@ -1,0 +1,7 @@
+{
+  "id": "gadget-video",
+  "name": "4. Gadget Video (YouTube MP4)",
+  "subtitle": "Stream, Search & Save <=640x480 H.264 MP4s · mpv",
+  "badge": "MP4",
+  "exec": ["/usr/bin/python3", "/opt/gpi-video/main.py"]
+}
