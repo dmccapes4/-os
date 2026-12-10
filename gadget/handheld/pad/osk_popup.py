@@ -27,11 +27,11 @@ POPUP_X = 8
 POPUP_Y = 178
 POPUP_TITLE = "GPi Keyboard Popup"
 
-# Verified GPi Case 2W (045e:028e Xbox 360 pad) evdev keycodes -> faceplate labels:
+# GPi Case 2W (045e:028e xpad) evdev keycodes -> faceplate labels on this unit:
 EV_BTN_B = 304       # South button ("B" on GPi faceplate)
 EV_BTN_A = 305       # East button ("A" on GPi faceplate)
-EV_BTN_Y = 307       # West button ("Y" on GPi faceplate)
-EV_BTN_X = 308       # North button ("X" on GPi faceplate)
+EV_BTN_X = 307       # North button ("X" on GPi faceplate)
+EV_BTN_Y = 308       # West button ("Y" on GPi faceplate)
 EV_BTN_L = 310       # Left shoulder ("L")
 EV_BTN_R = 311       # Right shoulder ("R")
 EV_BTN_SELECT = 314  # Diagonal left pill ("Select" / special button)

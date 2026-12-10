@@ -34,6 +34,17 @@ from osk_popup import (
     get_fonts,
     run_popup_on_evdev,
 )
+from script_deck import EV_BTN_THUMBL, EV_BTN_THUMBR, run_script_deck_on_evdev
+from script_makefile import DEFAULT_SCRIPTS_DIR, bound_make_command, sync_makefile
+
+_SLOT_BY_EV: dict[int, str] = {
+    EV_BTN_A: "A",
+    EV_BTN_B: "B",
+    EV_BTN_X: "X",
+    EV_BTN_Y: "Y",
+    EV_BTN_R: "R",
+    EV_BTN_L: "L",
+}
 
 # US QWERTY ASCII -> (evdev keycode, shift_required)
 _UNSHIFTED_MAP: dict[str, int] = {
@@ -244,10 +255,20 @@ def terminate_target(target_pid: int) -> None:
 
 
 def main() -> int:
-    target_pid = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+    shell_mode = "--shell" in sys.argv[1:]
+    pos_args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    target_pid = int(pos_args[0]) if pos_args else 0
     dev = find_gpi_gamepad()
     if dev is None:
         return 0
+
+    shell_hist = Path.home() / ".local/share/gpi-reader/shell_history.json"
+    ddgr_hist = Path("/var/lib/gpi-reader/ddgr_history.json")
+    if shell_mode:
+        try:
+            sync_makefile(DEFAULT_SCRIPTS_DIR)
+        except Exception:
+            pass
 
     # Pre-warm Pygame fonts so popup opens in ~45 ms on Pi Zero 2 W
     try:
@@ -261,19 +282,34 @@ def main() -> int:
     hat_x = 0
     hat_y = 0
     hat_repeat_at = 0.0
+    turbo_code = 0
+    turbo_hits: list[float] = []
+    pending_slot: tuple[str, float] | None = None
+
+    def run_bound_slot(ui: UInput, slot: str) -> None:
+        cmd = bound_make_command(slot, DEFAULT_SCRIPTS_DIR)
+        if cmd:
+            time.sleep(0.03)
+            emit_text(ui, cmd, clear_line=True, press_enter=True)
 
     def summon_popup(ui: UInput, prefix_slash: bool = False) -> bool:
         """Open keyboard/wheel popup; return True if user requested full app exit."""
-        nonlocal preferred_mode, debounce_until, flag_down_at, hat_x, hat_y
+        nonlocal preferred_mode, debounce_until, flag_down_at, hat_x, hat_y, pending_slot
         flag_down_at = None
         hat_x = 0
         hat_y = 0
-        in_w3m_before = is_w3m_active(target_pid)
+        pending_slot = None
+        turbo_hits.clear()
+        in_w3m_before = (not shell_mode) and is_w3m_active(target_pid)
         if prefix_slash and in_w3m_before:
             emit_tap(ui, e.KEY_SLASH)
             time.sleep(0.03)
 
-        res = run_popup_on_evdev(dev, initial_mode=preferred_mode)
+        res = run_popup_on_evdev(
+            dev,
+            initial_mode=preferred_mode,
+            history_path=shell_hist if shell_mode else ddgr_hist,
+        )
         preferred_mode = res.mode
         debounce_until = time.monotonic() + 0.28
 
@@ -284,8 +320,33 @@ def main() -> int:
         if res.submitted and res.text.strip():
             # Let Openbox settle focus back onto xterm after popup window unmaps
             time.sleep(0.055)
-            in_w3m_now = is_w3m_active(target_pid)
-            emit_text(ui, res.text.strip(), clear_line=not in_w3m_now, press_enter=True)
+            if shell_mode:
+                emit_text(ui, res.text, clear_line=False, press_enter=True)
+            else:
+                in_w3m_now = is_w3m_active(target_pid)
+                emit_text(ui, res.text.strip(), clear_line=not in_w3m_now, press_enter=True)
+        return False
+
+    def summon_script_deck(ui: UInput) -> bool:
+        """Open RetroFlag Script Deck over xterm; return True if exiting terminal."""
+        nonlocal debounce_until, flag_down_at, hat_x, hat_y, pending_slot
+        flag_down_at = None
+        hat_x = 0
+        hat_y = 0
+        pending_slot = None
+        turbo_hits.clear()
+
+        deck_res = run_script_deck_on_evdev(dev, DEFAULT_SCRIPTS_DIR)
+        debounce_until = time.monotonic() + 0.28
+
+        if deck_res.exit_app:
+            terminate_target(target_pid)
+            return True
+        if deck_res.open_keyboard:
+            return summon_popup(ui)
+        if deck_res.run_slot:
+            time.sleep(0.055)
+            run_bound_slot(ui, deck_res.run_slot)
         return False
 
     caps = {e.EV_KEY: all_uinput_keycodes()}
@@ -307,7 +368,18 @@ def main() -> int:
                     emit_tap(ui, e.KEY_DOWN)
                 hat_repeat_at = now + 0.095
 
-            timeout = 0.04 if (hat_x != 0 or hat_y != 0 or flag_down_at is not None) else 0.25
+            if pending_slot is not None and now >= pending_slot[1]:
+                slot_to_run = pending_slot[0]
+                pending_slot = None
+                turbo_hits.clear()
+                run_bound_slot(ui, slot_to_run)
+
+            if pending_slot is not None:
+                timeout = 0.025
+            elif hat_x != 0 or hat_y != 0 or flag_down_at is not None:
+                timeout = 0.04
+            else:
+                timeout = 0.25
             rlist, _, _ = select.select([dev.fd], [], [], timeout)
             if not rlist:
                 continue
@@ -349,8 +421,46 @@ def main() -> int:
                             if held >= 0.85:
                                 terminate_target(target_pid)
                                 return 0
+                            if shell_mode:
+                                if summon_script_deck(ui):
+                                    return 0
+                            else:
+                                if summon_popup(ui):
+                                    return 0
+                        continue
+
+                    if shell_mode:
+                        # Star / Turbo MCU button: direct 317/318 if emitted, or Star+Button rapid turbo burst
+                        if ev.code in (EV_BTN_THUMBL, EV_BTN_THUMBR) and ev.value == 1:
                             if summon_popup(ui):
                                 return 0
+                            continue
+
+                        if ev.code in _SLOT_BY_EV:
+                            slot = _SLOT_BY_EV[ev.code]
+                            if ev.value == 1:
+                                if turbo_code != ev.code or (turbo_hits and (now - turbo_hits[-1]) > 0.125):
+                                    turbo_code = ev.code
+                                    turbo_hits = [now]
+                                else:
+                                    pending_slot = None
+                                    turbo_hits.append(now)
+                                if len(turbo_hits) >= 3:
+                                    turbo_hits.clear()
+                                    pending_slot = None
+                                    if summon_popup(ui):
+                                        return 0
+                            elif ev.value == 0 and len(turbo_hits) == 1 and turbo_code == ev.code:
+                                pending_slot = (slot, now + 0.095)
+                            continue
+
+                        if ev.value != 1:
+                            continue
+
+                        if ev.code == EV_BTN_SELECT:
+                            emit_tap(ui, e.KEY_C, ctrl=True)
+                        elif ev.code == EV_BTN_START:
+                            emit_tap(ui, e.KEY_ENTER)
                         continue
 
                     if ev.value != 1:

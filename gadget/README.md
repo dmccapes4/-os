@@ -71,10 +71,12 @@ on-device/
   safe-shutdown-gpi2w.py      Optional userspace fallback if kernel gpio-shutdown is not enabled
   wifi-fix-on-pi.sh           Diagnostic & NetworkManager reload helper for 2.4 GHz Wi-Fi on the Pi
 handheld/
-  install-handheld.sh         Configures en_US.UTF-8 X11 auto-boot on tty1, Openbox, /opt/gpi-menu, /opt/gpi-reader, /opt/gpi-pad
+  install-handheld.sh         Configures en_US.UTF-8 X11 auto-boot on tty1, Openbox, /opt/gpi-menu, /opt/gpi-reader, /opt/gpi-pad, /scripts
   build_seed_bundle.py        Compiles SBLGNT chapters + 5,466-lemma MorphGNT English lexicon into seed_data/
   menu/
-    launcher.py               640x480 English Scroll-Wheel App Launcher (1. Koine Reader, 2. Study Feed, 3. ddgr+w3m, 4. System)
+    launcher.py               640x480 English Scroll-Wheel App Launcher (Select: Terminal, Start: Reboot, RetroFlag: Raw Stats)
+    wifi_nm.py                NetworkManager multi-profile Wi-Fi priority manager (Twinkle -> iPhone -> Krotoa) & D-Pad keyboard
+    system_ops.py             BlueZ BLE/Bluetooth pairing, Mobile Networking (hotspot/USB/BT PAN), and raw hardware telemetry
     apps/*.json               Extensible launcher plugin manifests
   reader/
     main.py                   640x480 Gamepad-first Koine Greek Reader, English Lexicon/Grammar Modal, Study Feed & 3x3 Lattice
@@ -84,12 +86,21 @@ handheld/
     audio.py                  Cached ElevenLabs audio playback + offline espeak-ng (-v grc / -v el) fallback
   pad/
     ddgr_session.sh           Borderless 640x480 English xterm running BROWSER="w3m -o confirm_qq=false" ddgr -n 4
-    osk_popup.py              624x294 floating D-Pad Keyboard & Retro Thumbwheel popup (Select opens, Flag enters)
-    xterm_gamepad.py          evdev -> uinput ASCII keyboard emitter & context-aware ddgr / w3m controller
+    terminal_session.sh       Borderless 640x480 green-on-black xterm login shell launched by Select on the App Launcher
+    osk_popup.py              624x294 floating D-Pad Keyboard & Retro Thumbwheel popup
+    script_makefile.py        Discovers /scripts (+x), syncs /scripts/Makefile, and manages [A,B,X,Y,R,L] -> Make targets
+    script_deck.py            624x294 floating RetroFlag Script Deck overlay for binding [A,B,X,Y,R,L] to /scripts targets
+    xterm_gamepad.py          evdev -> uinput ASCII emitter, ddgr/w3m controller, and Terminal /scripts/Makefile dispatcher
+  scripts/
+    Makefile                  Default /scripts/Makefile binding B -> hello_gadget (make -s -C /scripts btn-B)
+    hello_gadget.sh           Starter executable script bound to B in Terminal mode
   tests/
     test_lattice.py           Unit tests for NFC polytonic Greek composition & phonotactic constraints
     test_osk_popup.py         Unit tests for D-Pad keyboard, Retro Thumbwheel drums, and query history
+    test_script_makefile.py   Unit + GNU Make execution tests for /scripts/Makefile and Script Deck bindings
     test_sync_and_morph.py    Unit tests for English morphology decoder, diacritic notes & SQLite store
+    test_system_ops.py        Unit tests for BlueZ BLE device parsing and vcgencmd throttle bitmask decoding
+    test_wifi_nm.py           Unit tests for NetworkManager boot-priority ordering, nmcli argv safety & Wi-Fi keyboard
 sync.env.example              Template for /etc/gpi-reader/sync.env (bundle URL + target directory)
 cache/                        Gitignored local OS image cache (*.img.xz)
 ```
@@ -111,15 +122,16 @@ cache/                        Gitignored local OS image cache (*.img.xz)
 ## Verified GPi Case 2W controls
 
 - **D-Pad (Hat mode):** `AXIS 6` (`Hat0X`), `AXIS 7` (`Hat0Y`) — Navigate words/letters, scroll modals, or move across the 3×3 Lattice.
-- **Face buttons (`045e:028e` Xbox `xpad` vs Game Boy faceplate):**
-  - `A` (`BTN 1`, East): Open English Lexicon & Grammar card / Confirm / Speak in modal
-  - `B` (`BTN 0`, South): Back / Dismiss modal / Clear selection
-  - `Y` (`BTN 2`, West): Toggle `WORD` ↔ `CHAR` cursor mode (in modal: Save card to Study Feed; in Lattice: Toggle `KP_2` Iota Subscript)
-  - `X` (`BTN 3`, North): Toggle `PICK WORDS` multi-word phrase mode (in modal: Hellenistic TTS)
+- **Face buttons (`045e:028e` Xbox `xpad` on `/dev/input/event1` / `js0`):**
+  - `A` (`evdev 305` / `BTN 1`, East): Confirm / Launch / Open English Lexicon & Grammar card
+  - `B` (`evdev 304` / `BTN 0`, South): Back / Dismiss modal (in Terminal: executes `make -s -C /scripts btn-B`, default `hello_gadget.sh`)
+  - `X` (`evdev 307` / `BTN 2`, North): Toggle `PICK WORDS` phrase mode / Unbind in Script Deck
+  - `Y` (`evdev 308` / `BTN 3`, West): Toggle `WORD` ↔ `CHAR` cursor mode / Run immediately in Script Deck
 - **Shoulders & system:**
-  - `L` / `R` (`BTN 4` / `BTN 5`): Previous / Next Greek chapter (or cycle base vowel in 3×3 Lattice)
-  - `Start` (`BTN 7`): Speak highlighted Greek word, letter, or phrase immediately
-  - `Select` (`BTN 6`): Open English Quick Menu (`Passages`, `Study Feed`, `3x3 Lattice Search`, `HTTPS Sync`, `Exit to Launcher`)
-  - `Home` (`BTN 8`): Return directly to English App Launcher
+  - `L` / `R` (`evdev 310/311` / `BTN 4/5`): Page scroll / Previous or Next chapter / Bindable in Terminal via `/scripts/Makefile`
+  - `Select` (`evdev 314` / `BTN 6`): Launcher opens full-screen Terminal; Terminal sends `Ctrl+C`; Koine Reader opens Quick Menu
+  - `Start` (`evdev 315` / `BTN 7`): Launcher opens Reboot confirmation; Terminal sends `Enter`; Koine Reader speaks highlighted Greek
+  - `RetroFlag` (`evdev 316` / `BTN 8`): Launcher opens Raw System Telemetry Report; Terminal tap opens **RetroFlag Script Deck** (`/scripts/Makefile`), hold (`>= 0.85s`) exits Terminal to Launcher
+  - `Star` (bottom-left four-pointed MCU Turbo button): Hold `Star + [A,B,X,Y,R,L]` in Terminal opens the floating On-Screen Keyboard (`Select` inside the Script Deck also opens the keyboard)
 - **Side wheels:** Left-edge wheel adjusts LCD backlight brightness; right-edge wheel adjusts speaker/headphone analog volume.
 - **Battery-bay micro-USB:** Wired exclusively to the RetroFlag case gamepad MCU, not to the Pi's USB OTG data lines.

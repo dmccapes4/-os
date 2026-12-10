@@ -42,9 +42,17 @@ udevadm control --reload-rules && udevadm trigger --sysname-match=uinput || true
 chgrp input /dev/uinput 2>/dev/null || true
 chmod 0660 /dev/uinput 2>/dev/null || true
 
+# Ensure target user can access uinput and BlueZ peripheral management without prompts
+usermod -aG input,netdev,sudo "$TARGET_USER" 2>/dev/null || true
+if getent group bluetooth >/dev/null 2>&1; then
+  usermod -aG bluetooth "$TARGET_USER" 2>/dev/null || true
+fi
+
 # 4. Install /opt/gpi-menu, /opt/gpi-reader, /opt/gpi-pad
 install -d -m 0755 /opt/gpi-menu/apps /opt/gpi-reader/rules /opt/gpi-pad
 install -m 0755 "$HANDHELD_SRC/menu/launcher.py" /opt/gpi-menu/launcher.py
+install -m 0644 "$HANDHELD_SRC/menu/wifi_nm.py" /opt/gpi-menu/wifi_nm.py
+install -m 0644 "$HANDHELD_SRC/menu/system_ops.py" /opt/gpi-menu/system_ops.py
 install -m 0644 "$HANDHELD_SRC/menu/apps/"*.json /opt/gpi-menu/apps/
 
 install -m 0755 "$HANDHELD_SRC/reader/main.py" /opt/gpi-reader/main.py
@@ -62,8 +70,29 @@ elif [[ -d "$HANDHELD_SRC/../../ottentos/editor/rules" ]]; then
 fi
 
 install -m 0755 "$HANDHELD_SRC/pad/osk_popup.py" /opt/gpi-pad/osk_popup.py
+install -m 0644 "$HANDHELD_SRC/pad/script_makefile.py" /opt/gpi-pad/script_makefile.py
+install -m 0755 "$HANDHELD_SRC/pad/script_deck.py" /opt/gpi-pad/script_deck.py
 install -m 0755 "$HANDHELD_SRC/pad/xterm_gamepad.py" /opt/gpi-pad/xterm_gamepad.py
 install -m 0755 "$HANDHELD_SRC/pad/ddgr_session.sh" /opt/gpi-pad/ddgr_session.sh
+install -m 0755 "$HANDHELD_SRC/pad/terminal_session.sh" /opt/gpi-pad/terminal_session.sh
+
+# 4b. Seed /scripts + Makefile for Terminal [A,B,X,Y,R,L] Script Deck (owned by TARGET_USER, chmod +x)
+install -d -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" /scripts
+if [[ -d "$HANDHELD_SRC/scripts" ]]; then
+  for sf in "$HANDHELD_SRC/scripts/"*; do
+    [[ -f "$sf" ]] || continue
+    base="$(basename "$sf")"
+    if [[ "$base" == "Makefile" ]]; then
+      [[ -f /scripts/Makefile ]] || install -m 0644 -o "$TARGET_USER" -g "$TARGET_USER" "$sf" /scripts/Makefile
+    else
+      install -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" "$sf" "/scripts/$base"
+    fi
+  done
+fi
+find /scripts -maxdepth 1 -type f ! -name Makefile ! -name '.*' -exec chmod 0755 {} +
+chown -R "$TARGET_USER:$TARGET_USER" /scripts
+ln -sfn /scripts "$TARGET_HOME/scripts"
+chown -h "$TARGET_USER:$TARGET_USER" "$TARGET_HOME/scripts"
 
 # 5. Seed /var/lib/gpi-reader/ corpus & lexicon (writable by TARGET_USER for bookmarks/Study Feed)
 install -d -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" /var/lib/gpi-reader /var/lib/gpi-reader/texts /var/lib/gpi-reader/audio
