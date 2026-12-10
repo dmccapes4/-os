@@ -2,6 +2,6 @@
   "id": "koine-reader",
   "badge": "ΑΩ",
   "name": "1. Koine Greek Reader",
-  "subtitle": "SBLGNT Passages · English Grammar, Lexicon & Spoken Audio",
+  "subtitle": "Matthew 1–28 (greekbible.com) · Logeion, GGSD & ElevenLabs v3",
   "exec": ["/usr/bin/python3", "/opt/gpi-reader/main.py", "--mode", "reader"]
 }

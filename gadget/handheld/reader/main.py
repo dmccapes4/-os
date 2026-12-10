@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
-import sys
+import time
 import unicodedata
 
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
@@ -25,17 +25,16 @@ from sync_client import PassageDoc, ReaderStore, TokenEntry
 SCREEN_W = 640
 SCREEN_H = 480
 
-# GPi Case 2W physical button numbers on Xbox360 xpad (/dev/input/js0):
-# Physical faceplate follows Game Boy / Nintendo layout:
+# GPi Case 2W physical button numbers on Xbox360 xpad (/dev/input/js0) verified on this unit:
 BTN_B = 0       # South (physical B): Back / Dismiss / Cancel
-BTN_A = 1       # East  (physical A): Inspect / Confirm / Play
-BTN_Y = 2       # West  (physical Y): WORD <-> CHAR mode / Bookmark to Study Feed
-BTN_X = 3       # North (physical X): Pick Words / Alternate TTS / Toggle Iota Sub
-BTN_L = 4       # Left shoulder: Prev chapter / Prev vowel base
-BTN_R = 5       # Right shoulder: Next chapter / Next vowel base
+BTN_A = 1       # East  (physical A): Inspect Logeion+GGSD / Confirm / Speak Word
+BTN_X = 2       # North (physical X): Pick Words / Speak Cadence Clause in Modal / Clear Lattice
+BTN_Y = 3       # West  (physical Y): WORD <-> CHAR mode / Save to Study Feed / Iota Sub
+BTN_L = 4       # Left shoulder: Prev chapter / Page Up in Modal / -5 Chapters in Picker
+BTN_R = 5       # Right shoulder: Next chapter / Page Down in Modal / +5 Chapters in Picker
 BTN_SELECT = 6  # Select: Quick English Menu
-BTN_START = 7   # Start: Speak active Greek word/letter immediately
-BTN_HOME = 8    # Home / Mode: Quick return to App Launcher
+BTN_START = 7   # Start: Speak word (double-tap Start or Start in Modal: Narrate Full Verse)
+BTN_HOME = 8    # RetroFlag: Quick return to App Launcher
 
 GREEK_SERIF_CANDIDATES = (
     "/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf",
@@ -118,15 +117,22 @@ class KoineReaderApp:
         self.picked_indices: list[int] = []
         self.scroll_y = 0
 
-        # Active view: "reader" | "lexicon" | "study" | "lattice" | "menu" | "passages"
+        # Active view: "reader" | "lexicon" | "study" | "lattice" | "menu" | "passages" | "notes"
         self.view = initial_view
         self.modal_scroll = 0
+        self.modal_tab = 0  # 0: Grammar+Logeion, 1: GGSD Geometry, 2: Cadence+Notes
         self.study_cards = self.store.list_study_feed()
         self.study_idx = 0
+        self.notes_list = self.store.list_research_notes()
+        self.note_idx = 0
+        self.note_scroll = 0
         self.menu_idx = 0
         self.passage_pick_idx = 0
+        self.passage_verse_idx = 0
+        self._picker_doc_cache: tuple[str, list[str]] | None = None
         self.lattice_results: list[dict[str, str]] = []
-        self.status_msg = "D-Pad: Move · A: English Lexicon · Start: Speak Greek · Select: Menu"
+        self.last_start_tap_ts = 0.0
+        self.status_msg = "D-Pad: Move · A: Logeion+GGSD · Start: 11Labs (2x=Verse) · Select: Menu"
 
         bm = self.store.load_bookmark()
         if bm is not None:
@@ -138,37 +144,56 @@ class KoineReaderApp:
             self._load_passage_by_index(self.passage_idx)
             if self.flat_tokens:
                 self.cursor_idx = max(0, min(len(self.flat_tokens) - 1, bm_tok))
+                self._update_reader_status()
         else:
             self._load_passage_by_index(0)
         if self.view == "lattice":
             self._refresh_lattice_search()
-        if self.view == "lattice":
-            self._refresh_lattice_search()
 
-    def _load_passage_by_index(self, idx: int) -> None:
+    def _load_passage_by_index(self, idx: int, target_verse_idx: int = 0) -> None:
         if not self.passages:
             return
         self.passage_idx = idx % len(self.passages)
         doc_id = self.passages[self.passage_idx][0]
         self.doc = self.store.load_passage(doc_id)
         self.flat_tokens = []
+        first_tok_of_verse = 0
         if self.doc is not None:
             for vi, v in enumerate(self.doc.verses):
+                if vi == target_verse_idx:
+                    first_tok_of_verse = len(self.flat_tokens)
                 toks = v["tokens"]
                 assert isinstance(toks, list)
                 for ti, tok in enumerate(toks):
                     self.flat_tokens.append((vi, ti, tok))
-        self.cursor_idx = 0
+        self.cursor_idx = first_tok_of_verse
         self.char_idx = 0
         self.picked_indices.clear()
         self.scroll_y = 0
         if self.doc:
             self.status_msg = f"{self.doc.title_en}: {self.doc.subtitle_en}"
 
+    def _picker_verse_refs(self) -> list[str]:
+        if not self.passages:
+            return []
+        did = self.passages[self.passage_pick_idx][0]
+        if self._picker_doc_cache is not None and self._picker_doc_cache[0] == did:
+            return self._picker_doc_cache[1]
+        pdoc = self.store.load_passage(did)
+        refs = [str(v["ref"]) for v in pdoc.verses] if pdoc else []
+        self._picker_doc_cache = (did, refs)
+        return refs
+
     def active_token(self) -> TokenEntry | None:
         if not self.flat_tokens:
             return None
         return self.flat_tokens[self.cursor_idx][2]
+
+    def active_token_position(self) -> tuple[int, int]:
+        if not self.flat_tokens:
+            return (0, 0)
+        vi, ti, _ = self.flat_tokens[self.cursor_idx]
+        return (vi, ti)
 
     def active_char(self) -> str:
         tok = self.active_token()
@@ -176,6 +201,84 @@ class KoineReaderApp:
             return "α"
         idx = max(0, min(len(tok.word) - 1, self.char_idx))
         return tok.word[idx]
+
+    def active_full_verse_ref(self) -> str:
+        """Return canonical 'Book Ch:Vs' (e.g. 'Matthew 4:10') for GGSD & research lookups."""
+        if self.doc is None or not self.flat_tokens:
+            return ""
+        vi, _, _ = self.flat_tokens[self.cursor_idx]
+        ref = str(self.doc.verses[vi]["ref"])
+        book = self.doc.book_en or self.doc.title_en.split()[0]
+        if ":" in ref:
+            return f"{book} {ref}"
+        return f"{self.doc.title_en}:{ref}"
+
+    def active_verse_ref_and_text(self) -> tuple[str, str]:
+        if self.doc is None or not self.flat_tokens:
+            return ("", "")
+        vi, _, _ = self.flat_tokens[self.cursor_idx]
+        v = self.doc.verses[vi]
+        toks = v["tokens"]
+        assert isinstance(toks, list)
+        text = " ".join(t.surface for t in toks)
+        return (str(v["ref"]), text)
+
+    def active_cadence_clause_info(self) -> tuple[str, float, float] | None:
+        """Determine the punctuation-bounded clause containing the cursor token (+ timestamps if aligned)."""
+        if self.doc is None or not self.flat_tokens:
+            return None
+        vi, ti, _ = self.flat_tokens[self.cursor_idx]
+        toks: list[TokenEntry] = self.doc.verses[vi]["tokens"]  # type: ignore[assignment]
+        full_text = " ".join(t.surface for t in toks)
+        cadence_marks = (",", "·", "·", ".", ";", "!", "?")
+
+        clauses_tok: list[list[str]] = []
+        cur_c: list[str] = []
+        target_clause_idx = 0
+        for idx, t in enumerate(toks):
+            cur_c.append(t.surface)
+            if idx == ti:
+                target_clause_idx = len(clauses_tok)
+            if t.surface.endswith(cadence_marks):
+                clauses_tok.append(cur_c)
+                cur_c = []
+        if cur_c:
+            clauses_tok.append(cur_c)
+
+        if not clauses_tok:
+            return None
+        c_idx = min(target_clause_idx, len(clauses_tok) - 1)
+        clause_str = " ".join(clauses_tok[c_idx])
+
+        align = self.store.lookup_audio_alignment(full_text)
+        if align and isinstance(align.get("clauses"), list):
+            ac_list = align["clauses"]
+            if 0 <= c_idx < len(ac_list) and isinstance(ac_list[c_idx], dict):
+                st = float(ac_list[c_idx].get("start_s") or 0.0)
+                en = float(ac_list[c_idx].get("end_s") or 0.0)
+                if en > st:
+                    return (clause_str, st, en)
+        return (clause_str, 0.0, 0.0)
+
+    def narrate_active_verse(self) -> None:
+        ref, text = self.active_verse_ref_and_text()
+        if not text:
+            return
+        src = self.audio.speak(text)
+        book = (self.doc.book_en or self.doc.title_en) if self.doc else "Verse"
+        self.status_msg = f"Narrating {book} {ref} · {src}"
+
+    def narrate_active_clause(self) -> None:
+        _, full_text = self.active_verse_ref_and_text()
+        info = self.active_cadence_clause_info()
+        if info is None:
+            return
+        clause_str, st, en = info
+        if en > st and full_text:
+            src = self.audio.speak_slice(full_text, st, en, fallback_text=clause_str)
+        else:
+            src = self.audio.speak(clause_str)
+        self.status_msg = f"Cadence «{clause_str[:34]}» · {src}"
 
     def save_progress(self) -> None:
         if self.doc is not None and self.flat_tokens:
@@ -188,19 +291,34 @@ class KoineReaderApp:
         if self.view == "reader":
             self._move_reader_cursor(dx, dy)
         elif self.view == "lexicon":
-            self.modal_scroll = max(0, self.modal_scroll + dy * 36)
+            if dx != 0 and not self.char_mode:
+                self.modal_tab = (self.modal_tab + dx) % 3
+                self.modal_scroll = 0
+            elif dy != 0:
+                self.modal_scroll = max(0, self.modal_scroll + dy * 38)
         elif self.view == "study":
             if self.study_cards and dy != 0:
                 self.study_idx = (self.study_idx + dy) % len(self.study_cards)
+        elif self.view == "notes":
+            if dx != 0 and self.notes_list:
+                self.note_idx = (self.note_idx + dx) % len(self.notes_list)
+                self.note_scroll = 0
+            elif dy != 0:
+                self.note_scroll = max(0, self.note_scroll + dy * 36)
         elif self.view == "lattice":
             self.lattice.move_grid(dy, dx)
             self._refresh_lattice_search()
         elif self.view == "menu":
             if dy != 0:
-                self.menu_idx = (self.menu_idx + dy) % 6
+                self.menu_idx = (self.menu_idx + dy) % 8
         elif self.view == "passages":
             if self.passages and dy != 0:
                 self.passage_pick_idx = (self.passage_pick_idx + dy) % len(self.passages)
+                self.passage_verse_idx = 0
+            elif dx != 0:
+                vrefs = self._picker_verse_refs()
+                if vrefs:
+                    self.passage_verse_idx = (self.passage_verse_idx + dx) % len(vrefs)
 
     def _move_reader_cursor(self, dx: int, dy: int) -> None:
         if not self.flat_tokens:
@@ -223,11 +341,23 @@ class KoineReaderApp:
                 self.cursor_idx = max(0, min(len(self.flat_tokens) - 1, self.cursor_idx + dx))
                 self.char_idx = 0
         if dy != 0:
-            # Step roughly one visual line (~6 words) up or down
             step = 6 * dy
             self.cursor_idx = max(0, min(len(self.flat_tokens) - 1, self.cursor_idx + step))
             self.char_idx = 0
         self._update_reader_status()
+
+    def _best_gloss_for_token(self, tok: TokenEntry) -> str:
+        lex = self.store.lookup_lemma(tok.lemma)
+        log_e = self.store.lookup_logeion(tok.word, tok.lemma) or {}
+        sdefs = log_e.get("shortdefs") or []
+        sdef_head = ""
+        if isinstance(sdefs, list) and sdefs:
+            raw_sd = str(sdefs[0])
+            sdef_head = raw_sd.split(",", 1)[1].strip() if "," in raw_sd else raw_sd
+        primary = tok.gloss_gb or (lex["gloss"] if lex and lex.get("gloss") else "")
+        if sdef_head and primary and sdef_head.lower() not in primary.lower():
+            return f"{sdef_head} · {primary}"
+        return sdef_head or primary or tok.lemma
 
     def _update_reader_status(self) -> None:
         tok = self.active_token()
@@ -240,10 +370,9 @@ class KoineReaderApp:
                 f"A: Details · Start: Speak"
             )
         else:
-            lex = self.store.lookup_lemma(tok.lemma)
-            gloss = lex["gloss"] if lex and lex.get("gloss") else tok.lemma
+            gloss = self._best_gloss_for_token(tok)
             morph = decode_morphgnt(tok.pos, tok.parse)
-            self.status_msg = f"«{tok.word}» = {gloss}  [{morph.short_parse}]"
+            self.status_msg = f"«{tok.word}» = {gloss[:42]} [{morph.short_parse}]"
 
     def handle_button(self, btn: int) -> bool:
         """Return False if app should exit back to Launcher."""
@@ -268,6 +397,8 @@ class KoineReaderApp:
             return self._handle_lexicon_button(btn)
         if self.view == "study":
             return self._handle_study_button(btn)
+        if self.view == "notes":
+            return self._handle_notes_button(btn)
         if self.view == "lattice":
             return self._handle_lattice_button(btn)
         return self._handle_reader_button(btn)
@@ -306,17 +437,23 @@ class KoineReaderApp:
                 else "PICK WORDS OFF"
             )
         elif btn == BTN_START and tok is not None:
+            now_ts = time.monotonic()
+            is_double = (now_ts - self.last_start_tap_ts) <= 0.65
+            self.last_start_tap_ts = now_ts
             if self.pick_mode and self.picked_indices:
                 phrase = " ".join(self.flat_tokens[i][2].word for i in self.picked_indices)
                 src = self.audio.speak(phrase)
                 self.status_msg = f"Speaking phrase ({src})"
+            elif is_double:
+                self.last_start_tap_ts = 0.0
+                self.narrate_active_verse()
             elif self.char_mode:
                 ch = self.active_char()
                 src = self.audio.speak(ch)
                 self.status_msg = f"Speaking «{ch}» ({src})"
             else:
                 src = self.audio.speak(tok.word, lemma=tok.lemma)
-                self.status_msg = f"Speaking «{tok.word}» ({src})"
+                self.status_msg = f"«{tok.word}» · {src} (tap Start again for full verse)"
         elif btn == BTN_L:
             self.save_progress()
             self._load_passage_by_index(self.passage_idx - 1)
@@ -329,14 +466,26 @@ class KoineReaderApp:
         tok = self.active_token()
         if btn == BTN_B:
             self.view = "reader"
-        elif btn in (BTN_A, BTN_START) and tok is not None:
+        elif btn == BTN_L:
+            self.modal_scroll = max(0, self.modal_scroll - 220)
+        elif btn == BTN_R:
+            self.modal_scroll = self.modal_scroll + 220
+        elif btn == BTN_A and tok is not None:
             target = self.active_char() if self.char_mode else tok.word
             src = self.audio.speak(target, lemma=tok.lemma, prefer_cached=True, voice="grc")
-            self.status_msg = f"Audio: {src}"
+            self.status_msg = f"Word Audio: {src}"
+        elif btn == BTN_START and tok is not None:
+            if self.char_mode:
+                src = self.audio.speak(self.active_char(), prefer_cached=True, voice="grc")
+                self.status_msg = f"Letter Audio: {src}"
+            else:
+                self.narrate_active_verse()
         elif btn == BTN_X and tok is not None:
-            target = self.active_char() if self.char_mode else tok.word
-            src = self.audio.speak(target, lemma=tok.lemma, prefer_cached=False, voice="el")
-            self.status_msg = f"Modern/Hellenistic TTS: {src}"
+            if self.char_mode:
+                src = self.audio.speak(self.active_char(), prefer_cached=False, voice="el")
+                self.status_msg = f"Offline TTS: {src}"
+            else:
+                self.narrate_active_clause()
         elif btn == BTN_Y and tok is not None:
             if self.char_mode:
                 info = analyze_greek_char(self.active_char())
@@ -351,13 +500,12 @@ class KoineReaderApp:
                 )
                 self.status_msg = f"Saved «{info['glyph']}» to Study Feed"
             else:
-                lex = self.store.lookup_lemma(tok.lemma) or {}
-                gloss = lex.get("gloss", tok.lemma)
+                gloss = self._best_gloss_for_token(tok)
                 morph = decode_morphgnt(tok.pos, tok.parse)
                 self.store.save_study_card(
-                    kind=f"WORD · {self.doc.title_en if self.doc else 'NT'} {tok.verse}",
-                    greek=f"{tok.word} ({tok.lemma}) — {gloss}",
-                    title=f"{tok.lemma}: {gloss}",
+                    kind=f"WORD · {self.active_full_verse_ref()}",
+                    greek=f"{tok.word} ({tok.lemma}) — {gloss[:60]}",
+                    title=f"{tok.lemma}: {gloss[:72]}",
                     cue=f"{morph.short_parse} · Pronounced '{transliterate_koine(tok.word)}'",
                     detail="; ".join(morph.english_notes),
                     speak=tok.word,
@@ -377,6 +525,19 @@ class KoineReaderApp:
             card = self.study_cards[self.study_idx]
             src = self.audio.speak(card["speak"], prefer_cached=False, voice="el")
             self.status_msg = f"Playing Hellenistic «{card['speak']}» ({src})"
+        return True
+
+    def _handle_notes_button(self, btn: int) -> bool:
+        if btn == BTN_B:
+            self.view = "reader"
+        elif btn == BTN_L:
+            self.note_scroll = max(0, self.note_scroll - 200)
+        elif btn == BTN_R:
+            self.note_scroll = self.note_scroll + 200
+        elif btn == BTN_A:
+            self.store.sync_notes_dir()
+            self.notes_list = self.store.list_research_notes()
+            self.status_msg = f"Reloaded {len(self.notes_list)} research/papyri notes"
         return True
 
     def _handle_lattice_button(self, btn: int) -> bool:
@@ -417,9 +578,16 @@ class KoineReaderApp:
     def _handle_passages_button(self, btn: int) -> bool:
         if btn == BTN_B:
             self.view = "reader"
+        elif btn == BTN_L and self.passages:
+            self.passage_pick_idx = (self.passage_pick_idx - 5) % len(self.passages)
+            self.passage_verse_idx = 0
+        elif btn == BTN_R and self.passages:
+            self.passage_pick_idx = (self.passage_pick_idx + 5) % len(self.passages)
+            self.passage_verse_idx = 0
         elif btn == BTN_A and self.passages:
             self.save_progress()
-            self._load_passage_by_index(self.passage_pick_idx)
+            self._load_passage_by_index(self.passage_pick_idx, target_verse_idx=self.passage_verse_idx)
+            self._update_reader_status()
             self.view = "reader"
         return True
 
@@ -431,24 +599,36 @@ class KoineReaderApp:
             return True
         if self.menu_idx == 0:
             self.view = "reader"
+            self.narrate_active_verse()
         elif self.menu_idx == 1:
-            self.passage_pick_idx = self.passage_idx
-            self.view = "passages"
+            self.view = "reader"
+            self.narrate_active_clause()
         elif self.menu_idx == 2:
+            self.passage_pick_idx = self.passage_idx
+            vi, _ = self.active_token_position()
+            self.passage_verse_idx = vi
+            self.view = "passages"
+        elif self.menu_idx == 3:
+            self.store.sync_notes_dir()
+            self.notes_list = self.store.list_research_notes()
+            self.note_idx = 0
+            self.note_scroll = 0
+            self.view = "notes"
+        elif self.menu_idx == 4:
             self.study_cards = self.store.list_study_feed()
             self.study_idx = 0
             self.view = "study"
-        elif self.menu_idx == 3:
+        elif self.menu_idx == 5:
             self._refresh_lattice_search()
             self.view = "lattice"
-        elif self.menu_idx == 4:
+        elif self.menu_idx == 6:
             try:
                 msg = self.store.sync_from_https()
             except Exception as exc:
                 msg = f"Sync error: {exc}"
             self.status_msg = msg
             self.view = "reader"
-        elif self.menu_idx == 5:
+        elif self.menu_idx == 7:
             self.save_progress()
             self.audio.stop()
             return False
@@ -464,6 +644,8 @@ class KoineReaderApp:
             self._render_lexicon_modal(surf)
         elif self.view == "study":
             self._render_study_feed(surf)
+        elif self.view == "notes":
+            self._render_notes_view(surf)
         elif self.view == "lattice":
             self._render_lattice(surf)
         elif self.view == "passages":
@@ -493,19 +675,17 @@ class KoineReaderApp:
         surf.blit(s2, (10, SCREEN_H - 21))
 
     def _render_reader(self, surf: pygame.Surface) -> None:
-        title = f"Koine Reader · {self.doc.title_en if self.doc else 'SBLGNT'}"
+        title = f"Koine Reader · {self.doc.title_en if self.doc else 'greekbible.com'}"
         mode_badge = "CHAR MODE (Y)" if self.char_mode else ("PICK WORDS (X)" if self.pick_mode else "WORD MODE (Y)")
         badge_col = COL_ORANGE if self.char_mode else (COL_TEAL if self.pick_mode else COL_GREEN)
         self._draw_top_bar(surf, title, mode_badge, badge_col)
 
-        # Sub-bar showing English subtitle + L/R chapter hint
         pygame.draw.rect(surf, COL_SUBBAR, (0, 35, SCREEN_W, 24))
         sub = self.doc.subtitle_en if self.doc else ""
-        surf.blit(self.f_ui_xs.render(sub, True, COL_MUTED), (12, 39))
-        lr_txt = self.f_ui_xs.render("L/R: Prev/Next Chapter", True, COL_VERSE)
+        surf.blit(self.f_ui_xs.render(sub[:56], True, COL_MUTED), (12, 39))
+        lr_txt = self.f_ui_xs.render("L/R: Prev/Next Ch · Sel: Jump", True, COL_VERSE)
         surf.blit(lr_txt, (SCREEN_W - lr_txt.get_width() - 12, 39))
 
-        # Layout verses & tokens in viewport (y=64 .. 430)
         view_top = 64
         view_h = SCREEN_H - 46 - view_top
         y_cursor = 0
@@ -544,7 +724,6 @@ class KoineReaderApp:
 
                     draw_ops.append((x, y_cursor + 2, w_surf, box_rect, box_col))
 
-                    # If active & CHAR mode, highlight the individual Greek letter
                     if is_active and self.char_mode and tok.word:
                         ci = max(0, min(len(tok.word) - 1, self.char_idx))
                         prefix_w = self.f_greek.size(tok.word[:ci])[0]
@@ -563,7 +742,6 @@ class KoineReaderApp:
                     flat_i += 1
                 y_cursor += 42
 
-        # Keep active line smoothly centered inside viewport
         if active_y - self.scroll_y > view_h - 52:
             self.scroll_y = active_y - (view_h - 52)
         elif active_y - self.scroll_y < 12:
@@ -587,7 +765,7 @@ class KoineReaderApp:
         self._draw_footer(
             surf,
             self.status_msg,
-            "A: English Lexicon · Start: Speak · Y: Word/Char · X: Pick · L/R: Chapter · Select: Menu",
+            "A: Logeion+GGSD · Start: Speak (2x=Verse) · Y: Word/Char · X: Pick · L/R: Ch · Sel: Menu",
         )
 
     def _render_lexicon_modal(self, surf: pygame.Surface) -> None:
@@ -598,8 +776,63 @@ class KoineReaderApp:
             self._render_char_modal(surf, self.active_char())
             return
 
+        full_vref = self.active_full_verse_ref()
+        _, tok_in_verse = self.active_token_position()
+        has_11labs = self.audio.cached_clip_for(tok.word, tok.lemma) is not None
+
+        self._draw_top_bar(
+            surf,
+            f"Inspect · {full_vref}",
+            "11Labs v3" if has_11labs else tok.verse,
+            COL_GREEN if has_11labs else COL_TEAL,
+        )
+
+        # 3-Tab Switcher Bar (Left / Right D-Pad switches tabs)
+        pygame.draw.rect(surf, COL_SUBBAR, (0, 35, SCREEN_W, 26))
+        tabs = ("1. Logeion & Grammar", "2. GGSD Geometry", "3. Cadence & Notes")
+        tx = 10
+        for ti_idx, t_lbl in enumerate(tabs):
+            active_t = ti_idx == self.modal_tab
+            tw = self.f_ui_b.size(t_lbl)[0] + 18
+            pygame.draw.rect(
+                surf,
+                COL_GOLD if active_t else COL_CARD,
+                (tx, 38, tw, 20),
+                border_radius=4,
+            )
+            surf.blit(
+                self.f_ui_b.render(t_lbl, True, (14, 18, 28) if active_t else COL_MUTED),
+                (tx + 9, 40),
+            )
+            tx += tw + 8
+        surf.blit(self.f_ui_xs.render("◀/▶ Tab", True, COL_VERSE), (SCREEN_W - 60, 41))
+
+        body_top = 64
+        body_h = SCREEN_H - 46 - body_top
+
+        if self.modal_tab == 0:
+            canvas, content_h = self._build_tab_logeion(tok, body_h, has_11labs)
+        elif self.modal_tab == 1:
+            canvas, content_h = self._build_tab_ggsd(tok, full_vref, tok_in_verse, body_h)
+        else:
+            canvas, content_h = self._build_tab_cadence_notes(tok, full_vref, body_h)
+
+        max_scroll = max(0, content_h - body_h)
+        self.modal_scroll = min(self.modal_scroll, max_scroll)
+        surf.blit(canvas, (10, body_top), area=pygame.Rect(0, self.modal_scroll, 620, body_h))
+
+        self._draw_footer(
+            surf,
+            self.status_msg,
+            "◀/▶: Tab · ▲/▼/L/R: Scroll · A: Word · X: Clause · Start: Verse · Y: Save · B: Back",
+        )
+
+    def _build_tab_logeion(
+        self, tok: TokenEntry, body_h: int, has_11labs: bool
+    ) -> tuple[pygame.Surface, int]:
         lex = self.store.lookup_lemma(tok.lemma) or {}
-        gloss = lex.get("gloss") or "—"
+        logeion = self.store.lookup_logeion(tok.word, tok.lemma)
+        gloss = self._best_gloss_for_token(tok)
         citation = lex.get("full_citation") or tok.lemma
         danker = lex.get("danker_entry") or ""
         dodson = lex.get("dodson_entry") or ""
@@ -609,55 +842,50 @@ class KoineReaderApp:
         diacritics = analyze_word_diacritics(tok.word)
         related = self.store.related_lexemes(tok.lemma, limit=4)
 
-        self._draw_top_bar(surf, "English Lexicon, Grammar & Pronunciation", f"Verse {tok.verse}", COL_TEAL)
-
-        body_top = 40
-        body_h = SCREEN_H - 46 - body_top
-        canvas = pygame.Surface((SCREEN_W - 20, 760))
-        canvas.fill(COL_BG)
-        cy = 6
-
-        # Card 1: Greek Word, Lemma & English Gloss
-        pygame.draw.rect(canvas, COL_CARD, (0, cy, 620, 96), border_radius=7)
-        pygame.draw.rect(canvas, COL_GOLD, (0, cy, 620, 96), width=1, border_radius=7)
-        w_head = self.f_greek_lg.render(f"{tok.word}   ·   {citation}", True, COL_TEXT)
-        canvas.blit(w_head, (12, cy + 5))
-        g_line = self.f_ui_lg.render(f"English Meaning: {gloss[:56]}", True, COL_GOLD)
-        canvas.blit(g_line, (12, cy + 42))
-        meta = f"Koine Sound: [{pron}]" + (f"   ·   Strong's G{strongs}" if strongs else "")
-        canvas.blit(self.f_ui.render(meta, True, COL_TEAL), (12, cy + 68))
-        cy += 106
-
-        # Card 2: Plain-English Grammar Breakdown
         g_lines: list[str] = [f"Parse ({tok.pos} {tok.parse}): {morph.short_parse}"]
+        if tok.gloss_gb:
+            g_lines.append(f"• greekbible.com gloss: {tok.gloss_gb}" + (f"  [root: {tok.root_beta}]" if tok.root_beta else ""))
         for note in morph.english_notes:
             g_lines.extend(wrap_text(self.f_ui, f"• {note}", 594))
-        card2_h = 34 + len(g_lines) * 20
-        pygame.draw.rect(canvas, COL_CARD, (0, cy, 620, card2_h), border_radius=7)
-        canvas.blit(self.f_ui_b.render("GRAMMATICAL ROLE IN THIS SENTENCE", True, COL_GREEN), (12, cy + 8))
-        ty = cy + 30
-        for ln in g_lines:
-            canvas.blit(self.f_ui.render(ln, True, COL_TEXT), (12, ty))
-            ty += 20
-        cy += card2_h + 10
 
-        # Card 3: Accents, Breathings & Diacritics on this Word
         d_lines: list[str] = []
         if diacritics:
             for d_name, kp, d_desc in diacritics:
                 d_lines.extend(wrap_text(self.f_ui, f"• {d_name} [{kp}]: {d_desc}", 594))
         else:
             d_lines.append("• Unaccented proclitic/enclitic leaning into its neighboring word in cadence.")
-        card3_h = 34 + len(d_lines) * 20
-        pygame.draw.rect(canvas, COL_CARD, (0, cy, 620, card3_h), border_radius=7)
-        canvas.blit(self.f_ui_b.render("BREATHING, ACCENT & CADENCE MARKS", True, COL_ORANGE), (12, cy + 8))
-        ty = cy + 30
-        for ln in d_lines:
-            canvas.blit(self.f_ui.render(ln, True, COL_TEXT), (12, ty))
-            ty += 20
-        cy += card3_h + 10
 
-        # Card 4: Lexica & Related Greek Family
+        log_lines: list[tuple[str, tuple[int, int, int]]] = []
+        if logeion:
+            parses = logeion.get("parses") or []
+            sdefs = logeion.get("shortdefs") or []
+            dicos = logeion.get("dictionaries") or []
+            if isinstance(sdefs, list) and sdefs:
+                for sd in sdefs[:3]:
+                    for ln in wrap_text(self.f_ui_b, f"Short def: {sd}", 594):
+                        log_lines.append((ln, COL_GOLD))
+            if isinstance(parses, list) and parses:
+                for p in parses[:4]:
+                    if isinstance(p, dict):
+                        p_txt = f"• Parse: {p.get('lemma', '')} — {p.get('parse', '')}"
+                        for ln in wrap_text(self.f_ui, p_txt, 594):
+                            log_lines.append((ln, COL_TEAL))
+            if isinstance(dicos, list):
+                for dc in dicos[:3]:
+                    if not isinstance(dc, dict):
+                        continue
+                    dname = str(dc.get("dictionary") or "Logeion")
+                    dlem = str(dc.get("lemma") or tok.lemma)
+                    log_lines.append((f"[{dname} — {dlem}]", COL_GOLD))
+                    for para in str(dc.get("text") or "").splitlines():
+                        for ln in wrap_text(self.f_ui, para, 594):
+                            log_lines.append((ln, COL_TEXT))
+            url_str = str(logeion.get("url") or "")
+            if url_str:
+                log_lines.append((f"Source: {url_str}", COL_MUTED))
+        else:
+            log_lines.append(("• Offline MorphGNT entry loaded (Logeion witness not cached for this token).", COL_MUTED))
+
         lex_lines: list[str] = []
         if danker:
             lex_lines.append(f"• Danker / BDAG Headword: {danker}")
@@ -668,24 +896,218 @@ class KoineReaderApp:
             lex_lines.extend(wrap_text(self.f_ui, f"• Related Greek Family: {rel_str}", 594))
         if not lex_lines:
             lex_lines.append(f"• Lemma: {tok.lemma}")
+
+        card2_h = 34 + len(g_lines) * 20
+        card_log_h = 36 + len(log_lines) * 20
+        card3_h = 34 + len(d_lines) * 20
         card4_h = 34 + len(lex_lines) * 20
+        total_h = 6 + 104 + card2_h + 10 + card_log_h + 10 + card3_h + 10 + card4_h + 16
+
+        canvas = pygame.Surface((620, max(body_h, total_h)))
+        canvas.fill(COL_BG)
+        cy = 4
+
+        pygame.draw.rect(canvas, COL_CARD, (0, cy, 620, 94), border_radius=7)
+        pygame.draw.rect(canvas, COL_GOLD, (0, cy, 620, 94), width=1, border_radius=7)
+        canvas.blit(self.f_greek_lg.render(f"{tok.surface}   ·   {citation}", True, COL_TEXT), (12, cy + 5))
+        canvas.blit(self.f_ui_lg.render(f"Gloss: {gloss[:60]}", True, COL_GOLD), (12, cy + 41))
+        aud_tag = "ElevenLabs v3 Ready" if has_11labs else "espeak-ng TTS"
+        meta = f"Sound: [{pron}]  ·  {aud_tag}" + (f"  ·  Strong's G{strongs}" if strongs else "")
+        canvas.blit(self.f_ui.render(meta, True, COL_TEAL), (12, cy + 67))
+        cy += 104
+
+        pygame.draw.rect(canvas, COL_CARD, (0, cy, 620, card2_h), border_radius=7)
+        canvas.blit(self.f_ui_b.render("GRAMMATICAL ROLE IN THIS SENTENCE", True, COL_GREEN), (12, cy + 8))
+        ty = cy + 30
+        for ln in g_lines:
+            canvas.blit(self.f_ui.render(ln, True, COL_TEXT), (12, ty))
+            ty += 20
+        cy += card2_h + 10
+
+        pygame.draw.rect(canvas, COL_CARD, (0, cy, 620, card_log_h), border_radius=7)
+        pygame.draw.rect(canvas, COL_TEAL, (0, cy, 620, card_log_h), width=1, border_radius=7)
+        canvas.blit(
+            self.f_ui_b.render("UCHICAGO LOGEION · LSJ, ABBOTT-SMITH & PARSES", True, COL_TEAL),
+            (12, cy + 8),
+        )
+        ty = cy + 30
+        for ln_txt, ln_col in log_lines:
+            canvas.blit(self.f_ui.render(ln_txt, True, ln_col), (12, ty))
+            ty += 20
+        cy += card_log_h + 10
+
+        pygame.draw.rect(canvas, COL_CARD, (0, cy, 620, card3_h), border_radius=7)
+        canvas.blit(self.f_ui_b.render("BREATHING, ACCENT & CADENCE MARKS", True, COL_ORANGE), (12, cy + 8))
+        ty = cy + 30
+        for ln in d_lines:
+            canvas.blit(self.f_ui.render(ln, True, COL_TEXT), (12, ty))
+            ty += 20
+        cy += card3_h + 10
+
         pygame.draw.rect(canvas, COL_CARD, (0, cy, 620, card4_h), border_radius=7)
-        canvas.blit(self.f_ui_b.render("LEXICON & RELATED GREEK WORDS", True, COL_VERSE), (12, cy + 8))
+        canvas.blit(self.f_ui_b.render("MORPHGNT LEXICON & RELATED GREEK WORDS", True, COL_VERSE), (12, cy + 8))
         ty = cy + 30
         for ln in lex_lines:
             canvas.blit(self.f_ui.render(ln, True, COL_TEXT), (12, ty))
             ty += 20
         cy += card4_h + 10
 
-        max_scroll = max(0, cy - body_h)
-        self.modal_scroll = min(self.modal_scroll, max_scroll)
-        surf.blit(canvas, (10, body_top), area=pygame.Rect(0, self.modal_scroll, 620, body_h))
+        return canvas, cy
 
-        self._draw_footer(
-            surf,
-            self.status_msg,
-            "A/Start: Speak Koine · X: Hellenistic TTS · Y: Save to Study Feed · D-Pad: Scroll · B: Back",
+    def _build_tab_ggsd(
+        self, tok: TokenEntry, full_vref: str, tok_in_verse: int, body_h: int
+    ) -> tuple[pygame.Surface, int]:
+        v_wrap, w_dec = self.store.lookup_ggsd_word(full_vref, tok_in_verse, word_clean=tok.word)
+        lines: list[tuple[str, tuple[int, int, int]]] = []
+
+        if v_wrap is None:
+            lines.append((f"No GGSD run stored yet for {full_vref}.", COL_MUTED))
+            lines.append(("Open Select -> 7. Sync Live GGSD to pull from ggsd.fullmetalpacket.app.", COL_TEAL))
+        else:
+            drv = v_wrap.get("driver_version") or "?"
+            comp = "Complete ✓" if v_wrap.get("is_complete") else "In Progress (Sync later for full decode)"
+            lines.append((f"Run: {v_wrap.get('run_slug')}  ·  driver {drv}  ·  {comp}", COL_GOLD))
+
+            if isinstance(w_dec, dict):
+                c_role = w_dec.get("cadence_role") or {}
+                r_grade = w_dec.get("reference_grade") or {}
+                punct = w_dec.get("punctuation") or {}
+                if isinstance(c_role, dict) and c_role:
+                    lines.append((
+                        f"Cadence Role: {c_role.get('role', '—')} (domain {c_role.get('domain', 0)}, {c_role.get('status', '')})",
+                        COL_TEAL,
+                    ))
+                if isinstance(r_grade, dict) and r_grade.get("grade"):
+                    lines.append((
+                        f"Reference Grade: {r_grade.get('grade')} · {r_grade.get('n_dictionaries', 0)} dictionaries",
+                        COL_GREEN,
+                    ))
+                if isinstance(punct, dict) and punct.get("trailing_punct"):
+                    lines.append((
+                        f"Punctuation & Accent: trailing={punct.get('trailing_punct')}, accent={punct.get('accent_class')} ({punct.get('accented_syllable')})",
+                        COL_ORANGE,
+                    ))
+
+                desc = str(w_dec.get("description") or "").strip()
+                if desc:
+                    lines.append(("[Word Primitive Description]", COL_GOLD))
+                    for ln in wrap_text(self.f_ui, desc, 594):
+                        lines.append((ln, COL_TEXT))
+
+                for sec_key, sec_title, sec_col in (
+                    ("possible_interpretations", "OPEN POSSIBLE INTERPRETATIONS", COL_GOLD),
+                    ("translations", "CANDIDATE TRANSLATIONS", COL_GREEN),
+                    ("grammatical_rules", "GRAMMATICAL RULES", COL_TEAL),
+                    ("lexical_rules", "LEXICAL RULES", COL_VERSE),
+                    ("semantic_rules", "SEMANTIC RULES", COL_TEXT),
+                    ("mathematical_rules", "MATHEMATICAL / GEOMETRIC RULES", COL_ORANGE),
+                ):
+                    items = w_dec.get(sec_key)
+                    if isinstance(items, list) and items:
+                        lines.append((f"[{sec_title}]", sec_col))
+                        for it in items[:6]:
+                            txt = json.dumps(it, ensure_ascii=False) if isinstance(it, dict) else str(it)
+                            for ln in wrap_text(self.f_ui, f"• {txt}", 594):
+                                lines.append((ln, COL_TEXT))
+
+            dec = v_wrap.get("decoding")
+            if isinstance(dec, dict):
+                emt = dec.get("explicit_math_translation")
+                if isinstance(emt, list) and emt:
+                    lines.append(("[VERSE EXPLICIT GEOMETRIC / CADENCE MAP]", COL_GOLD))
+                    for item in emt[:12]:
+                        for ln in wrap_text(self.f_ui, str(item), 594):
+                            lines.append((ln, COL_TEAL))
+                gates = dec.get("gates")
+                if isinstance(gates, list) and gates:
+                    lines.append((f"[GATES ({len(gates)})]", COL_ORANGE))
+                    for g in gates[:5]:
+                        for ln in wrap_text(self.f_ui, f"• {json.dumps(g, ensure_ascii=False)}", 594):
+                            lines.append((ln, COL_TEXT))
+
+        card_h = 38 + len(lines) * 20
+        canvas = pygame.Surface((620, max(body_h, card_h + 14)))
+        canvas.fill(COL_BG)
+        pygame.draw.rect(canvas, COL_CARD, (0, 4, 620, card_h), border_radius=7)
+        pygame.draw.rect(canvas, COL_GOLD, (0, 4, 620, card_h), width=1, border_radius=7)
+        canvas.blit(
+            self.f_ui_b.render(f"GGSD DECODING · «{tok.surface}» IN {full_vref.upper()}", True, COL_GOLD),
+            (12, 12),
         )
+        ty = 36
+        for ln_txt, ln_col in lines:
+            canvas.blit(self.f_ui.render(ln_txt, True, ln_col), (12, ty))
+            ty += 20
+        return canvas, card_h + 12
+
+    def _build_tab_cadence_notes(
+        self, tok: TokenEntry, full_vref: str, body_h: int
+    ) -> tuple[pygame.Surface, int]:
+        _, full_text = self.active_verse_ref_and_text()
+        align = self.store.lookup_audio_alignment(full_text) if full_text else None
+        active_clause = self.active_cadence_clause_info()
+        active_c_str = active_clause[0] if active_clause else ""
+
+        c_lines: list[tuple[str, tuple[int, int, int]]] = []
+        if align and isinstance(align.get("clauses"), list) and align["clauses"]:
+            c_lines.append((
+                f"ElevenLabs v3 Verse Duration: {align.get('duration_s', 0.0):.2f}s (Press X to play active clause)",
+                COL_GREEN,
+            ))
+            for cl in align["clauses"]:
+                if not isinstance(cl, dict):
+                    continue
+                ct = str(cl.get("text") or "")
+                st = float(cl.get("start_s") or 0.0)
+                en = float(cl.get("end_s") or 0.0)
+                is_cur = ct == active_c_str
+                prefix = "▶ " if is_cur else "• "
+                col = COL_GOLD if is_cur else COL_TEXT
+                for ln in wrap_text(self.f_ui, f"{prefix}[{st:.2f}s–{en:.2f}s] {ct}", 594):
+                    c_lines.append((ln, col))
+        elif active_c_str:
+            c_lines.append(("Active Punctuation-Bounded Clause (Press X to speak):", COL_GREEN))
+            for ln in wrap_text(self.f_ui, f"▶ {active_c_str}", 594):
+                c_lines.append((ln, COL_GOLD))
+
+        matched_notes = self.store.list_research_notes(verse_ref=full_vref, lemma=tok.lemma)
+        all_notes = matched_notes or self.store.list_research_notes()[:2]
+        n_lines: list[tuple[str, tuple[int, int, int]]] = []
+        for n in all_notes:
+            n_lines.append((f"[{n['title']}]  (scope: {n['scope']})", COL_TEAL))
+            if n.get("witnesses"):
+                n_lines.append((f"Witnesses: {n['witnesses']}", COL_GOLD))
+            for para in n["body"].splitlines():
+                for ln in wrap_text(self.f_ui, para, 594):
+                    n_lines.append((ln, COL_TEXT))
+
+        card1_h = 36 + len(c_lines) * 20
+        card2_h = 36 + len(n_lines) * 20
+        total_h = 6 + card1_h + 10 + card2_h + 14
+
+        canvas = pygame.Surface((620, max(body_h, total_h)))
+        canvas.fill(COL_BG)
+        cy = 4
+
+        pygame.draw.rect(canvas, COL_CARD, (0, cy, 620, card1_h), border_radius=7)
+        pygame.draw.rect(canvas, COL_GREEN, (0, cy, 620, card1_h), width=1, border_radius=7)
+        canvas.blit(self.f_ui_b.render("PUNCTUATION CADENCE CLAUSES (PRESS X FOR CLAUSE AUDIO)", True, COL_GREEN), (12, cy + 8))
+        ty = cy + 30
+        for ln_txt, ln_col in c_lines:
+            canvas.blit(self.f_ui.render(ln_txt, True, ln_col), (12, ty))
+            ty += 20
+        cy += card1_h + 10
+
+        pygame.draw.rect(canvas, COL_CARD, (0, cy, 620, card2_h), border_radius=7)
+        pygame.draw.rect(canvas, COL_TEAL, (0, cy, 620, card2_h), width=1, border_radius=7)
+        canvas.blit(self.f_ui_b.render("TEXTUAL & PAPYRI RESEARCH NOTES (/var/lib/gpi-reader/notes)", True, COL_TEAL), (12, cy + 8))
+        ty = cy + 30
+        for ln_txt, ln_col in n_lines:
+            canvas.blit(self.f_ui.render(ln_txt, True, ln_col), (12, ty))
+            ty += 20
+        cy += card2_h + 10
+
+        return canvas, cy
 
     def _render_char_modal(self, surf: pygame.Surface, ch: str) -> None:
         info = analyze_greek_char(ch)
@@ -729,6 +1151,59 @@ class KoineReaderApp:
             "A/Start: Speak Letter · Y: Save to Study Feed · B: Back to Reader",
         )
 
+    def _render_notes_view(self, surf: pygame.Surface) -> None:
+        self._draw_top_bar(
+            surf,
+            f"Textual & Papyri Research Notes ({len(self.notes_list)})",
+            "NOTES",
+            COL_TEAL,
+        )
+        if not self.notes_list:
+            surf.blit(
+                self.f_ui_lg.render("Drop .md files into /var/lib/gpi-reader/notes/ to view here.", True, COL_MUTED),
+                (20, 80),
+            )
+            self._draw_footer(surf, self.status_msg, "A: Rescan notes/ · B: Back to Reader")
+            return
+
+        active = self.notes_list[self.note_idx % len(self.notes_list)]
+        pygame.draw.rect(surf, COL_SUBBAR, (0, 35, SCREEN_W, 24))
+        hdr = f"[{self.note_idx + 1}/{len(self.notes_list)}] {active['title']}  (scope: {active['scope']})"
+        surf.blit(self.f_ui_b.render(hdr[:74], True, COL_GOLD), (12, 38))
+
+        lines: list[tuple[str, tuple[int, int, int]]] = []
+        if active.get("witnesses"):
+            lines.append((f"Witnesses: {active['witnesses']}", COL_TEAL))
+        for para in active["body"].splitlines():
+            if not para.strip():
+                lines.append(("", COL_TEXT))
+                continue
+            col = COL_GOLD if para.startswith("#") else COL_TEXT
+            for ln in wrap_text(self.f_ui, para.lstrip("# ").strip() if para.startswith("#") else para, 596):
+                lines.append((ln, col))
+
+        body_top = 64
+        body_h = SCREEN_H - 46 - body_top
+        total_h = max(body_h, 20 + len(lines) * 20)
+        canvas = pygame.Surface((620, total_h))
+        canvas.fill(COL_BG)
+        pygame.draw.rect(canvas, COL_CARD, (0, 2, 620, total_h - 6), border_radius=7)
+        ty = 12
+        for ln_txt, ln_col in lines:
+            if ln_txt:
+                canvas.blit(self.f_ui.render(ln_txt, True, ln_col), (12, ty))
+            ty += 20
+
+        max_scroll = max(0, total_h - body_h)
+        self.note_scroll = min(self.note_scroll, max_scroll)
+        surf.blit(canvas, (10, body_top), area=pygame.Rect(0, self.note_scroll, 620, body_h))
+
+        self._draw_footer(
+            surf,
+            self.status_msg,
+            "◀/▶: Prev/Next Note · ▲/▼/L/R: Scroll · A: Rescan notes/ · B: Back",
+        )
+
     def _render_study_feed(self, surf: pygame.Surface) -> None:
         self._draw_top_bar(
             surf,
@@ -740,7 +1215,6 @@ class KoineReaderApp:
             surf.blit(self.f_ui_lg.render("No study cards yet.", True, COL_MUTED), (20, 80))
             return
 
-        # Left list (width 220) + Right detail card (width 392)
         list_x, list_y, list_w = 10, 44, 224
         vis = 7
         start = max(0, min(self.study_idx - 3, max(0, len(self.study_cards) - vis)))
@@ -787,12 +1261,11 @@ class KoineReaderApp:
         glyph = rec.glyph if rec else self.lattice.current_base
         self._draw_top_bar(
             surf,
-            f"3x3 Breath x Cadence Lattice & Lexicon Search",
+            "3x3 Breath x Cadence Lattice & Lexicon Search",
             f"Active: {glyph}",
             COL_ORANGE,
         )
 
-        # Base vowel strip (L/R shoulder)
         bx = 12
         surf.blit(self.f_ui_xs.render("Vowel (L/R):", True, COL_MUTED), (bx, 46))
         bx += 82
@@ -813,7 +1286,6 @@ class KoineReaderApp:
             (428, 46),
         )
 
-        # Left: 3x3 Grid (Smooth /, Rough *, Diaeresis 5  x  Grave 4, Circumflex 8, Acute 6)
         gx, gy = 12, 78
         col_headers = ["Smooth (/)", "Rough (*)", "Diaer. (5)"]
         row_headers = ["Grv (4)", "Cir (8)", "Acu (6)"]
@@ -846,12 +1318,10 @@ class KoineReaderApp:
                 else:
                     surf.blit(self.f_ui_xs.render("—", True, COL_MUTED), (cx + 29, ry + 18))
 
-        # Candidate strip below 3x3 grid
         cands = self.lattice.legal_candidates()
         strip = " · ".join(f"[{c.glyph}]" if rec and c.glyph == rec.glyph else c.glyph for c in cands[:10])
         surf.blit(self.f_greek_sm.render(strip, True, COL_TEAL), (12, 280))
 
-        # Query box + Live 5,466-Lemma Search Results on the right
         rx, ry, rw = 296, 78, 332
         pygame.draw.rect(surf, COL_CARD, (rx, ry, rw, 36), border_radius=6)
         q_disp = self.lattice.query_buffer or f"({glyph})"
@@ -871,7 +1341,14 @@ class KoineReaderApp:
         )
 
     def _render_passages(self, surf: pygame.Surface) -> None:
-        self._draw_top_bar(surf, "Choose Koine Greek Passage (SBLGNT)", f"{len(self.passages)} Chapters", COL_VERSE)
+        vrefs = self._picker_verse_refs()
+        cur_vref = vrefs[self.passage_verse_idx] if vrefs and self.passage_verse_idx < len(vrefs) else "1:1"
+        self._draw_top_bar(
+            surf,
+            "Choose Chapter & Verse (greekbible.com)",
+            f"Verse {cur_vref}",
+            COL_GOLD,
+        )
         vis = 8
         start = max(0, min(self.passage_pick_idx - 3, max(0, len(self.passages) - vis)))
         for i, (_, title_en, sub_en) in enumerate(self.passages[start : start + vis], start=start):
@@ -880,55 +1357,82 @@ class KoineReaderApp:
             pygame.draw.rect(surf, COL_CARD_HI if sel else COL_CARD, (14, ry, 612, 42), border_radius=6)
             if sel:
                 pygame.draw.rect(surf, COL_GOLD, (14, ry, 612, 42), width=2, border_radius=6)
+                v_badge = self.f_ui_b.render(f"◀ Verse {cur_vref} ({len(vrefs)} vv.) ▶", True, COL_TEAL)
+                surf.blit(v_badge, (616 - v_badge.get_width(), ry + 6))
             surf.blit(self.f_ui_b.render(title_en, True, COL_GOLD if sel else COL_TEXT), (26, ry + 5))
-            surf.blit(self.f_ui.render(sub_en, True, COL_MUTED), (26, ry + 22))
+            surf.blit(self.f_ui.render(sub_en[:66], True, COL_MUTED), (26, ry + 22))
 
-        self._draw_footer(surf, "Select a chapter to read", "D-Pad Up/Down: Choose · A: Open Chapter · B: Cancel")
+        self._draw_footer(
+            surf,
+            f"Target: {self.passages[self.passage_pick_idx][1] if self.passages else ''} ({cur_vref})",
+            "▲/▼: Chapter · L/R: ±5 Chapters · ◀/▶: Target Verse · A: Open · B: Cancel",
+        )
 
     def _render_quick_menu(self, surf: pygame.Surface) -> None:
         overlay = pygame.Surface((SCREEN_W, SCREEN_H), pygame.SRCALPHA)
-        overlay.fill((8, 11, 18, 195))
+        overlay.fill((8, 11, 18, 198))
         surf.blit(overlay, (0, 0))
 
-        mx, my, mw, mh = 120, 62, 400, 344
+        mx, my, mw, mh = 100, 34, 440, 412
         pygame.draw.rect(surf, COL_CARD, (mx, my, mw, mh), border_radius=10)
         pygame.draw.rect(surf, COL_GOLD, (mx, my, mw, mh), width=2, border_radius=10)
-        surf.blit(self.f_ui_lg.render("Koine Reader Menu (English)", True, COL_GOLD), (mx + 20, my + 14))
+        gg = self.store.ggsd_stats()
+        hdr = f"Koine Reader Menu  ·  GGSD {gg['complete']}/{gg['total']}"
+        surf.blit(self.f_ui_lg.render(hdr, True, COL_GOLD), (mx + 18, my + 10))
 
         items = [
-            "1. Resume Reading",
-            "2. Choose Greek Chapter (John / 1 John / Matt / Mark)",
-            "3. Study Feed & Accent Drills",
-            "4. 3x3 Breath x Cadence Lattice & Dictionary Search",
-            "5. Sync Remote Bundle (HTTPS)",
-            "6. Exit to App Launcher",
+            "1. Narrate Current Verse (ElevenLabs v3)",
+            "2. Narrate Active Cadence Clause (, · . ;)",
+            "3. Choose Chapter & Verse (Matthew 1–28 ...)",
+            "4. Textual & Papyri Research Notes",
+            "5. Study Feed & ElevenLabs Drills",
+            "6. 3x3 Breath x Cadence Lattice & Search",
+            "7. Sync Live GGSD (ggsd.fullmetalpacket.app)",
+            "8. Exit to App Launcher",
         ]
         for idx, label in enumerate(items):
-            iy = my + 52 + idx * 45
+            iy = my + 42 + idx * 45
             sel = idx == self.menu_idx
             pygame.draw.rect(surf, COL_CARD_HI if sel else COL_BG, (mx + 16, iy, mw - 32, 38), border_radius=6)
             if sel:
                 pygame.draw.rect(surf, COL_TEAL, (mx + 16, iy, mw - 32, 38), width=2, border_radius=6)
-            surf.blit(self.f_ui_b.render(label, True, COL_TEXT), (mx + 28, iy + 10))
+            surf.blit(self.f_ui_b.render(label, True, COL_GOLD if (idx in (0, 1) and sel) else COL_TEXT), (mx + 24, iy + 10))
 
 
-def run_selfcheck(out_png: Path, store: ReaderStore, view: str, cursor_idx: int | None = None) -> int:
+import json  # noqa: E402
+
+
+def run_selfcheck(
+    out_png: Path,
+    store: ReaderStore,
+    view: str,
+    cursor_idx: int | None = None,
+    doc_id: str | None = None,
+    tab: int = 0,
+) -> int:
     os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
     pygame.display.init()
     pygame.font.init()
     screen = pygame.display.set_mode((SCREEN_W, SCREEN_H))
     app = KoineReaderApp(store, initial_view=view)
-    if cursor_idx is not None and app.flat_tokens:
+    app.modal_tab = tab
+    if doc_id is not None:
+        for i, (did, _, _) in enumerate(app.passages):
+            if did == doc_id:
+                app._load_passage_by_index(i)
+                break
+    elif cursor_idx is not None and app.flat_tokens:
         app._load_passage_by_index(0)
+    if cursor_idx is not None and app.flat_tokens:
         app.cursor_idx = max(0, min(len(app.flat_tokens) - 1, cursor_idx))
         app._update_reader_status()
         app.view = view
     if view == "lattice":
-        app.lattice.base_idx = 2  # eta (η)
-        app.lattice.grid_row = 2  # Acute (6)
-        app.lattice.grid_col = 1  # Rough (*)
+        app.lattice.base_idx = 2
+        app.lattice.grid_row = 2
+        app.lattice.grid_col = 1
         app.lattice.apply_kp_token("KP_Multiply")
-        app.lattice.apply_kp_token("KP_6")  # ἥ
+        app.lattice.apply_kp_token("KP_6")
         app._refresh_lattice_search()
     app.render(screen)
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -941,22 +1445,27 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Koine Greek Reader for GPi Case 2W")
     ap.add_argument(
         "--mode",
-        choices=("reader", "lexicon", "study", "lattice", "passages"),
+        choices=("reader", "lexicon", "study", "lattice", "passages", "notes"),
         default="reader",
     )
+    ap.add_argument("--tab", type=int, default=0, help="Modal tab index (0=Logeion, 1=GGSD, 2=Cadence)")
     ap.add_argument("--cursor", type=int, default=None, help="Initial token index for selfcheck")
+    ap.add_argument("--doc", type=str, default=None, help="Initial passage doc_id for selfcheck")
     ap.add_argument("--data-dir", type=Path, default=None)
     ap.add_argument("--selfcheck", type=Path, default=None, help="Render headless 640x480 PNG and exit")
     args = ap.parse_args(argv)
 
     store = ReaderStore(args.data_dir)
     if args.selfcheck is not None:
-        return run_selfcheck(args.selfcheck, store, args.mode, args.cursor)
+        return run_selfcheck(args.selfcheck, store, args.mode, args.cursor, args.doc, tab=args.tab)
 
     pygame.init()
     pygame.joystick.init()
+    joysticks: list[pygame.joystick.Joystick] = []
     for i in range(pygame.joystick.get_count()):
-        pygame.joystick.Joystick(i).init()
+        pad = pygame.joystick.Joystick(i)
+        pad.init()
+        joysticks.append(pad)
     pygame.mouse.set_visible(False)
 
     flags = pygame.FULLSCREEN if os.environ.get("DISPLAY") else 0
@@ -965,6 +1474,7 @@ def main(argv: list[str] | None = None) -> int:
     pygame.key.set_repeat(320, 65)
 
     app = KoineReaderApp(store, initial_view=args.mode)
+    app.modal_tab = args.tab
     if args.mode == "lattice":
         app._refresh_lattice_search()
 
@@ -1005,7 +1515,6 @@ def main(argv: list[str] | None = None) -> int:
         now_ms = pygame.time.get_ticks()
         if pygame.joystick.get_count() > 0 and pygame.joystick.Joystick(0).get_numhats() > 0:
             hx, hy = pygame.joystick.Joystick(0).get_hat(0)
-            # SDL2 hat: hy=+1 is UP, hy=-1 is DOWN -> convert to screen dy (-1 up, +1 down)
             cur_hat = (hx, -hy)
             if cur_hat != (0, 0):
                 if cur_hat != hat_state:
@@ -1025,7 +1534,9 @@ def main(argv: list[str] | None = None) -> int:
                 running = False
                 break
             if ev.type == pygame.JOYDEVICEADDED:
-                pygame.joystick.Joystick(ev.device_index).init()
+                pad = pygame.joystick.Joystick(ev.device_index)
+                pad.init()
+                joysticks.append(pad)
                 dirty = True
             elif ev.type == pygame.JOYBUTTONDOWN:
                 dirty = True
