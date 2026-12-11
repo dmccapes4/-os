@@ -1,6 +1,40 @@
 # Krotoa cellular internet and Adelaine hotspot
 
-## Tested configuration — 8 December 2026
+## Minimal black-screen hotspot build (`krotoa-0.0.1`) — 10 December 2026
+
+Krotoa now runs a single-purpose, headless black-screen Debian 12 Bookworm ARM64
+hotspot build (`505 MiB` used on the `51 GiB` `KROTOA_ROOT` `userdata` filesystem)
+powered by `0.0.1-krotoakernel` (`CONFIG_BT_LE=y`, `CONFIG_UHID=y`, nftables
+NAT/masquerade, `cw2217_readonly` + `krotoa_charger`, `ipa`, `rmnet`, `ath10k_snoc`).
+
+- **No RAM rescue Linux needed:** U-Boot (`tools/build_uboot_krotoa.py`) retains
+  native `CONFIG_FASTBOOT_FLASH=y` and `CONFIG_FASTBOOT_FLASH_BLOCK=y` (`scsi 4`).
+  `tools/flash_krotoa.py --flash` writes `boot-krotoa-0.0.1.img` to `boot_b`,
+  boots `u-boot-flasher-0.0.1.img` in RAM, flashes `krotoa-0.0.1.sparse.img`
+  directly to `userdata` via standard `fastboot flash userdata`, and runs
+  `fastboot continue` straight into Linux.
+- **Black screen:** U-Boot uses `bootdelay=0` and `stdout=serial` (no LCD menu);
+  Linux masks `getty@tty1.service` and `systemd-backlight@.service`, omits the
+  touchscreen module, and runs `krotoa-blackscreen.service` (`card1-DSI-1`
+  `dpms=Off`, `bl_power=4`).
+- **Hotspot-first Wi-Fi:** `krotoa-home.nmconnection` has `autoconnect=false` so
+  `wlan0` always serves `krotoa-hotspot` (`ssid=Krotoa`, `10.42.0.1/24`) on boot.
+- **Adelaine automatic preference (`tools/connect_adelaine_hotspot.py`):** syncs
+  `Krotoa` credentials (`priority=20` above `Twinkle`) and installs
+  `krotoa-prefer-hotspot.timer` on `adelaine` (`Pi Zero 2 W`) so `ifup@wlan0` +
+  `dhclient` automatically roam up to `Krotoa` (`10.42.0.199`) whenever `Krotoa`
+  is in range and fall back cleanly to `Twinkle` when `Krotoa` is off.
+
+Build and flash commands (inside `krotoa/`):
+
+```sh
+docker run --rm -e HOST_UID=$(id -u) -e HOST_GID=$(id -g) -v "$PWD:/work" -w /work krotoa-builder:v0.0.1 ./tools/build_krotoakernel.sh
+docker run --rm -e HOST_UID=$(id -u) -e HOST_GID=$(id -g) -v "$PWD:/work" -w /work krotoa-builder:v0.0.1 python3 /work/tools/build_uboot_krotoa.py
+docker run --rm --privileged -e HOST_UID=$(id -u) -e HOST_GID=$(id -g) -v "$PWD:/work" -w /work krotoa-builder:v0.0.1 python3 /work/tools/build_krotoa_hotspot.py
+python3 ./tools/flash_krotoa.py --flash
+```
+
+## Initial tested configuration — 8 December 2026
 
 Krotoa uses its original Qualcomm modem firmware, ModemManager/QMI over QRTR,
 NetworkManager with iwd, and Linux rmnet/IPA. The active data APN is

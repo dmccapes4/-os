@@ -1,0 +1,98 @@
+#!/usr/bin/python3
+"""Set Krotoa's embedded controller identity before bluetoothd starts."""
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+
+
+def controller():
+    # Select the onboard UART, never an attached USB Bluetooth adapter.
+    matches = [p for p in Path('/sys/class/bluetooth').glob('hci*')
+               if re.fullmatch(r'hci\d+', p.name) and '4a8c000.serial' in str(p.resolve())]
+    if len(matches) > 1:
+        raise RuntimeError('Multiple onboard Bluetooth controllers')
+    return matches[0].name[3:] if matches else None
+
+
+def command(index, *args):
+    # BlueZ 5.66 btmgmt exits on stdin EOF before asynchronous replies arrive.
+    # systemd supplies /dev/null: hold an empty pipe open until command completion.
+    reader, writer = os.pipe()
+    try:
+        result = subprocess.run(['/usr/bin/btmgmt', '--index', index, *args],
+                                stdin=reader, capture_output=True, text=True, timeout=8)
+    finally:
+        os.close(reader)
+        os.close(writer)
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or result.stdout.strip())
+    return result.stdout
+
+
+def address_of(info):
+    match = re.search(r'\baddr ([0-9A-Fa-f:]{17})\b', info)
+    return match.group(1).upper() if match else None
+
+
+def main():
+    serial = Path('/sys/firmware/devicetree/base/serial-number').read_bytes().rstrip(b'\0')
+    if serial != b'ZL8324ZNRK':
+        raise RuntimeError('This Bluetooth identity belongs only to Krotoa')
+    address = os.environ.get('KROTOA_BLUETOOTH_ADDRESS', '02:4B:52:43:00:04').upper()
+    if not re.fullmatch(r'(?:[0-9A-F]{2}:){5}[0-9A-F]{2}', address) or address in ('00:00:00:00:00:00', 'FF:FF:FF:FF:FF:FF'):
+        raise RuntimeError('Invalid configured Bluetooth address')
+    deadline = time.monotonic() + 30
+    while (index := controller()) is None:
+        if time.monotonic() >= deadline:
+            raise RuntimeError('Onboard Bluetooth controller did not appear')
+        time.sleep(.25)
+    try:
+        info = command(index, 'info')
+    except RuntimeError as error:
+        if 'Invalid Index' not in str(error):
+            raise
+        # Read Info excludes unconfigured controllers, precisely the state
+        # requiring Set Public Address on this board.
+        info = ''
+    if address_of(info) == address:
+        print('Bluetooth address already configured:', address)
+        return
+    settings = re.search(r'current settings:([^\n]*)', info)
+    if settings and 'powered' in settings.group(1).split():
+        command(index, 'power', 'off')
+    deadline = time.monotonic() + 15
+    while True:
+        try:
+            command(index, 'public-addr', address)
+            break
+        except RuntimeError as error:
+            # A recent controller reset can leave its management index briefly
+            # unavailable even though its sysfs directory has reappeared.
+            if 'Invalid Index' not in str(error) or time.monotonic() >= deadline:
+                raise
+            time.sleep(.25)
+            index = controller()
+            while index is None and time.monotonic() < deadline:
+                time.sleep(.25)
+                index = controller()
+            if index is None:
+                raise RuntimeError('Bluetooth controller disappeared') from error
+    # The management API can replace the controller index after setting it.
+    deadline = time.monotonic() + 8
+    while time.monotonic() < deadline:
+        index = controller()
+        if index is not None:
+            try:
+                if address_of(command(index, 'info')) == address:
+                    print('Bluetooth address configured and verified:', address)
+                    return
+            except RuntimeError:
+                pass
+        time.sleep(.25)
+    raise RuntimeError('Bluetooth address readback did not match')
+
+
+if __name__ == '__main__':
+    main()
