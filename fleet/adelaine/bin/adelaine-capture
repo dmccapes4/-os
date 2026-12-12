@@ -1,0 +1,88 @@
+#!/bin/bash
+# Capture one MJPEG still from the Logitech UVC camera, assign a linear id,
+# and publish it for the lighttpd /media endpoints. Exits quickly to save power.
+set -euo pipefail
+
+BASE=/var/lib/adelaine
+IMG_DIR="$BASE/images"
+COUNTER="$BASE/next_id"
+LATEST="$BASE/latest.jpg"
+LOCK="$BASE/capture.lock"
+CONF=/etc/adelaine.conf
+LOG_TAG=adelaine-capture
+
+DEVICE="${ADELAINE_VIDEO_DEVICE:-/dev/video0}"
+WIDTH="${ADELAINE_WIDTH:-640}"
+HEIGHT="${ADELAINE_HEIGHT:-480}"
+
+if [[ -f "$CONF" ]]; then
+	while IFS= read -r line || [[ -n "$line" ]]; do
+		[[ "$line" =~ ^[[:space:]]*# ]] && continue
+		[[ "$line" =~ ^[[:space:]]*$ ]] && continue
+		key=${line%%=*}
+		val=${line#*=}
+		key=${key//[[:space:]]/}
+		val=${val//[[:space:]]/}
+		case "$key" in
+			video_device) DEVICE=$val ;;
+			width) WIDTH=$val ;;
+			height) HEIGHT=$val ;;
+		esac
+	done <"$CONF"
+fi
+
+mkdir -p "$IMG_DIR"
+chmod 755 "$BASE" "$IMG_DIR"
+
+exec 9>"$LOCK"
+if ! flock -n 9; then
+	logger -t "$LOG_TAG" "skip: capture already running"
+	exit 0
+fi
+
+if [[ ! -e "$DEVICE" ]]; then
+	logger -t "$LOG_TAG" "error: $DEVICE missing"
+	exit 1
+fi
+
+# Apply LED preference before opening the stream (keeps green light dark when off).
+/usr/local/sbin/adelaine-led || true
+
+if [[ -f "$COUNTER" ]]; then
+	id=$(tr -cd '0-9' <"$COUNTER")
+	id=${id:-1}
+else
+	id=1
+fi
+[[ "$id" =~ ^[1-9][0-9]*$ ]] || id=1
+
+tmp="$IMG_DIR/.capturing.$$.jpg"
+trap 'rm -f "$tmp"' EXIT
+
+# C270 speaks MJPEG natively — stream-copy one frame (no heavy encode on the Zero).
+ffmpeg -y -hide_banner -loglevel error \
+	-f v4l2 -input_format mjpeg -video_size "${WIDTH}x${HEIGHT}" -framerate 30 \
+	-i "$DEVICE" \
+	-frames:v 1 -c:v copy -f image2 -update 1 \
+	"$tmp"
+
+if [[ ! -s "$tmp" ]]; then
+	logger -t "$LOG_TAG" "error: empty capture"
+	exit 1
+fi
+
+dest="$IMG_DIR/${id}.jpg"
+mv -f "$tmp" "$dest"
+chmod 644 "$dest"
+chgrp www-data "$dest" 2>/dev/null || true
+ln -sfn "$dest" "$LATEST"
+printf '%s\n' "$id" >"$BASE/latest_id"
+chmod 644 "$BASE/latest_id" "$COUNTER" 2>/dev/null || true
+chgrp www-data "$BASE/latest_id" 2>/dev/null || true
+
+next=$((id + 1))
+printf '%s\n' "$next" >"$COUNTER"
+chmod 644 "$COUNTER"
+chgrp www-data "$COUNTER" 2>/dev/null || true
+
+logger -t "$LOG_TAG" "stored img_id=$id bytes=$(wc -c <"$dest" | tr -d ' ') path=$dest"

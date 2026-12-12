@@ -1,0 +1,78 @@
+#!/bin/bash
+# Apply /etc/adelaine.conf camera_led to the Logitech UVC LED (LED1 Mode).
+# Usage: adelaine-led          # apply config
+#        adelaine-led off|on   # write config + apply
+set -euo pipefail
+
+CONF=/etc/adelaine.conf
+DEVICE="${ADELAINE_VIDEO_DEVICE:-/dev/video0}"
+XML=/usr/share/uvcdynctrl/data/046d/logitech.xml
+LOG_TAG=adelaine-led
+
+read_conf_led() {
+	local val=off
+	if [[ -f "$CONF" ]]; then
+		val=$(awk -F= '/^[[:space:]]*camera_led=/{gsub(/[[:space:]]/, "", $2); print tolower($2); exit}' "$CONF")
+	fi
+	case "${val:-off}" in
+		on|1|true|yes) echo on ;;
+		*) echo off ;;
+	esac
+}
+
+write_conf_led() {
+	local want="$1"
+	touch "$CONF"
+	if grep -qE '^[[:space:]]*camera_led=' "$CONF"; then
+		sed -i -E "s/^[[:space:]]*camera_led=.*/camera_led=$want/" "$CONF"
+	else
+		printf '\ncamera_led=%s\n' "$want" >>"$CONF"
+	fi
+}
+
+mode_num() {
+	case "$1" in
+		on) echo 1 ;;
+		*) echo 0 ;;
+	esac
+}
+
+if [[ $# -ge 1 ]]; then
+	case "$1" in
+		on|off)
+			write_conf_led "$1"
+			;;
+		*)
+			echo "usage: adelaine-led [on|off]" >&2
+			exit 2
+			;;
+	esac
+fi
+
+want=$(read_conf_led)
+num=$(mode_num "$want")
+
+if [[ ! -e "$DEVICE" ]]; then
+	logger -t "$LOG_TAG" "skip: $DEVICE missing"
+	exit 0
+fi
+
+if ! command -v uvcdynctrl >/dev/null 2>&1; then
+	logger -t "$LOG_TAG" "error: uvcdynctrl not installed"
+	exit 1
+fi
+
+# Dynamic controls for 046d Logitech cams (idempotent; mapping noise on modern kernels is OK).
+if [[ -f "$XML" ]]; then
+	uvcdynctrl -d "$DEVICE" -i "$XML" >/dev/null 2>&1 || true
+fi
+
+# libwebcam is chatty on kernel 6.x; only care about exit status / value.
+if ! uvcdynctrl -d "$DEVICE" -s 'LED1 Mode' "$num" >/dev/null 2>&1; then
+	logger -t "$LOG_TAG" "warn: failed to set LED1 Mode=$num on $DEVICE"
+	exit 1
+fi
+
+got=$(uvcdynctrl -d "$DEVICE" -g 'LED1 Mode' 2>/dev/null | tr -cd '0-9' || true)
+logger -t "$LOG_TAG" "camera_led=$want (LED1 Mode set=$num get=${got:-?})"
+echo "camera_led=$want"
