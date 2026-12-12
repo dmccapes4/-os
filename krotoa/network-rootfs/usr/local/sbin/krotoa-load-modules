@@ -24,7 +24,24 @@ if not a.check:
     assert os.geteuid() == 0
     for entry in selected:
         if not (Path('/sys/module') / entry['name']).exists():
-            subprocess.run(['/sbin/insmod', str(base / entry['path'])], check=True)
-            assert (Path('/sys/module') / entry['name']).exists(), entry['name']
-            print('Loaded ' + entry['path'], flush=True)
+            proc = subprocess.run(
+                ['/sbin/insmod', str(base / entry['path'])],
+                capture_output=True,
+                text=True,
+            )
+            # A device-tree/driver probe can load the exact module between
+            # our existence check and insmod.  EEXIST is successful only when
+            # the named module is present after the race; all other failures
+            # remain fatal and visible to systemd.
+            if proc.returncode != 0 and not (Path('/sys/module') / entry['name']).exists():
+                raise subprocess.CalledProcessError(
+                    proc.returncode,
+                    proc.args,
+                    output=proc.stdout,
+                    stderr=proc.stderr,
+                )
+            if proc.returncode == 0:
+                print('Loaded ' + entry['path'], flush=True)
+            else:
+                print('Already loaded ' + entry['path'], flush=True)
 print(f'{a.profile}: {len(selected)} exact module files verified', flush=True)

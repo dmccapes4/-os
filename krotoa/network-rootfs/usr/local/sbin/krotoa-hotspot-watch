@@ -1,0 +1,22 @@
+#!/bin/sh
+# Keep the saved AP connected without a tight polling loop.  NetworkManager and
+# iwd own the radio; this helper only repairs a dropped AP once per minute.
+set -eu
+
+profile=krotoa-hotspot
+trap 'nmcli connection down "$profile" >/dev/null 2>&1 || true; exit 0' INT TERM
+
+while :; do
+    active=$(nmcli -g GENERAL.CONNECTION dev show wlan0 2>/dev/null || true)
+    if [ "$active" != "$profile" ]; then
+        # Radio bring-up can lag NetworkManager by a few seconds. Retry at a
+        # modest 5-second cadence until wlan0 exists, then return to the
+        # one-minute low-wake health check.
+        if ! nmcli --wait 30 connection up "$profile"; then
+            sleep 5
+            continue
+        fi
+    fi
+    sleep 60 &
+    wait $!
+done

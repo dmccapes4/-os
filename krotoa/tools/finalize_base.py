@@ -35,6 +35,7 @@ for item in hardware['files']:
 
 shutil.copytree(w / 'rootfs', r, dirs_exist_ok=True)
 (r / 'usr/local/sbin/krotoa-usb').chmod(0o755)
+(r / 'usr/local/sbin/krotoa-bluetooth-address').chmod(0o755)
 (r / 'boot/dtbs').mkdir(parents=True, exist_ok=True)
 for name in ('vmlinuz.gz', 'kernel.config'):
     shutil.copy2(w / 'artifacts/reference' / name, r / 'boot' / name)
@@ -56,7 +57,13 @@ shutil.copy2(dtb, r / 'boot/dtbs/sm6225-motorola-fogona-icnl9916c.dtb')
 (r / 'etc/issue').write_text('Krotoa — Debian Bookworm\nUSB maintenance: 172.16.43.1\n\n')
 sshdir = r / 'root/.ssh'
 sshdir.mkdir(mode=0o700, exist_ok=True)
-shutil.copyfile(w / 'artifacts/installation/authorized_keys', sshdir / 'authorized_keys')
+key_path = os.environ.get('KROTOA_SSH_PUBKEY_FILE')
+if not key_path:
+    raise SystemExit('Set KROTOA_SSH_PUBKEY_FILE to the current Krotoa operator public key')
+key = Path(key_path)
+if not key.is_file():
+    raise SystemExit(f'Krotoa operator key not found: {key}')
+shutil.copyfile(key, sshdir / 'authorized_keys')
 (sshdir / 'authorized_keys').chmod(0o600)
 enabled = r / 'etc/systemd/system/multi-user.target.wants'
 enabled.mkdir(parents=True, exist_ok=True)

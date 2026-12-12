@@ -9,11 +9,10 @@ StartLimitIntervalSec=120
 StartLimitBurst=12
 
 [Service]
-Type=oneshot
-ExecStart=/usr/bin/nmcli --wait 30 connection up krotoa-hotspot
-RemainAfterExit=yes
-Restart=on-failure
-RestartSec=5
+Type=simple
+ExecStart=/usr/local/sbin/krotoa-hotspot-watch
+Restart=always
+RestartSec=10
 TimeoutStartSec=40
 
 [Install]

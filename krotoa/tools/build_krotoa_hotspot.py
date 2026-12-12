@@ -24,7 +24,18 @@ KERNEL_REL = "0.0.1-krotoakernel"
 ROOT_PARTUUID = "ca656aaf-7ddd-7711-dcdd-50735f45bdf1"
 ROOT_LABEL = "KROTOA_ROOT"
 SERIAL = "ZL8324ZNRK"
-SSH_PUBKEY = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMaMZYImK0SaL589NBNJoP5p9OZgzt3q646Tt3oYetBe dmccapes@mac.com\n"
+
+# Never bake an operator key into source.  The old literal key was rotated
+# after the workstation compromise and must not silently return in a rebuild.
+# The build is intentionally fail-closed until the operator supplies the key
+# for this release (for example, KROTOA_SSH_PUBKEY_FILE=/run/secrets/krotoa.pub).
+_ssh_pubkey_path = os.environ.get("KROTOA_SSH_PUBKEY_FILE")
+if not _ssh_pubkey_path:
+    raise SystemExit("Set KROTOA_SSH_PUBKEY_FILE to the current Krotoa operator public key")
+SSH_PUBKEY_FILE = Path(_ssh_pubkey_path)
+if not SSH_PUBKEY_FILE.is_file():
+    raise SystemExit(f"Krotoa operator key not found: {SSH_PUBKEY_FILE}")
+SSH_PUBKEY = SSH_PUBKEY_FILE.read_text().strip() + "\n"
 
 PACKAGES = [
     "systemd",
@@ -65,6 +76,24 @@ PACKAGES = [
     "libqrtr1",
     "bluez",
     "bluez-tools",
+    "locales",
+    "kbd",
+    "console-setup-linux",
+    "xserver-xorg-core",
+    "xserver-xorg-video-fbdev",
+    "xserver-xorg-input-libinput",
+    "xinit",
+    "x11-xserver-utils",
+    "xauth",
+    "openbox",
+    "xterm",
+    "libxtst6",
+    "libx11-6",
+    "libgomp1",
+    "make",
+    "alsa-utils",
+    "python3-pygame",
+    "fonts-dejavu-core",
 ]
 
 
@@ -214,8 +243,8 @@ def extract_hardware_assets_and_build_modules_json() -> None:
     cp.write(buf, space_around_delimiters=False)
     write_file("etc/NetworkManager/system-connections/krotoa-home.nmconnection", buf.getvalue(), 0o600)
 
-    # Regenerate /etc/krotoa/modules.json for 0.0.1-krotoakernel (omit touchscreen & video codec on headless hotspot)
-    omit = {"chipone_icnl9916"}
+    # Regenerate /etc/krotoa/modules.json for 0.0.1-krotoakernel (includes chipone_icnl9916 touchscreen)
+    omit: set[str] = set()
     new_profiles = {}
     for prof, entries in old_modules_manifest["profiles"].items():
         out_entries = []
@@ -274,7 +303,8 @@ cleanup() {{
     trap - EXIT INT TERM
     set +e
     if test -d /sys/module/ath10k_snoc; then
-        timeout 20 /sbin/rmmod ath10k_snoc
+        /sbin/ip link set wlan0 down 2>/dev/null || true
+        timeout 15 /sbin/rmmod ath10k_snoc
     fi
     if test "$(cat "$modem/state")" != offline; then
         timeout 25 sh -c 'printf stop >"$1/state"' sh "$modem"
@@ -359,65 +389,147 @@ exec /usr/bin/uname.real "$@"
         0o755,
     )
 
-    # Black-screen blanker (zeros simplefb + powers down any backlight/fb0)
+    # Full Debian 12 Bookworm apt sources + UTF-8 locale
     write_file(
-        "usr/local/sbin/krotoa-blackscreen",
-        """#!/usr/bin/python3
-from pathlib import Path
+        "etc/apt/sources.list",
+        "deb https://deb.debian.org/debian bookworm main contrib non-free-firmware\n"
+        "deb https://deb.debian.org/debian bookworm-updates main contrib non-free-firmware\n"
+        "deb https://security.debian.org/debian-security bookworm-security main contrib non-free-firmware\n",
+        0o644,
+    )
+    chroot_run(["sed", "-i", "s/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/", "/etc/locale.gen"])
+    chroot_run(["locale-gen"])
+    write_file("etc/default/locale", "LANG=en_US.UTF-8\n", 0o644)
 
-fb = Path("/dev/fb0")
-if fb.exists():
-    try:
-        stride = int(Path("/sys/class/graphics/fb0/stride").read_text().strip())
-        vx, vy = [int(x) for x in Path("/sys/class/graphics/fb0/virtual_size").read_text().strip().split(",")]
-        size = stride * vy
-    except Exception:
-        size = 720 * 1600 * 4
-    try:
-        with open(fb, "r+b", buffering=0) as f:
-            chunk = bytes(65536)
-            rem = size
-            while rem > 0:
-                n = min(rem, len(chunk))
-                f.write(chunk[:n])
-                rem -= n
-    except Exception:
-        pass
-
-blank = Path("/sys/class/graphics/fb0/blank")
-if blank.exists():
-    try:
-        blank.write_text("4\\n")
-    except Exception:
-        pass
-
-for bl in Path("/sys/class/backlight").glob("*"):
-    try:
-        (bl / "bl_power").write_text("4\\n")
-    except Exception:
-        pass
-    try:
-        (bl / "brightness").write_text("0\\n")
-    except Exception:
-        pass
+    # Readable 12x24 TerminusBold console + live tty1 status banner & root command line
+    write_file(
+        "etc/default/console-setup",
+        'ACTIVE_CONSOLES="/dev/tty[1-6]"\n'
+        'CHARMAP="UTF-8"\n'
+        'CODESET="Uni2"\n'
+        'FONTFACE="TerminusBold"\n'
+        'FONTSIZE="24x12"\n'
+        "VIDEOMODE=\n",
+        0o644,
+    )
+    write_file(
+        "usr/local/sbin/krotoa-console-init",
+        """#!/bin/sh
+set -eu
+if [ -e /sys/class/graphics/fb0/blank ]; then
+    echo 0 > /sys/class/graphics/fb0/blank || true
+fi
+for bl in /sys/class/backlight/*; do
+    [ -d "$bl" ] || continue
+    [ -e "$bl/bl_power" ] && echo 0 > "$bl/bl_power" || true
+    [ -e "$bl/brightness" ] && echo 600 > "$bl/brightness" || true
+done
+for f in /usr/share/consolefonts/Uni2-TerminusBold24x12.psf.gz /usr/share/consolefonts/Lat15-TerminusBold24x12.psf.gz; do
+    if [ -f "$f" ] && [ -e /dev/tty1 ]; then
+        /bin/setfont -C /dev/tty1 "$f" || true
+        break
+    fi
+done
 """,
         0o755,
     )
     write_file(
-        "etc/systemd/system/krotoa-blackscreen.service",
+        "etc/systemd/system/krotoa-console.service",
         """[Unit]
-Description=Blank Krotoa display for headless hotspot operation
-DefaultDependencies=no
-After=systemd-udevd.service
-Before=sysinit.target
+Description=Wake Krotoa framebuffer console and set readable font
+After=systemd-udevd.service local-fs.target
+Before=getty@tty1.service
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/sbin/krotoa-blackscreen
+ExecStart=/usr/local/sbin/krotoa-console-init
 RemainAfterExit=yes
 
 [Install]
-WantedBy=sysinit.target
+WantedBy=multi-user.target
+""",
+        0o644,
+    )
+    write_file(
+        "usr/local/sbin/krotoa-tty1-banner",
+        """#!/usr/bin/python3
+import configparser
+import json
+from pathlib import Path
+import socket
+import subprocess
+import textwrap
+import time
+
+def ipv4_map() -> dict[str, str]:
+    out = {}
+    p = subprocess.run(["/sbin/ip", "-4", "-j", "addr", "show"], capture_output=True, text=True)
+    if p.returncode == 0 and p.stdout.strip():
+        for iface in json.loads(p.stdout):
+            name = iface.get("ifname", "")
+            for ai in iface.get("addr_info", []):
+                if ai.get("family") == "inet" and ai.get("local"):
+                    out[name] = ai["local"]
+                    break
+    return out
+
+deadline = time.monotonic() + 20
+ips = ipv4_map()
+while "wlan0" not in ips and time.monotonic() < deadline:
+    time.sleep(1.0)
+    ips = ipv4_map()
+
+host = socket.gethostname()
+wlan_ip = ips.get("wlan0", "")
+usb_ip = ips.get("usb0", "")
+lte_ip = next((v for k, v in ips.items() if k.startswith("qmapmux") or k.startswith("wwan")), "")
+primary_ip = wlan_ip or usb_ip or lte_ip or "unavailable"
+
+ssid = "Krotoa"
+psk = "(unavailable)"
+nm_path = Path("/etc/NetworkManager/system-connections/krotoa-hotspot.nmconnection")
+if nm_path.is_file():
+    cp = configparser.ConfigParser(interpolation=None)
+    cp.read(nm_path)
+    ssid = cp.get("wifi", "ssid", fallback=ssid)
+    psk = cp.get("wifi-security", "psk", fallback=psk)
+
+print(textwrap.fill(f"Hello I am Krotoa my IPv4 address is {primary_ip} and my hostname is {host}.", width=58))
+print()
+print("SSH & Addresses:")
+if wlan_ip:
+    print(f"  Hotspot : {wlan_ip}  (ssh root@{wlan_ip})")
+if usb_ip:
+    print(f"  USB     : {usb_ip}  (ssh root@{usb_ip})")
+if lte_ip:
+    print(f"  LTE WAN : {lte_ip}")
+print()
+print("Hotspot Credentials:")
+print(f"  SSID     : {ssid}")
+print(f"  Password : {psk}")
+print()
+""",
+        0o755,
+    )
+    write_file(
+        "etc/profile.d/krotoa-tty1.sh",
+        """if [ "$(tty 2>/dev/null || true)" = "/dev/tty1" ]; then
+    printf "\\033c"
+    /usr/local/sbin/krotoa-console-init >/dev/null 2>&1 || true
+    /usr/local/sbin/krotoa-tty1-banner
+fi
+""",
+        0o644,
+    )
+    write_file(
+        "etc/systemd/system/getty@tty1.service.d/krotoa.conf",
+        """[Unit]
+After=krotoa-console.service krotoa-usb.service krotoa-hotspot.service
+Wants=krotoa-console.service
+
+[Service]
+ExecStart=
+ExecStart=-/sbin/agetty --autologin root --noclear %I linux
 """,
         0o644,
     )
@@ -481,7 +593,7 @@ WantedBy=multi-user.target
 Description=Krotoa Qualcomm radio firmware support
 Requires=krotoa-modules.service
 After=local-fs.target krotoa-modules.service
-Before=NetworkManager.service
+Before=NetworkManager.service iwd.service ModemManager.service
 ConditionPathExists=/sys/firmware/devicetree/base/serial-number
 StartLimitIntervalSec=300
 StartLimitBurst=2
@@ -493,7 +605,7 @@ ExecStart=/usr/local/sbin/krotoa-radio
 RuntimeDirectory=krotoa-radio
 RuntimeDirectoryMode=0700
 KillMode=mixed
-TimeoutStopSec=60
+TimeoutStopSec=25
 Restart=on-failure
 RestartSec=10
 
@@ -501,6 +613,16 @@ RestartSec=10
 WantedBy=multi-user.target
 """,
         0o644,
+    )
+    write_file(
+        "usr/local/sbin/krotoa-hotspot-watch",
+        (WORK / "network-rootfs/usr/local/sbin/krotoa-hotspot-watch").read_bytes(),
+        0o755,
+    )
+    write_file(
+        "usr/local/sbin/krotoa-load-modules",
+        (WORK / "network-rootfs/usr/local/sbin/krotoa-load-modules").read_bytes(),
+        0o755,
     )
     write_file(
         "etc/systemd/system/krotoa-hotspot.service",
@@ -515,11 +637,10 @@ StartLimitIntervalSec=120
 StartLimitBurst=12
 
 [Service]
-Type=oneshot
-ExecStart=/usr/bin/nmcli --wait 30 connection up krotoa-hotspot
-RemainAfterExit=yes
-Restart=on-failure
-RestartSec=5
+Type=simple
+ExecStart=/usr/local/sbin/krotoa-hotspot-watch
+Restart=always
+RestartSec=10
 TimeoutStartSec=40
 
 [Install]
@@ -594,11 +715,19 @@ After=krotoa-modules.service
 
 [Service]
 EnvironmentFile=/etc/default/krotoa-bluetooth
+Environment=LD_PRELOAD=/usr/local/lib/krotoa_ble_mtu23.so
 ExecStartPre=/usr/local/sbin/krotoa-bluetooth-address
+ExecStartPost=-/usr/bin/hcitool -i hci0 cmd 0x08 0x0024 1b 00 48 01
 TimeoutStartSec=60
 """,
         0o644,
     )
+    bt_main = ROOTFS / "etc/bluetooth/main.conf"
+    if bt_main.is_file():
+        bt_txt = bt_main.read_text()
+        bt_txt = bt_txt.replace("#ExchangeMTU = 517", "ExchangeMTU = 23", 1)
+        bt_txt = bt_txt.replace("#Channels = 3", "Channels = 1", 1)
+        bt_main.write_text(bt_txt)
 
     # SSH configuration + operator key (root + krotoa sudo user)
     for k in (ROOTFS / "etc/ssh").glob("ssh_host_*"):
@@ -611,18 +740,80 @@ TimeoutStartSec=60
     os.makedirs(ROOTFS / "root/.ssh", mode=0o700, exist_ok=True)
     write_file("root/.ssh/authorized_keys", SSH_PUBKEY, 0o600)
 
+    # Install Krotoa Touch Terminal + Standard QWERTY Keyboard + Hotspot ctl + Black Hotspot + Power + Qwen Chat
+    term_src = WORK / "terminal"
+    write_file("usr/local/sbin/krotoa-hotspot-ctl", (term_src / "krotoa-hotspot-ctl").read_bytes(), 0o755)
+    symlink_force("/usr/local/sbin/krotoa-hotspot-ctl", "usr/local/bin/hotspot")
+    symlink_force("/usr/local/sbin/krotoa-hotspot-ctl", "usr/local/bin/krotoa-hotspot-ctl")
+    write_file("usr/local/sbin/krotoa-power", (term_src / "krotoa-power").read_bytes(), 0o755)
+    symlink_force("/usr/local/sbin/krotoa-power", "usr/local/bin/krotoa-power")
+    write_file("usr/local/sbin/krotoa-black-hotspot", (term_src / "krotoa-black-hotspot").read_bytes(), 0o755)
+    symlink_force("/usr/local/sbin/krotoa-black-hotspot", "usr/local/bin/black-hotspot")
+    symlink_force("/usr/local/sbin/krotoa-black-hotspot", "usr/local/bin/krotoa-black-hotspot")
+    write_file("usr/local/lib/krotoa_ble_mtu23.so", (term_src / "krotoa_ble_mtu23.so").read_bytes(), 0o755)
+    write_file("usr/local/sbin/krotoa-pair-grafo", (term_src / "krotoa-pair-grafo").read_bytes(), 0o755)
+    symlink_force("/usr/local/sbin/krotoa-pair-grafo", "usr/local/bin/pair-grafo")
+    symlink_force("/usr/local/sbin/krotoa-pair-grafo", "usr/local/bin/krotoa-pair-grafo")
+    write_file("usr/local/sbin/krotoa-powerkey", (term_src / "krotoa-powerkey").read_bytes(), 0o755)
+    write_file("usr/local/sbin/krotoa-offcharge", (term_src / "krotoa-offcharge").read_bytes(), 0o755)
+    write_file("etc/systemd/system/krotoa-powerkey.service", (term_src / "krotoa-powerkey.service").read_bytes(), 0o644)
+    write_file("etc/systemd/system/krotoa-offcharge.service", (term_src / "krotoa-offcharge.service").read_bytes(), 0o644)
+    write_file("etc/systemd/system/krotoa-offcharge.target", (term_src / "krotoa-offcharge.target").read_bytes(), 0o644)
+    write_file(
+        "etc/systemd/logind.conf.d/krotoa-power.conf",
+        "[Login]\nHandlePowerKey=ignore\n",
+        0o644,
+    )
+    write_file(
+        "etc/systemd/system.conf.d/krotoa-power.conf",
+        "[Manager]\nRuntimeWatchdogSec=off\nRebootWatchdogSec=off\nKExecWatchdogSec=off\nDefaultTimeoutStopSec=25s\n",
+        0o644,
+    )
+    write_file(
+        "etc/sysctl.d/99-krotoa-no-autoreboot.conf",
+        "kernel.panic = 0\nkernel.panic_on_oops = 0\nkernel.hung_task_panic = 0\n",
+        0o644,
+    )
+    write_file("usr/local/bin/qwen-chat", (term_src / "qwen-chat").read_bytes(), 0o755)
+    symlink_force("/usr/local/bin/qwen-chat", "usr/local/bin/qwen-local")
+    write_file("usr/local/sbin/krotoa-mic-route", (term_src / "krotoa-mic-route").read_bytes(), 0o755)
+    write_file("usr/local/bin/krotoa-ramble", (term_src / "ramble" / "ramble.py").read_bytes(), 0o755)
+    ramble_mk = (term_src / "ramble" / "Makefile").read_bytes()
+    write_file("home/krotoa/Makefile", ramble_mk, 0o644)
+    write_file("home/krotoa/ramble/Makefile", ramble_mk, 0o644)
+    write_file("root/Makefile", ramble_mk, 0o644)
+    offline_cache = WORK / "artifacts/offline-ai"
+    for bin_name in ("llama-completion", "llama-server", "whisper-cli"):
+        if (offline_cache / bin_name).is_file():
+            write_file(f"usr/local/bin/{bin_name}", (offline_cache / bin_name).read_bytes(), 0o755)
+    for model_name in ("Qwen3-0.6B-Q4_K_M.gguf", "Qwen3-1.7B-Q4_K_M.gguf", "ggml-base.en-q5_1.bin"):
+        if (offline_cache / model_name).is_file():
+            write_file(
+                f"var/lib/krotoa/models/{model_name}",
+                (offline_cache / model_name).read_bytes(),
+                0o644,
+            )
+    write_file("usr/local/sbin/krotoa-tty1-banner", (term_src / "krotoa-tty1-banner").read_bytes(), 0o755)
+    symlink_force("/usr/local/sbin/krotoa-tty1-banner", "usr/local/bin/krotoa-tty1-banner")
+    write_file("opt/krotoa-terminal/krotoa_keyboard.py", (term_src / "krotoa_keyboard.py").read_bytes(), 0o755)
+    write_file("usr/local/bin/krotoa-terminal-session", (term_src / "krotoa-terminal-session").read_bytes(), 0o755)
+    write_file("usr/local/sbin/krotoa-ui", (term_src / "krotoa-ui").read_bytes(), 0o755)
+    write_file("etc/krotoa/openbox.xml", (term_src / "openbox.xml").read_bytes(), 0o644)
+    write_file("etc/X11/xorg.conf.d/20-krotoa-framebuffer.conf", (term_src / "20-krotoa-framebuffer.conf").read_bytes(), 0o644)
+    write_file("etc/systemd/system/krotoa-terminal.service", (term_src / "krotoa-terminal.service").read_bytes(), 0o644)
+
     # Create unprivileged sudo user 'krotoa' with same SSH key
-    chroot_run(["sh", "-c", "id -u krotoa >/dev/null 2>&1 || useradd -m -s /bin/bash -G sudo,netdev,bluetooth krotoa"])
+    chroot_run(["sh", "-c", "id -u krotoa >/dev/null 2>&1 || useradd -m -s /bin/bash -G sudo,netdev,bluetooth,video,input,audio,tty krotoa"])
+    chroot_run(["usermod", "-aG", "sudo,netdev,bluetooth,video,input,audio,tty", "krotoa"])
     write_file("etc/sudoers.d/90-krotoa-nopasswd", "krotoa ALL=(ALL) NOPASSWD:ALL\n", 0o440)
     kssh = ROOTFS / "home/krotoa/.ssh"
     kssh.mkdir(parents=True, exist_ok=True)
     (kssh / "authorized_keys").write_text(SSH_PUBKEY)
     os.chmod(kssh, 0o700)
     os.chmod(kssh / "authorized_keys", 0o600)
-    chroot_run(["chown", "-R", "krotoa:krotoa", "/home/krotoa/.ssh"])
+    chroot_run(["chown", "-R", "krotoa:krotoa", "/home/krotoa"])
 
-    # Mask VT1 getty and systemd-backlight so Linux never wakes fb0 or DSI panel
-    symlink_force("/dev/null", "etc/systemd/system/getty@tty1.service")
+    # Mask systemd-backlight so krotoa-console.service owns brightness cleanly
     symlink_force("/dev/null", "etc/systemd/system/systemd-backlight@.service")
 
     # Enable required services cleanly
@@ -630,7 +821,9 @@ TimeoutStartSec=60
         [
             "systemctl",
             "enable",
-            "krotoa-blackscreen.service",
+            "krotoa-console.service",
+            "krotoa-terminal.service",
+            "krotoa-powerkey.service",
             "krotoa-growfs.service",
             "krotoa-modules.service",
             "krotoa-radio.service",

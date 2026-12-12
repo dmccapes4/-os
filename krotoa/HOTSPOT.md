@@ -1,10 +1,10 @@
 # Krotoa cellular internet and Adelaine hotspot
 
-## Minimal black-screen hotspot build (`krotoa-0.0.1`) — 10 December 2026
+## Minimal console + hotspot build (`krotoa-0.0.1`) — 10 December 2026
 
-Krotoa now runs a single-purpose, headless black-screen Debian 12 Bookworm ARM64
-hotspot build (`505 MiB` used on the `51 GiB` `KROTOA_ROOT` `userdata` filesystem)
-powered by `0.0.1-krotoakernel` (`CONFIG_BT_LE=y`, `CONFIG_UHID=y`, nftables
+Krotoa runs a clean Debian 12 Bookworm ARM64 console + hotspot build on the `51 GiB`
+`KROTOA_ROOT` `userdata` filesystem, powered by `0.0.1-krotoakernel`
+(`CONFIG_BT_LE=y`, `CONFIG_UHID=y`, `CONFIG_FRAMEBUFFER_CONSOLE=y`, nftables
 NAT/masquerade, `cw2217_readonly` + `krotoa_charger`, `ipa`, `rmnet`, `ath10k_snoc`).
 
 - **No RAM rescue Linux needed:** U-Boot (`tools/build_uboot_krotoa.py`) retains
@@ -13,12 +13,17 @@ NAT/masquerade, `cw2217_readonly` + `krotoa_charger`, `ipa`, `rmnet`, `ath10k_sn
   boots `u-boot-flasher-0.0.1.img` in RAM, flashes `krotoa-0.0.1.sparse.img`
   directly to `userdata` via standard `fastboot flash userdata`, and runs
   `fastboot continue` straight into Linux.
-- **Black screen:** U-Boot uses `bootdelay=0` and `stdout=serial` (no LCD menu);
-  Linux masks `getty@tty1.service` and `systemd-backlight@.service`, omits the
-  touchscreen module, and runs `krotoa-blackscreen.service` (`card1-DSI-1`
-  `dpms=Off`, `bl_power=4`).
+- **On-screen `tty1` command line + banner (`krotoa-console.service` + `krotoa-tty1-banner`):**
+  boots into an interactive root Bash prompt on `tty1` (`Uni2-TerminusBold24x12`
+  font, `consoleblank=0`), printing Krotoa's live IPv4 address, hostname, SSH
+  endpoints, and `Krotoa` hotspot SSID/password at runtime, with full `apt`
+  configured (`bookworm`, `bookworm-updates`, `bookworm-security`).
 - **Hotspot-first Wi-Fi:** `krotoa-home.nmconnection` has `autoconnect=false` so
   `wlan0` always serves `krotoa-hotspot` (`ssid=Krotoa`, `10.42.0.1/24`) on boot.
+- **Drop recovery with bounded wakeups:** `krotoa-hotspot.service` runs the
+  lightweight `krotoa-hotspot-watch` supervisor. It checks the AP once per
+  minute and re-activates the saved NetworkManager profile only when the AP is
+  no longer attached; it does not spin or restart NetworkManager.
 - **Adelaine automatic preference (`tools/connect_adelaine_hotspot.py`):** syncs
   `Krotoa` credentials (`priority=20` above `Twinkle`) and installs
   `krotoa-prefer-hotspot.timer` on `adelaine` (`Pi Zero 2 W`) so `ifup@wlan0` +
