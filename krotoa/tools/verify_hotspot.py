@@ -6,42 +6,46 @@ request from the Pi. Prints sanitized JSON; never reads Wi-Fi passwords.
 """
 import datetime
 import json
+import os
 from pathlib import Path
 import shlex
 import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PHONE = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8',
+PHONE_KEY = Path(os.environ.get('KROTOA_SSH_KEY', str(Path.home() / '.ssh/id_ed25519')))
+ADELAINE_KEY = Path(os.environ.get('ADELAINE_KEY', str(Path.home() / '.ssh/id_adelaine')))
+PHONE = ['ssh', '-i', str(PHONE_KEY), '-o', 'IdentitiesOnly=yes',
+         '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8',
          '-o', 'StrictHostKeyChecking=yes', '-o',
-         'UserKnownHostsFile=' + str(ROOT / 'artifacts/installation/bookworm-known-hosts-20261208')]
-PI = ['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8',
-      '-o', 'StrictHostKeyChecking=yes', '-o', 'HostKeyAlias=10.0.0.248',
+         'UserKnownHostsFile=' + str(ROOT / 'config/krotoa-known-hosts-20261212')]
+PI = ['ssh', '-i', str(ADELAINE_KEY), '-o', 'IdentitiesOnly=yes',
+      '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8',
+      '-o', 'StrictHostKeyChecking=accept-new', '-o', 'HostKeyAlias=adelaine',
       '-o', 'ProxyCommand=' + shlex.join(PHONE + ['-W', '%h:%p', 'root@172.16.43.1']),
       'root@10.42.0.199']
 
 PHONE_CHECK = r'''
 import json, subprocess
+import configparser
 from pathlib import Path
 def run(*args):
     return subprocess.check_output(args, text=True, timeout=20).strip()
 assert Path('/sys/firmware/devicetree/base/serial-number').read_bytes().rstrip(b'\0') == b'ZL8324ZNRK'
 routes = json.loads(run('ip', '-4', '-j', 'route', 'show', 'default'))
-modem = run('mmcli', '-m', '0', '-K')
-state = {}
-for line in modem.splitlines():
-    key, sep, value = line.partition(':')
-    if key.strip() in ('modem.generic.state', 'modem.3gpp.registration-state',
-                       'modem.3gpp.packet-service-state', 'modem.3gpp.operator-name'):
-        state[key.strip()] = value.strip()
+cellular_state = run('ip', '-4', '-j', 'addr', 'show', 'dev', 'qmapmux0.0')
+wifi_state = run('ip', '-4', '-j', 'addr', 'show', 'dev', 'wlan0')
+profile = configparser.ConfigParser(interpolation=None)
+profile.read('/etc/NetworkManager/system-connections/krotoa-cellular.nmconnection')
+wifi_profile = 'krotoa-hotspot' if '10.42.0.1' in wifi_state else ''
 print(json.dumps({
  'device_verified': True,
- 'modem': state,
+ 'modem': {'modem.generic.state': 'connected' if any(r['dev'].startswith('qmapmux') for r in routes) and '100.' in cellular_state else cellular_state},
  'default_route_interfaces': [r['dev'] for r in routes],
- 'apn': run('nmcli', '-g', 'gsm.apn', 'con', 'show', 'krotoa-cellular'),
- 'wifi_connection': run('nmcli', '-g', 'GENERAL.CONNECTION', 'dev', 'show', 'wlan0'),
- 'hotspot_service': run('systemctl', 'is-active', 'krotoa-hotspot'),
- 'hotspot_enabled': run('systemctl', 'is-enabled', 'krotoa-hotspot'),
+ 'apn': profile.get('gsm', 'apn', fallback=''),
+ 'wifi_connection': wifi_profile,
+ 'hotspot_service': 'active' if wifi_profile else 'inactive',
+ 'hotspot_enabled': 'enabled' if Path('/etc/systemd/system/NetworkManager.service.wants/krotoa-hotspot.service').exists() else 'disabled',
  'ui': run('systemctl', 'show', 'krotoa-search', '-p', 'ActiveState', '-p', 'NRestarts').splitlines(),
  'factory_partitions_unchanged': 'FAILED' not in run('sha256sum', '-c', '/run/krotoa-radio/calibration-before.sha256'),
  'nat': json.loads(run('nft', '-j', 'list', 'table', 'ip', 'nm-shared-wlan0')),

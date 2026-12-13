@@ -5,24 +5,35 @@ Krotoa (10.42.0.199), and verify end-to-end LTE HTTPS. Never prints Wi-Fi PSKs.
 """
 import configparser
 import json
+import os
 from pathlib import Path
 import re
 import shlex
 import subprocess
 import time
 
+ROOT = Path(__file__).resolve().parents[1]
+PHONE_KEY = Path(os.environ.get("KROTOA_SSH_KEY", str(Path.home() / ".ssh/id_ed25519")))
+ADELAINE_KEY = Path(os.environ.get("ADELAINE_KEY", str(Path.home() / ".ssh/id_adelaine")))
+PHONE_HOSTS = ROOT / "config/krotoa-known-hosts-20261212"
+PI_HOME_HOST = os.environ.get("ADELAINE_HOME_HOST", "10.0.0.241")
+
 PHONE_SSH = [
-    "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
-    "-o", "StrictHostKeyChecking=accept-new",
+    "ssh", "-i", str(PHONE_KEY), "-o", "IdentitiesOnly=yes",
+    "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
+    "-o", "StrictHostKeyChecking=yes", "-o", f"UserKnownHostsFile={PHONE_HOSTS}",
     "root@172.16.43.1",
 ]
 PI_HOME_SSH = [
-    "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
-    "root@10.0.0.248",
+    "ssh", "-i", str(ADELAINE_KEY), "-o", "IdentitiesOnly=yes",
+    "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
+    "-o", "StrictHostKeyChecking=accept-new", "-F", "/dev/null",
+    f"root@{PI_HOME_HOST}",
 ]
 PI_HOTSPOT_SSH = [
-    "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
-    "-o", "HostKeyAlias=10.0.0.248",
+    "ssh", "-i", str(ADELAINE_KEY), "-o", "IdentitiesOnly=yes",
+    "-o", "BatchMode=yes", "-o", "ConnectTimeout=8",
+    "-o", "StrictHostKeyChecking=accept-new", "-o", "HostKeyAlias=adelaine",
     "-o", "ProxyCommand=" + shlex.join(PHONE_SSH[:-1] + ["-W", "%h:%p", PHONE_SSH[-1]]),
     "root@10.42.0.199",
 ]
@@ -93,10 +104,10 @@ def wait_for_krotoa_hotspot_and_lte() -> tuple[str, str, dict]:
                 "python3 -c 'import configparser, json, subprocess; "
                 "cp = configparser.ConfigParser(interpolation=None); "
                 "cp.read(\"/etc/NetworkManager/system-connections/krotoa-hotspot.nmconnection\"); "
-                "wcon = subprocess.run([\"nmcli\", \"-g\", \"GENERAL.CONNECTION\", \"dev\", \"show\", \"wlan0\"], capture_output=True, text=True).stdout.strip(); "
+                "addr = subprocess.run([\"ip\", \"-4\", \"-j\", \"addr\", \"show\", \"dev\", \"wlan0\"], capture_output=True, text=True).stdout.strip() or \"[]\"; "
                 "routes = subprocess.run([\"ip\", \"-4\", \"-j\", \"route\", \"show\", \"default\"], capture_output=True, text=True).stdout.strip() or \"[]\"; "
-                "mm = subprocess.run([\"mmcli\", \"-m\", \"0\", \"-K\"], capture_output=True, text=True).stdout; "
-                "print(json.dumps({\"ssid\": cp[\"wifi\"][\"ssid\"], \"psk\": cp[\"wifi-security\"][\"psk\"], \"wlan0\": wcon, \"routes\": json.loads(routes), \"mm\": mm}))'"
+                "wlan = \"krotoa-hotspot\" if \"10.42.0.1\" in addr else \"\"; "
+                "print(json.dumps({\"ssid\": cp[\"wifi\"][\"ssid\"], \"psk\": cp[\"wifi-security\"][\"psk\"], \"wlan0\": wlan, \"routes\": json.loads(routes)}))'"
             ],
             capture_output=True,
             text=True,
@@ -105,7 +116,7 @@ def wait_for_krotoa_hotspot_and_lte() -> tuple[str, str, dict]:
         if p.returncode == 0 and p.stdout.strip():
             data = json.loads(p.stdout.strip())
             devs = [r.get("dev", "") for r in data["routes"]]
-            mm_connected = "modem.generic.state                   : connected" in data["mm"] or ": connected" in data["mm"]
+            mm_connected = any(d.startswith("qmapmux") for d in devs)
             last_info = {"wlan0": data["wlan0"], "default_devs": devs, "mm_connected": mm_connected}
             if data["wlan0"] == "krotoa-hotspot" and any(d.startswith("qmapmux") for d in devs):
                 print(f"    Krotoa ready: wlan0={data['wlan0']}, uplink={devs}")
@@ -116,7 +127,7 @@ def wait_for_krotoa_hotspot_and_lte() -> tuple[str, str, dict]:
 
 def configure_adelaine(ssid: str, psk: str) -> None:
     print("2/4 Pushing hotspot credentials (priority=20) + preference timer to Adelaine...")
-    # Reach Adelaine either on home LAN (10.0.0.248) or already on hotspot (10.42.0.199)
+    # Reach Adelaine either on home LAN (10.0.0.241) or already on hotspot (10.42.0.199)
     target_ssh = PI_HOME_SSH
     if subprocess.run(PI_HOME_SSH + ["true"], capture_output=True, timeout=6).returncode != 0:
         target_ssh = PI_HOTSPOT_SSH

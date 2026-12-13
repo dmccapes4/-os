@@ -18,7 +18,13 @@ Verified live: timer + lighttpd active, ids advancing, both endpoints `200`, LED
 
 Repo artifacts: `fleet/adelaine/` (`bin/`, `systemd/`, `lighttpd/`, `etc/adelaine.conf`, `deploy.sh`, `README.md`).
 
-**Not done yet:** retrieval optimization (indexes, range requests, pruning, thumbnails), and **any** media access path over the Krotoa hotspot.
+The Krotoa path is now live and qualified: Adelaine associates to `Krotoa`, receives the reserved
+`10.42.0.199` lease, and serves `/media/latest` over the cellular uplink. The latest live check
+returned HTTP `200` with a JPEG response and `Accept-Ranges: bytes`.
+
+For the current handoff, Adelaine has been deliberately disconnected from Krotoa. Its preference
+timer, `ifup@wlan0.service`, and running `wpa_supplicant` were stopped so Gadget can own connection
+selection over BLE. See [`gadget/ADELAINE_CONNECTION_HANDOFF.md`](../../gadget/ADELAINE_CONNECTION_HANDOFF.md).
 
 ## Hotspot provider / interface — current ground truth
 
@@ -33,20 +39,23 @@ Krotoa already *is* the cellular hotspot provider. Docs and tooling live under `
 | `tools/verify_hotspot.py` | Non-mutating HTTPS/SSH qualification |
 | `tools/flash_krotoa.py --no-adelaine` | Optional skip of Pi handoff after flash |
 
-Adelaine preference timer roams to `Krotoa` when in range and falls back to home Wi-Fi (`Twinkle`) when not. Media stack today assumes home IP `10.0.0.241`.
+Adelaine preference timer roams to `Krotoa` when in range and falls back to home Wi-Fi (`Twinkle`) when not. The home address is `10.0.0.241`; the reserved hotspot address is `10.42.0.199`.
 
 ## Gaps to close for “hotspot provider/interface”
 
-1. **Address / SSH inventory drift**  
-   `connect_adelaine_hotspot.py` still targets home `root@10.0.0.248` and hotspot jump `10.42.0.199`. Live home address is **`10.0.0.241`** with key `~/.ssh/id_adelaine`. Align scripts, HostKeyAlias, and any known_hosts aliases before relying on auto-handoff.
+1. **Address / SSH inventory**
+   The scripts target the live home address **`10.0.0.241`** with `~/.ssh/id_adelaine` and use
+   the Krotoa-side address **`10.42.0.199`** through the USB jump. Krotoa's pinned host key is
+   tracked at `krotoa/config/krotoa-known-hosts-20261212`; the Adelaine host key is kept in the
+   user's SSH known-hosts store under the alias `adelaine`.
 
-2. **Provider interface (Krotoa side)** — make the phone a stable *service* surface for Adelaine, not only an AP:
+2. **Provider interface (Krotoa side)** — the phone is a stable *service* surface for Adelaine, not only an AP:
    - Stable discovery: reserved DHCP + optional mDNS/`adelaine.local` or a tiny status URL on `10.42.0.1`.
    - Explicit “hotspot ready” signal (LTE up + `krotoa-hotspot` connected) reusable by Pi tools without scraping `nmcli`/`mmcli` ad hoc.
    - Metered-path policy: keep media pulls small; document caps / backoff for clients on cellular.
 
 3. **Consumer interface (Adelaine side)** — how the Pi (and workstation) talk to media when on hotspot:
-   - Serve the same `/media/*` on `10.42.0.199` (already bound `*:80`; confirm firewall / lighttpd listen).
+   - The same `/media/*` is served on `10.42.0.199` (lighttpd bound `*:80`; live `GET /media/latest` returned `200`).
    - Client base URL switching: home `http://10.0.0.241` vs hotspot `http://10.42.0.199` (jump via `172.16.43.1` when on USB).
    - Optional: reverse path — Krotoa proxies or caches latest frame so USB-only clients hit the phone, not the Pi.
 
@@ -55,14 +64,15 @@ Adelaine preference timer roams to `Krotoa` when in range and falls back to home
    - Adelaine: associate, get `10.42.0.199`, `curl` `/media/latest` over hotspot (and via USB ProxyCommand).
    - Confirm `camera_led` and capture timer still behave on battery while associated to Krotoa.
 
-5. **Deferred product work** (after path works): retrieval optimization (manifest of ids, `If-None-Match` / immutable id URLs, SD retention policy), and any UI that picks home vs hotspot provider.
+5. **Deferred product work**: retrieval optimization (manifest of ids, `If-None-Match` / immutable id URLs,
+   SD retention policy), and any UI that picks home vs hotspot provider.
 
 ## Suggested next implementation slice
 
-1. Patch `connect_adelaine_hotspot.py` (+ `verify_hotspot.py`) for `10.0.0.241` + `id_adelaine`.
+1. Keep `connect_adelaine_hotspot.py` and `verify_hotspot.py` aligned with `10.0.0.241` + `id_adelaine`.
 2. Add a thin **provider status** helper on Krotoa (CLI or `GET` on gateway) returning `{ap, lte, adelaine_lease}`.
-3. Smoke script: from workstation → USB → Krotoa → `http://10.42.0.199/media/latest`.
-4. Only then design caching/proxy or richer “interface” API.
+3. Use the smoke path: workstation → USB → Krotoa → `http://10.42.0.199/media/latest`.
+4. Then design caching/proxy or richer “interface” API.
 
 ## Quick commands
 
