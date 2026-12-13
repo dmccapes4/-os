@@ -1,0 +1,13 @@
+[Unit]
+Description=Adelaine boot — Wi-Fi, BLE, lighttpd
+After=local-fs.target bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/adelaine-boot
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

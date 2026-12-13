@@ -1,0 +1,11 @@
+[Unit]
+Description=Apply Adelaine camera LED preference at boot
+After=local-fs.target
+ConditionPathExists=/dev/video0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/adelaine-led
+
+[Install]
+WantedBy=multi-user.target

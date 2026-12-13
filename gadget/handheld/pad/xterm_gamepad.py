@@ -54,6 +54,11 @@ from osk_popup import (
 from script_deck import EV_BTN_THUMBL, EV_BTN_THUMBR, run_script_deck_on_evdev
 from script_makefile import DEFAULT_SCRIPTS_DIR, bound_make_command, sync_makefile
 
+try:
+    from radio_deck import run_radio_deck_on_evdev
+except ImportError:  # pragma: no cover - older installs without radio_deck.py
+    run_radio_deck_on_evdev = None  # type: ignore[assignment]
+
 _SLOT_BY_EV: dict[int, str] = {
     EV_BTN_A: "A",
     EV_BTN_B: "B",
@@ -391,9 +396,49 @@ def main() -> int:
         else:
             emit_text(ui, text, clear_line=False, press_enter=press_enter)
 
+    def bound_target(slot: str) -> str:
+        _entries, bindings = sync_makefile(DEFAULT_SCRIPTS_DIR)
+        return (bindings.get(slot) or "").strip()
+
+    def summon_radio_deck(ui: UInput) -> bool:
+        """Open Adelaine radio sub-binding list; return True if exiting terminal."""
+        nonlocal debounce_until, flag_down_at, hat_x, hat_y, scroll_dir
+        flag_down_at = None
+        hat_x = 0
+        hat_y = 0
+        scroll_dir = 0
+        if run_radio_deck_on_evdev is None:
+            # Fallback: CLI sub-binding map via make target / adelaine.sh radio.
+            debounce_until = time.monotonic() + 0.28
+            time.sleep(0.03)
+            emit_text(ui, "make -s -C /scripts adelaine_radio", clear_line=True, press_enter=True)
+            return False
+        try:
+            radio_res = run_radio_deck_on_evdev(dev)
+        except Exception:
+            traceback.print_exc()
+            close_popup_window()
+            debounce_until = time.monotonic() + 0.28
+            time.sleep(0.03)
+            emit_text(ui, "make -s -C /scripts adelaine_radio", clear_line=True, press_enter=True)
+            return False
+        debounce_until = time.monotonic() + 0.28
+        if radio_res.exit_app:
+            terminate_target(target_pid)
+            return True
+        if radio_res.last_status:
+            time.sleep(0.055)
+            # Echo last radio status into the shell for the operator log.
+            paste_into_terminal(ui, f"# adelaine radio: {radio_res.last_status}", press_enter=True)
+        return False
+
     def run_bound_slot(ui: UInput, slot: str) -> None:
         shell_idle, _in_chat = shell_foreground_state(target_pid)
         if not shell_idle:
+            return
+        target = bound_target(slot)
+        if target == "adelaine_radio":
+            summon_radio_deck(ui)
             return
         cmd = bound_make_command(slot, DEFAULT_SCRIPTS_DIR)
         if cmd:
@@ -467,6 +512,8 @@ def main() -> int:
         if deck_res.exit_app:
             terminate_target(target_pid)
             return True
+        if deck_res.open_radio:
+            return summon_radio_deck(ui)
         if deck_res.open_keyboard:
             return summon_popup(ui)
         if deck_res.paste_clipboard:
@@ -543,6 +590,7 @@ def main() -> int:
                         continue
 
                     if shell_mode and ev.code in (EV_BTN_L, EV_BTN_R):
+                        # L/R are scroll only — Adelaine Radio lives in Script Deck / System menu.
                         if ev.value == 1:
                             scroll_dir = -1 if ev.code == EV_BTN_L else 1
                             do_scroll(ui, scroll_dir)

@@ -34,8 +34,9 @@ from wifi_nm import (  # noqa: E402
 
 
 IPHONE = "Dylan McCapes's iPhone"
+HOME = "Breakdown"
 SAVED = [
-    SavedWifi("preconfigured", "Twinkle", True, 100),
+    SavedWifi(HOME, HOME, True, 100),
     SavedWifi(IPHONE, IPHONE, True, 20),
 ]
 
@@ -52,10 +53,10 @@ class TestNmcliArgs(unittest.TestCase):
         self.assertEqual(up, ["nmcli", "connection", "up", IPHONE, "ifname", "wlan0"])
 
     def test_existing_profile_is_modified_without_connecting(self) -> None:
-        commands = nmcli_save_commands("Twinkle", "eightchar", existing_name="preconfigured", priority=100)
+        commands = nmcli_save_commands(HOME, "eightchar", existing_name=HOME, priority=100)
         self.assertEqual(len(commands), 1)
         save = commands[0]
-        self.assertEqual(save[:4], ["nmcli", "connection", "modify", "preconfigured"])
+        self.assertEqual(save[:4], ["nmcli", "connection", "modify", HOME])
         self.assertNotIn("add", save)
         self.assertNotIn("up", save)
         self.assertEqual(save[save.index("connection.autoconnect-priority") + 1], "100")
@@ -64,7 +65,7 @@ class TestNmcliArgs(unittest.TestCase):
         with self.assertRaises(WifiInputError):
             validate_wifi("   ", "groovy-tunes")
         with self.assertRaises(WifiInputError):
-            validate_wifi("Twinkle", "short")
+            validate_wifi(HOME, "short")
         with self.assertRaises(WifiInputError):
             nmcli_save_commands(IPHONE, "nope")
 
@@ -78,14 +79,14 @@ class TestNmcliArgs(unittest.TestCase):
         self.assertEqual(scrub("secrets: groovy-tunes", "groovy-tunes"), "secrets: ••••")
 
     def test_terse_split_keeps_escaped_colon(self) -> None:
-        self.assertEqual(split_terse(r"preconfigured:Twinkle"), ["preconfigured", "Twinkle"])
+        self.assertEqual(split_terse(r"preconfigured:Breakdown"), ["preconfigured", "Breakdown"])
         self.assertEqual(split_terse(r"once\:Cafe:802-11-wireless:no:0"), ["once:Cafe", "802-11-wireless", "no", "0"])
 
 
 class TestBootOrder(unittest.TestCase):
-    def test_canonical_order_is_twinkle_then_iphone_then_krotoa(self) -> None:
-        ordered = insert_saved(["Twinkle", IPHONE], "Krotoa")
-        self.assertEqual(ordered, ["Twinkle", IPHONE, "Krotoa"])
+    def test_canonical_order_is_breakdown_then_iphone_then_krotoa(self) -> None:
+        ordered = insert_saved([HOME, IPHONE], "Krotoa")
+        self.assertEqual(ordered, [HOME, IPHONE, "Krotoa"])
         self.assertEqual(priorities_from_top(3), [100, 90, 80])
 
     def test_adding_krotoa_renumbers_and_does_not_connect(self) -> None:
@@ -97,23 +98,23 @@ class TestBootOrder(unittest.TestCase):
         self.assertEqual(commands[1][:4], ["nmcli", "connection", "modify", IPHONE])
         self.assertEqual(commands[1][-1], "90")
 
-    def test_iphone_slots_between_twinkle_and_krotoa(self) -> None:
+    def test_iphone_slots_between_breakdown_and_krotoa(self) -> None:
         items = [
-            SavedWifi("preconfigured", "Twinkle", True, 100),
+            SavedWifi(HOME, HOME, True, 100),
             SavedWifi("Krotoa", "Krotoa", True, 80),
         ]
         commands = plan_add(items, IPHONE, "groovy-tunes")
         self.assertEqual(commands[0][commands[0].index("connection.autoconnect-priority") + 1], "90")
         self.assertNotIn("up", [arg for command in commands for arg in command])
 
-    def test_best_visible_prefers_twinkle(self) -> None:
+    def test_best_visible_prefers_breakdown(self) -> None:
         items = boot_list([
             SavedWifi("Krotoa", "Krotoa", True, 80),
             SavedWifi(IPHONE, IPHONE, True, 90),
-            SavedWifi("preconfigured", "Twinkle", True, 100),
+            SavedWifi(HOME, HOME, True, 100),
             SavedWifi("once:Cafe", "Cafe", False, 0),
         ])
-        self.assertEqual([item.ssid for item in items], ["Twinkle", IPHONE, "Krotoa"])
+        self.assertEqual([item.ssid for item in items], [HOME, IPHONE, "Krotoa"])
         chosen = best_visible(items, {"Krotoa", IPHONE})
         self.assertIsNotNone(chosen)
         assert chosen is not None
@@ -121,12 +122,12 @@ class TestBootOrder(unittest.TestCase):
 
     def test_reorder_follows_the_network(self) -> None:
         items = [
-            SavedWifi("preconfigured", "Twinkle", True, 100),
+            SavedWifi(HOME, HOME, True, 100),
             SavedWifi(IPHONE, IPHONE, True, 90),
             SavedWifi("Krotoa", "Krotoa", True, 80),
         ]
         ordered, index = move_items(items, 2, -1)
-        self.assertEqual([item.ssid for item in ordered], ["Twinkle", "Krotoa", IPHONE])
+        self.assertEqual([item.ssid for item in ordered], [HOME, "Krotoa", IPHONE])
         self.assertEqual(index, 1)
         self.assertEqual([item.priority for item in ordered], [100, 90, 80])
         _same, new_index, commands = plan_reorder(items, 0, -1)
@@ -142,24 +143,24 @@ class TestBootOrder(unittest.TestCase):
 
     def test_delete_removes_and_renumbers(self) -> None:
         items = [
-            SavedWifi("preconfigured", "Twinkle", True, 100),
+            SavedWifi(HOME, HOME, True, 100),
             SavedWifi(IPHONE, IPHONE, True, 90),
         ]
         commands = plan_delete(items, 0)
-        self.assertEqual(commands[0], ["nmcli", "connection", "delete", "preconfigured"])
+        self.assertEqual(commands[0], ["nmcli", "connection", "delete", HOME])
         self.assertEqual(commands[1][-1], "100")
 
     def test_scan_and_connection_rows(self) -> None:
         rows = parse_connection_rows(
-            "preconfigured:802-11-wireless:yes:100\n"
+            f"{HOME}:802-11-wireless:yes:100\n"
             "Dylan McCapes's iPhone:802-11-wireless:yes:20\n"
             r"once\:Cafe:802-11-wireless:no:0" + "\n"
             "lo:loopback:no:0\n"
         )
-        self.assertEqual(rows[0], ("preconfigured", "802-11-wireless", True, 100))
+        self.assertEqual(rows[0], (HOME, "802-11-wireless", True, 100))
         self.assertEqual(rows[2][0], "once:Cafe")
         self.assertFalse(rows[2][2])
-        self.assertEqual(parse_scan("Twinkle\n\nKrotoa\nTwinkle\n"), ["Twinkle", "Krotoa"])
+        self.assertEqual(parse_scan("Breakdown\n\nKrotoa\nBreakdown\n"), ["Breakdown", "Krotoa"])
 
 
 class TestWifiKeyboard(unittest.TestCase):
@@ -207,3 +208,7 @@ class TestWifiKeyboard(unittest.TestCase):
         kb.move(0, 3)
         self.assertEqual(kb.row, 4)
         self.assertLess(kb.col, 3)
+
+
+if __name__ == "__main__":
+    unittest.main()

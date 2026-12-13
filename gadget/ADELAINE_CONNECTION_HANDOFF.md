@@ -26,13 +26,27 @@ as part of Gadget startup. BLE commands should decide when Adelaine's interface 
 supplicant are started, which profile is selected, and when the interface is brought
 down again.
 
-## Suggested Gadget interface
+## Gadget quick commands (authoritative)
 
-Expose one idempotent connection operation with an explicit target:
+Terminal face buttons / `adelaine.sh`:
+
+| Button | Command | Role |
+| --- | --- | --- |
+| **A** | `setup` | BLE→Breakdown, start capture+lighttpd, confirm `/media` |
+| **B** | `retrieve` | Fetch `/media/latest` fullscreen |
+| **X** | `monitor` | Wi-Fi + service + media status (BLE if offline) |
+| **Y** | `recover` | Reconnect home over BLE, restart stack, LED off, confirm media |
+| **L/R** | scroll | Terminal scroll only — not radio |
+
+**Adelaine Radio** (explicit menu — not on R): System menu → **Adelaine Radio**, or Terminal **Flag → Script Deck → Start**. Then **[A]** home · **[B]** hotspot · **[X]** disconnect · **[Y]** rescan.
+
+Extra (Script Deck bind/run): `disconnect`, `led`, `adelaine_radio`. Hotspot remains explicit-only (radio **[B]**).
+
+Wi-Fi scan: BLE write `scan` → status `ok scan Breakdown:-55 NETGEAR76:-74 …` (DietPi static `10.0.0.241` is never rewritten).
 
 ```text
 connect(home)     -> enable/start wlan0, select Breakdown, obtain DHCP
-connect(hotspot)  -> enable/start wlan0, select Krotoa, obtain DHCP
+connect(hotspot)  -> enable/start wlan0, select Krotoa, obtain DHCP  (never default)
 disconnect        -> stop DHCP, terminate/disconnect supplicant, bring wlan0 down
 status            -> report interface state, SSID, address, and default route
 ```
@@ -70,3 +84,41 @@ Expected hotspot state: `ssid=Krotoa`, `wpa_state=COMPLETED`,
 The old automatic timer was useful for the initial hotspot qualification, but it
 conflicts with BLE-driven control: a 30-second background scan can undo an explicit
 disconnect or home-network selection. Keep it disabled while Gadget is the owner.
+
+## Implemented interface (repo)
+
+| Layer | Path | Role |
+| --- | --- | --- |
+| Wi-Fi verbs | `fleet/adelaine/bin/adelaine-net` | `connect home\|hotspot`, `disconnect`, `status` |
+| BLE GATT | `fleet/adelaine/bin/adelaine-ble-agent` + `adelaine-ble.service` | Advertise `adelaine`; write UTF-8 cmds |
+| HTTP | `/control?cmd=connect-home\|…` | Same verbs once Wi-Fi is up |
+| LED boot | `adelaine-led-boot.service` | Force `camera_led` from `/etc/adelaine.conf` (default off) |
+| Gadget central | `gadget/handheld/scripts/adelaine_ble_cmd.py` | Needs `bleak` |
+| Terminal | A connect-home · B latest · X LED · Y disconnect | `Makefile` + `install-handheld.sh` |
+
+BLE payloads: `home`, `hotspot`, `disconnect`, `status`, `start`, `led-toggle`, `led-off`, `ble-off`.
+
+### Chicken-and-egg deploy
+
+Adelaine is offline, so `./fleet/adelaine/deploy.sh` cannot SSH until Gadget brings
+`Breakdown` up **or** the stack is copied onto the SD card / serial console once.
+After the first install, `adelaine-ble.service` should stay up with `wlan0` down so
+Gadget can reconnect without SSH.
+
+### Green LED blinking after reboot
+
+Expected until `adelaine-led-boot.service` is installed and has run. Default config is
+`camera_led=off` (UVC LED1 Mode `0`). Mode `2` is hardware blink; capture without the
+boot unit leaves the C270 in auto/on while streaming.
+
+### Never default to Krotoa (cellular data)
+
+The old installer wrote `priority=20` for `Krotoa`, so boot/`ifup@wlan0` preferred the
+hotspot whenever it was visible. That is wrong under Gadget ownership.
+
+Current policy:
+
+- `Krotoa` block is `priority=0` + `disabled=1` until `adelaine-net connect hotspot`
+- `krotoa-prefer-hotspot.timer` is **masked**
+- `adelaine-wifi-boot.service` demotes Krotoa and brings `wlan0` down at boot
+- `connect_adelaine_hotspot.py` no longer enables the prefer timer or priority=20

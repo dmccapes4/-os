@@ -1,0 +1,11 @@
+[Unit]
+Description=Adelaine — start 1 Hz capture when camera is present
+ConditionPathExists=/dev/video0
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/adelaine-led
+ExecStart=/bin/systemctl start adelaine-capture.timer
+ExecStart=/bin/systemctl start adelaine-capture.service

@@ -1,0 +1,383 @@
+#!/usr/bin/env python3
+"""Adelaine BLE GATT peripheral — Gadget writes commands while wlan0 is down.
+
+Service UUID:  a1e10001-ade1-4000-8000-00000000ade1
+Command char:  a1e10002-ade1-4000-8000-00000000ade1  (write)
+Status char:   a1e10003-ade1-4000-8000-00000000ade1  (read/notify)
+
+Commands (UTF-8, optional trailing newline):
+  home | hotspot | disconnect | status | scan
+  start | led-toggle | led-on | led-off | ble-off
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+import subprocess
+import sys
+import threading
+
+import dbus
+import dbus.exceptions
+import dbus.mainloop.glib
+import dbus.service
+from gi.repository import GLib
+
+LOG = logging.getLogger("adelaine-ble")
+
+BLUEZ = "org.bluez"
+ADAPTER_IFACE = "org.bluez.Adapter1"
+GATT_MANAGER_IFACE = "org.bluez.GattManager1"
+LE_ADVERTISING_MANAGER_IFACE = "org.bluez.LEAdvertisingManager1"
+DBUS_OM_IFACE = "org.freedesktop.DBus.ObjectManager"
+DBUS_PROP_IFACE = "org.freedesktop.DBus.Properties"
+GATT_SERVICE_IFACE = "org.bluez.GattService1"
+GATT_CHRC_IFACE = "org.bluez.GattCharacteristic1"
+LE_ADVERTISEMENT_IFACE = "org.bluez.LEAdvertisement1"
+
+SERVICE_UUID = "a1e10001-ade1-4000-8000-00000000ade1"
+CMD_UUID = "a1e10002-ade1-4000-8000-00000000ade1"
+STATUS_UUID = "a1e10003-ade1-4000-8000-00000000ade1"
+
+AGENT_PATH = "/org/adelaine/ble"
+AD_PATH = "/org/adelaine/ble/advertisement0"
+SVC_PATH = "/org/adelaine/ble/service0"
+CMD_PATH = "/org/adelaine/ble/service0/cmd"
+STATUS_PATH = "/org/adelaine/ble/service0/status"
+
+
+def _run(argv: list[str], timeout: float = 60.0) -> str:
+    try:
+        p = subprocess.run(
+            argv,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+    except FileNotFoundError:
+        return f"err missing {argv[0]}"
+    except subprocess.TimeoutExpired:
+        return f"err timeout {' '.join(argv)}"
+    out = (p.stdout or "").strip() or (p.stderr or "").strip()
+    if p.returncode != 0 and not out:
+        return f"err rc={p.returncode}"
+    return out or "ok"
+
+
+def handle_command(raw: str) -> str:
+    cmd = raw.strip().lower().replace("\x00", "")
+    LOG.info("command: %r", cmd)
+    if cmd in ("home", "connect home", "connect(home)"):
+        return _run(["/usr/local/sbin/adelaine-net", "connect", "home"], timeout=90)
+    if cmd in ("hotspot", "connect hotspot", "connect(hotspot)"):
+        return _run(["/usr/local/sbin/adelaine-net", "connect", "hotspot"], timeout=90)
+    if cmd in ("disconnect", "wifi-off", "wlan-off"):
+        return _run(["/usr/local/sbin/adelaine-net", "disconnect"])
+    if cmd in ("status", "net-status"):
+        return _run(["/usr/local/sbin/adelaine-net", "status"])
+    if cmd in ("scan", "wifi-scan", "wifi_scan"):
+        return _run(["/usr/local/sbin/adelaine-net", "scan"], timeout=30)
+    if cmd == "start":
+        return _run(["/usr/local/sbin/adelaine-ctl", "start"], timeout=90)
+    if cmd == "led-toggle":
+        return _run(["/usr/local/sbin/adelaine-ctl", "led-toggle"])
+    if cmd == "led-on":
+        return _run(["/usr/local/sbin/adelaine-ctl", "led-on"])
+    if cmd == "led-off":
+        return _run(["/usr/local/sbin/adelaine-ctl", "led-off"])
+    if cmd == "ble-off":
+        # Reply first; power-off happens shortly after.
+        def _power_off() -> None:
+            _run(["/usr/local/sbin/adelaine-ctl", "ble-off"])
+
+        threading.Timer(0.4, _power_off).start()
+        return "ok ble-off scheduled"
+    return "err unknown_cmd"
+
+
+class InvalidArgsException(dbus.exceptions.DBusException):
+    _dbus_error_name = "org.freedesktop.DBus.Error.InvalidArgs"
+
+
+class Application(dbus.service.Object):
+    def __init__(self, bus: dbus.SystemBus) -> None:
+        self.path = AGENT_PATH
+        self.services: list[Service] = []
+        dbus.service.Object.__init__(self, bus, self.path)
+        self.add_service(AdelaineService(bus, 0))
+
+    def get_path(self) -> dbus.ObjectPath:
+        return dbus.ObjectPath(self.path)
+
+    def add_service(self, service: "Service") -> None:
+        self.services.append(service)
+
+    @dbus.service.method(DBUS_OM_IFACE, out_signature="a{oa{sa{sv}}}")
+    def GetManagedObjects(self):
+        response: dict = {}
+        for service in self.services:
+            response[service.get_path()] = service.get_properties()
+            for chrc in service.characteristics:
+                response[chrc.get_path()] = chrc.get_properties()
+        return response
+
+
+class Service(dbus.service.Object):
+    PATH_BASE = SVC_PATH
+
+    def __init__(self, bus: dbus.SystemBus, index: int) -> None:
+        self.path = f"{self.PATH_BASE}" if index == 0 else f"{self.PATH_BASE}{index}"
+        self.bus = bus
+        self.uuid = SERVICE_UUID
+        self.primary = True
+        self.characteristics: list[Characteristic] = []
+        dbus.service.Object.__init__(self, bus, self.path)
+
+    def get_properties(self):
+        return {
+            GATT_SERVICE_IFACE: {
+                "UUID": self.uuid,
+                "Primary": self.primary,
+                "Characteristics": dbus.Array(
+                    [c.get_path() for c in self.characteristics], signature="o"
+                ),
+            }
+        }
+
+    def get_path(self) -> dbus.ObjectPath:
+        return dbus.ObjectPath(self.path)
+
+    def add_characteristic(self, chrc: "Characteristic") -> None:
+        self.characteristics.append(chrc)
+
+    @dbus.service.method(DBUS_PROP_IFACE, in_signature="s", out_signature="a{sv}")
+    def GetAll(self, interface):
+        if interface != GATT_SERVICE_IFACE:
+            raise InvalidArgsException()
+        return self.get_properties()[GATT_SERVICE_IFACE]
+
+
+class Characteristic(dbus.service.Object):
+    def __init__(
+        self,
+        bus: dbus.SystemBus,
+        path: str,
+        uuid: str,
+        flags: list[str],
+        service: Service,
+    ) -> None:
+        self.path = path
+        self.uuid = uuid
+        self.service = service
+        self.flags = flags
+        self.value = dbus.Array([], signature="y")
+        dbus.service.Object.__init__(self, bus, self.path)
+
+    def get_properties(self):
+        return {
+            GATT_CHRC_IFACE: {
+                "Service": self.service.get_path(),
+                "UUID": self.uuid,
+                "Flags": self.flags,
+                "Value": self.value,
+            }
+        }
+
+    def get_path(self) -> dbus.ObjectPath:
+        return dbus.ObjectPath(self.path)
+
+    @dbus.service.method(DBUS_PROP_IFACE, in_signature="s", out_signature="a{sv}")
+    def GetAll(self, interface):
+        if interface != GATT_CHRC_IFACE:
+            raise InvalidArgsException()
+        return self.get_properties()[GATT_CHRC_IFACE]
+
+    @dbus.service.method(GATT_CHRC_IFACE, in_signature="a{sv}", out_signature="ay")
+    def ReadValue(self, options):
+        return self.value
+
+    @dbus.service.method(GATT_CHRC_IFACE, in_signature="aya{sv}")
+    def WriteValue(self, value, options):
+        raise NotImplementedError()
+
+    @dbus.service.method(GATT_CHRC_IFACE)
+    def StartNotify(self):
+        pass
+
+    @dbus.service.method(GATT_CHRC_IFACE)
+    def StopNotify(self):
+        pass
+
+    @dbus.service.signal(DBUS_PROP_IFACE, signature="sa{sv}as")
+    def PropertiesChanged(self, interface, changed, invalidated):
+        pass
+
+
+class CommandCharacteristic(Characteristic):
+    def __init__(self, bus: dbus.SystemBus, service: Service, status: "StatusCharacteristic") -> None:
+        super().__init__(bus, CMD_PATH, CMD_UUID, ["write", "write-without-response"], service)
+        self.status = status
+        self._lock = threading.Lock()
+
+    @dbus.service.method(GATT_CHRC_IFACE, in_signature="aya{sv}")
+    def WriteValue(self, value, options):
+        # Return immediately — long connect/scan must not block BlueZ WriteValue.
+        raw = bytes(value).decode("utf-8", errors="replace")
+        self.status.set_status(f"ok running {raw.strip()[:40]}")
+
+        def _work() -> None:
+            with self._lock:
+                result = handle_command(raw)
+                self.status.set_status(result)
+
+        threading.Thread(target=_work, name="adelaine-ble-cmd", daemon=True).start()
+
+
+class StatusCharacteristic(Characteristic):
+    def __init__(self, bus: dbus.SystemBus, service: Service) -> None:
+        super().__init__(
+            bus,
+            STATUS_PATH,
+            STATUS_UUID,
+            ["read", "notify"],
+            service,
+        )
+        self.notifying = False
+        self.set_status("ok idle")
+
+    def set_status(self, text: str) -> None:
+        payload = text.encode("utf-8")[:480]
+        self.value = dbus.Array([dbus.Byte(b) for b in payload], signature="y")
+        if self.notifying:
+            self.PropertiesChanged(GATT_CHRC_IFACE, {"Value": self.value}, [])
+
+    @dbus.service.method(GATT_CHRC_IFACE)
+    def StartNotify(self):
+        self.notifying = True
+
+    @dbus.service.method(GATT_CHRC_IFACE)
+    def StopNotify(self):
+        self.notifying = False
+
+
+class AdelaineService(Service):
+    def __init__(self, bus: dbus.SystemBus, index: int) -> None:
+        super().__init__(bus, index)
+        status = StatusCharacteristic(bus, self)
+        self.add_characteristic(status)
+        self.add_characteristic(CommandCharacteristic(bus, self, status))
+
+
+class Advertisement(dbus.service.Object):
+    def __init__(self, bus: dbus.SystemBus) -> None:
+        self.path = AD_PATH
+        dbus.service.Object.__init__(self, bus, self.path)
+
+    def get_properties(self):
+        return {
+            LE_ADVERTISEMENT_IFACE: {
+                "Type": "peripheral",
+                "ServiceUUIDs": dbus.Array([SERVICE_UUID], signature="s"),
+                "LocalName": "adelaine",
+                "IncludeTxPower": dbus.Boolean(True),
+            }
+        }
+
+    def get_path(self) -> dbus.ObjectPath:
+        return dbus.ObjectPath(self.path)
+
+    @dbus.service.method(DBUS_PROP_IFACE, in_signature="s", out_signature="a{sv}")
+    def GetAll(self, interface):
+        if interface != LE_ADVERTISEMENT_IFACE:
+            raise InvalidArgsException()
+        return self.get_properties()[LE_ADVERTISEMENT_IFACE]
+
+    @dbus.service.method(LE_ADVERTISEMENT_IFACE, in_signature="", out_signature="")
+    def Release(self):
+        LOG.info("advertisement released")
+
+
+def find_adapter(bus: dbus.SystemBus) -> dbus.ObjectPath:
+    remote_om = dbus.Interface(bus.get_object(BLUEZ, "/"), DBUS_OM_IFACE)
+    objects = remote_om.GetManagedObjects()
+    for path, interfaces in objects.items():
+        if GATT_MANAGER_IFACE in interfaces and ADAPTER_IFACE in interfaces:
+            return path
+    raise RuntimeError("no BlueZ adapter with GattManager1 found")
+
+
+def prepare_adapter(bus: dbus.SystemBus, adapter_path: dbus.ObjectPath) -> None:
+    props = dbus.Interface(bus.get_object(BLUEZ, adapter_path), DBUS_PROP_IFACE)
+    props.Set(ADAPTER_IFACE, "Powered", dbus.Boolean(True))
+    try:
+        props.Set(ADAPTER_IFACE, "Alias", "adelaine")
+    except dbus.exceptions.DBusException:
+        pass
+    try:
+        props.Set(ADAPTER_IFACE, "Discoverable", dbus.Boolean(True))
+        props.Set(ADAPTER_IFACE, "Pairable", dbus.Boolean(True))
+    except dbus.exceptions.DBusException:
+        pass
+
+
+def main() -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
+    bus = dbus.SystemBus()
+    adapter = find_adapter(bus)
+    prepare_adapter(bus, adapter)
+
+    app = Application(bus)
+    ad = Advertisement(bus)
+
+    service_manager = dbus.Interface(bus.get_object(BLUEZ, adapter), GATT_MANAGER_IFACE)
+    ad_manager = dbus.Interface(bus.get_object(BLUEZ, adapter), LE_ADVERTISING_MANAGER_IFACE)
+
+    mainloop = GLib.MainLoop()
+
+    def register_app_cb():
+        LOG.info("GATT application registered")
+
+    def register_app_error_cb(error):
+        LOG.error("Failed to register GATT application: %s", error)
+        mainloop.quit()
+
+    def register_ad_cb():
+        LOG.info("advertisement registered as adelaine")
+
+    def register_ad_error_cb(error):
+        LOG.error("Failed to register advertisement: %s", error)
+
+    service_manager.RegisterApplication(
+        app.get_path(),
+        {},
+        reply_handler=register_app_cb,
+        error_handler=register_app_error_cb,
+    )
+    ad_manager.RegisterAdvertisement(
+        ad.get_path(),
+        {},
+        reply_handler=register_ad_cb,
+        error_handler=register_ad_error_cb,
+    )
+
+    LOG.info("adelaine-ble-agent running on %s", adapter)
+    try:
+        mainloop.run()
+    except KeyboardInterrupt:
+        pass
+    try:
+        ad_manager.UnregisterAdvertisement(ad.get_path())
+    except dbus.exceptions.DBusException:
+        pass
+    try:
+        service_manager.UnregisterApplication(app.get_path())
+    except dbus.exceptions.DBusException:
+        pass
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

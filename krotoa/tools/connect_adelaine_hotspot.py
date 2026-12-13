@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Sync Krotoa hotspot credentials to Adelaine (Pi Zero 2 W), install automatic
-Krotoa hotspot preference + clean DHCP subnet renewal, switch Adelaine onto
-Krotoa (10.42.0.199), and verify end-to-end LTE HTTPS. Never prints Wi-Fi PSKs.
+"""Sync Krotoa hotspot credentials to Adelaine (Pi Zero 2 W).
+
+Installs an explicit-only Krotoa wpa profile (priority=0, disabled=1) and leaves
+the prefer-hotspot timer masked — Gadget/adelaine-net owns when hotspot is used.
+Can still switch Adelaine onto Krotoa for a one-shot LTE HTTPS check.
+Never prints Wi-Fi PSKs.
 """
 import configparser
 import json
@@ -158,8 +161,9 @@ cleaned = re.sub(
     txt,
 ).rstrip() + "\n\n"
 
+# Explicit-only profile: Gadget/adelaine-net must enable this. Never win on boot.
 block = (
-    "# Krotoa cellular hotspot; preferred over home Wi-Fi (priority=20).\n"
+    "# Krotoa cellular hotspot; explicit-only (disabled until adelaine-net connect hotspot).\n"
     "network={\n"
     f'    ssid="{data["ssid"]}"\n'
     f'    psk="{data["psk"]}"\n'
@@ -167,7 +171,8 @@ block = (
     "    proto=RSN\n"
     "    pairwise=CCMP\n"
     "    group=CCMP\n"
-    "    priority=20\n"
+    "    priority=0\n"
+    "    disabled=1\n"
     '    id_str="krotoa-hotspot"\n'
     "}\n"
 )
@@ -180,7 +185,9 @@ os.chmod(guard, 0o755)
 Path("/etc/systemd/system/krotoa-prefer-hotspot.service").write_text(data["unit"])
 Path("/etc/systemd/system/krotoa-prefer-hotspot.timer").write_text(data["timer"])
 subprocess.run(["systemctl", "daemon-reload"], check=True)
-subprocess.run(["systemctl", "enable", "--now", "krotoa-prefer-hotspot.timer"], check=True)
+# Gadget owns Wi-Fi: install the unit files but do NOT enable the 30s scanner.
+subprocess.run(["systemctl", "disable", "--now", "krotoa-prefer-hotspot.timer"], check=False)
+subprocess.run(["systemctl", "mask", "krotoa-prefer-hotspot.timer"], check=False)
 """
     p = subprocess.run(
         target_ssh + [f"python3 -c {shlex.quote(remote_installer)}"],

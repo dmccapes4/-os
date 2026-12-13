@@ -221,9 +221,9 @@ def list_mobile_links() -> list[MobileLink]:
     except Exception:
         saved = {}
 
-    for ssid in ("Dylan McCapes's iPhone", "Krotoa", "Twinkle"):
+    for ssid in ("Breakdown", "Dylan McCapes's iPhone", "Krotoa"):
         prof = saved.get(ssid)
-        role = "Home Wi-Fi" if ssid == "Twinkle" else "Hotspot"
+        role = "Home Wi-Fi" if ssid == "Breakdown" else "Hotspot"
         if prof and prof.name == active_wifi_con:
             links.append(MobileLink("hotspot", f"{role}: {ssid}", prof.name, "active", f"Connected (prio {prof.priority})"))
         elif prof:

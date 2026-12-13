@@ -1,18 +1,21 @@
-# Gadget Terminal Gamepad Script Deck (/scripts/Makefile)
-# Button bindings map [A, B, X, Y, R, L] to script make targets below.
+# Gadget Terminal Script Deck — Adelaine quick commands (Gadget owns control)
+#   A setup · B retrieve · X monitor · Y recover
+#   Adelaine Radio: Flag → Script Deck → Start (R stays Terminal scroll)
 
 SHELL := /bin/bash
 SCRIPTS_DIR := /scripts
 
 # --- Button Bindings ---
-BIND_A :=
-BIND_B := hello_gadget
-BIND_X :=
-BIND_Y := qwen_chat
+BIND_A := adelaine_setup
+BIND_B := adelaine_retrieve
+BIND_X := adelaine_monitor
+BIND_Y := adelaine_recover
 BIND_R :=
 BIND_L :=
 
-.PHONY: list chmod-scripts btn-A btn-B btn-X btn-Y btn-R btn-L hello_gadget qwen_chat sync_ggsd
+.PHONY: list chmod-scripts btn-A btn-B btn-X btn-Y btn-R btn-L \
+	adelaine_setup adelaine_retrieve adelaine_monitor adelaine_recover \
+	adelaine_radio adelaine_disconnect adelaine_led hello_gadget qwen_chat sync_ggsd
 
 list:
 	@printf "A=%s\nB=%s\nX=%s\nY=%s\nR=%s\nL=%s\n" "$(BIND_A)" "$(BIND_B)" "$(BIND_X)" "$(BIND_Y)" "$(BIND_R)" "$(BIND_L)"
@@ -28,6 +31,27 @@ btn-R: $(BIND_R)
 btn-L: $(BIND_L)
 
 # --- Script Targets ---
+adelaine_setup:
+	@"$(SCRIPTS_DIR)/adelaine_setup.sh"
+
+adelaine_retrieve:
+	@"$(SCRIPTS_DIR)/adelaine_retrieve.sh"
+
+adelaine_monitor:
+	@"$(SCRIPTS_DIR)/adelaine_monitor.sh"
+
+adelaine_recover:
+	@"$(SCRIPTS_DIR)/adelaine_recover.sh"
+
+adelaine_radio:
+	@"$(SCRIPTS_DIR)/adelaine_radio.sh"
+
+adelaine_disconnect:
+	@"$(SCRIPTS_DIR)/adelaine.sh" disconnect
+
+adelaine_led:
+	@"$(SCRIPTS_DIR)/adelaine.sh" led
+
 hello_gadget:
 	@"$(SCRIPTS_DIR)/hello_gadget.sh"
 

@@ -26,7 +26,7 @@ update-locale LANG=en_US.UTF-8 LC_MESSAGES=en_US.UTF-8
 # 2. Ensure minimal X11, Pygame, Greek fonts, espeak-ng, mpv, and ddgr/w3m are installed
 export DEBIAN_FRONTEND=noninteractive
 apt-get install -y --no-install-recommends \
-  python3-pygame python3-requests python3-evdev \
+  python3-pygame python3-requests python3-evdev python3-bleak \
   fonts-dejavu-core fonts-dejavu-extra fonts-noto-core \
   alsa-utils espeak-ng mpg123 mpv \
   ddgr w3m tmux xclip \
@@ -92,6 +92,7 @@ install -m 0644 "$HANDHELD_SRC/pad/tmux.conf" /opt/gpi-pad/tmux.conf
 install -m 0755 "$HANDHELD_SRC/pad/osk_popup.py" /opt/gpi-pad/osk_popup.py
 install -m 0644 "$HANDHELD_SRC/pad/script_makefile.py" /opt/gpi-pad/script_makefile.py
 install -m 0755 "$HANDHELD_SRC/pad/script_deck.py" /opt/gpi-pad/script_deck.py
+install -m 0755 "$HANDHELD_SRC/pad/radio_deck.py" /opt/gpi-pad/radio_deck.py
 install -m 0755 "$HANDHELD_SRC/pad/gpi_video.py" /opt/gpi-pad/gpi_video.py
 ln -sfn /opt/gpi-pad/gpi_video.py /usr/local/bin/gpi-video
 install -m 0755 "$HANDHELD_SRC/pad/xterm_gamepad.py" /opt/gpi-pad/xterm_gamepad.py
@@ -105,11 +106,17 @@ if [[ -d "$HANDHELD_SRC/scripts" ]]; then
     [[ -f "$sf" ]] || continue
     base="$(basename "$sf")"
     if [[ "$base" == "Makefile" ]]; then
-      [[ -f /scripts/Makefile ]] || install -m 0644 -o "$TARGET_USER" -g "$TARGET_USER" "$sf" /scripts/Makefile
+      # Prefer repo Makefile so Adelaine face-button presets ship on upgrade.
+      install -m 0644 -o "$TARGET_USER" -g "$TARGET_USER" "$sf" /scripts/Makefile
     else
       install -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" "$sf" "/scripts/$base"
     fi
   done
+  # Hidden shared helper (skipped by Script Deck discovery).
+  if [[ -f "$HANDHELD_SRC/scripts/.adelaine_lib.sh" ]]; then
+    install -m 0644 -o "$TARGET_USER" -g "$TARGET_USER" \
+      "$HANDHELD_SRC/scripts/.adelaine_lib.sh" /scripts/.adelaine_lib.sh
+  fi
 fi
 find /scripts -maxdepth 1 -type f ! -name Makefile ! -name '.*' -exec chmod 0755 {} +
 python3 - <<'PY' || true
@@ -117,8 +124,20 @@ import sys
 sys.path.insert(0, "/opt/gpi-pad")
 from script_makefile import sync_makefile
 entries, current = sync_makefile()
-if not current.get("Y") and any(t == "qwen_chat" for t, _ in entries):
-    current["Y"] = "qwen_chat"
+targets = {t for t, _ in entries}
+# Adelaine quick commands (Gadget owns control). Radio is Script Deck Start / System menu.
+wanted = {
+    "A": "adelaine_setup",
+    "B": "adelaine_retrieve",
+    "X": "adelaine_monitor",
+    "Y": "adelaine_recover",
+}
+changed = False
+for slot, target in wanted.items():
+    if target in targets and current.get(slot) != target:
+        current[slot] = target
+        changed = True
+if changed:
     sync_makefile(bindings_override=current)
 PY
 chown -R "$TARGET_USER:$TARGET_USER" /scripts
@@ -134,48 +153,8 @@ chown -R "$TARGET_USER:$TARGET_USER" /var/lib/gpi-reader
 
 # 6. Configure borderless maximized Openbox + English .xinitrc + tty1 auto-startx
 install -d -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" "$TARGET_HOME/.config/openbox"
-cat > "$TARGET_HOME/.config/openbox/rc.xml" <<'EOF'
-<?xml version="1.0" encoding="UTF-8"?>
-<openbox_config xmlns="http://openbox.org/3.4/rc" xmlns:xi="http://www.w3.org/2001/XInclude">
-  <desktops><number>1</number></desktops>
-  <applications>
-    <application class="*">
-      <decor>no</decor>
-      <maximized>true</maximized>
-    </application>
-    <application title="GPi Keyboard Popup">
-      <decor>no</decor>
-      <maximized>no</maximized>
-      <layer>above</layer>
-      <position force="yes">
-        <x>8</x>
-        <y>178</y>
-      </position>
-      <focus>no</focus>
-    </application>
-    <application title="GPi Script Deck">
-      <decor>no</decor>
-      <maximized>no</maximized>
-      <layer>above</layer>
-      <position force="yes">
-        <x>8</x>
-        <y>178</y>
-      </position>
-      <focus>no</focus>
-    </application>
-    <application class="gpi-osk">
-      <decor>no</decor>
-      <maximized>no</maximized>
-      <layer>above</layer>
-      <position force="yes">
-        <x>8</x>
-        <y>178</y>
-      </position>
-      <focus>no</focus>
-    </application>
-  </applications>
-</openbox_config>
-EOF
+install -m 0644 -o "$TARGET_USER" -g "$TARGET_USER" \
+  "$HANDHELD_SRC/openbox/rc.xml" "$TARGET_HOME/.config/openbox/rc.xml"
 
 cat > "$TARGET_HOME/.xinitrc" <<'EOF'
 #!/bin/sh
@@ -223,5 +202,29 @@ systemctl stop getty@tty1.service || true
 sleep 1.5
 rm -f "$TARGET_HOME/.Xauthority" /tmp/serverauth.* 2>/dev/null || true
 systemctl start getty@tty1.service
+
+# 8. Bluetooth on at boot (leave NetworkManager Wi-Fi profiles alone)
+systemctl enable --now bluetooth.service
+rfkill unblock bluetooth wifi
+install -d -m 0755 /etc/systemd/system
+cat > /etc/systemd/system/gpi-bluetooth-boot.service <<'EOF'
+[Unit]
+Description=GPi — Bluetooth on at boot
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/sbin/rfkill unblock bluetooth wifi
+ExecStart=/usr/bin/bluetoothctl power on
+ExecStart=/usr/bin/bluetoothctl pairable on
+ExecStart=/usr/bin/bluetoothctl discoverable on
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload
+systemctl enable --now gpi-bluetooth-boot.service
 
 echo "Handheld English X11 stack deployed and started on tty1 for user '${TARGET_USER}'."

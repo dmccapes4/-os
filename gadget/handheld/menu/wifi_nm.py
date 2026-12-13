@@ -17,7 +17,8 @@ PSK_MAX = 63
 
 # Boot and disconnect order. Higher autoconnect-priority wins when several
 # of these are visible. Numbers are reassigned from the list order.
-CANONICAL = ("Twinkle", "Dylan McCapes's iPhone", "Krotoa")
+# Home is Breakdown (Twinkle removed). Hotspots stay below home.
+CANONICAL = ("Breakdown", "Dylan McCapes's iPhone", "Krotoa")
 
 GRID: tuple[tuple[str, ...], ...] = (
     ("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"),
@@ -58,7 +59,7 @@ def priorities_from_top(count: int) -> list[int]:
 
 
 def insert_saved(existing: list[str], ssid: str) -> list[str]:
-    """Place a saved SSID. Twinkle, the iPhone, then Krotoa stay in that order."""
+    """Place a saved SSID. Breakdown, the iPhone, then Krotoa stay in that order."""
     names = [item for item in existing if item != ssid]
     if ssid in CANONICAL:
         head = [item for item in CANONICAL if item == ssid or item in names]

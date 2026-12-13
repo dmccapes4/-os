@@ -1,11 +1,11 @@
 [Unit]
-Description=Adelaine capture every minute
+Description=Adelaine capture every second when camera is present
 
 [Timer]
-OnBootSec=30s
-OnUnitActiveSec=1min
-AccuracySec=15s
-Persistent=true
+OnBootSec=5s
+OnUnitActiveSec=1s
+AccuracySec=100ms
+Persistent=false
 Unit=adelaine-capture.service
 
 [Install]

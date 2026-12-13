@@ -820,13 +820,46 @@ def _system_menu_items() -> list[tuple[str, str, str]]:
     joined = active_ssid() or "not associated"
     _bt_on, _bt_mac, bt_desc = bt_controller_summary()
     return [
-        ("wifi", "Wi-Fi Peripherals & Boot Priority", f"Active: {joined} · {local_ipv4()} · Twinkle -> iPhone -> Krotoa"),
+        ("adelaine_radio", "Adelaine Radio", "[A] home  [B] hotspot  [X] disconnect  [Y] rescan"),
+        ("wifi", "Wi-Fi Peripherals & Boot Priority", f"Active: {joined} · {local_ipv4()} · Breakdown -> iPhone -> Krotoa"),
         ("ble", "BLE & Bluetooth Peripherals", f"{bt_desc} · Scan, Pair, Trust & Connect"),
         ("mobile", "Mobile Networking & Tethering", "Phone Hotspots, USB Tether (RNDIS/NCM) & Bluetooth PAN"),
         ("stats", "Raw System Stats Report", f"{mem_summary_mb()} · SoC Thermal, Storage, RF & Services (RetroFlag)"),
         ("sync", "HTTPS Reader Bundle Sync", "Pull latest passages & audio via /opt/gpi-reader/sync.sh"),
         ("poweroff", "Safe Power Off", "Cleanly unmount filesystems and cut GPIO 27 power latch"),
     ]
+
+
+def run_adelaine_radio_modal(screen: pygame.Surface) -> pygame.Surface:
+    """Launch Adelaine Radio key picker. Returns a fresh display surface."""
+    deck = Path("/opt/gpi-pad/radio_deck.py")
+    if not deck.is_file():
+        alt = Path(__file__).resolve().parents[1] / "pad" / "radio_deck.py"
+        if alt.is_file():
+            deck = alt
+    f_b = pick_font(UI_BOLD, 15)
+    if not deck.is_file():
+        screen.fill(COL_BG)
+        screen.blit(f_b.render("radio_deck.py missing — reinstall handheld pad", True, COL_GOLD), (24, 220))
+        pygame.display.flip()
+        time.sleep(1.2)
+        return screen
+
+    screen.fill(COL_BG)
+    screen.blit(f_b.render("Adelaine Radio — press face keys…", True, COL_TEAL), (24, 220))
+    pygame.display.flip()
+    # radio_deck owns a short-lived window; restore launcher display afterward.
+    pygame.display.quit()
+    try:
+        subprocess.run([sys.executable, str(deck)], check=False)
+    finally:
+        pygame.display.init()
+        pygame.font.init()
+        pygame.joystick.init()
+        restored = pygame.display.set_mode((SCREEN_W, SCREEN_H))
+        for i in range(pygame.joystick.get_count()):
+            pygame.joystick.Joystick(i).init()
+    return restored
 
 
 def _draw_system_menu(
@@ -844,10 +877,12 @@ def _draw_system_menu(
     host_surf = f_sm.render(socket.gethostname(), True, COL_TEAL)
     screen.blit(host_surf, (SCREEN_W - host_surf.get_width() - 14, 11))
 
-    y = 48
+    y = 44
+    row_h = 50 if len(items) > 6 else 56
+    step = row_h + 4
     for idx, (_key, title, sub) in enumerate(items):
         sel = idx == sel_idx
-        rect = pygame.Rect(16, y, 608, 56)
+        rect = pygame.Rect(16, y, 608, row_h)
         pygame.draw.rect(screen, COL_CARD_SEL if sel else COL_CARD, rect, border_radius=7)
         pygame.draw.rect(
             screen,
@@ -856,9 +891,9 @@ def _draw_system_menu(
             width=2 if sel else 1,
             border_radius=7,
         )
-        screen.blit(f_b.render(title, True, COL_GOLD if sel else COL_TEXT), (28, y + 7))
-        screen.blit(f_sm.render(sub[:68], True, COL_TEXT if sel else COL_MUTED), (28, y + 30))
-        y += 62
+        screen.blit(f_b.render(title, True, COL_GOLD if sel else COL_TEXT), (28, y + 5))
+        screen.blit(f_sm.render(sub[:68], True, COL_TEXT if sel else COL_MUTED), (28, y + 26))
+        y += step
 
     pygame.draw.rect(screen, COL_HEADER, (0, SCREEN_H - 48, SCREEN_W, 48))
     screen.blit(f_b.render(msg[:76], True, COL_TEAL), (14, SCREEN_H - 42))
@@ -939,7 +974,11 @@ def run_sync_and_status_modal(screen: pygame.Surface) -> str | None:
                         activate_key = "wifi"
 
             if activate_key:
-                if activate_key == "wifi":
+                if activate_key == "adelaine_radio":
+                    screen = run_adelaine_radio_modal(screen)
+                    items = _system_menu_items()
+                    msg = "Returned from Adelaine Radio."
+                elif activate_key == "wifi":
                     run_wifi_modal(screen)
                     items = _system_menu_items()
                 elif activate_key == "ble":
@@ -1375,7 +1414,7 @@ def main() -> int:
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         screen = init_display()
         sample_items = [
-            SavedWifi("preconfigured", "Twinkle", True, 100),
+            SavedWifi("Breakdown", "Breakdown", True, 100),
             SavedWifi("Dylan McCapes's iPhone", "Dylan McCapes's iPhone", True, 90),
             SavedWifi("Krotoa", "Krotoa", True, 80),
         ]
@@ -1383,9 +1422,9 @@ def main() -> int:
             screen,
             sample_items,
             0,
-            {"Twinkle"},
-            "Twinkle",
-            "Twinkle is already the best visible network.",
+            {"Breakdown"},
+            "Breakdown",
+            "Breakdown is already the best visible network.",
         )
         out_png.parent.mkdir(parents=True, exist_ok=True)
         pygame.image.save(screen, str(out_png))

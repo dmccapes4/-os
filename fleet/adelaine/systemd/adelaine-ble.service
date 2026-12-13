@@ -1,0 +1,14 @@
+[Unit]
+Description=Adelaine BLE GATT control agent
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/bluetoothctl power on
+ExecStart=/usr/local/sbin/adelaine-ble-agent
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+#!/bin/bash
+# Boot: radios up, Breakdown + static IPv4, lighttpd.
+# Camera capture is adelaine-camera.path (systemd PathExists=/dev/video0).
+set -euo pipefail
+
+LOG_TAG=adelaine-boot
+log() { logger -t "$LOG_TAG" "$*"; printf '%s\n' "$*"; }
+
+rfkill unblock wifi bluetooth
+systemctl start bluetooth.service
+bluetoothctl power on
+bluetoothctl pairable on
+bluetoothctl discoverable on
+systemctl start adelaine-ble.service
+
+/usr/local/sbin/adelaine-net connect home
+systemctl start lighttpd.service
+
+/usr/local/sbin/adelaine-net status
+log "boot complete"

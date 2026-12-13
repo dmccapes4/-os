@@ -68,6 +68,7 @@ COL_MUTED = (132, 166, 146)
 @dataclass
 class DeckResult:
     open_keyboard: bool = False
+    open_radio: bool = False  # Adelaine Radio key picker (explicit menu action)
     run_slot: str | None = None
     paste_clipboard: bool = False
     exit_app: bool = False
@@ -91,7 +92,13 @@ class DeckState:
 
     def target_choices(self) -> list[tuple[str, str]]:
         """Return `(make_target, display_label)` choices starting with `(unbound)`."""
-        return [("", "(unbound)"), *[(t, f"{t}  ({fname})") for t, fname in self.entries]]
+        rows: list[tuple[str, str]] = [("", "(unbound)")]
+        for t, fname in self.entries:
+            if t == "adelaine_radio":
+                rows.append((t, "Adelaine Radio  ·  A/B/X/Y key picker"))
+            else:
+                rows.append((t, f"{t}  ({fname})"))
+        return rows
 
     def focus_targets_for_current_slot(self) -> None:
         bound = self.bindings.get(self.current_slot(), "")
@@ -141,7 +148,7 @@ def render_deck(screen: "pygame.Surface", state: DeckState) -> None:
 
     # Top header
     pygame.draw.rect(screen, COL_HEADER, (2, 2, POPUP_W - 4, 30), border_radius=6)
-    screen.blit(f_hdr.render("RetroFlag Script Deck  ·  /scripts/Makefile", True, COL_GREEN), (10, 7))
+    screen.blit(f_hdr.render("Script Deck  ·  Start = Adelaine Radio", True, COL_GREEN), (10, 7))
     kb_hint = f_xs.render("Select: Keyboard  ·  Flag: Close", True, COL_GOLD)
     screen.blit(kb_hint, (POPUP_W - kb_hint.get_width() - 10, 9))
 
@@ -214,9 +221,9 @@ def render_deck(screen: "pygame.Surface", state: DeckState) -> None:
     pygame.draw.rect(screen, COL_HEADER, (2, POPUP_H - 40, POPUP_W - 4, 38), border_radius=6)
     screen.blit(f_sm.render(state.status[:74], True, COL_GREEN), (10, POPUP_H - 37))
     legend = (
-        "A: Bind · Y: Run · Start: Paste Clip · X: Unbind · Select: OSK · B: Close"
+        "Start: Adelaine Radio · Y: Run bound · A: Bind · X: Unbind · Select: OSK · B: Close"
         if state.pane == 0
-        else "Up/Down: Script · A/Start: Bind to Button · Left/B: Back · Select: Keyboard"
+        else "Up/Down: Script · A/Start: Bind · Left/B: Back · Select: Keyboard"
     )
     screen.blit(f_xs.render(legend, True, COL_MUTED), (10, POPUP_H - 18))
 
@@ -341,7 +348,8 @@ def run_script_deck_on_evdev(
                             state.clear_current_slot()
                             dirty = True
                         elif ev.code == EV_BTN_START:
-                            res.paste_clipboard = True
+                            # Explicit menu path for Adelaine Radio (R stays scroll in Terminal).
+                            res.open_radio = True
                             done = True
                             break
                         elif ev.code == EV_BTN_Y:

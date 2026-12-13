@@ -1,0 +1,8 @@
+[Unit]
+Description=Adelaine — watch for /dev/video0
+
+[Path]
+PathExists=/dev/video0
+
+[Install]
+WantedBy=multi-user.target

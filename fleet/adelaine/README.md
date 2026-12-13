@@ -1,45 +1,38 @@
 # Adelaine (Pi Zero 2 W)
 
-Battery-conscious still capture on DietPi: one Logitech C270 frame per minute via `ffmpeg`, linear image ids on the SD card, served by `lighttpd`.
+Still capture + `lighttpd` media. **Gadget owns control** (Wi-Fi, setup, recovery) via Terminal quick commands / BLE.
 
-## Endpoints
+See [`../../gadget/ADELAINE_CONNECTION_HANDOFF.md`](../../gadget/ADELAINE_CONNECTION_HANDOFF.md).
 
-- `GET /media/latest` — newest JPEG
-- `GET /media?img_id={n}` — JPEG for linear id `n` (1, 2, 3, …)
+## Gadget quick commands
 
-## Webcam LED
+| Button | Command | Purpose |
+| --- | --- | --- |
+| **A** | `setup` | Connect `Breakdown`, start capture/server, confirm `/media` |
+| **B** | `retrieve` | Show `/media/latest` |
+| **X** | `monitor` | Status (BLE if offline) |
+| **Y** | `recover` | Reconnect + restart stack + LED off |
 
-Config file on the Pi: `/etc/adelaine.conf`
+**Adelaine Radio:** System menu → Adelaine Radio, or Terminal Flag → Script Deck → **Start** (A/B/X/Y keys). L/R stay scroll.
 
 ```sh
-# flip off (default) / on, then apply immediately
-ssh -i ~/.ssh/id_adelaine root@10.0.0.241 adelaine-led off
-ssh -i ~/.ssh/id_adelaine root@10.0.0.241 adelaine-led on
-
-# or edit the file and apply
-#   camera_led=off
-ssh -i ~/.ssh/id_adelaine root@10.0.0.241 'adelaine-led'
+/scripts/adelaine.sh setup|monitor|retrieve|recover|radio|disconnect|led
 ```
 
-Capture applies the LED setting before each frame, so a config edit alone is enough by the next minute tick.
+## Endpoints (when on Wi-Fi)
 
-## Layout on device
+- `GET /media/latest` · `GET /media?img_id={n}`
+- `GET /control?cmd=start|status|led-*|connect-home|disconnect|…`
 
-| Path | Role |
-| --- | --- |
-| `/etc/adelaine.conf` | Runtime config (`camera_led=off\|on`) |
-| `/usr/local/sbin/adelaine-capture` | Capture oneshot |
-| `/usr/local/sbin/adelaine-led` | Apply LED from config |
-| `/usr/local/libexec/adelaine/media.cgi` | lighttpd CGI |
-| `/var/lib/adelaine/images/{id}.jpg` | Stored stills |
-| `/var/lib/adelaine/next_id` | Next linear id |
-| `/var/lib/adelaine/latest_id` | Newest id |
-| `adelaine-capture.timer` | Every 1 minute |
+## Policy
+
+- Home SSID: `Breakdown` (fixed intent `10.0.0.241` when reserved/static)
+- `Krotoa`: explicit only — never boot default (`disabled=1`, prefer-timer masked)
+- Offline path: BLE GATT agent `adelaine`
 
 ## Deploy
 
-From this repo (uses `~/.ssh/id_adelaine`):
-
 ```sh
-./fleet/adelaine/deploy.sh
+./fleet/adelaine/deploy.sh          # when reachable
+./fleet/adelaine/pack_offline.sh    # SD/console install
 ```

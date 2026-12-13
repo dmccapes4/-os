@@ -1,5 +1,5 @@
 [Unit]
-Description=Adelaine single-frame webcam capture
+Description=Adelaine single-frame webcam capture (1 Hz while camera mounted)
 After=local-fs.target
 ConditionPathExists=/dev/video0
 

@@ -1,0 +1,65 @@
+#!/bin/bash
+# Privileged control plane (HTTP CGI + BLE).
+# Usage: adelaine-ctl start|status|led-toggle|led-on|led-off|ble-off|ble-on
+#        adelaine-ctl connect-home|connect-hotspot|disconnect|net-status|scan
+set -euo pipefail
+
+cmd="${1:-}"
+
+reply() { printf '%s\n' "$*"; }
+
+case "$cmd" in
+	start)
+		systemctl start lighttpd.service
+		systemctl start adelaine-camera.service
+		media=missing
+		[[ -s /var/lib/adelaine/latest.jpg ]] && media=present
+		latest=$(tr -cd '0-9' </var/lib/adelaine/latest_id 2>/dev/null || true)
+		reply "ok start lighttpd=active media_file=$media latest_id=${latest:-none}"
+		;;
+	status)
+		lt=$(systemctl is-active lighttpd.service 2>/dev/null || echo unknown)
+		tm=$(systemctl is-active adelaine-capture.timer 2>/dev/null || echo unknown)
+		bt=$(timeout 2 bluetoothctl show 2>/dev/null | awk -F': ' '/Powered:/{print $2; exit}' || true)
+		led=$(awk -F= '/^[[:space:]]*camera_led=/{gsub(/[[:space:]]/,"",$2); print $2; exit}' /etc/adelaine.conf 2>/dev/null || echo unknown)
+		latest=$(tr -cd '0-9' </var/lib/adelaine/latest_id 2>/dev/null || true)
+		media=missing
+		[[ -s /var/lib/adelaine/latest.jpg ]] && media=present
+		net=$(timeout 3 /usr/local/sbin/adelaine-net status 2>/dev/null | tr '\n' ' ' || echo "err net-status-timeout")
+		reply "ok status lighttpd=$lt timer=$tm bt_powered=${bt:-unknown} camera_led=${led:-unknown} media_file=$media latest_id=${latest:-none} ${net}"
+		;;
+	led-toggle)
+		cur=$(awk -F= '/^[[:space:]]*camera_led=/{gsub(/[[:space:]]/,"",$2); print tolower($2); exit}' /etc/adelaine.conf 2>/dev/null || echo off)
+		if [[ "$cur" == "on" || "$cur" == "1" || "$cur" == "true" ]]; then
+			/usr/local/sbin/adelaine-led off
+		else
+			/usr/local/sbin/adelaine-led on
+		fi
+		;;
+	led-on) /usr/local/sbin/adelaine-led on ;;
+	led-off) /usr/local/sbin/adelaine-led off ;;
+	ble-off)
+		systemctl stop adelaine-ble.service
+		bluetoothctl power off
+		reply "ok ble-off"
+		;;
+	ble-on)
+		bluetoothctl power on
+		bluetoothctl pairable on
+		bluetoothctl discoverable on
+		systemctl start adelaine-ble.service
+		reply "ok ble-on"
+		;;
+	connect-home) /usr/local/sbin/adelaine-net connect home ;;
+	connect-hotspot) /usr/local/sbin/adelaine-net connect hotspot ;;
+	disconnect)
+		reply "ok disconnect scheduled"
+		( sleep 0.3; /usr/local/sbin/adelaine-net disconnect ) >/dev/null 2>&1 &
+		;;
+	net-status) /usr/local/sbin/adelaine-net status ;;
+	scan) /usr/local/sbin/adelaine-net scan ;;
+	*)
+		echo "usage: adelaine-ctl start|status|led-*|ble-*|connect-home|connect-hotspot|disconnect|net-status|scan" >&2
+		exit 2
+		;;
+esac
