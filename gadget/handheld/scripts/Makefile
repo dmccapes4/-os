@@ -14,7 +14,7 @@ BIND_R :=
 BIND_L :=
 
 .PHONY: list chmod-scripts btn-A btn-B btn-X btn-Y btn-R btn-L \
-	adelaine_setup adelaine_retrieve adelaine_monitor adelaine_recover \
+	adelaine_setup adelaine_retrieve adelaine_monitor adelaine_recover adelaine_hotspot_test \
 	adelaine_radio adelaine_disconnect adelaine_led hello_gadget qwen_chat sync_ggsd
 
 list:
@@ -42,6 +42,9 @@ adelaine_monitor:
 
 adelaine_recover:
 	@"$(SCRIPTS_DIR)/adelaine_recover.sh"
+
+adelaine_hotspot_test:
+	@"$(SCRIPTS_DIR)/adelaine.sh" hotspot-test
 
 adelaine_radio:
 	@"$(SCRIPTS_DIR)/adelaine_radio.sh"

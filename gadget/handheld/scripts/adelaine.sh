@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Adelaine quick commands — Gadget is the control owner.
-# Usage: adelaine.sh setup|monitor|retrieve|recover|radio|disconnect|led|help
+# Usage: adelaine.sh setup|monitor|retrieve|recover|hotspot-test|radio|disconnect|led|help
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 # shellcheck source=.adelaine_lib.sh
@@ -18,6 +18,7 @@ Adelaine quick commands (Gadget-owned):
   monitor    Show status and save the latest frame (no rendering)
   retrieve   Save /media/latest locally (no rendering)
   recover    BLE/HTTP reconnect home, restart stack, LED off, confirm media
+  hotspot-test  BLE→Krotoa, capture for N seconds, pull one JPEG over BLE, return home
   radio      Key picker (Flag→Script Deck→Start, or System menu)
   disconnect Bring Adelaine wlan0 down (BLE preferred; keeps BLE agent up)
   scan       Wi-Fi scan via BLE/HTTP (SSIDs + signal)
@@ -161,6 +162,33 @@ cmd_recover() {
 	return 1
 }
 
+cmd_hotspot_test() {
+	local seconds="${1:-75}"
+	local store_dir="${ADELAINE_IMAGE_DIR:-$HOME/adelaine-images}"
+	local ble_helper="$SCRIPT_DIR/adelaine_ble_cmd.py"
+	local returned=0
+	adelaine_banner "hotspot test"
+	# Always return Adelaine to Breakdown, including on a failed BLE pull.
+	cleanup_home() {
+		printf '  Returning Adelaine to %s…\n' "$HOME_SSID"
+		adelaine_ctl_ble home >/tmp/adelaine-hotspot-test-home.log 2>&1 || returned=1
+	}
+	trap cleanup_home EXIT
+
+	printf '  1/4 switching Adelaine to %s over BLE…\n' "$HOTSPOT_SSID"
+	adelaine_ctl_ble hotspot
+	printf '  2/4 starting capture; waiting %ss for warmed frames…\n' "$seconds"
+	adelaine_ctl_ble start
+	sleep "$seconds"
+	printf '  3/4 pulling the latest JPEG over BLE…\n'
+	python3 "$ble_helper" image-pull --timeout 120 --output "$store_dir/ble-latest.jpg"
+	printf '  4/4 BLE pull complete.\n'
+	trap - EXIT
+	cleanup_home
+	printf '  Adelaine is back on %s.\n\n' "$HOME_SSID"
+	return "$returned"
+}
+
 cmd_disconnect() {
 	adelaine_banner "disconnect"
 	# Always prefer BLE so we do not kill the HTTP session mid-request.
@@ -234,6 +262,7 @@ main() {
 		monitor|status|x) cmd_monitor ;;
 		retrieve|latest|b) cmd_retrieve ;;
 		recover|y) cmd_recover ;;
+	 hotspot-test) cmd_hotspot_test "${2:-75}" ;;
 		radio|r) cmd_radio ;;
 		disconnect) cmd_disconnect ;;
 		scan|wifi-scan) cmd_scan ;;

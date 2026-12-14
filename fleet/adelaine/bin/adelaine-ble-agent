@@ -13,7 +13,10 @@ Commands (UTF-8, optional trailing newline):
 from __future__ import annotations
 
 import logging
+import base64
 import os
+from pathlib import Path
+import re
 import subprocess
 import sys
 import threading
@@ -45,6 +48,8 @@ AD_PATH = "/org/adelaine/ble/advertisement0"
 SVC_PATH = "/org/adelaine/ble/service0"
 CMD_PATH = "/org/adelaine/ble/service0/cmd"
 STATUS_PATH = "/org/adelaine/ble/service0/status"
+MEDIA_ROOT = Path("/var/lib/adelaine/images")
+MEDIA_CHUNK_BYTES = 240
 
 
 def _run(argv: list[str], timeout: float = 60.0) -> str:
@@ -79,6 +84,38 @@ def handle_command(raw: str) -> str:
         return _run(["/usr/local/sbin/adelaine-net", "status"])
     if cmd in ("scan", "wifi-scan", "wifi_scan"):
         return _run(["/usr/local/sbin/adelaine-net", "scan"], timeout=30)
+    if cmd == "image-info":
+        latest_file = Path("/var/lib/adelaine/latest_id")
+        try:
+            image_id = latest_file.read_text().strip()
+            if not re.fullmatch(r"[1-9][0-9]*", image_id):
+                return "err image-info invalid latest id"
+            image = MEDIA_ROOT / f"{image_id}.jpg"
+            size = image.stat().st_size
+            return f"ok image-info id={image_id} bytes={size}"
+        except OSError as exc:
+            return f"err image-info {exc}"
+    if cmd.startswith("image-chunk "):
+        fields = cmd.split()
+        if len(fields) not in (3, 4) or not fields[1].isdigit() or not fields[2].isdigit():
+            return "err image-chunk usage=image-chunk id offset [size]"
+        image_id = fields[1]
+        offset = int(fields[2])
+        requested = int(fields[3]) if len(fields) == 4 else MEDIA_CHUNK_BYTES
+        if requested < 1 or requested > MEDIA_CHUNK_BYTES:
+            return f"err image-chunk size-max={MEDIA_CHUNK_BYTES}"
+        image = MEDIA_ROOT / f"{image_id}.jpg"
+        try:
+            with image.open("rb") as stream:
+                stream.seek(offset)
+                data = stream.read(requested)
+            if not data and offset != image.stat().st_size:
+                return "err image-chunk offset"
+            encoded = base64.b64encode(data).decode("ascii")
+            eof = int(offset + len(data) >= image.stat().st_size)
+            return f"ok image-chunk id={image_id} offset={offset} eof={eof} data={encoded}"
+        except OSError as exc:
+            return f"err image-chunk {exc}"
     if cmd == "start":
         return _run(["/usr/local/sbin/adelaine-ctl", "start"], timeout=90)
     if cmd == "led-toggle":
