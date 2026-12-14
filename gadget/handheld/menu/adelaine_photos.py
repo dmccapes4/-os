@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import subprocess
+import select
+import threading
 import tkinter as tk
 from pathlib import Path
 
@@ -88,6 +90,7 @@ class AdelainePhotos:
         self.photo: tk.PhotoImage | None = None
         self.current_path: Path | None = None
         self.monitoring = True
+        self.busy = False
         self.viewer = tk.Label(
             root, bg="black", fg="#ffcc66", font=("TkDefaultFont", 18),
             justify="center", wraplength=600,
@@ -187,28 +190,49 @@ class AdelainePhotos:
             return None
         return image_id
 
+    def _retrieve_worker(self, requested_id: str | None, quiet: bool, current_name: str | None) -> None:
+        try:
+            image_id = requested_id or self.latest_id()
+            if image_id is None:
+                result: tuple[Path | None, str, bool] = (None, "SSH failed: no latest id", quiet)
+            else:
+                STORE.mkdir(parents=True, exist_ok=True)
+                destination = STORE / f"{image_id}.jpg"
+                if quiet and destination.is_file() and destination.name == current_name:
+                    result = (None, f"Monitoring Adelaine · {destination.name}", quiet)
+                else:
+                    copied = retrieve_file(f"/var/lib/adelaine/images/{image_id}.jpg", destination)
+                    if copied.returncode != 0:
+                        detail = copied.stderr.decode(errors="replace").strip() or "copy failed"
+                        result = (None, f"SSH copy failed: {detail[:70]}", quiet)
+                    else:
+                        result = (destination, "", quiet)
+        except Exception as exc:  # keep a monitor failure from killing the UI
+            result = (None, f"Monitor error: {exc}", quiet)
+        self.root.after(0, lambda: self._finish_retrieve(*result))
+
+    def _finish_retrieve(self, path: Path | None, message: str, quiet: bool) -> None:
+        self.busy = False
+        if path is not None:
+            self.show_latest(path)
+            if quiet:
+                self.status.config(text=f"Monitoring Adelaine · {path.name}")
+            else:
+                self.status.config(text=f"Retrieved {path.name} over SSH")
+        elif message:
+            self.status.config(text=message)
+
     def retrieve_latest(self, image_id: str | None = None, quiet: bool = False) -> None:
-        image_id = image_id or self.latest_id()
-        if image_id is None:
-            if not quiet:
-                self.status.config(text="SSH failed: no latest id")
+        if self.busy:
             return
-        STORE.mkdir(parents=True, exist_ok=True)
-        destination = STORE / f"{image_id}.jpg"
-        if quiet and destination.is_file() and self.current_path == destination:
-            self.status.config(text=f"Monitoring Adelaine · {destination.name}")
-            return
-        copied = retrieve_file(f"/var/lib/adelaine/images/{image_id}.jpg", destination)
-        if copied.returncode != 0:
-            detail = copied.stderr.decode(errors="replace").strip() or "copy failed"
-            if not quiet:
-                self.status.config(text=f"SSH copy failed: {detail[:70]}")
-            return
-        self.show_latest(destination)
-        if quiet:
-            self.status.config(text=f"Monitoring Adelaine · {destination.name}")
-        else:
-            self.status.config(text=f"Retrieved {destination.name} over SSH")
+        self.busy = True
+        self.status.config(text="Monitoring Adelaine…" if quiet else "Retrieving latest…")
+        current_name = self.current_path.name if self.current_path else None
+        threading.Thread(
+            target=self._retrieve_worker,
+            args=(image_id, quiet, current_name),
+            daemon=True,
+        ).start()
 
     def monitor_latest(self) -> None:
         """Poll the camera's monotonically increasing ID without a photo list."""
@@ -216,15 +240,7 @@ class AdelainePhotos:
             if self.root.winfo_exists():
                 self.root.after(MONITOR_MS, self.monitor_latest)
             return
-        image_id = self.latest_id()
-        if image_id is not None:
-            destination = STORE / f"{image_id}.jpg"
-            if self.current_path != destination or not destination.is_file():
-                self.retrieve_latest(image_id, quiet=True)
-            else:
-                self.status.config(text=f"Monitoring Adelaine · {destination.name}")
-        else:
-            self.status.config(text="Monitoring Adelaine · connection unavailable")
+        self.retrieve_latest(quiet=True)
         if self.root.winfo_exists():
             self.root.after(MONITOR_MS, self.monitor_latest)
 
@@ -249,12 +265,15 @@ class AdelainePhotos:
     def poll_gamepad(self) -> None:
         if self.gamepad:
             try:
+                ready, _, _ = select.select([self.gamepad.fd], [], [], 0)
+                if not ready:
+                    raise BlockingIOError
                 for event in self.gamepad.read():
                     if event.type == self.ecodes.EV_KEY and event.value == 1:
-                        if event.code == 304:    # A / BTN_SOUTH: exit
-                            self.root.destroy()
-                        elif event.code == 305:  # B / BTN_EAST: show current image
+                        if event.code == 304:    # B / BTN_SOUTH: show current image
                             self.show_latest()
+                        elif event.code == 305:  # A / BTN_EAST: exit
+                            self.root.destroy()
                         elif event.code == 315:  # Start: retrieve latest
                             self.retrieve_latest()
                         elif event.code == 314:  # Select: toggle monitor
