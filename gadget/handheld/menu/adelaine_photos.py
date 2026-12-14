@@ -10,7 +10,6 @@ from pathlib import Path
 STORE = Path.home() / "adelaine-images"
 HOST = "root@10.0.0.241"
 KEY = Path.home() / ".ssh" / "id_ed25519"
-KNOWN_LATEST = STORE / "633.jpg"
 
 
 def run(*args: str) -> subprocess.CompletedProcess[str]:
@@ -41,9 +40,7 @@ def retrieve_file(remote: str, destination: Path) -> subprocess.CompletedProcess
 
 
 def latest_local() -> Path | None:
-    """Return the newest stored image, preferring the current 633.jpg frame."""
-    if KNOWN_LATEST.is_file():
-        return KNOWN_LATEST
+    """Return the newest numerically named JPEG already stored on Gadget."""
     images = sorted(
         (p for p in STORE.glob("*.jpg") if p.is_file()),
         key=lambda p: int(p.stem) if p.stem.isdigit() else -1,
