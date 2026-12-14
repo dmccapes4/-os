@@ -34,8 +34,12 @@ export DEBIAN_FRONTEND=noninteractive
 mkdir -p /tmp/adelaine-deploy
 tar -C /tmp/adelaine-deploy -xzf -
 command -v uvcdynctrl >/dev/null || apt-get install -y uvcdynctrl
+command -v rfkill >/dev/null || apt-get install -y rfkill
 dpkg -s python3-dbus >/dev/null 2>&1 || apt-get install -y python3-dbus python3-gi
 install -d -m 755 -o root -g www-data /var/lib/adelaine /var/lib/adelaine/images
+if [[ -e /dev/video0 ]]; then printf 'present\n' > /var/lib/adelaine/camera_state; else printf 'absent\n' > /var/lib/adelaine/camera_state; fi
+chown root:www-data /var/lib/adelaine/camera_state
+chmod 644 /var/lib/adelaine/camera_state
 install -d -m 755 /usr/local/libexec/adelaine
 install -m 755 /tmp/adelaine-deploy/bin/adelaine-capture /usr/local/sbin/adelaine-capture
 install -m 755 /tmp/adelaine-deploy/bin/adelaine-led /usr/local/sbin/adelaine-led

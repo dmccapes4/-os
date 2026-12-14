@@ -2,6 +2,13 @@
 
 Still capture + `lighttpd` media. **Gadget owns control** (Wi-Fi, setup, recovery) via Terminal quick commands / BLE.
 
+Adelaine uses **ffmpeg** to grab one native UVC MJPEG frame at a time, then
+re-encodes that single frame as a standards-compliant `.jpg`. JPEG is
+deliberate: it is the smallest compatible representation for `/media/latest`;
+ffplay/mpv on Gadget can show it directly. No MP4/MKV container is needed for
+still retrieval. The capture timer deliberately waits one minute between
+opens so the Pi Zero camera and USB bus are not kept at video rate.
+
 See [`../../gadget/ADELAINE_CONNECTION_HANDOFF.md`](../../gadget/ADELAINE_CONNECTION_HANDOFF.md).
 
 ## Gadget quick commands

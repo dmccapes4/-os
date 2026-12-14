@@ -1,10 +1,11 @@
 [Unit]
-Description=Adelaine capture every second when camera is present
+Description=Adelaine low-rate JPEG capture while camera is present
+ConditionPathExists=/dev/video0
 
 [Timer]
 OnBootSec=5s
-OnUnitActiveSec=1s
-AccuracySec=100ms
+OnUnitActiveSec=60s
+AccuracySec=200ms
 Persistent=false
 Unit=adelaine-capture.service
 

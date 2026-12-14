@@ -6,6 +6,7 @@ set -euo pipefail
 
 IMG_DIR=/var/lib/adelaine/images
 LATEST_ID_FILE=/var/lib/adelaine/latest_id
+CAMERA_STATE_FILE=/var/lib/adelaine/camera_state
 
 reply() {
 	local status="$1" ctype="$2" body="$3"
@@ -29,6 +30,11 @@ serve_file() {
 	printf 'Content-Type: image/jpeg\r\n'
 	printf 'Cache-Control: no-store\r\n'
 	printf 'X-Adelaine-Img-Id: %s\r\n' "$id"
+	if [[ "$(tr -d '[:space:]' <"$CAMERA_STATE_FILE" 2>/dev/null || true)" == "present" ]]; then
+		printf 'X-Adelaine-Camera: present\r\n'
+	else
+		printf 'X-Adelaine-Camera: absent\r\n'
+	fi
 	printf 'Content-Length: %s\r\n' "$size"
 	printf '\r\n'
 	cat "$path"

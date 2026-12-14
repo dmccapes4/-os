@@ -15,8 +15,8 @@ usage() {
 Adelaine quick commands (Gadget-owned):
 
   setup      Connect Breakdown + start capture/lighttpd; confirm /media
-  monitor    Show Wi-Fi + service + media status (BLE if offline)
-  retrieve   Fetch /media/latest and show fullscreen
+  monitor    Show status and save the latest frame (no rendering)
+  retrieve   Save /media/latest locally (no rendering)
   recover    BLE/HTTP reconnect home, restart stack, LED off, confirm media
   radio      Key picker (Flag→Script Deck→Start, or System menu)
   disconnect Bring Adelaine wlan0 down (BLE preferred; keeps BLE agent up)
@@ -69,6 +69,40 @@ cmd_setup() {
 	return 1
 }
 
+store_latest() {
+	local host="$1" label="${2:-retrieve}"
+	local store_dir="${ADELAINE_IMAGE_DIR:-$HOME/adelaine-images}"
+	local headers tmp code img_id camera bytes dest
+	install -d -m 0755 "$store_dir"
+	headers=$(mktemp /tmp/adelaine-headers.XXXXXX)
+	tmp=$(mktemp /tmp/adelaine-image.XXXXXX)
+	printf '  %s: GET http://%s/media/latest ...\n' "$label" "$host"
+	code=$(curl -4 -sS -D "$headers" -o "$tmp" -w '%{http_code}' \
+		--connect-timeout 4 --max-time 30 "http://${host}/media/latest" || echo 000)
+	img_id=$(awk -F': ' 'tolower($1)=="x-adelaine-img-id"{gsub(/\r/,"",$2); print $2; exit}' "$headers")
+	camera=$(awk -F': ' 'tolower($1)=="x-adelaine-camera"{gsub(/\r/,"",$2); print tolower($2); exit}' "$headers")
+	if [[ "$code" != "200" || ! -s "$tmp" ]]; then
+		printf '  \033[1;31mFailed\033[0m — HTTP %s\n' "$code"
+		rm -f "$headers" "$tmp"
+		return 1
+	fi
+	if [[ "$camera" == "absent" ]]; then
+		printf '  \033[1;33mCamera unavailable\033[0m — saved response was not refreshed\n'
+		rm -f "$headers" "$tmp"
+		return 1
+	fi
+	img_id=${img_id:-latest}
+	if [[ "$img_id" =~ ^[1-9][0-9]*$ ]]; then
+		dest="$store_dir/${img_id}.jpg"
+	else
+		dest="$store_dir/latest.jpg"
+	fi
+	mv -f "$tmp" "$dest"
+	rm -f "$headers"
+	bytes=$(wc -c <"$dest" | tr -d ' ')
+	printf '  \033[1;32mSaved\033[0m — img_id=%s bytes=%s path=%s\n' "$img_id" "$bytes" "$dest"
+}
+
 cmd_monitor() {
 	adelaine_banner "monitor"
 	# Prefer BLE, then net-status (avoids legacy CGI status self-deadlock).
@@ -79,10 +113,8 @@ cmd_monitor() {
 	fi
 	printf '  %s\n' "${out:-err status unavailable}"
 	if host=$(adelaine_resolve_host); then
-		code=$(curl -4 -s -o /dev/null -w '%{http_code}' --connect-timeout 3 --max-time 8 \
-			"http://${host}/media/latest" || echo 000)
-		printf '  media: http://%s/media/latest → %s\n' "$host" "$code"
-		printf '  tip:   Flag→Start Adelaine Radio · curl -4 -sI http://%s/media/latest\n\n' "$host"
+		store_latest "$host" monitor || true
+		printf '  media store: %s\n\n' "${ADELAINE_IMAGE_DIR:-$HOME/adelaine-images}"
 	else
 		printf '  media: unreachable over IP (System/Script Deck → Adelaine Radio · [Y] recover)\n\n'
 	fi
@@ -94,28 +126,7 @@ cmd_retrieve() {
 		printf '  \033[1;31mNo HTTP path.\033[0m Run [A] setup or [Y] recover first.\n\n'
 		return 1
 	fi
-	tmp=/tmp/adelaine-latest.jpg
-	printf '  GET http://%s/media/latest ...\n' "$host"
-	code=$(curl -4 -sS -o "$tmp" -w '%{http_code}' --connect-timeout 4 --max-time 30 \
-		"http://${host}/media/latest")
-	img_id=$(curl -4 -sI --connect-timeout 3 --max-time 10 "http://${host}/media/latest" \
-		| awk -F': ' 'tolower($1)=="x-adelaine-img-id"{gsub(/\r/,"",$2); print $2; exit}')
-	if [[ "$code" != "200" || ! -s "$tmp" ]]; then
-		printf '  \033[1;31mFailed\033[0m — HTTP %s\n\n' "$code"
-		return 1
-	fi
-	bytes=$(wc -c <"$tmp" | tr -d ' ')
-	printf '  \033[1;32mOK\033[0m — img_id=%s bytes=%s\n\n' "${img_id:-?}" "$bytes"
-	if command -v mpv >/dev/null 2>&1; then
-		exec mpv --no-config --fs --keep-open=yes --image-display-duration=inf \
-			--osd-level=1 --osd-font-size=26 \
-			--force-media-title="Adelaine ${img_id:-latest}" \
-			"$tmp"
-	fi
-	if command -v ffplay >/dev/null 2>&1; then
-		exec ffplay -fs -autoexit -loglevel warning -window_title "Adelaine ${img_id:-latest}" "$tmp"
-	fi
-	printf '  saved %s (no mpv/ffplay)\n\n' "$tmp"
+	store_latest "$host" retrieve
 }
 
 cmd_recover() {

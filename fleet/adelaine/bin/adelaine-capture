@@ -1,12 +1,15 @@
 #!/bin/bash
-# Capture one MJPEG still from the Logitech UVC camera, assign a linear id,
-# and publish it for the lighttpd /media endpoints. Exits quickly to save power.
+# Capture one native MJPEG frame with ffmpeg, store it as a JPEG still, assign
+# a linear id, and publish it for the lighttpd /media endpoints. JPEG is the
+# intentional storage/wire format: Gadget can display it directly without a
+# video container or a second decode/transcode pass.
 set -euo pipefail
 
 BASE=/var/lib/adelaine
 IMG_DIR="$BASE/images"
 COUNTER="$BASE/next_id"
 LATEST="$BASE/latest.jpg"
+CAMERA_STATE="$BASE/camera_state"
 LOCK="$BASE/capture.lock"
 CONF=/etc/adelaine.conf
 LOG_TAG=adelaine-capture
@@ -41,7 +44,17 @@ if ! flock -n 9; then
 fi
 
 if [[ ! -e "$DEVICE" ]]; then
+	printf 'absent\n' >"$CAMERA_STATE"
+	chgrp www-data "$CAMERA_STATE" 2>/dev/null || true
 	logger -t "$LOG_TAG" "error: $DEVICE missing"
+	exit 1
+fi
+
+printf 'present\n' >"$CAMERA_STATE"
+chgrp www-data "$CAMERA_STATE" 2>/dev/null || true
+
+if ! command -v ffmpeg >/dev/null 2>&1; then
+	logger -t "$LOG_TAG" "error: ffmpeg is required for camera capture"
 	exit 1
 fi
 
@@ -59,11 +72,14 @@ fi
 tmp="$IMG_DIR/.capturing.$$.jpg"
 trap 'rm -f "$tmp"' EXIT
 
-# C270 speaks MJPEG natively — stream-copy one frame (no heavy encode on the Zero).
+# C270 speaks MJPEG natively, but some units emit malformed APP/EOI metadata.
+# Decode and re-encode this single low-rate frame so Gadget receives a
+# standards-compliant JPEG. The five-second interval keeps this small CPU cost
+# negligible while avoiding ffplay decoder failures.
 ffmpeg -y -hide_banner -loglevel error \
 	-f v4l2 -input_format mjpeg -video_size "${WIDTH}x${HEIGHT}" -framerate 30 \
 	-i "$DEVICE" \
-	-frames:v 1 -c:v copy -f image2 -update 1 \
+	-frames:v 1 -c:v mjpeg -q:v 5 -f image2 -update 1 \
 	"$tmp"
 
 if [[ ! -s "$tmp" ]]; then

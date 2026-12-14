@@ -26,9 +26,9 @@ update-locale LANG=en_US.UTF-8 LC_MESSAGES=en_US.UTF-8
 # 2. Ensure minimal X11, Pygame, Greek fonts, espeak-ng, mpv, and ddgr/w3m are installed
 export DEBIAN_FRONTEND=noninteractive
 apt-get install -y --no-install-recommends \
-  python3-pygame python3-requests python3-evdev python3-bleak \
+  python3-pygame python3-tk python3-requests python3-evdev python3-bleak \
   fonts-dejavu-core fonts-dejavu-extra fonts-noto-core \
-  alsa-utils espeak-ng mpg123 mpv \
+  alsa-utils espeak-ng mpg123 mpv ffmpeg \
   ddgr w3m tmux xclip \
   xserver-xorg-core xserver-xorg-input-libinput x11-xserver-utils x11-xkb-utils xinit openbox xterm
 
@@ -42,26 +42,17 @@ udevadm control --reload-rules && udevadm trigger --sysname-match=uinput || true
 chgrp input /dev/uinput 2>/dev/null || true
 chmod 0660 /dev/uinput 2>/dev/null || true
 
-# Ensure target user can access uinput, BlueZ peripheral management, and passwordless root (sudo + su)
+# Ensure target user can access uinput and BlueZ peripheral management.
+# Authentication and privilege policy are deliberately left to the base image.
 usermod -aG input,netdev,sudo,adm "$TARGET_USER" 2>/dev/null || true
 if getent group bluetooth >/dev/null 2>&1; then
   usermod -aG bluetooth "$TARGET_USER" 2>/dev/null || true
-fi
-SUDO_DROPIN="/etc/sudoers.d/90-${TARGET_USER}-root"
-printf "%s ALL=(ALL:ALL) NOPASSWD: ALL\n" "$TARGET_USER" > "${SUDO_DROPIN}.tmp"
-chmod 0440 "${SUDO_DROPIN}.tmp"
-if visudo -cf "${SUDO_DROPIN}.tmp" >/dev/null 2>&1; then
-  mv -f "${SUDO_DROPIN}.tmp" "$SUDO_DROPIN"
-else
-  rm -f "${SUDO_DROPIN}.tmp"
-fi
-if [[ -f /etc/pam.d/su ]] && ! grep -Eq '^[[:space:]]*auth[[:space:]]+sufficient[[:space:]]+pam_wheel\.so[[:space:]]+trust[[:space:]]+group=sudo' /etc/pam.d/su; then
-  sed -i '/pam_rootok\.so/a auth       sufficient pam_wheel.so trust group=sudo' /etc/pam.d/su
 fi
 
 # 4. Install /opt/gpi-menu, /opt/gpi-reader, /opt/gpi-video, /opt/gpi-pad
 install -d -m 0755 /opt/gpi-menu/apps /opt/gpi-reader/rules /opt/gpi-video /opt/gpi-pad
 install -m 0755 "$HANDHELD_SRC/menu/launcher.py" /opt/gpi-menu/launcher.py
+install -m 0755 "$HANDHELD_SRC/menu/adelaine_photos.py" /opt/gpi-menu/adelaine_photos.py
 install -m 0644 "$HANDHELD_SRC/menu/wifi_nm.py" /opt/gpi-menu/wifi_nm.py
 install -m 0644 "$HANDHELD_SRC/menu/system_ops.py" /opt/gpi-menu/system_ops.py
 rm -f /opt/gpi-menu/apps/*.json
@@ -151,61 +142,15 @@ if [[ -d "$HANDHELD_SRC/seed_data" ]]; then
 fi
 chown -R "$TARGET_USER:$TARGET_USER" /var/lib/gpi-reader
 
-# 6. Configure borderless maximized Openbox + English .xinitrc + tty1 auto-startx
+# 6. Install the app's Openbox defaults without taking ownership of the user's
+# display/session startup files.  The base image remains responsible for X11,
+# getty, autologin, and session policy.
 install -d -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" "$TARGET_HOME/.config/openbox"
 install -m 0644 -o "$TARGET_USER" -g "$TARGET_USER" \
   "$HANDHELD_SRC/openbox/rc.xml" "$TARGET_HOME/.config/openbox/rc.xml"
-
-cat > "$TARGET_HOME/.xinitrc" <<'EOF'
-#!/bin/sh
-export LANG=en_US.UTF-8
-export LC_ALL=en_US.UTF-8
-setxkbmap -layout us 2>/dev/null || true
-xset s off 2>/dev/null || true
-xset s noblank 2>/dev/null || true
-xset -dpms 2>/dev/null || true
-
-openbox --config-file "$HOME/.config/openbox/rc.xml" &
-exec /usr/bin/python3 /opt/gpi-menu/launcher.py
-EOF
-chmod 0755 "$TARGET_HOME/.xinitrc"
-
-# Add tty1 auto-startx guard to .bash_profile (idempotent, never affects SSH sessions)
-TOUCH_PROFILE="$TARGET_HOME/.bash_profile"
-if [[ ! -f "$TOUCH_PROFILE" ]]; then
-  cat > "$TOUCH_PROFILE" <<'EOF'
-[[ -f ~/.bashrc ]] && . ~/.bashrc
-EOF
-fi
-if ! grep -q "gpi-x11-autostart" "$TOUCH_PROFILE"; then
-  cat >> "$TOUCH_PROFILE" <<'EOF'
-
-# gpi-x11-autostart: launch English X11 handheld UI automatically on physical screen (tty1)
-if [[ -z "${DISPLAY:-}" && "$(tty 2>/dev/null)" == "/dev/tty1" ]]; then
-  export LANG=en_US.UTF-8
-  exec startx -- -nocursor >/tmp/gpi-startx.log 2>&1
-fi
-EOF
-fi
-chown -R "$TARGET_USER:$TARGET_USER" "$TARGET_HOME/.config" "$TARGET_HOME/.xinitrc" "$TOUCH_PROFILE"
-
-# 7. Enable systemd getty@tty1 auto-login and start the X11 handheld UI immediately
-install -d -m 0755 /etc/systemd/system/getty@tty1.service.d
-cat > /etc/systemd/system/getty@tty1.service.d/autologin.conf <<EOF
-[Service]
-ExecStart=
-ExecStart=-/sbin/agetty --autologin ${TARGET_USER} --noclear %I \$TERM
-EOF
-
-systemctl daemon-reload
-systemctl stop getty@tty1.service || true
-sleep 1.5
-rm -f "$TARGET_HOME/.Xauthority" /tmp/serverauth.* 2>/dev/null || true
-systemctl start getty@tty1.service
-
-# 8. Bluetooth on at boot (leave NetworkManager Wi-Fi profiles alone)
+# 7. Bluetooth on at boot (leave NetworkManager Wi-Fi profiles alone)
 systemctl enable --now bluetooth.service
-rfkill unblock bluetooth wifi
+rfkill unblock bluetooth
 install -d -m 0755 /etc/systemd/system
 cat > /etc/systemd/system/gpi-bluetooth-boot.service <<'EOF'
 [Unit]
@@ -216,7 +161,7 @@ Wants=bluetooth.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/sbin/rfkill unblock bluetooth wifi
+ExecStart=/sbin/rfkill unblock bluetooth
 ExecStart=/usr/bin/bluetoothctl power on
 ExecStart=/usr/bin/bluetoothctl pairable on
 ExecStart=/usr/bin/bluetoothctl discoverable on
@@ -227,4 +172,4 @@ EOF
 systemctl daemon-reload
 systemctl enable --now gpi-bluetooth-boot.service
 
-echo "Handheld English X11 stack deployed and started on tty1 for user '${TARGET_USER}'."
+echo "Handheld application stack deployed for user '${TARGET_USER}'; existing session policy was preserved."
