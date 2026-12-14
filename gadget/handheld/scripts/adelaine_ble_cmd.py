@@ -14,6 +14,7 @@ import asyncio
 import base64
 from pathlib import Path
 import re
+import subprocess
 import sys
 import time
 
@@ -34,6 +35,22 @@ async def _find_adelaine(timeout: float, name_hint: str):
     )
 
 
+async def _prepare_gatt(address: str) -> None:
+    """Work around BlueZ 5.66 returning a BR/EDR profile error after LE connects."""
+    try:
+        await asyncio.to_thread(
+            subprocess.run,
+            ["bluetoothctl", "connect", address],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=15,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    await asyncio.sleep(0.5)
+
+
 async def _pull_image(timeout: float, name_hint: str, output: str | None) -> int:
     try:
         from bleak import BleakClient
@@ -52,6 +69,7 @@ async def _pull_image(timeout: float, name_hint: str, output: str | None) -> int
     def _on_status(_sender: int, data: bytearray) -> None:
         notifications.append(bytes(data))
 
+    await _prepare_gatt(device.address)
     async with BleakClient(device, timeout=timeout) as client:
         await client.start_notify(STATUS_UUID, _on_status)
 
@@ -141,6 +159,7 @@ async def _run(cmd: str, timeout: float, name_hint: str) -> int:
     def _on_status(_sender: int, data: bytearray) -> None:
         status_holder.append(bytes(data).decode("utf-8", errors="replace"))
 
+    await _prepare_gatt(device.address)
     async with BleakClient(device, timeout=timeout) as client:
         try:
             await client.start_notify(STATUS_UUID, _on_status)
