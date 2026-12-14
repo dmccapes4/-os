@@ -50,6 +50,15 @@ def latest_local() -> Path | None:
     return images[0] if images else None
 
 
+def local_images() -> list[Path]:
+    STORE.mkdir(parents=True, exist_ok=True)
+    return sorted(
+        (p for p in STORE.glob("*.jpg") if p.is_file()),
+        key=lambda p: int(p.stem) if p.stem.isdigit() else -1,
+        reverse=True,
+    )
+
+
 def ppm_mean(ppm: Path) -> float | None:
     """Return mean RGB brightness for an ffmpeg P6 PPM, if readable."""
     try:
@@ -74,9 +83,11 @@ class AdelainePhotos:
         self.root.bind("<b>", lambda _event: self.show_latest())
         self.root.bind("<s>", lambda _event: self.retrieve_latest())
         self.root.bind("<Return>", lambda _event: self.show_latest())
+        self.root.bind("<Tab>", lambda _event: self.toggle_monitor())
 
         self.photo: tk.PhotoImage | None = None
         self.current_path: Path | None = None
+        self.monitoring = True
         self.viewer = tk.Label(
             root, bg="black", fg="#ffcc66", font=("TkDefaultFont", 18),
             justify="center", wraplength=600,
@@ -145,6 +156,27 @@ class AdelainePhotos:
         self.viewer.config(image=self.photo, text="")
         self.status.config(text=f"{path.name} · A exit · Start retrieve")
 
+    def toggle_monitor(self) -> None:
+        self.monitoring = not self.monitoring
+        state = "on" if self.monitoring else "paused"
+        current = self.current_path.name if self.current_path else "no image"
+        self.status.config(text=f"Monitor {state} · {current}")
+
+    def cycle_image(self, delta: int) -> None:
+        images = local_images()
+        if not images:
+            self.show_error(f"No JPEG found in {STORE}\nPress Start to retrieve one")
+            return
+        current = self.current_path
+        try:
+            index = images.index(current) if current else 0
+        except ValueError:
+            index = 0
+        path = images[(index + delta) % len(images)]
+        self.show_latest(path)
+        state = "monitoring" if self.monitoring else "monitor paused"
+        self.status.config(text=f"{path.name} · {state} · Left/Right cycle")
+
     def latest_id(self) -> str | None:
         latest = run(
             "ssh", "-i", str(KEY), "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
@@ -180,6 +212,10 @@ class AdelainePhotos:
 
     def monitor_latest(self) -> None:
         """Poll the camera's monotonically increasing ID without a photo list."""
+        if not self.monitoring:
+            if self.root.winfo_exists():
+                self.root.after(MONITOR_MS, self.monitor_latest)
+            return
         image_id = self.latest_id()
         if image_id is not None:
             destination = STORE / f"{image_id}.jpg"
@@ -222,7 +258,12 @@ class AdelainePhotos:
                         self.root.destroy()
                     elif event.code == 315:    # Start: retrieve latest
                         self.retrieve_latest()
-                    # D-pad cycling is intentionally reserved for the next pass.
+                    elif event.code == 314:    # Select: toggle monitor
+                        self.toggle_monitor()
+                    elif event.code == self.ecodes.KEY_LEFT:
+                        self.cycle_image(1)   # older stored frame
+                    elif event.code == self.ecodes.KEY_RIGHT:
+                        self.cycle_image(-1)  # newer stored frame
             except BlockingIOError:
                 pass
             except Exception:
