@@ -73,13 +73,14 @@ tmp="$IMG_DIR/.capturing.$$.jpg"
 trap 'rm -f "$tmp"' EXIT
 
 # C270 speaks MJPEG natively, but some units emit malformed APP/EOI metadata.
-# Decode and re-encode this single low-rate frame so Gadget receives a
-# standards-compliant JPEG. The five-second interval keeps this small CPU cost
-# negligible while avoiding ffplay decoder failures.
+# Decode and re-encode a warmed-up frame so auto-exposure/white-balance has
+# time to settle.  Saving the very first UVC frame produces a valid but nearly
+# black JPEG on the C270; Signal keeps the stream open and therefore does not
+# show that failure.  Thirty frames is about one second at the configured rate.
 ffmpeg -y -hide_banner -loglevel error \
 	-f v4l2 -input_format mjpeg -video_size "${WIDTH}x${HEIGHT}" -framerate 30 \
 	-i "$DEVICE" \
-	-frames:v 1 -c:v mjpeg -q:v 5 -f image2 -update 1 \
+	-vf "select='eq(n,29)'" -frames:v 1 -c:v mjpeg -q:v 5 -f image2 -update 1 \
 	"$tmp"
 
 if [[ ! -s "$tmp" ]]; then
