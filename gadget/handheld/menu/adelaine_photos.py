@@ -31,6 +31,19 @@ def latest_local() -> Path | None:
     return images[0] if images else None
 
 
+def ppm_mean(ppm: Path) -> float | None:
+    """Return mean RGB brightness for an ffmpeg P6 PPM, if readable."""
+    try:
+        raw = ppm.read_bytes()
+        header_end = raw.find(b"\n255\n")
+        if not raw.startswith(b"P6\n") or header_end < 0:
+            return None
+        pixels = raw[header_end + len(b"\n255\n"):]
+        return sum(pixels) / len(pixels) if pixels else None
+    except OSError:
+        return None
+
+
 class AdelainePhotos:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
@@ -100,6 +113,13 @@ class AdelainePhotos:
             self.photo = tk.PhotoImage(file=str(ppm))
         except tk.TclError as exc:
             self.show_error(f"Tk could not open {ppm.name}: {exc}")
+            return
+        mean = ppm_mean(ppm)
+        if mean is not None and mean < 8:
+            self.show_error(
+                f"Camera frame is nearly black: {path.name}\n"
+                f"mean brightness {mean:.1f}/255 · check Adelaine camera/lighting"
+            )
             return
         self.current_path = path
         self.viewer.config(image=self.photo, text="")
