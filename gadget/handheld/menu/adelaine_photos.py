@@ -154,7 +154,7 @@ class AdelainePhotos:
             return
         self.current_path = path
         self.viewer.config(image=self.photo, text="")
-        self.status.config(text=f"{path.name} · A exit · Start retrieve")
+        self.status.config(text=f"{path.name} · A exit · Select monitor · L/R cycle")
 
     def toggle_monitor(self) -> None:
         self.monitoring = not self.monitoring
