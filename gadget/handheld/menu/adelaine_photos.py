@@ -250,20 +250,22 @@ class AdelainePhotos:
         if self.gamepad:
             try:
                 for event in self.gamepad.read():
-                    if event.type != self.ecodes.EV_KEY or event.value != 1:
-                        continue
-                    if event.code == 304:      # B: show current image
-                        self.show_latest()
-                    elif event.code == 305:    # A: exit
-                        self.root.destroy()
-                    elif event.code == 315:    # Start: retrieve latest
-                        self.retrieve_latest()
-                    elif event.code == 314:    # Select: toggle monitor
-                        self.toggle_monitor()
-                    elif event.code == self.ecodes.KEY_LEFT:
-                        self.cycle_image(1)   # older stored frame
-                    elif event.code == self.ecodes.KEY_RIGHT:
-                        self.cycle_image(-1)  # newer stored frame
+                    if event.type == self.ecodes.EV_KEY and event.value == 1:
+                        if event.code == 304:    # A / BTN_SOUTH: exit
+                            self.root.destroy()
+                        elif event.code == 305:  # B / BTN_EAST: show current image
+                            self.show_latest()
+                        elif event.code == 315:  # Start: retrieve latest
+                            self.retrieve_latest()
+                        elif event.code == 314:  # Select: toggle monitor
+                            self.toggle_monitor()
+                    elif event.type == self.ecodes.EV_ABS:
+                        # RetroFlag's D-pad is ABS_HAT0X (code 16), not
+                        # KEY_LEFT/KEY_RIGHT keyboard events.
+                        if event.code == 16 and event.value == -1:
+                            self.cycle_image(1)   # left: older stored frame
+                        elif event.code == 16 and event.value == 1:
+                            self.cycle_image(-1)  # right: newer stored frame
             except BlockingIOError:
                 pass
             except Exception:
