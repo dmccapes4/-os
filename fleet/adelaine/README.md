@@ -11,6 +11,22 @@ opens so the Pi Zero camera and USB bus are not kept at video rate.
 
 See [`../../gadget/ADELAINE_CONNECTION_HANDOFF.md`](../../gadget/ADELAINE_CONNECTION_HANDOFF.md).
 
+## Local display
+
+The optional OSOYOO 3.5in SPI panel is handled by `adelaine-display`, not by
+pygame or an X11 desktop. It converts the newest JPEG to RGB565 with ffmpeg,
+writes `/dev/fb1`, and paints a small network/BLE overlay. Install its firmware
+overlay only when the panel is attached:
+
+```sh
+/usr/local/sbin/adelaine-display-install
+systemctl enable --now adelaine-display.service
+```
+
+`Ctrl+C` on the panel's keyboard exits to a shell. Pair the Grafo keyboard with
+`adelaine-grafo-pair <bluetooth-address>` and then enable
+`adelaine-grafo.service`.
+
 ## Gadget quick commands
 
 | Button | Command | Purpose |

@@ -1,0 +1,12 @@
+[Unit]
+Description=Reconnect Grafo BLE keyboard when present
+After=bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '. /etc/adelaine/grafo.conf 2>/dev/null && bluetoothctl connect "$GRAFO_MAC" || true'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

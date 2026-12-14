@@ -1,0 +1,21 @@
+#!/bin/bash
+# Pair/trust a Grafo (or other) BLE keyboard and remember its address.
+set -euo pipefail
+
+MAC=${1:-}
+[[ "$MAC" =~ ^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$ ]] || {
+	echo "Usage: adelaine-grafo-pair XX:XX:XX:XX:XX:XX" >&2
+	echo "Put Grafo in pairing mode, then run: bluetoothctl scan on" >&2
+	exit 2
+}
+
+install -d -m 755 /etc/adelaine
+bluetoothctl power on >/dev/null
+bluetoothctl agent KeyboardOnly >/dev/null || true
+bluetoothctl default-agent >/dev/null || true
+bluetoothctl pair "$MAC"
+bluetoothctl trust "$MAC"
+bluetoothctl connect "$MAC" || true
+printf 'GRAFO_MAC=%s\n' "$MAC" > /etc/adelaine/grafo.conf
+chmod 600 /etc/adelaine/grafo.conf
+echo "Grafo paired and trusted: $MAC"

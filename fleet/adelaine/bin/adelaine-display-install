@@ -1,0 +1,45 @@
+#!/bin/bash
+# Install the OSOYOO 3.5in SPI overlay and configure Adelaine's boot firmware.
+# This is separate from the media deploy: it makes a timestamped backup.
+set -euo pipefail
+
+OVERLAY_URL=${OSOYOO_OVERLAY_URL:-https://osoyoo.com/driver/osoyoo35b.zip}
+BOOT=/boot/firmware
+CFG="$BOOT/config.txt"
+BACKUP="$CFG.pre-osoyoo-$(date +%Y%m%d%H%M%S)"
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
+[[ -d "$BOOT" && -f "$CFG" ]] || { echo "Pi firmware config not found: $CFG" >&2; exit 1; }
+install -d -m 755 "$BOOT/overlays"
+cp -p "$CFG" "$BACKUP"
+
+if [[ ! -f "$BOOT/overlays/osoyoo35b.dtbo" ]]; then
+	command -v curl >/dev/null || { apt-get update && apt-get install -y curl; }
+	command -v unzip >/dev/null || { apt-get update && apt-get install -y unzip; }
+	curl -fsSL "$OVERLAY_URL" -o "$TMP/osoyoo35b.zip"
+	unzip -j -o "$TMP/osoyoo35b.zip" '*osoyoo35b.dtbo' -d "$BOOT/overlays"
+fi
+
+sed -i -E 's@^[[:space:]]*dtoverlay=vc4-kms-v3d[[:space:]]*$@# disabled for OSOYOO SPI display: dtoverlay=vc4-kms-v3d@' "$CFG"
+
+if ! grep -q '^# BEGIN ADELAINE OSOYOO SPI DISPLAY$' "$CFG"; then
+	cat >> "$CFG" <<'EOF'
+
+# BEGIN ADELAINE OSOYOO SPI DISPLAY
+dtparam=spi=on
+display_auto_detect=0
+disable_fw_kms_setup=1
+max_framebuffers=2
+gpu_mem=32
+dtoverlay=osoyoo35b:speed=16000000
+hdmi_group=2
+hdmi_mode=87
+hdmi_cvt=480 320 60 6 0 0 0
+display_rotate=2
+# END ADELAINE OSOYOO SPI DISPLAY
+EOF
+fi
+
+echo "OSOYOO overlay installed; backup: $BACKUP"
+echo "Reboot only after the display is fitted and the Pi has one safe power source."
