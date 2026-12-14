@@ -19,6 +19,27 @@ def run(*args: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+def retrieve_file(remote: str, destination: Path) -> subprocess.CompletedProcess[bytes]:
+    """Copy a binary file over SSH without requiring an SFTP subsystem."""
+    tmp = destination.with_name(f".{destination.name}.tmp")
+    try:
+        proc = subprocess.run(
+            [
+                "ssh", "-i", str(KEY), "-o", "BatchMode=yes",
+                "-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=5",
+                HOST, "cat", remote,
+            ], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15, check=False,
+        )
+        if proc.returncode == 0 and proc.stdout:
+            tmp.write_bytes(proc.stdout)
+            tmp.replace(destination)
+        return proc
+    except OSError as exc:
+        return subprocess.CompletedProcess([], 1, b"", str(exc).encode())
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
 def latest_local() -> Path | None:
     """Return the newest stored image, preferring the current 633.jpg frame."""
     if KNOWN_LATEST.is_file():
@@ -136,12 +157,10 @@ class AdelainePhotos:
             return
         STORE.mkdir(parents=True, exist_ok=True)
         destination = STORE / f"{image_id}.jpg"
-        copied = run(
-            "scp", "-q", "-i", str(KEY), "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
-            f"{HOST}:/var/lib/adelaine/images/{image_id}.jpg", str(destination),
-        )
+        copied = retrieve_file(f"/var/lib/adelaine/images/{image_id}.jpg", destination)
         if copied.returncode != 0:
-            self.status.config(text=f"SCP failed: {(copied.stderr or 'copy failed').strip()[:70]}")
+            detail = copied.stderr.decode(errors="replace").strip() or "copy failed"
+            self.status.config(text=f"SSH copy failed: {detail[:70]}")
             return
         self.status.config(text=f"Retrieved {destination.name} over SSH")
         self.show_latest(destination)
