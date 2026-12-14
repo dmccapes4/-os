@@ -45,7 +45,10 @@ class AdelainePhotos:
 
         self.photo: tk.PhotoImage | None = None
         self.current_path: Path | None = None
-        self.viewer = tk.Label(root, bg="black")
+        self.viewer = tk.Label(
+            root, bg="black", fg="#ffcc66", font=("TkDefaultFont", 18),
+            justify="center", wraplength=600,
+        )
         self.viewer.pack(fill="both", expand=True)
         self.status = tk.Label(
             root, text="Loading latest image…", bg="black", fg="#b8c7d9",
@@ -53,32 +56,50 @@ class AdelainePhotos:
         )
         self.status.pack(fill="x", padx=8, pady=4)
         self.root.update_idletasks()
-        self.show_latest()
+        # Fullscreen geometry is not reliable until Tk has entered its event
+        # loop.  Rendering before that can produce a 1x1 black PPM.
+        self.root.after(250, self.show_latest)
         self.attach_gamepad()
+
+    def show_error(self, message: str) -> None:
+        self.photo = None
+        self.viewer.config(image="", text=f"Adelaine Photos\n\n{message}")
+        self.status.config(text=message)
 
     def show_latest(self, path: Path | None = None) -> None:
         path = path or latest_local()
         if path is None:
-            self.status.config(text="No retrieved image · Start retrieves latest")
-            self.viewer.config(image="")
+            self.show_error(f"No JPEG found in {STORE}\nPress Start to retrieve one")
+            return
+        if not path.is_file():
+            self.show_error(f"Missing image: {path}")
             return
 
         width = max(1, self.viewer.winfo_width())
         height = max(1, self.viewer.winfo_height())
         ppm = STORE / ".adelaine-view.ppm"
-        proc = subprocess.run(
-            [
-                "ffmpeg", "-v", "error", "-y", "-i", str(path),
-                "-vf", f"scale={width}:{height}:force_original_aspect_ratio=decrease",
-                "-frames:v", "1", str(ppm),
-            ], capture_output=True, text=True, timeout=10, check=False,
-        )
-        if proc.returncode != 0 or not ppm.exists():
-            self.status.config(text=f"Cannot render {path.name}")
+        try:
+            proc = subprocess.run(
+                [
+                    "ffmpeg", "-v", "error", "-y", "-i", str(path),
+                    "-vf", f"scale={width}:{height}:force_original_aspect_ratio=decrease",
+                    "-frames:v", "1", str(ppm),
+                ], capture_output=True, text=True, timeout=10, check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            self.show_error(f"ffmpeg failed: {exc}")
             return
-        self.photo = tk.PhotoImage(file=str(ppm))
+        if proc.returncode != 0 or not ppm.exists():
+            detail = (proc.stderr or "no ffmpeg diagnostic").strip().replace("\n", " ")
+            self.show_error(f"Cannot render {path.name}\n{detail[:220]}")
+            return
+        try:
+            self.photo = tk.PhotoImage(file=str(ppm))
+        except tk.TclError as exc:
+            self.show_error(f"Tk could not open {ppm.name}: {exc}")
+            return
         self.current_path = path
-        self.viewer.config(image=self.photo)
+        self.viewer.config(image=self.photo, text="")
         self.status.config(text=f"{path.name} · A exit · Start retrieve")
 
     def retrieve_latest(self) -> None:
