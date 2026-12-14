@@ -75,8 +75,11 @@ class AdelainePhotos:
             self.show_error(f"Missing image: {path}")
             return
 
-        width = max(1, self.viewer.winfo_width())
-        height = max(1, self.viewer.winfo_height())
+        width = self.viewer.winfo_width()
+        height = self.viewer.winfo_height()
+        if width < 16 or height < 16:
+            width = max(640, self.root.winfo_screenwidth())
+            height = max(400, self.root.winfo_screenheight() - 32)
         ppm = STORE / ".adelaine-view.ppm"
         try:
             proc = subprocess.run(
