@@ -10,6 +10,7 @@ from pathlib import Path
 STORE = Path.home() / "adelaine-images"
 HOST = "root@10.0.0.241"
 KEY = Path.home() / ".ssh" / "id_ed25519"
+MONITOR_MS = 60_000
 
 
 def run(*args: str) -> subprocess.CompletedProcess[str]:
@@ -90,6 +91,7 @@ class AdelainePhotos:
         # Fullscreen geometry is not reliable until Tk has entered its event
         # loop.  Rendering before that can produce a 1x1 black PPM.
         self.root.after(250, self.show_latest)
+        self.root.after(1_000, self.monitor_latest)
         self.attach_gamepad()
 
     def show_error(self, message: str) -> None:
@@ -143,24 +145,52 @@ class AdelainePhotos:
         self.viewer.config(image=self.photo, text="")
         self.status.config(text=f"{path.name} · A exit · Start retrieve")
 
-    def retrieve_latest(self) -> None:
+    def latest_id(self) -> str | None:
         latest = run(
             "ssh", "-i", str(KEY), "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
             HOST, "cat /var/lib/adelaine/latest_id",
         )
         image_id = latest.stdout.strip()
         if latest.returncode != 0 or not image_id.isdigit():
-            self.status.config(text=f"SSH failed: {(latest.stderr or 'no latest id').strip()[:70]}")
+            return None
+        return image_id
+
+    def retrieve_latest(self, image_id: str | None = None, quiet: bool = False) -> None:
+        image_id = image_id or self.latest_id()
+        if image_id is None:
+            if not quiet:
+                self.status.config(text="SSH failed: no latest id")
             return
         STORE.mkdir(parents=True, exist_ok=True)
         destination = STORE / f"{image_id}.jpg"
+        if quiet and destination.is_file() and self.current_path == destination:
+            self.status.config(text=f"Monitoring Adelaine · {destination.name}")
+            return
         copied = retrieve_file(f"/var/lib/adelaine/images/{image_id}.jpg", destination)
         if copied.returncode != 0:
             detail = copied.stderr.decode(errors="replace").strip() or "copy failed"
-            self.status.config(text=f"SSH copy failed: {detail[:70]}")
+            if not quiet:
+                self.status.config(text=f"SSH copy failed: {detail[:70]}")
             return
-        self.status.config(text=f"Retrieved {destination.name} over SSH")
         self.show_latest(destination)
+        if quiet:
+            self.status.config(text=f"Monitoring Adelaine · {destination.name}")
+        else:
+            self.status.config(text=f"Retrieved {destination.name} over SSH")
+
+    def monitor_latest(self) -> None:
+        """Poll the camera's monotonically increasing ID without a photo list."""
+        image_id = self.latest_id()
+        if image_id is not None:
+            destination = STORE / f"{image_id}.jpg"
+            if self.current_path != destination or not destination.is_file():
+                self.retrieve_latest(image_id, quiet=True)
+            else:
+                self.status.config(text=f"Monitoring Adelaine · {destination.name}")
+        else:
+            self.status.config(text="Monitoring Adelaine · connection unavailable")
+        if self.root.winfo_exists():
+            self.root.after(MONITOR_MS, self.monitor_latest)
 
     def attach_gamepad(self) -> None:
         try:
