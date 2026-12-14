@@ -44,6 +44,7 @@ class AdelainePhotos:
         self.root.bind("<Return>", lambda _event: self.show_latest())
 
         self.photo: tk.PhotoImage | None = None
+        self.current_path: Path | None = None
         self.viewer = tk.Label(root, bg="black")
         self.viewer.pack(fill="both", expand=True)
         self.status = tk.Label(
@@ -55,8 +56,8 @@ class AdelainePhotos:
         self.show_latest()
         self.attach_gamepad()
 
-    def show_latest(self) -> None:
-        path = latest_local()
+    def show_latest(self, path: Path | None = None) -> None:
+        path = path or latest_local()
         if path is None:
             self.status.config(text="No retrieved image · Start retrieves latest")
             self.viewer.config(image="")
@@ -76,6 +77,7 @@ class AdelainePhotos:
             self.status.config(text=f"Cannot render {path.name}")
             return
         self.photo = tk.PhotoImage(file=str(ppm))
+        self.current_path = path
         self.viewer.config(image=self.photo)
         self.status.config(text=f"{path.name} · A exit · Start retrieve")
 
@@ -98,7 +100,7 @@ class AdelainePhotos:
             self.status.config(text=f"SCP failed: {(copied.stderr or 'copy failed').strip()[:70]}")
             return
         self.status.config(text=f"Retrieved {destination.name} over SSH")
-        self.show_latest()
+        self.show_latest(destination)
 
     def attach_gamepad(self) -> None:
         try:
