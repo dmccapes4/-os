@@ -2,6 +2,6 @@
   "id": "adelaine-photos",
   "badge": "CAM",
   "name": "6. Adelaine Photos",
-  "subtitle": "View the latest camera frame · A refresh · B/Start back",
+  "subtitle": "View latest retrieved frame · Start retrieve · A exit",
   "exec": ["/usr/bin/python3", "/opt/gpi-menu/adelaine_photos.py"]
 }
