@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+/usr/local/sbin/krotoa-console-init || true
+ui_user=krotoa
+ui_home=$(getent passwd "$ui_user" | cut -d: -f6)
+auth=/run/krotoa-terminal/Xauthority
+umask 077
+touch "$auth"
+printf 'add :0 . %s\n' "$(mcookie)" | xauth -q -f "$auth"
+chown "$ui_user:$(id -gn "$ui_user")" "$auth"
+export XAUTHORITY="$auth"
+export HOME="$ui_home"
+exec xinit /usr/sbin/runuser -u "$ui_user" /usr/local/bin/krotoa-terminal-session -- \
+    /usr/lib/xorg/Xorg :0 vt1 -keeptty -nolisten tcp -auth "$auth"

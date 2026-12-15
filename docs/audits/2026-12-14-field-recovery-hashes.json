@@ -1,0 +1,183 @@
+{
+  "adelaine": [
+    {
+      "source": "fleet/adelaine/bin/adelaine-camera-device",
+      "installed": "/usr/local/sbin/adelaine-camera-device",
+      "sha256": "e2a00499fd3d8ddccc4f7fe112106402fcc9cdee1f8cbe6ac6e532fd01be4d84",
+      "matches": true
+    },
+    {
+      "source": "fleet/adelaine/bin/adelaine-camera-test",
+      "installed": "/usr/local/sbin/adelaine-camera-test",
+      "sha256": "968214968e1013d1e1514ef31428a0d09526bf838d1446c57f584918bef5b939",
+      "matches": true
+    },
+    {
+      "source": "fleet/adelaine/bin/adelaine-camera-worker",
+      "installed": "/usr/local/sbin/adelaine-camera-worker",
+      "sha256": "b43e5df17e505a02abd6d546521bbcbdcc6c064eee84dfd33fd9d13adec16a21",
+      "matches": true
+    },
+    {
+      "source": "fleet/adelaine/bin/adelaine-device",
+      "installed": "/usr/local/sbin/adelaine-device",
+      "sha256": "6cfddaba05721b2933f73a3ee9eef375099f143151c1a28ebdfc0e15d6a3655e",
+      "matches": true
+    },
+    {
+      "source": "fleet/adelaine/bin/adelaine-display",
+      "installed": "/usr/local/sbin/adelaine-display",
+      "sha256": "68dc20e3dc96e9b2143809ffe3c5bdfe759f368d351a23e5a614fe4af5614b1f",
+      "matches": true
+    },
+    {
+      "source": "fleet/adelaine/bin/adelaine-ble-agent",
+      "installed": "/usr/local/sbin/adelaine-ble-agent",
+      "sha256": "23672129500ee144040279acc67eb1149f2feaf6dae70457e212cc89de680430",
+      "matches": true
+    },
+    {
+      "source": "fleet/adelaine/Makefile",
+      "installed": "/scripts/adelaine.mk",
+      "sha256": "dfabf78606f313b30e8a3d1e0fb7ba19cd2ccc88df17ed99d8cea73bf339d4c6",
+      "matches": true
+    },
+    {
+      "source": "fleet/adelaine/etc/90-adelaine-camera.rules",
+      "installed": "/etc/udev/rules.d/90-adelaine-camera.rules",
+      "sha256": "e6cddd7f87c9f92bc84fe7db6af3641d4791161f29c981d07abcfe491d8efed6",
+      "matches": true
+    },
+    {
+      "source": "fleet/adelaine/systemd/adelaine-camera.path",
+      "installed": "/etc/systemd/system/adelaine-camera.path",
+      "sha256": "0999814c929401a3721e11ce217edd33bab4ab96d36569f06ab8f7798445f092",
+      "matches": true
+    },
+    {
+      "source": "fleet/adelaine/systemd/adelaine-camera.service",
+      "installed": "/etc/systemd/system/adelaine-camera.service",
+      "sha256": "a5ac82124d360641dc0aa8fc005cc6bee5f6ac08940866be0bda9fcd4d819a52",
+      "matches": true
+    }
+  ],
+  "gadget": [
+    {
+      "source": "gadget/handheld/pad/osk_popup.py",
+      "installed": "/opt/gpi-pad/osk_popup.py",
+      "sha256": "2a3faf7bb78bf315f5c88f82f908127640e30429cc7fe913a28a15fa59d1a63e",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/pad/xterm_gamepad.py",
+      "installed": "/opt/gpi-pad/xterm_gamepad.py",
+      "sha256": "9eee2d19b511a8c1641cf52d82925ce0517fbff9b43c197a5d9bce9eac0f2d98",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/pad/radio_deck.py",
+      "installed": "/opt/gpi-pad/radio_deck.py",
+      "sha256": "93578500d66a613231f1d9de75200a69eeb5356f8c40ebfc7398761c4263702a",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/pad/gadget_sudo_askpass.py",
+      "installed": "/opt/gpi-pad/gadget_sudo_askpass.py",
+      "sha256": "8e859750805d6f3712d93d9a5343874c85bf24dd6ecf9e8abcdcdf7173cea362",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/pad/terminal_popup.py",
+      "installed": "/opt/gpi-pad/terminal_popup.py",
+      "sha256": "372b3fab3bdaebf3b19a301032697db0859de6810e78e45ac467edb84656a378",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/pad/terminal-init.sh",
+      "installed": "/opt/gpi-pad/terminal-init.sh",
+      "sha256": "ddd0f7c1cf408d4e0ce24506c2dae83e4ec2bbfbf55b5b8fbc6485c6a6e7ed48",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/pad/terminal_session.sh",
+      "installed": "/opt/gpi-pad/terminal_session.sh",
+      "sha256": "f99097e2b0d8dd54ce58def3d7cb0f05cd1f5fae483249cb9c4fb3188274c215",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/menu/launcher.py",
+      "installed": "/opt/gpi-menu/launcher.py",
+      "sha256": "7bb83582549989bab163d0848661a2dda981ca96874d7be4c574a759cba2fd77",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/menu/wifi_nm.py",
+      "installed": "/opt/gpi-menu/wifi_nm.py",
+      "sha256": "9f77c69fa58d18e0ffbf72cf7e4fc2092d77068c9b3403bb76b9a29409bff2f6",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/menu/system_ops.py",
+      "installed": "/opt/gpi-menu/system_ops.py",
+      "sha256": "158dcd85ac848e5750c2ea83794362fda4b22d389c8c9af812c4330d52b78ab0",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/scripts/adelaine.sh",
+      "installed": "/scripts/adelaine.sh",
+      "sha256": "16d1100e86e5a945d96779a5607f5e2ac1dd5296540e2544645a4dde1d72164c",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/scripts/adelaine_ble_cmd.py",
+      "installed": "/scripts/adelaine_ble_cmd.py",
+      "sha256": "32ad76f0f5b02212bb58dfc23d343db7d91720f01c22c86efc3a97f8c1a56b81",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/scripts/adelaine_le.py",
+      "installed": "/scripts/adelaine_le.py",
+      "sha256": "d61c8268d715c25dffde3b0a5dd20d48e4afb8e6b6d8e87a5925a4b8678e6ea5",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/system/gpi-bluetooth-ready",
+      "installed": "/usr/local/sbin/gpi-bluetooth-ready",
+      "sha256": "a6ff6aa333dbe74e6b981dc8153d0550106bdc93fbff20b91d59da288d1b74bd",
+      "matches": true
+    },
+    {
+      "source": "gadget/handheld/system/50-gadget-network.rules",
+      "installed": "/etc/polkit-1/rules.d/40-gadget-network.rules",
+      "sha256": "40487653bd8b362de7cd47a0cd1bed48c592693c9814e94e1b09864e26d1ee67",
+      "matches": true,
+      "verification": "Authenticated administrator session"
+    }
+  ],
+  "krotoa": [
+    {
+      "source": "krotoa/terminal/krotoa-hotspot-ctl",
+      "installed": "/usr/local/sbin/krotoa-hotspot-ctl",
+      "sha256": "48a0a1d3a2ea9e4fdd560c5fe23ab803566c93f5207cb9ec249fcab834288cea",
+      "matches": true
+    },
+    {
+      "source": "krotoa/terminal/krotoa_keyboard.py",
+      "installed": "/opt/krotoa-terminal/krotoa_keyboard.py",
+      "sha256": "bd664ab2170d8d478d67b606cdd3882be2a11344ca727f2e3e566190b047f748",
+      "matches": true
+    },
+    {
+      "source": "krotoa/terminal/Makefile",
+      "installed": "/scripts/krotoa.mk",
+      "sha256": "f59310d9e85c522a1fa6829ede173c3de27de231453644f81d6d3557d4226f20",
+      "matches": true
+    },
+    {
+      "source": "krotoa/network-rootfs/usr/local/sbin/krotoa-hotspot-watch",
+      "installed": "/usr/local/sbin/krotoa-hotspot-watch",
+      "sha256": "2a6490f8fcc939e4f9627ace43f9162b122a89324bc4cd8cf18535053cf538a2",
+      "matches": true
+    }
+  ]
+}

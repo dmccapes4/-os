@@ -1,0 +1,1 @@
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="0825", ENV{ID_V4L_CAPABILITIES}=="*:capture:*", SYMLINK+="adelaine-camera"

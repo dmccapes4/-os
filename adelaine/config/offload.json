@@ -1,0 +1,8 @@
+{
+  "host": "adelaine",
+  "remote_directory": "/var/lib/adelaine-camera/clips",
+  "mount": "/mnt/AKASHAMINOR",
+  "volume_uuid": "347F83A004BDB891",
+  "destination": "/mnt/AKASHAMINOR/videos/adelaine",
+  "reserve_bytes": 8589934592
+}

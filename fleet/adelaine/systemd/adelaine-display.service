@@ -1,11 +1,14 @@
 [Unit]
-Description=Adelaine latest camera image on OSOYOO SPI display
-After=local-fs.target systemd-udev-settle.service adelaine-capture.timer
-Wants=systemd-udev-settle.service
+Description=Adelaine latest camera image and local SPI terminal
+After=local-fs.target
+Before=bluetooth.service adelaine-grafo.service adelaine-boot.service
 Conflicts=getty@tty1.service
 
 [Service]
 Type=simple
+TimeoutStartSec=20
+Environment=TERM=linux
+ExecStartPre=/usr/local/sbin/adelaine-display-prepare
 ExecStart=/usr/local/sbin/adelaine-display
 StandardInput=tty
 StandardOutput=tty
@@ -15,6 +18,8 @@ TTYReset=yes
 TTYVHangup=yes
 TTYVTDisallocate=yes
 Restart=no
+KillSignal=SIGHUP
+TimeoutStopSec=5
 
 [Install]
 WantedBy=multi-user.target

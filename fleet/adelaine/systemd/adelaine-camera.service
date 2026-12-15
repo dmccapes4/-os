@@ -1,11 +1,14 @@
 [Unit]
-Description=Adelaine — start 1 Hz capture when camera is present
-ConditionPathExists=/dev/video0
+Description=Adelaine continuous camera stream with interval JPEG capture
 After=local-fs.target
 
 [Service]
-Type=oneshot
-RemainAfterExit=yes
-ExecStart=/usr/local/sbin/adelaine-led
-ExecStart=/bin/systemctl start adelaine-capture.timer
-ExecStart=/bin/systemctl start adelaine-capture.service
+Type=simple
+ExecStart=/usr/local/sbin/adelaine-camera-worker
+Restart=on-failure
+RestartSec=5
+ExecCondition=/usr/local/sbin/adelaine-camera-device
+TimeoutStopSec=10
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

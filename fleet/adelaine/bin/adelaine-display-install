@@ -22,17 +22,19 @@ if [[ ! -f "$BOOT/overlays/osoyoo35b.dtbo" ]]; then
 fi
 
 sed -i -E 's@^[[:space:]]*dtoverlay=vc4-kms-v3d[[:space:]]*$@# disabled for OSOYOO SPI display: dtoverlay=vc4-kms-v3d@' "$CFG"
+sed -i 's/osoyoo35b:speed=16000000/osoyoo35b:speed=10000000/' "$CFG"
 
 if ! grep -q '^# BEGIN ADELAINE OSOYOO SPI DISPLAY$' "$CFG"; then
 	cat >> "$CFG" <<'EOF'
 
 # BEGIN ADELAINE OSOYOO SPI DISPLAY
+[all]
 dtparam=spi=on
 display_auto_detect=0
 disable_fw_kms_setup=1
 max_framebuffers=2
 gpu_mem=32
-dtoverlay=osoyoo35b:speed=16000000
+dtoverlay=osoyoo35b:speed=10000000
 hdmi_group=2
 hdmi_mode=87
 hdmi_cvt=480 320 60 6 0 0 0

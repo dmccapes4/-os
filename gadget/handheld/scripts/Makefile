@@ -63,3 +63,23 @@ qwen_chat:
 
 sync_ggsd:
 	@"$(SCRIPTS_DIR)/sync_ggsd.sh"
+
+.PHONY: adelaine_screen
+adelaine_screen:
+	@"$(SCRIPTS_DIR)/adelaine_screen.sh"
+
+.PHONY: adelaine_grafo
+adelaine_grafo:
+	@"$(SCRIPTS_DIR)/adelaine_grafo.sh"
+
+.PHONY: adelaine_camera_start
+adelaine_camera_start:
+	@"$(SCRIPTS_DIR)/adelaine_camera_start.sh"
+
+.PHONY: adelaine_camera_stop
+adelaine_camera_stop:
+	@"$(SCRIPTS_DIR)/adelaine_camera_stop.sh"
+
+.PHONY: adelaine_interval
+adelaine_interval:
+	@"$(SCRIPTS_DIR)/adelaine_interval.sh"

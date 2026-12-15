@@ -4,6 +4,18 @@ Bare-metal ARM64 intelligence-graph operating system (`kyrios`), audit superviso
 
 ## System overview
 
+For the current handheld/camera work, start with [Krotoa](krotoa/README.md),
+[Adelaine](fleet/adelaine/README.md), [Gadget](gadget/README.md), and the
+[workstation photo service](krotoa/photo_service/README.md). These run on
+ordinary Linux filesystems; they are distinct from the bare-metal `kyrios`
+kernel. Routine app changes use Git and targeted SSH deployment, not reflashing.
+
+As of 14 December 2026, local Adelaine → Krotoa photo retrieval works with a
+temporary hotspot and SSH. Lighttpd is retired, the hotspot is off while idle,
+and the public request listener is connected over cellular. No new photo
+request or hotspot test was started.
+See [the request runbook](krotoa/PHOTO_REQUESTS.md) for qualification limits.
+
 | Subsystem | Role | Code & Specs |
 | --- | --- | --- |
 | **kyrios** (`lirvol`, Raspberry Pi 5) | Bare-metal ARM64 kernel and intelligence-graph port authority. Owns document spaces, port assignments, `rho` decay policy, and the hash-chained trace record (`record.jsonl`). Accessible via local HDMI + USB keyboard, UART, and `wolfSSH` over Ethernet. | [`kyrios/`](kyrios/README.md) · [`docs/KYRIOS.md`](docs/KYRIOS.md) |
@@ -12,6 +24,8 @@ Bare-metal ARM64 intelligence-graph operating system (`kyrios`), audit superviso
 | **ottentos** (desktop / peripheral bench) | Standalone SDL2 (`pygame`) polytonic Greek editor, 3×3 Onset × Cadence JSONL phonotactic engine, spoken 15-accent tutorial, and Logeion / MorphGNT / local-LLM study workbench. | [`ottentos/`](ottentos/README.md) · [`ottentos/BREATH_CADENCE_MATRIX.md`](ottentos/BREATH_CADENCE_MATRIX.md) |
 | **pico2w-meter** (`herrij`, Pico 2 W `RP2350`) | Freestanding `ROSC`-clocked BLE 5.2 / `UART0` 3-channel ADC voltmeter whose internal ring oscillator is disciplined in Q28 fixed-point against `CYW43439` `37.4 MHz` BLE connection events. | [`pico2w-meter/`](pico2w-meter/README.md) |
 | **gadget** (RetroFlag GPi Case 2W, Pi Zero 2 W) | Hardware-verified KMS DPI/audio/shutdown config, English X11 launcher, and 640×480 gamepad Koine Greek Reader (`SBLGNT` + MorphGNT English lexicon + spoken audio + `ddgr`/`w3m`) on Debian 12 arm64. | [`gadget/`](gadget/README.md) |
+| **krotoa** (Moto G Play 2024, fogona) | Debian ARM64 phone, USB maintenance, cellular service and on-demand Adelaine photo relay. | [`krotoa/`](krotoa/README.md) |
+| **adelaine** (Pi Zero 2 W, DietPi) | C270 still capture, Whisplay display, Grafo keyboard and SSH photo export with BLE control. | [`fleet/adelaine/`](fleet/adelaine/README.md) |
 
 ## Repository layout
 
@@ -22,7 +36,8 @@ poetry_journal/  Journal OCR corpus, kyrios loader, Llama 3.2 tool-space enrichm
 ottentos/        Polytonic Greek Pygame editor, JSONL phonotactic rules, audio/lexicon workbench, and matrix spec
 pico2w-meter/    RP2350 crystal-less ROSC BLE 5.2 voltmeter & BLE connection-interval clock discipline firmware
 gadget/          GPi Case 2W (Pi Zero 2 W) KMS config, English X11 launcher, Koine Greek Reader, and labeled images
-fleet/           Hardware debug configurations (OpenOCD BCM2712 SWD config for DAP-Link V2)
+fleet/           Device services (Adelaine) and hardware debug configurations (OpenOCD BCM2712 SWD)
+krotoa/          Linux phone builds, on-demand photo relay, workstation photo inbox and evidence
 tools/           Bench provisioning, network bridge, serial, and SD utility scripts
 kernel/          Earlier Rung B0/B1 BCM2711 bare-metal UART prototype (superseded on Pi 5 by kyrios/)
 runtime/         Earlier Rung 2 Python TCP port/arrival prototype (superseded by kyrios/system/)

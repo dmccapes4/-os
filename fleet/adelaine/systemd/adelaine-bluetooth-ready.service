@@ -1,0 +1,13 @@
+[Unit]
+Description=Power Adelaine Bluetooth independently of Wi-Fi
+After=bluetooth.service
+Requires=bluetooth.service
+Before=adelaine-grafo.service adelaine-ble.service
+PartOf=bluetooth.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/adelaine-bluetooth-ready
+RemainAfterExit=yes
+TimeoutStartSec=20
+[Install]
+WantedBy=multi-user.target

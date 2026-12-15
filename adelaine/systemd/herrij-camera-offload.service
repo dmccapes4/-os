@@ -1,0 +1,16 @@
+[Unit]
+Description=Copy Adelaine recordings to AKASHAMINOR then return Herrij to home Wi-Fi
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/sbin/runuser -u dylan -- /usr/bin/python3 /usr/local/lib/herrij-camera/offload.py --check-volume
+ExecStartPre=/usr/bin/nmcli --wait 30 connection up krotoa-field
+ExecStart=/usr/sbin/runuser -u dylan -- /usr/bin/python3 /usr/local/lib/herrij-camera/offload.py
+ExecStopPost=/usr/bin/nmcli --wait 30 connection up preconfigured
+TimeoutStartSec=infinity
+TimeoutStopSec=45
+KillMode=control-group
+UMask=0027
+# Deliberately no Install section or timer: offload only on operator request.

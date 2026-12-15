@@ -1,0 +1,16 @@
+[Unit]
+Description=Wait for authenticated remote Adelaine photo requests
+After=NetworkManager.service
+Wants=NetworkManager.service
+ConditionPathExists=/etc/krotoa/photo-remote.json
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/krotoa-photo-remote
+Restart=on-failure
+RestartSec=60
+UMask=0077
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

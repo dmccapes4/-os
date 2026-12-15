@@ -1,0 +1,1875 @@
+dylanmccapes@heuristic-friction:~$ ssh root@172.16.43.1
+Linux krotoa 7.3.0-rc4-kangaroo-fogona+ #1 SMP PREEMPT Wed Nov 18 08:01:52 UTC 2026 aarch64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Thu Dec 10 07:34:45 2026 from 172.16.43.2
+root@krotoa:~# sudo btmon
+Bluetooth monitor ver 5.66
+= Note: Linux version 7.3.0-rc4-kangaroo-fogona+ (aarch64)                                                   0.451260
+= Note: Bluetooth subsystem version 2.22                                                                     0.451266
+= New Index: 02:4B:52:43:00:04 (Primary,UART,hci0)                                                    [hci0] 0.451269
+= Open Index: 02:4B:52:43:00:04                                                                       [hci0] 0.451270
+= Index Info: 02:4B:52:43:00:04 (Qualcomm)                                                            [hci0] 0.451272
+@ MGMT Open: bluetoothd (privileged) version 1.23                                                   {0x0001} 0.451276
+@ MGMT Command: Start Discovery (0x0023) plen 1                                             {0x0001} [hci0] 27.350821
+        Address type: 0x07
+          BR/EDR
+          LE Public
+          LE Random
+< HCI Command: LE Set Address Resolution Enable (0x08|0x002d) plen 1                              #1 [hci0] 27.351072
+        Address resolution: Disabled (0x00)
+> HCI Event: Command Complete (0x0e) plen 4                                                       #2 [hci0] 27.356182
+      LE Set Address Resolution Enable (0x08|0x002d) ncmd 1
+        Status: Success (0x00)
+< HCI Command: LE Set Random Address (0x08|0x0005) plen 6                                         #3 [hci0] 27.357241
+        Address: 30:D6:58:7F:13:CD (Non-Resolvable)
+> HCI Event: Command Complete (0x0e) plen 4                                                       #4 [hci0] 27.357772
+      LE Set Random Address (0x08|0x0005) ncmd 1
+        Status: Success (0x00)
+< HCI Command: LE Set Extended Scan Parameters (0x08|0x0041) plen 13                              #5 [hci0] 27.359161
+        Own address type: Random (0x01)
+        Filter policy: Accept all advertisement (0x00)
+        PHYs: 0x05
+        Entry 0: LE 1M
+          Type: Active (0x01)
+          Interval: 22.500 msec (0x0024)
+          Window: 11.250 msec (0x0012)
+        Entry 1: LE Coded
+          Type: Active (0x01)
+          Interval: 67.500 msec (0x006c)
+          Window: 33.750 msec (0x0036)
+> HCI Event: Command Complete (0x0e) plen 4                                                       #6 [hci0] 27.359567
+      LE Set Extended Scan Parameters (0x08|0x0041) ncmd 1
+        Status: Success (0x00)
+< HCI Command: LE Set Extended Scan Enable (0x08|0x0042) plen 6                                   #7 [hci0] 27.360397
+        Extended scan: Enabled (0x01)
+        Filter duplicates: Enabled (0x01)
+        Duration: 0 msec (0x0000)
+        Period: 0.00 sec (0x0000)
+> HCI Event: Command Complete (0x0e) plen 4                                                       #8 [hci0] 27.361332
+      LE Set Extended Scan Enable (0x08|0x0042) ncmd 1
+        Status: Success (0x00)
+@ MGMT Event: Discovering (0x0013) plen 2                                                   {0x0001} [hci0] 27.361419
+        Address type: 0x07
+          BR/EDR
+          LE Public
+          LE Random
+        Discovery: Enabled (0x01)
+< HCI Command: Inquiry (0x01|0x0001) plen 5                                                       #9 [hci0] 27.361532
+        Access code: 0x9e8b33 (General Inquiry)
+        Length: 10.24s (0x08)
+        Num responses: 0
+> HCI Event: Command Status (0x0f) plen 4                                                        #10 [hci0] 27.362128
+      Inquiry (0x01|0x0001) ncmd 1
+        Status: Success (0x00)
+@ MGMT Event: Command Complete (0x0001) plen 4                                              {0x0001} [hci0] 27.363131
+      Start Discovery (0x0023) plen 1
+        Status: Success (0x00)
+        Address type: 0x07
+          BR/EDR
+          LE Public
+          LE Random
+> HCI Event: LE Meta Event (0x3e) plen 49                                                        #11 [hci0] 27.390631
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Random (0x01)
+          Address: 42:A9:DC:BE:4F:5F (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -77 dBm (0xb3)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x17
+        02 01 06 13 ff 4c 00 0c 0e 00 c0 04 34 da 08 9b  .....L......4...
+        83 47 fc 8e 32 84 b2                             .G..2..
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        Company: Apple, Inc. (76)
+          Type: Unknown (12)
+          Data: 00c00434da089b8347fc8e3284b2
+> HCI Event: LE Meta Event (0x3e) plen 26                                                        #12 [hci0] 27.390675
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Random (0x01)
+          Address: 42:A9:DC:BE:4F:5F (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -80 dBm (0xb0)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x00
+@ MGMT Event: Device Found (0x0012) plen 37                                                 {0x0001} [hci0] 27.391156
+        LE Address: 42:A9:DC:BE:4F:5F (Resolvable)
+        RSSI: -80 dBm (0xb0)
+        Flags: 0x00000000
+        Data length: 23
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        Company: Apple, Inc. (76)
+          Type: Unknown (12)
+          Data: 00c00434da089b8347fc8e3284b2
+> HCI Event: LE Meta Event (0x3e) plen 45                                                        #13 [hci0] 27.441402
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Random (0x01)
+          Address: 47:51:3E:83:F9:14 (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -11 dBm (0xf5)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x13
+        02 01 1a 02 0a 04 0c ff 4c 00 10 07 1d 1f 60 cb  ........L.....`.
+        f5 07 28                                         ..(
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        TX power: 4 dBm
+        Company: Apple, Inc. (76)
+          Type: Unknown (16)
+          Data: 1d1f60cbf50728
+> HCI Event: LE Meta Event (0x3e) plen 26                                                        #14 [hci0] 27.441498
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Random (0x01)
+          Address: 47:51:3E:83:F9:14 (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -13 dBm (0xf3)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x00
+@ MGMT Event: Device Found (0x0012) plen 33                                                 {0x0001} [hci0] 27.442228
+        LE Address: 47:51:3E:83:F9:14 (Resolvable)
+        RSSI: -13 dBm (0xf3)
+        Flags: 0x00000000
+        Data length: 19
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        TX power: 4 dBm
+        Company: Apple, Inc. (76)
+          Type: Unknown (16)
+          Data: 1d1f60cbf50728
+> HCI Event: LE Meta Event (0x3e) plen 44                                                        #15 [hci0] 27.487875
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Random (0x01)
+          Address: 56:1C:3A:2F:01:E8 (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -81 dBm (0xaf)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x12
+        02 01 1a 03 03 be fe 0a ff 01 36 01 0e be 00 1d  ..........6.....
+        f8 3b                                            .;
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        16-bit Service UUIDs (complete): 1 entry
+          Bose Corporation (0xfebe)
+        Company: not assigned (13825)
+          Data: 010ebe001df83b
+> HCI Event: LE Meta Event (0x3e) plen 34                                                        #16 [hci0] 27.487891
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0010
+            Props: 0x0010
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_NONCONN_IND (0x0010)
+          Address type: Random (0x01)
+          Address: E2:68:8F:A0:66:26 (Static)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -54 dBm (0xca)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x08
+        07 ff 4c 00 12 02 00 00                          ..L.....
+        Company: Apple, Inc. (76)
+          Type: Unknown (18)
+          Data: 0000
+@ MGMT Event: Device Found (0x0012) plen 32                                                 {0x0001} [hci0] 27.488161
+        LE Address: 56:1C:3A:2F:01:E8 (Resolvable)
+        RSSI: -81 dBm (0xaf)
+        Flags: 0x00000000
+        Data length: 18
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        16-bit Service UUIDs (complete): 1 entry
+          Bose Corporation (0xfebe)
+        Company: not assigned (13825)
+          Data: 010ebe001df83b
+@ MGMT Event: Device Found (0x0012) plen 22                                                 {0x0001} [hci0] 27.488807
+        LE Address: E2:68:8F:A0:66:26 (Static)
+        RSSI: -54 dBm (0xca)
+        Flags: 0x00000004
+          Not Connectable
+        Data length: 8
+        Company: Apple, Inc. (76)
+          Type: Unknown (18)
+          Data: 0000
+> HCI Event: LE Meta Event (0x3e) plen 57                                                        #17 [hci0] 27.504889
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Public (0x00)
+          Address: D4:05:92:A5:F7:A2 (OUI D4-05-92)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -66 dBm (0xbe)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x1f
+        02 01 06 1b ff b5 b5 13 50 32 33 31 5a 41 31 43  ........P231ZA1C
+        44 4a 37 45 30 30 36 35 62 00 01 00 00 be 84     DJ7E0065b......
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        Company: not assigned (46517)
+          Data: 13503233315a413143444a3745303036356200010000be84
+> HCI Event: LE Meta Event (0x3e) plen 57                                                        #18 [hci0] 27.504900
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Public (0x00)
+          Address: D4:05:92:A5:F7:A2 (OUI D4-05-92)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -65 dBm (0xbf)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x1f
+        11 ff c5 c5 13 2d 84 3b 85 9c 00 30 0d 4a 33 39  .....-.;...0.J39
+        33 29 0c 09 45 46 2d 44 33 37 45 30 30 36 35     3)..EF-D37E0065
+        Company: not assigned (50629)
+          Data: 132d843b859c00300d4a33393329
+        Name (complete): EF-D37E0065
+@ MGMT Event: Device Found (0x0012) plen 76                                                 {0x0001} [hci0] 27.505102
+        LE Address: D4:05:92:A5:F7:A2 (OUI D4-05-92)
+        RSSI: -65 dBm (0xbf)
+        Flags: 0x00000000
+        Data length: 62
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        Company: not assigned (46517)
+          Data: 13503233315a413143444a3745303036356200010000be84
+        Company: not assigned (50629)
+          Data: 132d843b859c00300d4a33393329
+        Name (complete): EF-D37E0065
+> HCI Event: LE Meta Event (0x3e) plen 43                                                        #19 [hci0] 27.554413
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Public (0x00)
+          Address: 50:32:37:C6:68:D0 (Apple, Inc.)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -81 dBm (0xaf)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x11
+        02 01 1a 02 0a 0c 0a ff 4c 00 10 05 01 14 b9 59  ........L......Y
+        3e                                               >
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        TX power: 12 dBm
+        Company: Apple, Inc. (76)
+          Type: Unknown (16)
+          Data: 0114b9593e
+> HCI Event: LE Meta Event (0x3e) plen 53                                                        #20 [hci0] 27.589736
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0010
+            Props: 0x0010
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_NONCONN_IND (0x0010)
+          Address type: Random (0x01)
+          Address: 43:0B:CB:33:4C:43 (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -68 dBm (0xbc)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x1b
+        02 01 1a 17 ff 4c 00 09 08 13 ed 0a 00 00 5a 1b  .....L........Z.
+        58 16 08 00 fc 79 3c e0 cc 18 49                 X....y<...I
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        Company: Apple, Inc. (76)
+          Type: Apple TV (9)
+          Data: 13ed0a00005a1b58
+          Type: Unknown (22)
+          Data: 00fc793ce0cc1849
+@ MGMT Event: Device Found (0x0012) plen 31                                                 {0x0001} [hci0] 27.589977
+        LE Address: 50:32:37:C6:68:D0 (Apple, Inc.)
+        RSSI: -81 dBm (0xaf)
+        Flags: 0x00000000
+        Data length: 17
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        TX power: 12 dBm
+        Company: Apple, Inc. (76)
+          Type: Unknown (16)
+          Data: 0114b9593e
+@ MGMT Event: Device Found (0x0012) plen 41                                                 {0x0001} [hci0] 27.590089
+        LE Address: 43:0B:CB:33:4C:43 (Resolvable)
+        RSSI: -68 dBm (0xbc)
+        Flags: 0x00000004
+          Not Connectable
+        Data length: 27
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        Company: Apple, Inc. (76)
+          Type: Apple TV (9)
+          Data: 13ed0a00005a1b58
+          Type: Unknown (22)
+          Data: 00fc793ce0cc1849
+> HCI Event: LE Meta Event (0x3e) plen 56                                                        #21 [hci0] 27.710861
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Public (0x00)
+          Address: 0C:83:CC:0A:7B:9A (Alpha Networks Inc.)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -86 dBm (0xaa)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x1e
+        02 01 05 11 06 f6 e0 1c e4 2c 53 a1 96 0f 4d 79  .........,S...My
+        c2 37 1a d9 26 08 09 4d 79 51 2d 32 35 44        .7..&..MyQ-25D
+        Flags: 0x05
+          LE Limited Discoverable Mode
+          BR/EDR Not Supported
+        128-bit Service UUIDs (partial): 1 entry
+          Vendor specific
+        Name (complete): MyQ-25D
+> HCI Event: LE Meta Event (0x3e) plen 36                                                        #22 [hci0] 27.711639
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Public (0x00)
+          Address: 0C:83:CC:0A:7B:9A (Alpha Networks Inc.)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -86 dBm (0xaa)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x0a
+        03 19 00 00 05 ff 78 08 2e 00                    ......x...
+        Appearance: Unknown (0x0000)
+        Company: The Chamberlain Group, Inc. (2168)
+          Data: 2e00
+@ MGMT Event: Device Found (0x0012) plen 54                                                 {0x0001} [hci0] 27.711753
+        LE Address: 0C:83:CC:0A:7B:9A (Alpha Networks Inc.)
+        RSSI: -86 dBm (0xaa)
+        Flags: 0x00000000
+        Data length: 40
+        Flags: 0x05
+          LE Limited Discoverable Mode
+          BR/EDR Not Supported
+        128-bit Service UUIDs (partial): 1 entry
+          Vendor specific
+        Name (complete): MyQ-25D
+        Appearance: Unknown (0x0000)
+        Company: The Chamberlain Group, Inc. (2168)
+          Data: 2e00
+> HCI Event: LE Meta Event (0x3e) plen 43                                                        #23 [hci0] 27.840052
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Public (0x00)
+          Address: 44:C6:5D:8B:9E:17 (Apple, Inc.)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -58 dBm (0xc6)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x11
+        02 01 1a 02 0a 0c 0a ff 4c 00 10 05 01 14 53 01  ........L.....S.
+        5a                                               Z
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        TX power: 12 dBm
+        Company: Apple, Inc. (76)
+          Type: Unknown (16)
+          Data: 011453015a
+> HCI Event: LE Meta Event (0x3e) plen 26                                                        #24 [hci0] 27.840147
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Public (0x00)
+          Address: 44:C6:5D:8B:9E:17 (Apple, Inc.)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -61 dBm (0xc3)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x00
+@ MGMT Event: Device Found (0x0012) plen 31                                                 {0x0001} [hci0] 27.840899
+        LE Address: 44:C6:5D:8B:9E:17 (Apple, Inc.)
+        RSSI: -61 dBm (0xc3)
+        Flags: 0x00000000
+        Data length: 17
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        TX power: 12 dBm
+        Company: Apple, Inc. (76)
+          Type: Unknown (16)
+          Data: 011453015a
+> HCI Event: LE Meta Event (0x3e) plen 43                                                        #25 [hci0] 27.841672
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Random (0x01)
+          Address: 43:DE:BE:34:94:85 (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -73 dBm (0xb7)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x11
+        02 01 1a 02 0a 11 0a ff 4c 00 10 05 04 1c bb 40  ........L......@
+        df                                               .
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        TX power: 17 dBm
+        Company: Apple, Inc. (76)
+          Type: Unknown (16)
+          Data: 041cbb40df
+> HCI Event: LE Meta Event (0x3e) plen 26                                                        #26 [hci0] 27.841749
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Random (0x01)
+          Address: 43:DE:BE:34:94:85 (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -74 dBm (0xb6)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x00
+@ MGMT Event: Device Found (0x0012) plen 31                                                 {0x0001} [hci0] 27.843068
+        LE Address: 43:DE:BE:34:94:85 (Resolvable)
+        RSSI: -74 dBm (0xb6)
+        Flags: 0x00000000
+        Data length: 17
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        TX power: 17 dBm
+        Company: Apple, Inc. (76)
+          Type: Unknown (16)
+          Data: 041cbb40df
+> HCI Event: LE Meta Event (0x3e) plen 53                                                        #27 [hci0] 28.090360
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0010
+            Props: 0x0010
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_NONCONN_IND (0x0010)
+          Address type: Random (0x01)
+          Address: 71:59:D7:EB:E4:01 (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -68 dBm (0xbc)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x1b
+        02 01 1a 17 ff 4c 00 09 08 13 86 0a 00 00 d9 1b  .....L..........
+        58 16 08 00 80 52 ef 11 aa 2b 8c                 X....R...+.
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        Company: Apple, Inc. (76)
+          Type: Apple TV (9)
+          Data: 13860a0000d91b58
+          Type: Unknown (22)
+          Data: 008052ef11aa2b8c
+@ MGMT Event: Device Found (0x0012) plen 41                                                 {0x0001} [hci0] 28.091121
+        LE Address: 71:59:D7:EB:E4:01 (Resolvable)
+        RSSI: -68 dBm (0xbc)
+        Flags: 0x00000004
+          Not Connectable
+        Data length: 27
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        Company: Apple, Inc. (76)
+          Type: Apple TV (9)
+          Data: 13860a0000d91b58
+          Type: Unknown (22)
+          Data: 008052ef11aa2b8c
+> HCI Event: LE Meta Event (0x3e) plen 44                                                        #28 [hci0] 28.093531
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Random (0x01)
+          Address: 61:52:AF:20:07:29 (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -74 dBm (0xb6)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x12
+        02 01 1a 02 0a 0c 0b ff 4c 00 10 06 33 1e 72 9b  ........L...3.r.
+        2b 96                                            +.
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        TX power: 12 dBm
+        Company: Apple, Inc. (76)
+          Type: Unknown (16)
+          Data: 331e729b2b96
+> HCI Event: LE Meta Event (0x3e) plen 26                                                        #29 [hci0] 28.093645
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Random (0x01)
+          Address: 61:52:AF:20:07:29 (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -76 dBm (0xb4)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x00
+@ MGMT Event: Device Found (0x0012) plen 32                                                 {0x0001} [hci0] 28.094269
+        LE Address: 61:52:AF:20:07:29 (Resolvable)
+        RSSI: -76 dBm (0xb4)
+        Flags: 0x00000000
+        Data length: 18
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        TX power: 12 dBm
+        Company: Apple, Inc. (76)
+          Type: Unknown (16)
+          Data: 331e729b2b96
+> HCI Event: LE Meta Event (0x3e) plen 41                                                        #30 [hci0] 28.271217
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Public (0x00)
+          Address: 28:11:A5:8D:9D:7E (Bose Corporation)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -85 dBm (0xab)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x0f
+        02 01 1a 03 03 be fe 07 ff 10 03 40 0d 04 30     ...........@..0
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        16-bit Service UUIDs (complete): 1 entry
+          Bose Corporation (0xfebe)
+        Company: SGL Italia S.r.l. (784)
+          Data: 400d0430
+> HCI Event: LE Meta Event (0x3e) plen 43                                                        #31 [hci0] 28.401368
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0010
+            Props: 0x0010
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_NONCONN_IND (0x0010)
+          Address type: Random (0x01)
+          Address: 46:54:93:4F:2D:CD (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -13 dBm (0xf3)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x11
+        02 01 1a 0d ff 4c 00 16 08 00 17 15 a8 96 ac 18  .....L..........
+        ee                                               .
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        Company: Apple, Inc. (76)
+          Type: Unknown (22)
+          Data: 001715a896ac18ee
+@ MGMT Event: Device Found (0x0012) plen 29                                                 {0x0001} [hci0] 28.401833
+        LE Address: 28:11:A5:8D:9D:7E (Bose Corporation)
+        RSSI: -85 dBm (0xab)
+        Flags: 0x00000000
+        Data length: 15
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        16-bit Service UUIDs (complete): 1 entry
+          Bose Corporation (0xfebe)
+        Company: SGL Italia S.r.l. (784)
+          Data: 400d0430
+@ MGMT Event: Device Found (0x0012) plen 31                                                 {0x0001} [hci0] 28.401890
+        LE Address: 46:54:93:4F:2D:CD (Resolvable)
+        RSSI: -13 dBm (0xf3)
+        Flags: 0x00000004
+          Not Connectable
+        Data length: 17
+        Flags: 0x1a
+          LE General Discoverable Mode
+          Simultaneous LE and BR/EDR (Controller)
+          Simultaneous LE and BR/EDR (Host)
+        Company: Apple, Inc. (76)
+          Type: Unknown (22)
+          Data: 001715a896ac18ee
+> HCI Event: LE Meta Event (0x3e) plen 26                                                        #32 [hci0] 28.629680
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Public (0x00)
+          Address: 50:32:37:C6:68:D0 (Apple, Inc.)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -71 dBm (0xb9)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x00
+@ MGMT Event: Device Found (0x0012) plen 14                                                 {0x0001} [hci0] 28.629965
+        LE Address: 50:32:37:C6:68:D0 (Apple, Inc.)
+        RSSI: -71 dBm (0xb9)
+        Flags: 0x00000020
+          Unknown device flag (0x00000020)
+        Data length: 0
+> HCI Event: LE Meta Event (0x3e) plen 57                                                        #33 [hci0] 29.327574
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Public (0x00)
+          Address: 28:11:A5:8D:9D:7E (Bose Corporation)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -76 dBm (0xb4)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x1f
+        02 0a 0a 1b 09 4c 45 2d 42 6f 73 65 20 43 6f 6c  .....LE-Bose Col
+        6f 72 20 49 49 20 53 6f 75 6e 64 4c 69 6e 6b     or II SoundLink
+        TX power: 10 dBm
+        Name (complete): LE-Bose Color II SoundLink
+@ MGMT Event: Device Found (0x0012) plen 45                                                 {0x0001} [hci0] 29.327752
+        LE Address: 28:11:A5:8D:9D:7E (Bose Corporation)
+        RSSI: -76 dBm (0xb4)
+        Flags: 0x00000020
+          Unknown device flag (0x00000020)
+        Data length: 31
+        TX power: 10 dBm
+        Name (complete): LE-Bose Color II SoundLink
+> HCI Event: LE Meta Event (0x3e) plen 34                                                        #34 [hci0] 32.253929
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0010
+            Props: 0x0010
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_NONCONN_IND (0x0010)
+          Address type: Random (0x01)
+          Address: DC:B3:DC:1F:7B:D6 (Static)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -73 dBm (0xb7)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x08
+        07 ff 4c 00 12 02 00 01                          ..L.....
+        Company: Apple, Inc. (76)
+          Type: Unknown (18)
+          Data: 0001
+@ MGMT Event: Device Found (0x0012) plen 22                                                 {0x0001} [hci0] 32.254411
+        LE Address: DC:B3:DC:1F:7B:D6 (Static)
+        RSSI: -73 dBm (0xb7)
+        Flags: 0x00000004
+          Not Connectable
+        Data length: 8
+        Company: Apple, Inc. (76)
+          Type: Unknown (18)
+          Data: 0001
+> HCI Event: LE Meta Event (0x3e) plen 53                                                        #35 [hci0] 32.454757
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Random (0x01)
+          Address: 44:67:55:16:4E:5B (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -60 dBm (0xc4)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x1b
+        02 01 06 03 03 32 fe 0d 09 62 68 79 76 65 5f 30  .....2...bhyve_0
+        36 34 45 35 42 05 ff 7f 04 03 00                 64E5B......
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        16-bit Service UUIDs (complete): 1 entry
+          Pro-Mark, Inc. (0xfe32)
+        Name (complete): bhyve_064E5B
+        Company: Pro-Mark, Inc. (1151)
+          Data: 0300
+> HCI Event: LE Meta Event (0x3e) plen 26                                                        #36 [hci0] 32.454825
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Random (0x01)
+          Address: 44:67:55:16:4E:5B (Resolvable)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -61 dBm (0xc3)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x00
+@ MGMT Event: Device Found (0x0012) plen 41                                                 {0x0001} [hci0] 32.455417
+        LE Address: 44:67:55:16:4E:5B (Resolvable)
+        RSSI: -61 dBm (0xc3)
+        Flags: 0x00000000
+        Data length: 27
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        16-bit Service UUIDs (complete): 1 entry
+          Pro-Mark, Inc. (0xfe32)
+        Name (complete): bhyve_064E5B
+        Company: Pro-Mark, Inc. (1151)
+          Data: 0300
+> HCI Event: LE Meta Event (0x3e) plen 29                                                        #37 [hci0] 33.598364
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Random (0x01)
+          Address: E3:8F:7F:41:A2:6D (Static)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -43 dBm (0xd5)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x03
+        02 01 06                                         ...
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+> HCI Event: LE Meta Event (0x3e) plen 36                                                        #38 [hci0] 33.598409
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Random (0x01)
+          Address: E3:8F:7F:41:A2:6D (Static)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -42 dBm (0xd6)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x0a
+        09 ff 00 60 42 4b 2d 42 4c 45                    ...`BK-BLE
+        Company: not assigned (24576)
+          Data: 424b2d424c45
+@ MGMT Event: Device Found (0x0012) plen 27                                                 {0x0001} [hci0] 33.598845
+        LE Address: E3:8F:7F:41:A2:6D (Static)
+        RSSI: -42 dBm (0xd6)
+        Flags: 0x00000000
+        Data length: 13
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        Company: not assigned (24576)
+          Data: 424b2d424c45
+> HCI Event: LE Meta Event (0x3e) plen 57                                                        #39 [hci0] 35.602051
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Random (0x01)
+          Address: C2:01:27:41:A2:6D (Static)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -42 dBm (0xd6)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x1f
+        02 01 06 03 03 12 18 03 19 c1 03 13 09 42 6c 75  .............Blu
+        65 74 6f 6f 74 68 20 4b 65 79 62 6f 61 72 64     etooth Keyboard
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        16-bit Service UUIDs (complete): 1 entry
+          Human Interface Device (0x1812)
+        Appearance: Keyboard (0x03c1)
+        Name (complete): Bluetooth Keyboard
+> HCI Event: LE Meta Event (0x3e) plen 36                                                        #40 [hci0] 35.602094
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x001b
+            Props: 0x001b
+              Connectable
+              Scannable
+              Scan response
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: SCAN_RSP to an ADV_SCAN_IND (0x001b)
+          Address type: Random (0x01)
+          Address: C2:01:27:41:A2:6D (Static)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -42 dBm (0xd6)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x0a
+        09 ff 00 60 42 4b 2d 42 4c 45                    ...`BK-BLE
+        Company: not assigned (24576)
+          Data: 424b2d424c45
+@ MGMT Event: Device Found (0x0012) plen 55                                                 {0x0001} [hci0] 35.602596
+        LE Address: C2:01:27:41:A2:6D (Static)
+        RSSI: -42 dBm (0xd6)
+        Flags: 0x00000000
+        Data length: 41
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        16-bit Service UUIDs (complete): 1 entry
+          Human Interface Device (0x1812)
+        Appearance: Keyboard (0x03c1)
+        Name (complete): Bluetooth Keyboard
+        Company: not assigned (24576)
+          Data: 424b2d424c45
+> HCI Event: LE Meta Event (0x3e) plen 57                                                        #41 [hci0] 35.922703
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0012
+            Props: 0x0012
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_SCAN_IND (0x0012)
+          Address type: Public (0x00)
+          Address: FC:B9:7E:DC:8A:CC (GE Appliances)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -86 dBm (0xaa)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x1f
+        02 01 05 1b ff 29 09 b1 03 50 48 44 32 33 42 59  .....)...PHD23BY
+        57 46 53 00 00 00 00 00 00 00 00 00 00 00 00     WFS............
+        Flags: 0x05
+          LE Limited Discoverable Mode
+          BR/EDR Not Supported
+        Company: Qingdao Haier Technology Co., Ltd. (2345)
+          Data: b10350484432334259574653000000000000000000000000
+> HCI Event: LE Meta Event (0x3e) plen 34                                                        #42 [hci0] 36.188881
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0010
+            Props: 0x0010
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_NONCONN_IND (0x0010)
+          Address type: Random (0x01)
+          Address: C1:2D:E2:BB:42:2F (Static)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -75 dBm (0xb5)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x08
+        07 ff 4c 00 12 02 00 01                          ..L.....
+        Company: Apple, Inc. (76)
+          Type: Unknown (18)
+          Data: 0001
+@ MGMT Event: Device Found (0x0012) plen 45                                                 {0x0001} [hci0] 36.189570
+        LE Address: FC:B9:7E:DC:8A:CC (GE Appliances)
+        RSSI: -86 dBm (0xaa)
+        Flags: 0x00000004
+          Not Connectable
+        Data length: 31
+        Flags: 0x05
+          LE Limited Discoverable Mode
+          BR/EDR Not Supported
+        Company: Qingdao Haier Technology Co., Ltd. (2345)
+          Data: b10350484432334259574653000000000000000000000000
+@ MGMT Event: Device Found (0x0012) plen 22                                                 {0x0001} [hci0] 36.189668
+        LE Address: C1:2D:E2:BB:42:2F (Static)
+        RSSI: -75 dBm (0xb5)
+        Flags: 0x00000004
+          Not Connectable
+        Data length: 8
+        Company: Apple, Inc. (76)
+          Type: Unknown (18)
+          Data: 0001
+= Vendor Diagnostic (len 32)                                                                         [hci0] 37.621821
+        dc 2e 1c 00 18 00 18 00 0a ff 04 06 01 00 35 8a  ..............5.
+        07 70 0c 00 00 40 32 1d a2 00 00 00 00 00 00 00  .p...@2.........
+= Vendor Diagnostic (len 490)                                                                        [hci0] 37.621871
+        dc 2e e6 01 e2 01 19 9d 0a ff 00 00 01 00 b3 88  ................
+        07 70 d6 01 43 f4 87 17 05 88 15 0c 00 26 86 15  .p..C........&..
+        0c 00 26 43 f8 87 17 05 88 15 0c 00 26 86 15 0c  ..&C........&...
+        00 26 43 fc 87 17 05 88 15 0c 00 26 86 15 0c 00  .&C........&....
+        26 43 00 88 17 05 88 15 0c 00 26 86 15 0c 00 26  &C........&....&
+        43 04 88 17 05 88 15 0c 00 26 86 15 0c 00 26 43  C........&....&C
+        08 88 17 05 88 15 0c 00 26 86 15 0c 00 26 43 0c  ........&....&C.
+        88 17 05 88 15 0c 00 26 86 15 0c 00 26 43 10 88  .......&....&C..
+        17 05 88 15 0c 00 26 86 36 10 00 26 43 18 88 17  ......&.6..&C...
+        05 88 15 0c 00 26 86 36 10 00 26 43 38 88 17 05  .....&.6..&C8...
+        88 15 0c 00 26 86 15 0c 00 26 43 38 88 17 05 86  ....&....&C8....
+        15 0c 00 26 43 3c 88 17 05 88 15 0c 00 26 86 15  ...&C<.......&..
+        0c 00 26 43 40 88 17 05 88 15 0c 00 26 86 15 0c  ..&C@.......&...
+        00 26 43 44 88 17 05 88 15 0c 00 26 86 15 0c 00  .&CD.......&....
+        26 43 48 88 17 05 88 15 0c 00 26 86 15 0c 00 26  &CH.......&....&
+        43 4c 88 17 05 88 15 0c 00 26 86 15 0c 00 26 43  CL.......&....&C
+        50 88 17 05 88 15 0c 00 26 86 15 0c 00 26 43 54  P.......&....&CT
+        88 17 05 88 15 0c 00 26 86 15 0c 00 26 43 58 88  .......&....&CX.
+        17 05 88 15 0c 00 26 86 36 10 00 26 43 7c 88 17  ......&.6..&C|..
+        05 88 15 0c 00 26 86 36 10 00 26 43 80 88 17 05  .....&.6..&C....
+        88 15 0c 00 26 86 15 0c 00 26 43 80 88 17 05 86  ....&....&C.....
+        15 0c 00 26 43 84 88 17 05 88 15 0c 00 26 86 15  ...&C........&..
+        0c 00 26 43 88 88 17 05 88 15 0c 00 26 86 15 0c  ..&C........&...
+        00 26 43 8c 88 17 05 88 15 0c 00 26 86 15 0c 00  .&C........&....
+        26 43 90 88 17 05 88 15 0c 00 26 86 15 0c 00 26  &C........&....&
+        43 94 88 17 05 88 15 0c 00 26 86 15 0c 00 26 43  C........&....&C
+        98 88 17 05 88 15 0c 00 26 86 15 0c 00 26 43 9c  ........&....&C.
+        88 17 05 88 15 0c 00 26 86 15 0c 00 26 43 a0 88  .......&....&C..
+        17 05 88 15 0c 00 26 86 36 10 00 26 43 ac 88 17  ......&.6..&C...
+        05 88 15 0c 00 26 86 36 10 00 26 43 b8 88 17 05  .....&.6..&C....
+        88 15 0c 00 26 86 36 10 00 26                    ....&.6..&
+> HCI Event: Inquiry Complete (0x01) plen 1                                                      #43 [hci0] 37.621878
+        Status: Success (0x00)
+= Vendor Diagnostic (len 485)                                                                        [hci0] 37.621882
+        dc 2e e1 01 dd 01 1a 00 0a ff 00 00 01 00 6d 89  ..............m.
+        07 70 d1 01 43 c0 88 17 05 88 15 0c 00 26 86 36  .p..C........&.6
+        10 00 26 43 c8 88 17 05 88 15 0c 00 26 86 15 0c  ..&C........&...
+        00 26 43 c8 88 17 05 86 15 0c 00 26 43 cc 88 17  .&C........&C...
+        05 88 15 0c 00 26 86 15 0c 00 26 43 d0 88 17 05  .....&....&C....
+        88 15 0c 00 26 86 15 0c 00 26 43 d4 88 17 05 88  ....&....&C.....
+        15 0c 00 26 86 15 0c 00 26 43 d8 88 17 05 88 15  ...&....&C......
+        0c 00 26 86 15 0c 00 26 43 dc 88 17 05 88 15 0c  ..&....&C.......
+        00 26 86 15 0c 00 26 43 e0 88 17 05 88 15 0c 00  .&....&C........
+        26 86 15 0c 00 26 43 e4 88 17 05 88 15 0c 00 26  &....&C........&
+        86 15 0c 00 26 43 e8 88 17 05 88 15 0c 00 26 86  ....&C........&.
+        36 10 00 26 43 0c 89 17 05 88 15 0c 00 26 86 36  6..&C........&.6
+        10 00 26 43 10 89 17 05 88 15 0c 00 26 86 15 0c  ..&C........&...
+        00 26 43 10 89 17 05 86 15 0c 00 26 43 14 89 17  .&C........&C...
+        05 88 15 0c 00 26 86 15 0c 00 26 43 18 89 17 05  .....&....&C....
+        88 15 0c 00 26 86 15 0c 00 26 43 1c 89 17 05 88  ....&....&C.....
+        15 0c 00 26 86 15 0c 00 26 43 20 89 17 05 88 15  ...&....&C .....
+        0c 00 26 86 15 0c 00 26 43 24 89 17 05 88 15 0c  ..&....&C$......
+        00 26 86 15 0c 00 26 43 28 89 17 05 88 15 0c 00  .&....&C(.......
+        26 86 15 0c 00 26 43 2c 89 17 05 88 15 0c 00 26  &....&C,.......&
+        86 15 0c 00 26 43 30 89 17 05 88 15 0c 00 26 86  ....&C0.......&.
+        36 10 00 26 43 44 89 17 05 88 15 0c 00 26 86 36  6..&CD.......&.6
+        10 00 26 43 48 89 17 05 88 15 0c 00 26 86 36 10  ..&CH.......&.6.
+        00 26 43 58 89 17 05 88 15 0c 00 26 86 15 0c 00  .&CX.......&....
+        26 43 58 89 17 05 86 15 0c 00 26 43 5c 89 17 05  &CX.......&C\...
+        88 15 0c 00 26 86 15 0c 00 26 43 60 89 17 05 88  ....&....&C`....
+        15 0c 00 26 86 15 0c 00 26 43 64 89 17 05 88 15  ...&....&Cd.....
+        0c 00 26 86 15 0c 00 26 43 68 89 17 05 88 15 0c  ..&....&Ch......
+        00 26 86 15 0c 00 26 43 6c 89 17 05 88 15 0c 00  .&....&Cl.......
+        26 86 15 0c 00 26 43 70 89 17 05 88 15 0c 00 26  &....&Cp.......&
+        86 15 0c 00 26                                   ....&
+= Vendor Diagnostic (len 440)                                                                        [hci0] 37.621887
+        dc 2e b4 01 b0 01 1b 00 0a ff 00 00 01 00 35 8a  ..............5.
+        07 80 a4 01 43 74 89 17 05 88 15 0c 00 26 86 15  ....Ct.......&..
+        0c 00 26 43 78 89 17 05 88 15 0c 00 26 86 36 10  ..&Cx.......&.6.
+        00 26 43 9c 89 17 05 88 15 0c 00 26 86 36 10 00  .&C........&.6..
+        26 43 a0 89 17 05 88 15 0c 00 26 86 15 0c 00 26  &C........&....&
+        43 a0 89 17 05 86 15 0c 00 26 43 a4 89 17 05 88  C........&C.....
+        15 0c 00 26 86 15 0c 00 26 43 a8 89 17 05 88 15  ...&....&C......
+        0c 00 26 86 15 0c 00 26 43 ac 89 17 05 88 15 0c  ..&....&C.......
+        00 26 86 15 0c 00 26 43 b0 89 17 05 88 15 0c 00  .&....&C........
+        26 86 15 0c 00 26 43 b4 89 17 05 88 15 0c 00 26  &....&C........&
+        86 15 0c 00 26 43 b8 89 17 05 88 15 0c 00 26 86  ....&C........&.
+        15 0c 00 26 43 bc 89 17 05 88 15 0c 00 26 86 15  ...&C........&..
+        0c 00 26 43 c0 89 17 05 88 15 0c 00 26 86 36 10  ..&C........&.6.
+        00 26 43 e4 89 17 05 88 15 0c 00 26 86 15 0c 00  .&C........&....
+        26 43 e4 89 17 05 86 15 0c 00 26 43 e8 89 17 05  &C........&C....
+        88 15 0c 00 26 86 15 0c 00 26 43 ec 89 17 05 88  ....&....&C.....
+        15 0c 00 26 86 15 0c 00 26 43 f0 89 17 05 88 15  ...&....&C......
+        0c 00 26 86 15 0c 00 26 43 f4 89 17 05 88 15 0c  ..&....&C.......
+        00 26 86 15 0c 00 26 43 f8 89 17 05 88 15 0c 00  .&....&C........
+        26 86 15 0c 00 26 43 fc 89 17 05 88 15 0c 00 26  &....&C........&
+        86 15 0c 00 26 43 00 8a 17 05 88 15 0c 00 26 86  ....&C........&.
+        15 0c 00 26 43 04 8a 17 05 88 15 0c 00 26 86 15  ...&C........&..
+        0c 00 26 43 08 8a 17 05 88 15 0c 00 26 86 36 10  ..&C........&.6.
+        00 26 43 2c 8a 17 05 88 15 0c 00 26 86 36 10 00  .&C,.......&.6..
+        26 43 30 8a 17 05 88 15 0c 00 26 86 15 0c 00 26  &C0.......&....&
+        43 30 8a 17 05 86 15 0c 00 26 43 34 8a 17 05 88  C0.......&C4....
+        15 0c 00 26 86 15 0c 00 26 43 38 8a 17 05 88 15  ...&....&C8.....
+        0c 00 26 89 36 10 00 26                          ..&.6..&
+= Vendor Diagnostic (len 410)                                                                        [hci0] 37.621892
+        dc 2e 96 01 92 01 1c 00 0a ff fb 02 21 00 2a 4f  ............!.*O
+        03 30 01 00 00 04 02 01 00 2a 4f 03 40 05 00 01  .0.......*O.@...
+        0c 01 00 bc 20 04 01 00 2a 4f 03 60 14 00 80 0a  .... ...*O.`....
+        00 08 3d 1e 0a 04 0c 17 12 01 01 00 00 00 00 00  ..=.............
+        00 00 20 04 01 00 f8 09 07 60 0e 00 80 0a 00 08  .. ......`......
+        6e ab 97 08 0c 18 00 00 00 00 20 04 01 00 f8 09  n......... .....
+        07 70 0c 00 80 00 00 02 94 ab 97 08 0c 02 00 01  .p..............
+        10 04 01 00 f8 09 07 70 14 00 80 05 08 00 8f aa  .......p........
+        97 08 0c 03 00 00 00 00 00 00 00 00 00 00 10 04  ................
+        01 00 f8 09 07 80 14 00 80 00 00 00 a0 aa 97 08  ................
+        0c 00 00 00 00 00 00 00 00 00 00 00 20 04 01 00  ............ ...
+        f8 09 07 80 0c 00 80 0f 0b 01 e7 ab 97 08 0c 01  ................
+        06 00 10 04 01 00 fe 09 07 00 14 00 80 0f 0b 01  ................
+        d1 ac 97 08 0c 09 08 00 00 00 00 00 00 00 00 00  ................
+        10 04 01 00 fe 09 07 10 14 00 80 00 00 00 e1 ac  ................
+        97 08 0c 04 ff ff ff 01 00 00 00 00 fe ff 10 04  ................
+        01 00 fe 09 07 10 14 00 80 05 08 00 f0 ac 97 08  ................
+        0c 26 00 00 00 00 00 00 00 00 00 00 20 04 01 00  .&.......... ...
+        0c 0a 07 50 14 00 80 05 08 00 4f c3 97 08 0c 08  ...P......O.....
+        00 0e 24 00 12 00 19 01 00 00 09 06 01 00 3f 25  ..$...........?%
+        07 70 0e 00 00 00 00 00 00 00 10 06 00 00 00 00  .p..............
+        40 06 09 06 01 00 2b 41 07 70 0e 00 00 00 00 00  @.....+A.p......
+        00 00 40 06 00 00 00 00 40 06 09 06 01 00 47 5d  ..@.....@.....G]
+        07 70 0e 00 00 00 00 00 00 00 40 06 00 00 00 00  .p........@.....
+        40 06 09 06 01 00 67 79 07 70 0e 00 00 00 00 00  @.....gy.p......
+        00 00 40 06 00 00 00 00 40 06                    ..@.....@.
+= Vendor Diagnostic (len 223)                                                                        [hci0] 37.621897
+        dc 2e db 00 d7 00 1d 00 0a ff 0a 06 01 00 36 8a  ..............6.
+        07 70 0c 00 40 01 02 40 00 0e 00 00 01 00 00 00  .p..@..@........
+        00 07 51 00 36 8a 07 80 20 00 42 54 46 4d 2e 43  ..Q.6... .BTFM.C
+        48 45 2e 32 2e 31 2e 36 2d 30 30 30 38 30 2d 51  HE.2.1.6-00080-Q
+        43 41 43 48 52 4f 4d 5a 2d 31 12 07 01 00 36 8a  CACHROMZ-1....6.
+        07 80 03 00 00 7d 00 15 07 11 00 36 8a 07 80 58  .....}.....6...X
+        00 01 00 0d f7 01 00 08 fc 01 00 09 fb 01 00 05  ................
+        fe 01 00 04 fe 01 00 06 fe 01 00 07 fd 01 00 07  ................
+        fc 05 00 00 00 05 00 00 00 05 00 00 00 01 00 02  ................
+        01 01 00 04 ff 01 00 04 00 01 00 04 ff 01 00 04  ................
+        ff 01 00 04 00 01 00 05 ff 01 00 04 00 01 00 05  ................
+        ff 01 00 05 ff 00 00 00 00 03 06 01 00 36 8a 07  .............6..
+        90 1c 00 32 1d a2 00 00 00 00 00 00 00 00 00 00  ...2............
+        00 00 00 67 1d 00 00 00 00 00 00 00 00 00 00     ...g...........
+@ MGMT Event: Discovering (0x0013) plen 2                                                   {0x0001} [hci0] 37.709417
+        Address type: 0x07
+          BR/EDR
+          LE Public
+          LE Random
+        Discovery: Disabled (0x00)
+< HCI Command: LE Set Extended Scan Enable (0x08|0x0042) plen 6                                  #44 [hci0] 37.709626
+        Extended scan: Disabled (0x00)
+        Filter duplicates: Disabled (0x00)
+        Duration: 0 msec (0x0000)
+        Period: 0.00 sec (0x0000)
+> HCI Event: Command Complete (0x0e) plen 4                                                      #45 [hci0] 37.720895
+      LE Set Extended Scan Enable (0x08|0x0042) ncmd 1
+        Status: Success (0x00)
+@ MGMT Command: Pair Device (0x0019) plen 8                                                 {0x0001} [hci0] 53.102877
+        LE Address: C2:01:27:41:A2:6D (Static)
+        Capability: KeyboardDisplay (0x04)
+< HCI Command: LE Remove Device From Accept List (0x08|0x0012) plen 7                            #46 [hci0] 53.103479
+        Address type: Random (0x01)
+        Address: C4:C3:9D:5F:A2:6D (Static)
+> HCI Event: Command Complete (0x0e) plen 4                                                      #47 [hci0] 53.112792
+      LE Remove Device From Accept List (0x08|0x0012) ncmd 1
+        Status: Success (0x00)
+= Vendor Diagnostic (len 496)                                                                        [hci0] 53.112850
+        dc 2e ec 01 e8 01 1e 00 0a ff 09 06 01 00 37 8a  ..............7.
+        07 60 0e 00 00 00 00 00 00 00 be 03 00 00 00 00  .`..............
+        be 03 20 04 01 00 da 8a 07 10 0e 00 80 00 00 00  .. .............
+        da fe 34 09 0c 18 00 00 00 00 20 04 01 00 da 8a  ..4....... .....
+        07 10 0c 00 80 05 08 00 00 ff 34 09 0c 02 00 01  ..........4.....
+        10 04 01 00 da 8a 07 20 14 00 80 0f 0b 01 67 fd  ....... ......g.
+        34 09 0c 03 00 00 00 00 00 00 00 00 00 00 10 04  4...............
+        01 00 df 8a 07 20 14 00 80 0f 0b 01 d4 ff 34 09  ..... ........4.
+        0c 04 ff ff ff 01 00 00 00 00 fe ff 10 04 01 00  ................
+        df 8a 07 50 14 00 80 05 08 00 e5 ff 34 09 0c 26  ...P........4..&
+        00 00 00 00 00 00 00 00 00 00 20 04 01 00 26 8b  .......... ...&.
+        07 60 0e 00 80 05 08 00 b8 56 35 09 0c 18 00 00  .`.......V5.....
+        00 00 20 04 01 00 26 8b 07 70 0c 00 80 0f 0b 01  .. ...&..p......
+        dd 56 35 09 0c 02 00 01 10 04 01 00 26 8b 07 70  .V5.........&..p
+        14 00 80 00 00 00 46 55 35 09 0c 03 00 00 00 00  ......FU5.......
+        00 00 00 00 00 00 10 04 01 00 26 8b 07 80 14 00  ..........&.....
+        80 00 00 02 0a 57 35 09 0c 04 ff ff ff 01 00 00  .....W5.........
+        00 00 fe ff 10 04 01 00 26 8b 07 80 14 00 80 0a  ........&.......
+        00 08 1b 57 35 09 0c 26 00 00 00 00 00 00 00 00  ...W5..&........
+        00 00 20 04 01 00 6e 8b 07 60 0e 00 80 0a 00 08  .. ...n..`......
+        96 ae 35 09 0c 18 00 00 00 00 20 04 01 00 6e 8b  ..5....... ...n.
+        07 70 0c 00 80 00 00 02 bc ae 35 09 0c 02 00 01  .p........5.....
+        10 04 01 00 6e 8b 07 70 14 00 80 00 00 00 22 ad  ....n..p......".
+        35 09 0c 03 00 00 00 00 00 00 00 00 00 00 10 04  5...............
+        01 00 6e 8b 07 80 14 00 80 0f 0b 01 e6 ae 35 09  ..n...........5.
+        0c 04 ff ff ff 01 00 00 00 00 fe ff 10 04 01 00  ................
+        6e 8b 07 80 14 00 80 05 08 00 f9 ae 35 09 0c 26  n...........5..&
+        00 00 00 00 00 00 00 00 00 00 20 04 01 00 84 8b  .......... .....
+        07 30 14 00 80 05 08 00 4e ce 35 09 0c 08 00 0e  .0......N.5.....
+        24 00 12 00 19 00 00 00 20 04 01 00 e4 4b 08 20  $....... ....K.
+        0e 00 80 05 08 00 7a a3 20 0a 0c 18 00 00 00 00  ......z. .......
+< HCI Command: LE Add Device To Accept List (0x08|0x0011) plen 7                                 #48 [hci0] 53.113178
+        Address type: Random (0x01)
+        Address: C2:01:27:41:A2:6D (Static)
+> HCI Event: Command Complete (0x0e) plen 4                                                      #49 [hci0] 53.114146
+      LE Add Device To Accept List (0x08|0x0011) ncmd 1
+        Status: Success (0x00)
+< HCI Command: LE Set Address Resolution Enable (0x08|0x002d) plen 1                             #50 [hci0] 53.114925
+        Address resolution: Enabled (0x01)
+> HCI Event: Command Complete (0x0e) plen 4                                                      #51 [hci0] 53.115494
+      LE Set Address Resolution Enable (0x08|0x002d) ncmd 1
+        Status: Success (0x00)
+< HCI Command: LE Set Extended Scan Parameters (0x08|0x0041) plen 13                             #52 [hci0] 53.115883
+        Own address type: Public (0x00)
+        Filter policy: Ignore not in accept list (0x01)
+        PHYs: 0x05
+        Entry 0: LE 1M
+          Type: Passive (0x00)
+          Interval: 60.000 msec (0x0060)
+          Window: 60.000 msec (0x0060)
+        Entry 1: LE Coded
+          Type: Passive (0x00)
+          Interval: 180.000 msec (0x0120)
+          Window: 180.000 msec (0x0120)
+> HCI Event: Command Complete (0x0e) plen 4                                                      #53 [hci0] 53.116343
+      LE Set Extended Scan Parameters (0x08|0x0041) ncmd 1
+        Status: Success (0x00)
+< HCI Command: LE Set Extended Scan Enable (0x08|0x0042) plen 6                                  #54 [hci0] 53.116416
+        Extended scan: Enabled (0x01)
+        Filter duplicates: Enabled (0x01)
+        Duration: 0 msec (0x0000)
+        Period: 0.00 sec (0x0000)
+> HCI Event: Command Complete (0x0e) plen 4                                                      #55 [hci0] 53.116871
+      LE Set Extended Scan Enable (0x08|0x0042) ncmd 1
+        Status: Success (0x00)
+> HCI Event: LE Meta Event (0x3e) plen 57                                                        #56 [hci0] 53.126917
+      LE Extended Advertising Report (0x0d)
+        Num reports: 1
+        Entry 0
+          Event type: 0x0013
+            Props: 0x0013
+              Connectable
+              Scannable
+              Use legacy advertising PDUs
+            Data status: Complete
+          Legacy PDU Type: ADV_IND (0x0013)
+          Address type: Random (0x01)
+          Address: C2:01:27:41:A2:6D (Static)
+          Primary PHY: LE 1M
+          Secondary PHY: No packets
+          SID: no ADI field (0xff)
+          TX power: 127 dBm
+          RSSI: -47 dBm (0xd1)
+          Periodic advertising interval: 0.00 msec (0x0000)
+          Direct address type: Public (0x00)
+          Direct address: 00:00:00:00:00:00 (OUI 00-00-00)
+          Data length: 0x1f
+        02 01 06 03 03 12 18 03 19 c1 03 13 09 42 6c 75  .............Blu
+        65 74 6f 6f 74 68 20 4b 65 79 62 6f 61 72 64     etooth Keyboard
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        16-bit Service UUIDs (complete): 1 entry
+          Human Interface Device (0x1812)
+        Appearance: Keyboard (0x03c1)
+        Name (complete): Bluetooth Keyboard
+< HCI Command: LE Set Extended Scan Enable (0x08|0x0042) plen 6                                  #57 [hci0] 53.127954
+        Extended scan: Disabled (0x00)
+        Filter duplicates: Disabled (0x00)
+        Duration: 0 msec (0x0000)
+        Period: 0.00 sec (0x0000)
+> HCI Event: Command Complete (0x0e) plen 4                                                      #58 [hci0] 53.140166
+      LE Set Extended Scan Enable (0x08|0x0042) ncmd 1
+        Status: Success (0x00)
+< HCI Command: LE Extended Create Connection (0x08|0x0043) plen 26                               #59 [hci0] 53.141456
+        Filter policy: Accept list is not used (0x00)
+        Own address type: Public (0x00)
+        Peer address type: Random (0x01)
+        Peer address: C2:01:27:41:A2:6D (Static)
+        Initiating PHYs: 0x01
+        Entry 0: LE 1M
+          Scan interval: 60.000 msec (0x0060)
+          Scan window: 60.000 msec (0x0060)
+          Min connection interval: 30.00 msec (0x0018)
+          Max connection interval: 50.00 msec (0x0028)
+          Connection latency: 0 (0x0000)
+          Supervision timeout: 420 msec (0x002a)
+          Min connection length: 0.000 msec (0x0000)
+          Max connection length: 0.000 msec (0x0000)
+> HCI Event: Command Status (0x0f) plen 4                                                        #60 [hci0] 53.142622
+      LE Extended Create Connection (0x08|0x0043) ncmd 1
+        Status: Success (0x00)
+> HCI Event: LE Meta Event (0x3e) plen 31                                                        #61 [hci0] 53.185287
+      LE Enhanced Connection Complete (0x0a)
+        Status: Success (0x00)
+        Handle: 2
+        Role: Central (0x00)
+        Peer address type: Random (0x01)
+        Peer address: C2:01:27:41:A2:6D (Static)
+        Local resolvable private address: 00:00:00:00:00:00 (Non-Resolvable)
+        Peer resolvable private address: 00:00:00:00:00:00 (Non-Resolvable)
+        Connection interval: 45.00 msec (0x0024)
+        Connection latency: 0 (0x0000)
+        Supervision timeout: 420 msec (0x002a)
+        Central clock accuracy: 0x00
+@ MGMT Event: Device Connected (0x000b) plen 44                                             {0x0001} [hci0] 53.185525
+        LE Address: C2:01:27:41:A2:6D (Static)
+        Flags: 0x00000008
+          Connection Locally Initiated
+        Data length: 31
+        Flags: 0x06
+          LE General Discoverable Mode
+          BR/EDR Not Supported
+        16-bit Service UUIDs (complete): 1 entry
+          Human Interface Device (0x1812)
+        Appearance: Keyboard (0x03c1)
+        Name (complete): Bluetooth Keyboard
+@ RAW Open: btmon (privileged) version 2.22                                                        {0x0002} 53.186652
+@ RAW Close: btmon                                                                                 {0x0002} 53.186691
+> HCI Event: LE Meta Event (0x3e) plen 4                                                         #62 [hci0] 53.188512
+      LE Channel Selection Algorithm (0x14)
+        Handle: 2 Address: C2:01:27:41:A2:6D (Static)
+        Algorithm: #2 (0x01)
+= Vendor Diagnostic (len 481)                                                                        [hci0] 53.188521
+        dc 2e dd 01 d9 01 1f 00 0a ff 20 04 01 00 e4 4b  .......... ....K
+        08 30 0c 00 80 0f 0b 01 a0 a3 20 0a 0c 02 00 01  .0........ .....
+        10 04 01 00 e4 4b 08 30 14 00 80 00 00 00 9b a2  .....K.0........
+        20 0a 0c 03 00 00 00 00 00 00 00 00 00 00 10 04   ...............
+        01 00 e4 4b 08 40 14 00 80 00 00 02 ab a2 20 0a  ...K.@........ .
+        0c 00 00 00 00 00 00 00 00 00 00 00 20 04 01 00  ............ ...
+        e4 4b 08 40 0c 00 80 0a 00 08 f3 a3 20 0a 0c 01  .K.@........ ...
+        06 00 10 04 01 00 e9 4b 08 40 14 00 80 0a 00 08  .......K.@......
+        d8 a4 20 0a 0c 09 08 00 00 00 00 00 00 00 00 00  .. .............
+        10 04 01 00 e9 4b 08 50 14 00 80 00 00 02 e9 a4  .....K.P........
+        20 0a 0c 04 ff ff ff 01 00 00 00 00 fe ff 10 04   ...............
+        01 00 e9 4b 08 50 14 00 80 00 00 00 f9 a4 20 0a  ...K.P........ .
+        0c 26 00 00 00 00 00 00 00 00 00 00 20 04 01 00  .&.......... ...
+        01 4c 08 00 14 00 80 00 00 00 28 c6 20 0a 0c 08  .L........(. ...
+        00 0e 60 00 60 00 19 01 00 00 09 06 01 00 49 4c  ..`.`.........IL
+        08 20 0e 00 00 00 00 00 00 00 00 00 00 00 1c 00  . ..............
+        1c 00 20 04 01 00 49 4c 08 40 14 00 80 00 00 00  .. ...IL.@......
+        cf 1e 21 0a 0c 08 00 0e 60 00 60 00 19 00 00 00  ..!.....`.`.....
+        0f 80 01 00 51 4c 08 30 10 00 24 00 00 00 00 00  ....QL.0..$.....
+        00 00 24 00 00 00 00 00 00 00 20 04 01 00 52 4c  ..$....... ...RL
+        08 60 14 00 80 00 00 00 00 00 00 00 0c 0f 02 09  .`..............
+        f0 bd 05 00 51 23 04 10 20 04 01 00 52 4c 08 70  ....Q#.. ...RL.p
+        14 00 80 00 00 02 ef 29 21 0a 0c 08 00 0f 60 00  .......)!.....`.
+        60 00 02 01 00 00 10 04 01 00 52 4c 08 80 14 00  `.........RL....
+        80 00 00 02 35 2a 21 0a 0c 09 07 40 00 00 00 00  ....5*!....@....
+        00 00 00 00 0a 06 01 00 d6 4c 08 90 0c 00 40 01  .........L....@.
+        02 40 00 0e 00 00 01 00 00 00 00 07 51 00 d6 4c  .@..........Q..L
+        08 90 20 00 42 54 46 4d 2e 43 48 45 2e 32 2e 31  .. .BTFM.CHE.2.1
+        2e 36 2d 30 30 30 38 30 2d 51 43 41 43 48 52 4f  .6-00080-QCACHRO
+        4d 5a 2d 31 12 07 01 00 d7 4c 08 00 03 00 00 7d  MZ-1.....L.....}
+        00                                               .
+= Vendor Diagnostic (len 314)                                                                        [hci0] 53.188524
+        dc 2e 36 01 32 01 20 00 0a ff 00 00 01 00 d7 4c  ..6.2. ........L
+        08 20 26 01 43 4c 8a 89 36 10 00 26 43 50 8a 86  . &.CL..6..&CP..
+        36 10 00 26 43 74 8a 86 36 10 00 26 43 78 8a 89  6..&Ct..6..&Cx..
+        36 10 00 26 43 94 8a 89 36 10 00 26 43 98 8a 86  6..&C...6..&C...
+        36 10 00 26 43 bc 8a 86 36 10 00 26 43 c0 8a 89  6..&C...6..&C...
+        36 10 00 26 43 dc 8a 89 36 10 00 26 43 e0 8a 86  6..&C...6..&C...
+        36 10 00 26 43 ec 8a 86 36 10 00 26 43 f4 8a 86  6..&C...6..&C...
+        36 10 00 26 43 04 8b 89 36 10 00 26 43 24 8b 89  6..&C...6..&C$..
+        36 10 00 26 43 28 8b 86 36 10 00 26 43 4c 8b 86  6..&C(..6..&CL..
+        36 10 00 26 43 50 8b 89 36 10 00 26 43 6c 8b 89  6..&CP..6..&Cl..
+        36 10 00 26 43 70 8b 86 36 10 00 26 43 7c 8b 86  6..&Cp..6..&C|..
+        36 10 00 26 43 7c 8b 86 36 10 00 26 43 88 8b 88  6..&C|..6..&C...
+        2f 35 00 04 43 04 4c 17 07 86 36 0c 05 26 43 0c  /5..C.L...6..&C.
+        4c 17 07 86 36 0c 00 26 43 20 4c 17 07 86 36 0c  L...6..&C L...6.
+        00 26 43 28 4c 17 07 86 36 0c 00 26 43 4c 4c 17  .&C(L...6..&CLL.
+        07 88 2f 35 00 04 43 58 4c 17 08 86 36 0c 05 26  ../5..CXL...6..&
+        43 64 4c 17 08 86 36 0c 00 26 43 88 4c 17 08 86  CdL...6..&C.L...
+        36 0c 00 26 43 ac 4c 17 08 86 36 0c 00 26 43 d0  6..&C.L...6..&C.
+        4c 17 08 86 36 0c 00 26 43 d4 4c 17 08 86 36 0c  L...6..&C.L...6.
+        00 26 43 d8 4c 89 33 38 00 24                    .&C.L.38.$
+= Vendor Diagnostic (len 220)                                                                        [hci0] 53.188527
+        dc 2e d8 00 d4 00 21 00 0a ff 15 07 11 00 d7 4c  ......!........L
+        08 00 58 00 01 00 0d f7 01 00 08 fc 01 00 09 fb  ..X.............
+        01 00 05 fe 01 00 04 fe 01 00 06 fe 01 00 07 fd  ................
+        01 00 07 fc 05 00 00 00 05 00 00 00 05 00 00 00  ................
+        01 00 02 01 01 00 04 ff 01 00 04 00 01 00 04 ff  ................
+        01 00 04 ff 01 00 04 00 01 00 05 ff 01 00 04 00  ................
+        01 00 05 ff 01 00 05 ff 00 00 00 00 02 06 01 00  ................
+        d7 4c 08 10 40 00 01 00 00 00 01 00 00 00 00 00  .L..@...........
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 00  ................
+        00 00 d7 4c 08 00 d5 4c 08 00 02 00 a0 02 24 00  ...L...L......$.
+        03 00 0e 00 00 00 03 06 01 00 d7 4c 08 20 1c 00  ...........L. ..
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+        98 00 00 00 00 00 00 00 00 01 00 00              ............
+< HCI Command: LE Read Remote Used Features (0x08|0x0016) plen 2                                 #63 [hci0] 53.202002
+        Handle: 2 Address: C2:01:27:41:A2:6D (Static)
+> HCI Event: Command Status (0x0f) plen 4                                                        #64 [hci0] 53.202578
+      LE Read Remote Used Features (0x08|0x0016) ncmd 1
+        Status: Success (0x00)
+> HCI Event: LE Meta Event (0x3e) plen 11                                                        #65 [hci0] 53.207956
+      LE Data Length Change (0x07)
+        Handle: 2 Address: C2:01:27:41:A2:6D (Static)
+        Max TX octets: 251
+        Max TX time: 2120
+        Max RX octets: 251
+        Max RX time: 2120
+> HCI Event: LE Meta Event (0x3e) plen 12                                                        #66 [hci0] 53.299324
+      LE Read Remote Used Features (0x04)
+        Status: Success (0x00)
+        Handle: 2 Address: C2:01:27:41:A2:6D (Static)
+        Features: 0x05 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+          LE Encryption
+          Extended Reject Indication
+< ACL Data TX: Handle 2 flags 0x00 dlen 11                                                       #67 [hci0] 53.300694
+      SMP: Pairing Request (0x01) len 6
+        IO capability: KeyboardDisplay (0x04)
+        OOB data: Authentication data not present (0x00)
+        Authentication requirement: Bonding, MITM, SC, No Keypresses, CT2 (0x2d)
+        Max encryption key size: 16
+        Initiator key distribution: EncKey Sign LinkKey (0x0d)
+        Responder key distribution: EncKey IdKey Sign LinkKey (0x0f)
+< ACL Data TX: Handle 2 flags 0x00 dlen 7                                                        #68 [hci0] 53.306390
+      ATT: Exchange MTU Request (0x02) len 2
+        Client RX MTU: 517
+> HCI Event: Number of Completed Packets (0x13) plen 5                                           #69 [hci0] 53.344954
+        Num handles: 1
+        Handle: 2 Address: C2:01:27:41:A2:6D (Static)
+        Count: 2
+> ACL Data RX: Handle 2 flags 0x02 dlen 7                                                        #70 [hci0] 53.389095
+      ATT: Exchange MTU Response (0x03) len 2
+        Server RX MTU: 527
+> ACL Data RX: Handle 2 flags 0x02 dlen 11                                                       #71 [hci0] 53.389145
+      SMP: Pairing Response (0x02) len 6
+        IO capability: NoInputNoOutput (0x03)
+        OOB data: Authentication data not present (0x00)
+        Authentication requirement: Bonding, MITM, Legacy, No Keypresses (0x05)
+        Max encryption key size: 16
+        Initiator key distribution: EncKey (0x01)
+        Responder key distribution: EncKey (0x01)
+@ MGMT Event: User Confirmation Request (0x000f) plen 12                                    {0x0001} [hci0] 53.389701
+        LE Address: C2:01:27:41:A2:6D (Static)
+        Confirm hint: 0x01
+        Value: 0x00000000
+@ MGMT Command: User Confirmation Reply (0x001c) plen 7                                     {0x0001} [hci0] 53.390800
+        LE Address: C2:01:27:41:A2:6D (Static)
+@ MGMT Event: Command Complete (0x0001) plen 10                                             {0x0001} [hci0] 53.390956
+      User Confirmation Reply (0x001c) plen 7
+        Status: Success (0x00)
+        LE Address: C2:01:27:41:A2:6D (Static)
+< ACL Data TX: Handle 2 flags 0x00 dlen 21                                                       #72 [hci0] 53.391271
+      SMP: Pairing Confirm (0x03) len 16
+        Confim value: 71498f1dc9b20b431daae50e21566507
+< ACL Data TX: Handle 2 flags 0x00 dlen 11                                                       #73 [hci0] 53.391333
+      ATT: Read By Type Request (0x08) len 6
+        Handle range: 0x0001-0xffff
+        Attribute type: Server Supported Features (0x2b3a)
+> HCI Event: Number of Completed Packets (0x13) plen 5                                           #74 [hci0] 53.435452
+        Num handles: 1
+        Handle: 2 Address: C2:01:27:41:A2:6D (Static)
+        Count: 2
+> ACL Data RX: Handle 2 flags 0x02 dlen 9                                                        #75 [hci0] 53.479099
+      ATT: Error Response (0x01) len 4
+        Read By Type Request (0x08)
+        Handle: 0x0001
+        Error: Attribute Not Found (0x0a)
+> ACL Data RX: Handle 2 flags 0x02 dlen 21                                                       #76 [hci0] 53.479160
+      SMP: Pairing Confirm (0x03) len 16
+        Confim value: e3334da812b75e7b2ac44464bf5200b8
+< ACL Data TX: Handle 2 flags 0x00 dlen 21                                                       #77 [hci0] 53.479876
+      SMP: Pairing Random (0x04) len 16
+        Random value: 47bf1a0e9227b8e759bf1cdfe7207395
+< ACL Data TX: Handle 2 flags 0x00 dlen 11                                                       #78 [hci0] 53.482892
+      ATT: Read By Group Type Request (0x10) len 6
+        Handle range: 0x0001-0xffff
+        Attribute group type: Primary Service (0x2800)
+> HCI Event: Number of Completed Packets (0x13) plen 5                                           #79 [hci0] 53.525467
+        Num handles: 1
+        Handle: 2 Address: C2:01:27:41:A2:6D (Static)
+        Count: 2
+= Vendor Diagnostic (len 507)                                                                        [hci0] 53.949405
+        dc 2e f7 01 f3 01 22 00 0a ff 03 03 01 00 d8 4c  ......"........L
+        08 20 0f 00 02 ef 00 09 08 ff 7d 00 00 00 00 00  . ........}.....
+        00 00 00 03 02 01 00 d8 4c 08 20 05 00 00 6f 02  ........L. ...o.
+        04 00 04 02 01 00 d8 4c 08 30 05 00 03 6f 02 03  .......L.0...o..
+        60 20 04 01 00 d8 4c 08 40 14 00 80 00 00 02 8d  ` ....L.@.......
+        ca 21 0a 0c 08 00 0f 00 00 00 00 02 00 00 00 20  .!.............
+        04 01 00 d8 4c 08 40 14 00 80 00 00 00 24 cb 21  ....L.@......$.!
+        0a 0c 17 10 02 01 02 11 00 24 00 00 00 20 04 01  .........$... ..
+        00 d8 4c 08 50 10 00 80 0a 00 08 21 cc 21 0a 0e  ..L.P......!.!..
+        01 ff ff 00 00 00 00 10 04 01 00 d8 4c 08 60 14  ............L.`.
+        00 80 0a 00 08 42 cb 21 0a 0c 09 07 10 00 00 00  .....B.!........
+        00 00 00 00 00 fb 02 21 00 22 4d 08 60 01 00 00  .......!."M.`...
+        04 02 01 00 22 4d 08 70 05 00 03 57 02 03 54 02  ...."M.p...W..T.
+        03 01 00 22 4d 08 70 0f 00 02 20 00 09 14 fb 00  ..."M.p... .....
+        48 08 fb 00 48 08 01 00 03 03 01 00 23 4d 08 30  H...H.......#M.0
+        0f 00 02 ef 00 89 15 fb 00 48 08 fb 00 48 08 01  .........H...H..
+        00 03 02 01 00 23 4d 08 30 05 00 04 7d 02 04 00  .....#M.0...}...
+        04 02 01 00 23 4d 08 50 05 00 03 7d 02 03 24 04  ....#M.P...}..$.
+        02 01 00 b2 4d 08 00 05 00 03 0b 02 03 24 20 04  ....M........$ .
+        01 00 17 4e 08 10 10 00 80 0a 00 08 11 53 23 0a  ...N.........S#.
+        0e 00 ff 64 00 00 00 00 02 03 01 00 42 4e 08 00  ...d........BN..
+        0f 00 02 20 00 09 09 05 00 00 00 00 00 00 00 03  ... ............
+        00 03 02 01 00 42 4e 08 60 05 00 04 71 02 00 00  .....BN.`...q...
+        04 02 01 00 42 4e 08 60 05 00 03 71 02 03 24 03  ....BN.`...q..$.
+        02 01 00 43 4e 08 10 05 00 00 6f 02 00 00 04 02  ...CN.....o.....
+        01 00 43 4e 08 10 05 00 03 6f 02 03 f0 03 02 01  ..CN.....o......
+        00 43 4e 08 50 05 00 00 7c 02 00 00 04 02 01 00  .CN.P...|.......
+        43 4e 08 50 05 00 03 7c 02 03 f0 0a 06 01 00 52  CN.P...|.......R
+        56 08 50 0c 00 40 01 02 40 00 0e 00 00 01 00 00  V.P..@..@.......
+        00 00 07 51 00 52 56 08 50 20 00 42 54 46 4d 2e  ...Q.RV.P .BTFM.
+        43 48 45 2e 32 2e 31 2e 36 2d 30 30 30 38 30 2d  CHE.2.1.6-00080-
+        51 43 41 43 48 52 4f 4d 5a 2d 31                 QCACHROMZ-1
+= Vendor Diagnostic (len 486)                                                                        [hci0] 53.949457
+        dc 2e e2 01 de 01 23 00 0a ff 00 00 01 00 f9 54  ......#........T
+        08 50 d2 01 43 dc 4c 88 1d 06 00 26 86 1d 06 00  .P..C.L....&....
+        26 43 e8 4c 88 1d 06 00 26 86 1d 06 00 26 43 f0  &C.L....&....&C.
+        4c 88 1d 06 00 26 87 1d 06 00 26 89 33 38 00 24  L....&....&.38.$
+        43 1c 4d 89 33 38 00 24 43 20 4d 59 33 02 86 33  C.M.38.$C MY3..3
+        38 00 24 43 24 4d 89 2d 26 00 24 43 ac 4d 89 2d  8.$C$M.-&.$C.M.-
+        26 00 24 43 b0 4d 59 2d 02 86 2d 26 00 24 43 b4  &.$C.MY-..-&.$C.
+        4d 89 2d 26 00 24 43 3c 4e 89 2d 26 00 24 43 40  M.-&.$C<N.-&.$C@
+        4e 59 2d 02 86 2d 26 00 24 43 44 4e 89 2d 26 00  NY-..-&.$CDN.-&.
+        24 43 cc 4e 89 2d 26 00 24 43 d0 4e 59 2d 02 86  $C.N.-&.$C.NY-..
+        2d 26 00 24 43 d8 4e 89 2d 26 00 24 43 5c 4f 89  -&.$C.N.-&.$C\O.
+        2d 26 00 24 43 60 4f 59 2d 02 86 2d 26 00 24 43  -&.$C`OY-..-&.$C
+        68 4f 89 2d 26 00 24 43 ec 4f 89 2d 26 00 24 43  hO.-&.$C.O.-&.$C
+        f0 4f 59 2d 02 86 2d 26 00 24 43 f8 4f 89 2d 26  .OY-..-&.$C.O.-&
+        00 24 43 7c 50 89 2d 26 00 24 43 80 50 59 2d 02  .$C|P.-&.$C.PY-.
+        86 2d 26 00 24 43 88 50 89 2d 26 00 24 43 0c 51  .-&.$C.P.-&.$C.Q
+        89 2d 26 00 24 43 10 51 59 2d 02 86 2d 26 00 24  .-&.$C.QY-..-&.$
+        43 18 51 89 1d 06 00 26 43 88 51 89 1d 06 00 26  C.Q....&C.Q....&
+        43 8c 51 86 1d 06 00 26 43 98 51 88 1d 06 00 26  C.Q....&C.Q....&
+        86 1d 06 00 26 43 a0 51 88 1d 06 00 26 59 2d 02  ....&C.Q....&Y-.
+        86 2d 26 00 24 43 a4 51 88 1d 06 00 26 87 1d 06  .-&.$C.Q....&...
+        00 26 89 2d 26 00 24 43 2c 52 89 2d 26 00 24 43  .&.-&.$C,R.-&.$C
+        30 52 59 2d 02 86 2d 26 00 24 43 34 52 89 2d 26  0RY-..-&.$C4R.-&
+        00 24 43 bc 52 89 2d 26 00 24 43 c0 52 59 2d 02  .$C.R.-&.$C.RY-.
+        86 2d 26 00 24 43 c4 52 89 2d 35 00 24 43 4c 53  .-&.$C.R.-5.$CLS
+        89 2d 35 00 24 43 50 53 59 2d 02 86 2d 35 00 24  .-5.$CPSY-..-5.$
+        43 54 53 89 2d 35 00 24 43 dc 53 89 2d 35 00 24  CTS.-5.$C.S.-5.$
+        43 e0 53 59 2d 02 86 2d 35 00 24 43 e4 53 89 2d  C.SY-..-5.$C.S.-
+        35 00 24 43 6c 54 89 2d 35 00 24 43 70 54 59 2d  5.$ClT.-5.$CpTY-
+        02 86 2d 35 00 24 43 74 54 89 2d 35 00 24 43 fc  ..-5.$CtT.-5.$C.
+        54 89 2d 35 00 24                                T.-5.$
+= Vendor Diagnostic (len 140)                                                                        [hci0] 53.949462
+        dc 2e 88 00 84 00 24 00 0a ff 00 00 01 00 52 56  ......$.......RV
+        08 80 78 00 43 00 55 59 2d 02 86 2d 35 00 24 43  ..x.C.UY-..-5.$C
+        04 55 89 2d 35 00 24 43 8c 55 89 2d 35 00 24 43  .U.-5.$C.U.-5.$C
+        90 55 59 2d 02 86 2d 35 00 24 43 94 55 89 2d 35  .UY-..-5.$C.U.-5
+        00 24 43 1c 56 89 2d 35 00 24 43 20 56 59 2d 02  .$C.V.-5.$C VY-.
+        86 2d 35 00 24 43 24 56 89 1d 06 00 26 43 38 56  .-5.$C$V....&C8V
+        89 1d 06 00 26 43 3c 56 86 1d 06 00 26 43 48 56  ....&C<V....&CHV
+        88 1d 06 00 26 86 1d 06 00 26 43 50 56 88 1d 06  ....&....&CPV...
+        00 26 87 1d 06 00 26 89 2d 35 00 24              .&....&.-5.$
+= Vendor Diagnostic (len 233)                                                                        [hci0] 53.949466
+        dc 2e e5 00 e1 00 25 00 0a ff 12 07 01 00 52 56  ......%.......RV
+        08 60 03 00 00 7d 00 15 07 11 00 52 56 08 60 58  .`...}.....RV.`X
+        00 01 00 0d f7 01 00 08 fc 01 00 09 fb 01 00 05  ................
+        fe 01 00 04 fe 01 00 06 fe 01 00 07 fd 01 00 07  ................
+        fc 05 00 00 00 05 00 00 00 05 00 00 00 01 00 02  ................
+        01 01 00 04 ff 01 00 04 00 01 00 04 ff 01 00 04  ................
+        ff 01 00 04 00 01 00 05 ff 01 00 04 00 01 00 05  ................
+        ff 01 00 05 ff 00 00 00 00 02 06 01 00 52 56 08  .............RV.
+        70 40 00 54 00 00 00 43 00 00 00 00 00 11 00 00  p@.T...C........
+        00 00 00 00 00 00 00 10 00 00 00 00 00 00 00 09  ................
+        00 00 00 00 00 00 00 1f 00 00 00 cc cc cc cc 52  ...............R
+        56 08 00 13 51 08 00 02 00 a0 02 24 00 03 00 0e  V...Q......$....
+        00 00 00 03 06 01 00 52 56 08 70 1c 00 00 00 00  .......RV.p.....
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+        00 00 00 00 00 00 01 00 00                       .........
+= Vendor Diagnostic (len 297)                                                                        [hci0] 53.949471
+        dc 2e 25 01 21 01 26 00 0a ff 0a 06 01 00 53 56  ..%.!.&.......SV
+        08 50 0c 00 40 01 02 40 00 0e 00 00 01 00 00 00  .P..@..@........
+        00 07 51 00 53 56 08 50 20 00 42 54 46 4d 2e 43  ..Q.SV.P .BTFM.C
+        48 45 2e 32 2e 31 2e 36 2d 30 30 30 38 30 2d 51  HE.2.1.6-00080-Q
+        43 41 43 48 52 4f 4d 5a 2d 31 12 07 01 00 53 56  CACHROMZ-1....SV
+        08 60 03 00 00 7d 00 15 07 11 00 53 56 08 60 58  .`...}.....SV.`X
+        00 01 00 0d f7 01 00 08 fc 01 00 09 fb 01 00 05  ................
+        fe 01 00 04 fe 01 00 06 fe 01 00 07 fd 01 00 07  ................
+        fc 05 00 00 00 05 00 00 00 05 00 00 00 01 00 02  ................
+        01 01 00 04 ff 01 00 04 00 01 00 04 ff 01 00 04  ................
+        ff 01 00 04 00 01 00 05 ff 01 00 04 00 01 00 05  ................
+        ff 01 00 05 ff 00 00 00 00 02 06 01 00 53 56 08  .............SV.
+        70 40 00 00 00 00 00 00 00 00 00 00 00 00 00 00  p@..............
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 53  ...............S
+        56 08 00 13 51 08 00 02 00 a0 02 24 00 03 00 0e  V...Q......$....
+        00 00 00 03 06 01 00 53 56 08 70 1c 00 00 00 00  .......SV.p.....
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+        00 00 00 00 00 00 01 00 00                       .........
+= Vendor Diagnostic (len 155)                                                                        [hci0] 54.157035
+        dc 2e 97 00 93 00 27 00 0a ff 00 00 01 00 f4 58  ......'........X
+        08 40 87 00 43 ac 56 89 2d 35 00 24 43 b0 56 59  .@..C.V.-5.$C.VY
+        2d 02 86 2d 35 00 24 43 b4 56 89 2d 26 00 24 43  -..-5.$C.V.-&.$C
+        3c 57 89 2d 26 00 24 43 40 57 59 2d 02 86 2d 26  <W.-&.$C@WY-..-&
+        00 24 43 44 57 89 2d 26 00 24 43 cc 57 89 2d 26  .$CDW.-&.$C.W.-&
+        00 24 43 d0 57 59 2d 02 86 2d 26 00 24 43 d4 57  .$C.WY-..-&.$C.W
+        89 2d 26 00 24 43 5c 58 89 2d 26 00 24 43 60 58  .-&.$C\X.-&.$C`X
+        59 2d 02 86 2d 26 00 24 43 64 58 89 2d 26 00 24  Y-..-&.$CdX.-&.$
+        43 ec 58 89 2d 26 00 24 43 f0 58 59 2d 02 86 2d  C.X.-&.$C.XY-..-
+        26 00 24 43 f4 58 89 2d 26 00 24                 &.$C.X.-&.$
+= Vendor Diagnostic (len 297)                                                                        [hci0] 54.157088
+        dc 2e 25 01 21 01 28 00 0a ff 0a 06 01 00 f4 58  ..%.!.(........X
+        08 10 0c 00 40 01 02 40 00 0e 00 00 01 00 00 00  ....@..@........
+        00 07 51 00 f4 58 08 10 20 00 42 54 46 4d 2e 43  ..Q..X.. .BTFM.C
+        48 45 2e 32 2e 31 2e 36 2d 30 30 30 38 30 2d 51  HE.2.1.6-00080-Q
+        43 41 43 48 52 4f 4d 5a 2d 31 12 07 01 00 f4 58  CACHROMZ-1.....X
+        08 20 03 00 00 7d 00 15 07 11 00 f4 58 08 20 58  . ...}......X. X
+        00 01 00 0d f7 01 00 08 fc 01 00 09 fb 01 00 05  ................
+        fe 01 00 04 fe 01 00 06 fe 01 00 07 fd 01 00 07  ................
+        fc 05 00 00 00 05 00 00 00 05 00 00 00 01 00 02  ................
+        01 01 00 04 ff 01 00 04 00 01 00 04 ff 01 00 04  ................
+        ff 01 00 04 00 01 00 05 ff 01 00 04 00 01 00 05  ................
+        ff 01 00 05 ff 00 00 00 00 02 06 01 00 f4 58 08  ..............X.
+        30 40 00 19 00 00 00 0f 00 00 00 00 00 0a 00 00  0@..............
+        00 00 00 00 00 00 00 15 00 00 00 00 00 00 00 05  ................
+        00 00 00 00 00 00 00 0a 00 00 00 cc cc 0c 00 f4  ................
+        58 08 00 13 51 08 00 02 00 a0 02 24 00 03 00 0e  X...Q......$....
+        00 00 00 03 06 01 00 f4 58 08 30 1c 00 00 00 00  ........X.0.....
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+        00 00 00 00 00 00 01 00 00                       .........
+> HCI Event: Disconnect Complete (0x05) plen 4                                                   #80 [hci0] 54.157096
+        Status: Success (0x00)
+        Handle: 2 Address: C2:01:27:41:A2:6D (Static)
+        Reason: Connection Timeout (0x08)
+@ MGMT Event: Device Disconnected (0x000c) plen 8                                           {0x0001} [hci0] 54.157378
+        LE Address: C2:01:27:41:A2:6D (Static)
+        Reason: Connection timeout (0x01)
+@ MGMT Event: Command Complete (0x0001) plen 10                                             {0x0001} [hci0] 54.157481
+      Pair Device (0x0019) plen 7
+        Status: Failed (0x03)
+        LE Address: C2:01:27:41:A2:6D (Static)
+= Vendor Diagnostic (len 28)                                                                         [hci0] 54.157101
+        dc 2e 18 00 14 00 29 00 0a ff 00 00 01 00 f6 58  ......)........X
+        08 00 08 00 43 f8 58 88 16 16 00 04              ....C.X.....
+= Vendor Diagnostic (len 312)                                                                        [hci0] 54.157106
+        dc 2e 34 01 30 01 2a 00 0a ff 04 02 01 00 f5 58  ..4.0.*........X
+        08 20 05 00 03 4c 02 01 c0 0a 06 01 00 f5 58 08  . ...L........X.
+        60 0c 00 40 01 02 40 00 0e 00 00 01 00 00 00 00  `..@..@.........
+        07 51 00 f5 58 08 70 20 00 42 54 46 4d 2e 43 48  .Q..X.p .BTFM.CH
+        45 2e 32 2e 31 2e 36 2d 30 30 30 38 30 2d 51 43  E.2.1.6-00080-QC
+        41 43 48 52 4f 4d 5a 2d 31 12 07 01 00 f5 58 08  ACHROMZ-1.....X.
+        70 03 00 00 7d 00 15 07 11 00 f5 58 08 70 58 00  p...}......X.pX.
+        01 00 0d f7 01 00 08 fc 01 00 09 fb 01 00 05 fe  ................
+        01 00 04 fe 01 00 06 fe 01 00 07 fd 01 00 07 fc  ................
+        05 00 00 00 05 00 00 00 05 00 00 00 01 00 02 01  ................
+        01 00 04 ff 01 00 04 00 01 00 04 ff 01 00 04 ff  ................
+        01 00 04 00 01 00 05 ff 01 00 04 00 01 00 05 ff  ................
+        01 00 05 ff 00 00 00 00 02 06 01 00 f5 58 08 80  .............X..
+        40 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  @...............
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 f5 58  ...............X
+        08 00 13 51 08 00 02 00 00 00 24 00 03 00 00 00  ...Q......$.....
+        00 00 03 06 01 00 f5 58 08 90 1c 00 00 00 00 00  .......X........
+        00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+        00 00 00 00 00 01 00 00                          ........
+
+^Croot@krotoa:~# Connection to 172.16.43.1 closed by remote host.
+Connection to 172.16.43.1 closed.
+dylanmccapes@heuristic-friction:~$

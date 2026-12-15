@@ -3,11 +3,21 @@ from pathlib import Path
 import string
 import sys
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'pad'))
-from terminal_keys import TerminalKeys, buttons, view_buttons
+from terminal_keys import TerminalKeys, buttons, view_buttons, utility_buttons, utility_stroke
+from touch_keys import HEIGHT
 
 
 class TerminalInput(unittest.TestCase):
+    def test_tab_is_literal_despite_sticky_modifiers(self):
+        state = TerminalKeys(shifted=True, ctrl=True, alt=True)
+        stroke = state.press('special:Tab')
+        self.assertEqual(stroke.value, 'Tab')
+        self.assertFalse(stroke.shift or stroke.ctrl or stroke.alt)
+        self.assertFalse(state.ctrl or state.alt)
+
     def test_all_printable_ascii_is_available(self):
         available = set()
         for shifted, symbols in ((False, False), (True, False), (False, True)):
@@ -37,14 +47,32 @@ class TerminalInput(unittest.TestCase):
 
     def test_buttons_are_reachable_and_do_not_overlap(self):
         for state in (TerminalKeys(), TerminalKeys(symbols=True)):
-            all_buttons = buttons(state) + view_buttons()
+            all_buttons = buttons(state) + view_buttons() + utility_buttons()
             for i, button in enumerate(all_buttons):
                 x, y, w, h = button.rect
-                self.assertTrue(0 <= x < x+w <= 720 and 0 <= y < y+h <= 680)
+                self.assertTrue(0 <= x < x+w <= 720 and 0 <= y < y+h <= HEIGHT)
                 self.assertEqual([b for b in all_buttons if b.contains(x+w/2, y+h/2)], [button])
                 for other in all_buttons[i+1:]:
                     a, b, c, d = other.rect
                     self.assertFalse(x < a+c and a < x+w and y < b+d and b < y+h)
+
+    def test_scroll_and_clipboard_do_not_send_shell_interrupts(self):
+        self.assertTrue(utility_stroke('up').shift)
+        self.assertFalse(utility_stroke('down', browser=True).shift)
+        copy = utility_stroke('copy')
+        self.assertTrue(copy.ctrl and copy.shift)
+        self.assertEqual(copy.value, 'c')
+        self.assertEqual(utility_stroke('paste').value, 'v')
+
+    def test_clipboard_shift_reaches_key_emitter(self):
+        from touch_terminal import XKeyboard
+        emitted = []
+        fake_gamepad = SimpleNamespace(char_to_keyspec=lambda char: (char, False),
+                                      emit_tap=lambda ui, key, **mods: emitted.append((key, mods)))
+        with patch.dict(sys.modules, {'evdev': SimpleNamespace(ecodes=SimpleNamespace()),
+                                      'xterm_gamepad': fake_gamepad}):
+            XKeyboard.stroke(object(), utility_stroke('copy'))
+        self.assertEqual(emitted, [('c', {'shift': True, 'ctrl': True})])
 
 
 if __name__ == '__main__':

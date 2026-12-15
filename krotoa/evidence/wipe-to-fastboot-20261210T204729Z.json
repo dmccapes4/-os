@@ -1,0 +1,113 @@
+{
+  "target_serial": "ZL8324ZNRK",
+  "started_utc": "20261210T204729Z",
+  "steps": [
+    {
+      "argv": [
+        "fastboot",
+        "devices",
+        "-l"
+      ],
+      "rc": 0,
+      "stdout": "ZL8324ZNRK             fastboot\n usb:1-2.1\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "serialno"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "serialno: ZL8324ZNRK\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "product"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "product: fogona\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "current-slot"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "current-slot: b\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "securestate"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "securestate: flashing_unlocked\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "erase",
+        "userdata"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "Erasing 'userdata'                                 OKAY [  0.193s]\nFinished. Total time: 0.193s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "erase",
+        "boot_b"
+      ],
+      "rc": 1,
+      "stdout": "",
+      "stderr": "Erasing 'boot_b'                                   (bootloader) boot_b is NOT erased. Permission denied.\nFAILED (remote: '')\nfastboot: error: Command failed\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "serialno"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "serialno: ZL8324ZNRK\nFinished. Total time: 0.000s\n"
+    },
+    {
+      "argv": [
+        "fastboot",
+        "-s",
+        "ZL8324ZNRK",
+        "getvar",
+        "battery-voltage"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": "battery-voltage: 3780\nFinished. Total time: 0.001s\n"
+    }
+  ],
+  "status": "completed"
+}

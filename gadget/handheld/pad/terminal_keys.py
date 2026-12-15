@@ -4,7 +4,7 @@ from osk_popup import GRID_LOWER, GRID_SHIFT
 from touch_keys import Button
 
 SYMBOLS = (
-    tuple('1234567890'),
+    tuple('12345678/?'),
     tuple('!@#$%^&*()'),
     tuple('`~-_=+[]{}'),
     tuple('\\|;:\'",.<>'),
@@ -33,7 +33,10 @@ class TerminalKeys:
             setattr(self, field, not getattr(self, field))
             return None
         kind, value = action.split(':', 1)
-        if kind == 'ctrlkey':
+        if kind == 'special' and value == 'Tab':
+            # Tab must remain a literal Tab even after typing shifted symbols.
+            result = Stroke('special', 'Tab')
+        elif kind == 'ctrlkey':
             result = Stroke('char', value, ctrl=True)
         else:
             result = Stroke(kind, value, self.shifted if kind == 'special' else False,
@@ -68,5 +71,25 @@ def buttons(state: TerminalKeys) -> list[Button]:
 
 
 def view_buttons() -> list[Button]:
-    return [Button('Search', 'view:search', (8, 628, 170, 44)),
-            Button('Terminal', 'view:terminal', (186, 628, 170, 44))]
+    return [Button('Search', 'view:search', (8, 628, 108, 44)),
+            Button('Terminal', 'view:terminal', (124, 628, 132, 44)),
+            Button('Apps', 'view:home', (264, 628, 92, 44))]
+
+
+def utility_buttons() -> list[Button]:
+    return [Button(label, 'utility:' + action, (8 + i*142, 680, 136, 68))
+            for i, (label, action) in enumerate((('Scroll ↑', 'up'), ('Scroll ↓', 'down'),
+                                                ('Copy', 'copy'), ('Paste', 'paste'),
+                                                ('Password', 'password')))]
+
+
+def utility_stroke(action: str, browser: bool = False) -> Stroke:
+    if action in ('up', 'down'):
+        return Stroke('special', 'Prior' if action == 'up' else 'Next', shift=not browser)
+    if action == 'copy':
+        return Stroke('char', 'c', shift=True, ctrl=True)
+    if action == 'paste':
+        return Stroke('char', 'v', shift=True, ctrl=True)
+    if action == 'password':
+        return Stroke('char', 'u', ctrl=True)
+    raise ValueError(action)

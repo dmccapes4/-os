@@ -1,55 +1,30 @@
-# Handoff — Adelaine
+# Adelaine handoff — 15 December 2026
 
-| Item | Detail |
-| --- | --- |
-| Host / IPv4 | `adelaine` · DietPi static **`10.0.0.241/24`** on Breakdown |
-| Capture | `adelaine-camera.path` → 1 Hz stills while `/dev/video0` exists |
-| HTTP | `/media/latest`, `/control?cmd=…` |
-| BLE | `adelaine-ble.service` · name `adelaine` |
-| Boot | `adelaine-boot.service` → BT/BLE + `adelaine-net connect home` + lighttpd |
-| SPI display | OSOYOO 3.5in ILI9488 via `/dev/fb1` (installed explicitly) |
-| Keyboard | Grafo BLE keyboard, paired with `adelaine-grafo-pair` |
+The authoritative operating guide is [README.md](README.md).
+The [network recovery record](../../docs/audits/2026-12-15-network-recovery.md)
+supersedes the older network policy below. Restart and a Wi-Fi-blocked Grafo reconnect test passed.
 
-## Commands
+- DietPi Pi Zero 2 W; C270 camera; one JPEG per second by default (1 Hz).
+- Home network: Breakdown; DHCP currently `10.0.0.240` (formerly `.241`); workstation identity `~/.ssh/id_adelaine`.
+- Whisplay 240×280 framebuffer viewer is working. OSOYOO is retired.
+- Grafo is paired/trusted/connected at `D1:E0:4C:41:A2:6D`; wake it for reconnect. Physical Ctrl+C-to-shell still needs confirmation.
+- Gadget controls screen on/off, saved Grafo reconnect, camera start/stop and
+  capture interval over SSH with BLE fallback. See its connection guide below.
+- Lighttpd is disabled. Gadget and Krotoa retrieve files over SSH.
+- Krotoa provides the DHCP reservation `10.42.0.199/24`. Adelaine uses ordinary
+  saved-network roaming; BLE/Grafo do not wait for Wi-Fi. The AP is optional.
+- Temporary photo visits retain a 180-second deadline and remember the actual
+  prior SSID. No custom preferred-network timer runs.
+- Historical 14 December local transfer copied `791.jpg`, returned home, and switched Krotoa
+  Wi-Fi off. Further hotspot testing was stopped at the operator's request.
+- Public health/cellular tests from 14 December are historical; this session
+  qualified local hotspot DHCP and SSH, not the public photo-request endpoint.
 
-```sh
-adelaine-net connect home|hotspot | disconnect | status | scan
-./fleet/adelaine/deploy.sh          # when reachable at 10.0.0.241
-```
+Read [photo-request operations](../../krotoa/PHOTO_REQUESTS.md),
+[Gadget's connection guide](../../gadget/ADELAINE_CONNECTION_HANDOFF.md), and
+[Whisplay setup](whisplay/README.md) before changing their respective layers.
 
-`adelaine-net connect home` associates Breakdown, then applies the static address from `/etc/network/interfaces.d/wlan0.conf` with `ip addr` (avoids ifup/`wpa-conf` leaving the link up with no IPv4).
-
-## OSOYOO display and Grafo
-
-The OSOYOO board is a 480×320 SPI panel. Its vendor overlay is not part of
-the normal media deploy because it changes the Pi firmware display pipeline.
-After the board is fitted, run as root on Adelaine:
-
-```sh
-/usr/local/sbin/adelaine-display-install
-systemctl enable --now adelaine-display.service
-```
-
-The display service renders the newest JPEG with ffmpeg directly to `/dev/fb1`
-and overlays time, Wi-Fi SSID, IPv4 address, BLE state, and image id. It polls
-every five seconds. `Ctrl+C` leaves the viewer and opens a shell on tty1; use
-`exit` to return to the viewer only after restarting the service.
-
-Put Grafo into pairing mode, scan, then pair the address shown for the
-keyboard:
-
-```sh
-bluetoothctl scan on
-/usr/local/sbin/adelaine-grafo-pair XX:XX:XX:XX:XX:XX
-systemctl enable --now adelaine-grafo.service
-```
-
-The script stores only the keyboard address in `/etc/adelaine/grafo.conf`.
-
-### Power safety
-
-Do not connect two independent 5V supplies in parallel. The display consumes
-5V and shares SPI/GND with the Pi; use one regulated supply for the Pi + board,
-or an isolated external display supply with a common ground and no tied 5V
-rail. Do not reboot until the display is physically fitted and power wiring is
-checked.
+Current still capture has no automatic retention or motion detector. Do not
+assume the earlier video offload/rotation plan is deployed for numbered JPEGs.
+Routine changes use SSH and targeted file/service updates; a full fleet deploy
+is available but is not needed for every edit.

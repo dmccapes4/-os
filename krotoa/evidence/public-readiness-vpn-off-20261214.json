@@ -1,0 +1,16 @@
+{
+  "date_pacific": "2026-12-14",
+  "public_health_status": 522,
+  "public_ipv4_without_vpn": "67.181.34.185",
+  "return_route": {
+    "destination": "172.64.0.1",
+    "source": "10.0.0.82",
+    "tcp_source_port": 443,
+    "gateway": "10.0.0.1",
+    "interface": "wlxe84e06724684"
+  },
+  "local_backend_health": "healthy",
+  "cloudflare_origin_record": "awaiting operator confirmation",
+  "hotspot_activated": false,
+  "remote_listener_enabled": false
+}

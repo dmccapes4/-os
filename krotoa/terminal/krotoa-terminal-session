@@ -1,0 +1,37 @@
+#!/bin/bash
+set -eu
+export LANG=en_US.UTF-8
+export SDL_RENDER_DRIVER=software
+export PYGAME_HIDE_SUPPORT_PROMPT=1
+cd "$HOME"
+
+openbox --config-file /etc/krotoa/openbox.xml &
+wm_pid=$!
+shell_pid=
+kbd_pid=
+
+cleanup() {
+    trap - EXIT INT TERM
+    test -z "$kbd_pid" || kill "$kbd_pid" 2>/dev/null || true
+    test -z "$shell_pid" || kill "$shell_pid" 2>/dev/null || true
+    kill "$wm_pid" 2>/dev/null || true
+}
+trap cleanup EXIT
+trap 'exit 0' TERM INT
+
+xset s off
+xset -dpms 2>/dev/null || true
+xsetroot -solid '#0f141e'
+
+xterm -name krotoa-shell -title 'Krotoa Terminal' -geometry 64x38+0+0 \
+    -fa 'DejaVu Sans Mono' -fs 13 -b 8 -bw 0 -bg '#0f141e' -fg '#eef2f9' \
+    -sl 10000 -sb -rightbar -sk \
+    -xrm 'XTerm*selectToClipboard: true' \
+    -xrm 'XTerm*VT100.translations: #override\nCtrl Shift <Key>c: copy-selection(CLIPBOARD)\nCtrl Shift <Key>v: insert-selection(CLIPBOARD)\n<Key>XF86Search: ignore()\n<Key>XF86HomePage: ignore()\n<Key>F13: ignore()\nSuper <Key>q: ignore()' \
+    -e /bin/bash -c 'sudo /usr/local/sbin/krotoa-tty1-banner; exec /bin/bash -i' &
+shell_pid=$!
+
+/usr/bin/python3 /opt/krotoa-terminal/krotoa_keyboard.py "$shell_pid" &
+kbd_pid=$!
+
+wait -n "$shell_pid" "$kbd_pid"

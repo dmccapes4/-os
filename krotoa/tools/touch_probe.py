@@ -13,9 +13,9 @@ import time
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 sys.path.insert(0, "/opt/krotoa-ui/pad")
 from osk_popup import PopupState
-from touch_keys import buttons
+from touch_keys import buttons, HEIGHT, WIDTH
 from touch_terminal import TerminalWindow
-from terminal_keys import TerminalKeys, buttons as terminal_buttons, view_buttons
+from terminal_keys import TerminalKeys, buttons as terminal_buttons, view_buttons, utility_buttons
 
 p = argparse.ArgumentParser()
 p.add_argument("--text")
@@ -36,7 +36,7 @@ direct = TerminalKeys()
 
 def click(button):
     x, y, w, h = button.rect
-    xt.XTestFakeMotionEvent(t.display, 0, x+w//2, 920+y+h//2, 0)
+    xt.XTestFakeMotionEvent(t.display, 0, x+w//2, 1600-HEIGHT+y+h//2, 0)
     xt.XTestFakeButtonEvent(t.display, 1, 1, 0)
     t.x.XFlush(t.display)
     time.sleep(0.07)
@@ -70,9 +70,11 @@ for char in a.text or "":
             raise SystemExit(f"Probe only types the unshifted search grid: {char!r}")
         click(b)
 for action in a.button:
-    layout = terminal_buttons(direct) if a.view == 'terminal' else buttons(state, a.browser)
+    layout = (terminal_buttons(direct) if a.view == 'terminal' else buttons(state, a.browser)) + utility_buttons()
     click(next(b for b in layout if b.action == action))
-    if a.view == 'terminal':
+    if action == 'utility:password':
+        direct = TerminalKeys()
+    if a.view == 'terminal' and not action.startswith('utility:'):
         direct.press(action)
 # Leave sticky layout state neutral for the next test invocation.
 if a.view == 'terminal':

@@ -1,0 +1,42 @@
+#!/bin/sh
+# Route or unroute Moto G Play 2024 (sm6225 + wcd937x) primary bottom mic (AMIC1)
+# to ALSA capture device plughw:0,1 (MultiMedia2 <- TX_CODEC_DMA_TX_3 <- DEC0 <- SWR_MIC0 <- ADC1).
+set -eu
+
+if [ "$(id -u)" -ne 0 ]; then
+    exec sudo -n /usr/local/sbin/krotoa-mic-route "$@"
+fi
+
+ACTION="${1:-status}"
+
+amix() {
+    /usr/bin/amixer -q -c 0 cset "name=$1" "$2" 2>/dev/null || true
+}
+
+case "$ACTION" in
+    on|enable|start)
+        amix "MultiMedia2 Mixer TX_CODEC_DMA_TX_3" "on,on"
+        amix "TX_AIF1_CAP Mixer DEC0" "on"
+        amix "TX DEC0 MUX" "SWR_MIC"
+        amix "TX SMIC MUX0" "SWR_MIC0"
+        amix "DEC0 MODE" "ADC_DEFAULT"
+        amix "TX_DEC0 Volume" "98"
+        amix "ADC1_MIXER Switch" "on"
+        amix "ADC1 Switch" "on"
+        amix "ADC1 Volume" "14"
+        ;;
+    off|disable|stop)
+        amix "ADC1 Switch" "off"
+        amix "ADC1_MIXER Switch" "off"
+        amix "TX SMIC MUX0" "ZERO"
+        amix "TX_AIF1_CAP Mixer DEC0" "off"
+        amix "MultiMedia2 Mixer TX_CODEC_DMA_TX_3" "off,off"
+        ;;
+    status)
+        /usr/bin/amixer -c 0 cget "name=ADC1 Switch" 2>/dev/null | grep -E "values=" || true
+        ;;
+    *)
+        echo "Usage: krotoa-mic-route {on|off|status}" >&2
+        exit 2
+        ;;
+esac

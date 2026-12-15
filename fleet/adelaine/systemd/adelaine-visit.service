@@ -1,0 +1,11 @@
+[Unit]
+Description=Brief Adelaine visit to Krotoa with automatic network return
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/adelaine-visit run
+ExecStopPost=/usr/local/sbin/adelaine-visit restore
+RuntimeMaxSec=180
+TimeoutStopSec=80
+Restart=no

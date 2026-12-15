@@ -1,0 +1,18 @@
+[Unit]
+Description=Herrij SPI boot image (μαθθαῖον)
+DefaultDependencies=no
+After=local-fs.target
+Before=herrij-image.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=HERRIJ_BOOT_IMAGE=/usr/local/lib/herrij-image/boot.png
+Environment=HERRIJ_FRAMEBUFFER=/dev/fb0
+Environment=HERRIJ_DISPLAY_WIDTH=480
+Environment=HERRIJ_DISPLAY_HEIGHT=320
+ExecStart=/usr/local/lib/herrij-image/show_boot_image.sh
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target

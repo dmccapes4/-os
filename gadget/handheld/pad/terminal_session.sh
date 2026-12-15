@@ -5,7 +5,7 @@ set -euo pipefail
 export LANG=en_US.UTF-8
 export TERM=xterm-256color
 
-INNER_CMD='printf "\033[1;32m[gadget shell]\033[0m \033[1;33mSelect:\033[0m Keyboard  \033[0;36mL/R:\033[0m Scroll/Copy  \033[1;33mX:\033[0m Paste  \033[1;33mY:\033[0m Chat\n\033[0;36mCopy mode:\033[0m A=Select Start -> D-Pad multi-line -> A=Copy (X=Paste)  \033[1;33mHold Flag:\033[0m Exit\n"; exec bash -l'
+INNER_CMD='printf "Gadget Terminal: Start/A Enter | B Ctrl+C | Select Keyboard | X Paste | Y/Flag Tools | L/R Scroll\n"; exec bash --rcfile /opt/gpi-pad/terminal-init.sh -i'
 
 if command -v tmux >/dev/null 2>&1; then
   tmux -L gpi kill-server 2>/dev/null || true

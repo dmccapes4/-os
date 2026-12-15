@@ -1,0 +1,16 @@
+[Unit]
+Description=Retrieve one Adelaine photograph over SSH
+After=NetworkManager.service bluetooth.service
+Wants=bluetooth.service
+ConditionPathExists=/etc/krotoa/adelaine.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/krotoa-adelaine
+ExecStopPost=/usr/local/sbin/krotoa-adelaine cleanup
+TimeoutStartSec=240
+TimeoutStopSec=140
+RuntimeDirectory=krotoa-adelaine
+RuntimeDirectoryPreserve=yes
+UMask=0077
+# No Install section: invoked only by an authenticated request.

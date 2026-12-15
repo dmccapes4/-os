@@ -1,0 +1,28 @@
+[Unit]
+Description=Herrij image ingest and view on port 8333
+After=network-online.target mnt-backup.automount herrij-boot-display.service
+Wants=network-online.target mnt-backup.automount
+
+[Service]
+Type=simple
+User=dylan
+Environment=HERRIJ_IMAGE_ROOT=/mnt/backup/images
+Environment=HERRIJ_BACKUP_MOUNT=/mnt/backup
+Environment=HERRIJ_BACKUP_UUID=5bf9648c-53d8-4142-affa-cefed4ba4a9f
+Environment=HERRIJ_IMAGE_PORT=8333
+Environment=HERRIJ_IMAGE_TOKEN=/home/dylan/.config/herrij-image/token
+Environment=HERRIJ_FRAMEBUFFER=/dev/fb0
+Environment=HERRIJ_DISPLAY_WIDTH=480
+Environment=HERRIJ_DISPLAY_HEIGHT=320
+Environment=HERRIJ_BOOT_IMAGE=/usr/local/lib/herrij-image/boot.png
+ExecStartPre=-+/bin/sh -c 'echo 0 > /sys/class/graphics/fb0/blank'
+ExecStart=/usr/bin/python3 /usr/local/lib/herrij-image/server.py
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+NoNewPrivileges=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

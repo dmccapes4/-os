@@ -1,0 +1,11 @@
+[Unit]
+Description=Krotoa photo inbox and local vision metadata worker
+After=network.target
+[Service]
+ExecStart=/usr/bin/python3 %h/dev/kyrios-os/krotoa/photo_service/server.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+[Install]
+WantedBy=default.target

@@ -1,0 +1,237 @@
+#!/usr/bin/python3
+"""One-turn Qwen chat client for Krotoa: remote qwen3:8b + on-device offline Qwen3-0.6B fallback.
+
+Default routing:
+  1. USB host bridge  (http://172.16.43.2:11435/api/chat)
+  2. LAN host bridge  (http://10.0.0.82:11435/api/chat)
+  3. Verizon LTE      (https://gadget.dylanmccapes.systems/video/chat)
+  4. On-device offline fallback (/usr/local/bin/llama-completion + Qwen3-0.6B-Q4_K_M.gguf)
+
+Pass --local / --offline (or run `qwen-local`) to force 100% on-device offline inference.
+"""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import readline  # noqa: F401
+import shutil
+import subprocess
+import sys
+import urllib.request
+
+CONF_PATH = Path("/etc/krotoa/qwen.conf")
+DEFAULT_ENDPOINTS = [
+    ("http://172.16.43.2:11435/api/chat", 1.5),
+    ("http://10.0.0.82:11435/api/chat", 1.5),
+    ("https://gadget.dylanmccapes.systems/video/chat", 10.0),
+]
+DEFAULT_MODEL = "qwen3:8b"
+DEFAULT_SYSTEM = (
+    "You are Qwen assisting on Krotoa (Debian 12 ARM64 terminal). "
+    "Be concise and direct. Put shell commands on clean standalone lines without leading '$ '."
+)
+LOCAL_BIN = Path("/usr/local/bin/llama-completion")
+DEFAULT_LOCAL_MODEL = Path("/var/lib/krotoa/models/Qwen3-0.6B-Q4_K_M.gguf")
+
+
+def load_config() -> tuple[list[tuple[str, float]], str, str, Path]:
+    cfg: dict[str, str] = {}
+    if CONF_PATH.is_file():
+        for raw in CONF_PATH.read_text(encoding="utf-8", errors="replace").splitlines():
+            line = raw.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                cfg[k.strip()] = v.strip().strip('"').strip("'")
+    model = os.environ.get("KROTOA_QWEN_MODEL") or cfg.get("KROTOA_QWEN_MODEL") or DEFAULT_MODEL
+    system = os.environ.get("KROTOA_QWEN_SYSTEM") or cfg.get("KROTOA_QWEN_SYSTEM") or DEFAULT_SYSTEM
+    custom_url = os.environ.get("KROTOA_QWEN_URL") or cfg.get("KROTOA_QWEN_URL") or ""
+    local_model_str = os.environ.get("KROTOA_LOCAL_MODEL") or cfg.get("KROTOA_LOCAL_MODEL") or str(DEFAULT_LOCAL_MODEL)
+    endpoints = [(custom_url, 12.0)] if custom_url else list(DEFAULT_ENDPOINTS)
+    return endpoints, model, system, Path(local_model_str)
+
+
+def query_local_offline(prompt: str, system: str, model_path: Path, *, fallback_reason: str = "") -> int:
+    if not LOCAL_BIN.is_file() or not model_path.is_file():
+        msg = f"[offline AI not installed ({model_path.name})]"
+        if fallback_reason:
+            msg = f"[qwen3:8b unreachable ({fallback_reason}) and {msg}]"
+        print(f"\033[31m{msg}\033[0m", file=sys.stderr)
+        return 1
+
+    cols = max(40, shutil.get_terminal_size((64, 24)).columns - 2)
+    label = f"{model_path.stem} (offline)"
+    if fallback_reason:
+        print("\033[33m[remote unreachable -> running on-device offline]\033[0m", flush=True)
+    print(f"\033[35m── {label} " + "─" * max(4, cols - len(label) - 4) + "\033[0m", flush=True)
+
+    chatml = (
+        f"<|im_start|>system\n{system}<|im_end|>\n"
+        f"<|im_start|>user\n{prompt} /no_think<|im_end|>\n"
+        f"<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    )
+    cmd: list[str] = []
+    if shutil.which("taskset"):
+        cmd.extend(["taskset", "-c", "4-7"])
+    cmd.extend([
+        str(LOCAL_BIN),
+        "-m", str(model_path),
+        "-no-cnv", "--no-display-prompt", "--simple-io",
+        "-t", "4", "-c", "2048", "-n", "384", "--temp", "0.5",
+        "-p", chatml,
+    ])
+
+    eot = "[end of text]"
+    printed_nl = True
+    tail = ""
+
+    proc = subprocess.Popen(
+        cmd,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    )
+    try:
+        assert proc.stdout is not None
+        while True:
+            chunk_b = proc.stdout.read1(64) if hasattr(proc.stdout, "read1") else proc.stdout.read(64)
+            if not chunk_b:
+                break
+            tail += chunk_b.decode("utf-8", errors="replace")
+            if eot in tail:
+                before, _ = tail.split(eot, 1)
+                if before:
+                    sys.stdout.write(before)
+                    sys.stdout.flush()
+                    printed_nl = before.endswith("\n")
+                tail = ""
+                break
+            # Keep last len(eot) chars buffered so [end of text] never splits visibly
+            if len(tail) > len(eot):
+                emit_s = tail[:-len(eot)]
+                tail = tail[-len(eot):]
+                sys.stdout.write(emit_s)
+                sys.stdout.flush()
+                printed_nl = emit_s.endswith("\n")
+        if tail:
+            cleaned = tail.replace(eot, "").rstrip(" ")
+            if cleaned:
+                sys.stdout.write(cleaned)
+                sys.stdout.flush()
+                printed_nl = cleaned.endswith("\n")
+        proc.wait(timeout=10)
+    except KeyboardInterrupt:
+        proc.terminate()
+        sys.stdout.write("\n\033[33m[interrupted]\033[0m\n")
+        return 130
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+
+    if not printed_nl:
+        sys.stdout.write("\n")
+    print("\033[35m" + "─" * cols + "\033[0m", flush=True)
+    return 0
+
+
+def query_once(prompt: str, *, force_local: bool = False) -> int:
+    endpoints, model, system, local_model = load_config()
+    if force_local:
+        return query_local_offline(prompt, system, local_model)
+
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system},
+            {"role": "user", "content": prompt},
+        ],
+        "stream": True,
+        "think": False,
+    }
+    body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+
+    resp = None
+    last_err: Exception | None = None
+    for url, conn_timeout in endpoints:
+        req = urllib.request.Request(
+            url,
+            data=body,
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/x-ndjson, application/json",
+                "User-Agent": "KrotoaQwenChat/0.2",
+            },
+            method="POST",
+        )
+        try:
+            resp = urllib.request.urlopen(req, timeout=conn_timeout)
+            break
+        except Exception as exc:
+            last_err = exc
+            continue
+
+    if resp is None:
+        return query_local_offline(prompt, system, local_model, fallback_reason=str(last_err))
+
+    cols = max(40, shutil.get_terminal_size((64, 24)).columns - 2)
+    print("\033[36m── qwen3:8b " + "─" * max(4, cols - 12) + "\033[0m", flush=True)
+    printed_nl = True
+    try:
+        if hasattr(resp, "fp") and hasattr(resp.fp, "raw") and hasattr(resp.fp.raw, "_sock"):
+            sock = resp.fp.raw._sock
+            if sock is not None:
+                sock.settimeout(180.0)
+        with resp:
+            for raw_line in resp:
+                line = raw_line.decode("utf-8", errors="replace").strip()
+                if not line:
+                    continue
+                obj = json.loads(line)
+                if obj.get("error"):
+                    print(f"\n\033[31m[error: {obj['error']}]\033[0m", file=sys.stderr)
+                    return 1
+                chunk = ""
+                if isinstance(obj.get("message"), dict):
+                    chunk = obj["message"].get("content") or ""
+                elif isinstance(obj.get("reply"), str):
+                    chunk = obj["reply"]
+                elif isinstance(obj.get("response"), str):
+                    chunk = obj["response"]
+                if chunk:
+                    sys.stdout.write(chunk)
+                    sys.stdout.flush()
+                    printed_nl = chunk.endswith("\n")
+    except KeyboardInterrupt:
+        sys.stdout.write("\n\033[33m[interrupted]\033[0m\n")
+        return 130
+    if not printed_nl:
+        sys.stdout.write("\n")
+    print("\033[36m" + "─" * cols + "\033[0m", flush=True)
+    return 0
+
+
+def main() -> int:
+    invoked_as = Path(sys.argv[0]).name
+    force_local = invoked_as == "qwen-local"
+    args = list(sys.argv[1:])
+    while args and args[0] in ("--local", "--offline", "-l"):
+        force_local = True
+        args.pop(0)
+
+    if args:
+        prompt = " ".join(args).strip()
+    else:
+        ask_lbl = "Ask qwen3 (local offline) > " if force_local else "Ask qwen3:8b > "
+        color = "\033[1;35m" if force_local else "\033[1;36m"
+        try:
+            prompt = input(f"{color}{ask_lbl}\033[0m").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return 0
+    if not prompt:
+        return 0
+    return query_once(prompt, force_local=force_local)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

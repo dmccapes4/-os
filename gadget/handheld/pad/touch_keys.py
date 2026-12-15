@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from osk_popup import ACTION_KEYS, GRID_LOWER, GRID_SHIFT, WHEEL_LOWER, WHEEL_SHIFT, PopupState
 
-WIDTH, HEIGHT = 720, 680
+WIDTH, HEIGHT = 720, 756
 
 
 @dataclass(frozen=True)

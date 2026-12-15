@@ -233,7 +233,7 @@ def extract_hardware_assets_and_build_modules_json() -> None:
         0o755,
     )
 
-    # Ensure krotoa-home does NOT steal wlan0 from krotoa-hotspot at boot
+    # Saved Wi-Fi profiles are explicit-only; photo requests briefly own the AP.
     home_nm = ROOTFS / "etc/NetworkManager/system-connections/krotoa-home.nmconnection"
     cp = configparser.ConfigParser(interpolation=None)
     cp.optionxform = str
@@ -242,6 +242,13 @@ def extract_hardware_assets_and_build_modules_json() -> None:
     buf = io.StringIO()
     cp.write(buf, space_around_delimiters=False)
     write_file("etc/NetworkManager/system-connections/krotoa-home.nmconnection", buf.getvalue(), 0o600)
+    ap_nm = ROOTFS / "etc/NetworkManager/system-connections/krotoa-hotspot.nmconnection"
+    ap = configparser.ConfigParser(interpolation=None)
+    ap.read_string(ap_nm.read_text())
+    ap['connection']['autoconnect'] = 'false'
+    buf = io.StringIO()
+    ap.write(buf, space_around_delimiters=False)
+    write_file(str(ap_nm.relative_to(ROOTFS)), buf.getvalue(), 0o600)
 
     # Regenerate /etc/krotoa/modules.json for 0.0.1-krotoakernel (includes chipone_icnl9916 touchscreen)
     omit: set[str] = set()
@@ -619,6 +626,12 @@ WantedBy=multi-user.target
         (WORK / "network-rootfs/usr/local/sbin/krotoa-hotspot-watch").read_bytes(),
         0o755,
     )
+    for name in ('krotoa-adelaine', 'krotoa-photo-command', 'krotoa-photo-remote'):
+        write_file('usr/local/sbin/' + name,
+                   (WORK / 'network-rootfs/usr/local/sbin' / name).read_bytes(), 0o755)
+    for name in ('krotoa-adelaine.service', 'krotoa-photo-ap-deadline.service', 'krotoa-photo-remote.service'):
+        write_file('etc/systemd/system/' + name,
+                   (WORK / 'network-rootfs/etc/systemd/system' / name).read_bytes())
     write_file(
         "usr/local/sbin/krotoa-load-modules",
         (WORK / "network-rootfs/usr/local/sbin/krotoa-load-modules").read_bytes(),
@@ -827,7 +840,6 @@ TimeoutStartSec=60
             "krotoa-growfs.service",
             "krotoa-modules.service",
             "krotoa-radio.service",
-            "krotoa-hotspot.service",
             "krotoa-usb.service",
             "krotoa-ssh-keys.service",
             "ssh.service",
@@ -839,6 +851,9 @@ TimeoutStartSec=60
             "bluetooth.service",
         ]
     )
+
+    # Manual sharing remains available, but must not drain the battery at boot.
+    chroot_run(['systemctl', 'disable', 'krotoa-hotspot.service'])
 
     # Clean apt caches & logs
     for p in (ROOTFS / "var/cache/apt/archives").glob("*.deb"):

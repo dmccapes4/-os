@@ -1,0 +1,26 @@
+{
+  "date_pacific": "2026-12-14",
+  "hostname": "krotoa.dylanmccapes.systems",
+  "resolved_ipv4": [
+    "172.67.179.183",
+    "104.21.75.177"
+  ],
+  "public_health_status": 522,
+  "local_backend": {
+    "active": true,
+    "service": "krotoa-photos",
+    "model": "llama3.2-vision:latest"
+  },
+  "https_listening": true,
+  "route_check": {
+    "destination": "172.64.0.1",
+    "source": "10.0.0.82",
+    "tcp_source_port": 443,
+    "interface": "proton0",
+    "table": 245447468
+  },
+  "interpretation": "DNS resolves to Cloudflare; origin remains unreachable. VPN return route is a remaining suspect, not proof that inbound packets reach the workstation.",
+  "hotspot_activated": false,
+  "listener_enabled": false,
+  "vpn_or_firewall_changed": false
+}

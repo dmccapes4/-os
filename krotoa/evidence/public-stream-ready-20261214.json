@@ -1,0 +1,29 @@
+{
+  "date_pacific": "2026-12-14",
+  "public_health": {
+    "status": 200,
+    "service": "krotoa-photos",
+    "model": "llama3.2-vision:latest"
+  },
+  "origin_public_ipv4": "67.181.34.185",
+  "pending_requests_before_enable": 0,
+  "phone_pending_file_present": false,
+  "phone_listener": {
+    "enabled": true,
+    "active": true,
+    "authenticated_stream_connected": true,
+    "journal_timestamp_utc": "2026-12-15 03:46:38"
+  },
+  "phone_active_connections": [
+    "krotoa-cellular:gsm",
+    "lo:loopback"
+  ],
+  "hotspot_service": "inactive",
+  "retrieval_service": "inactive",
+  "photo_request_created": false,
+  "limitations": [
+    "No public end-to-end photo retrieval tested in this check",
+    "No battery endurance measurement",
+    "Proton was disabled by operator"
+  ]
+}

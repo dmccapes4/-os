@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import select
+import string
 import sys
 import time
 
@@ -77,7 +78,7 @@ GRID_LOWER: tuple[tuple[str, ...], ...] = (
     ("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"),
     ("q", "w", "e", "r", "t", "y", "u", "i", "o", "p"),
     ("a", "s", "d", "f", "g", "h", "j", "k", "l", "'"),
-    ("z", "x", "c", "v", "b", "n", "m", "-", ".", "?"),
+    ("z", "x", "c", "v", "b", "n", "m", "-", ".", ","),
 )
 
 GRID_SHIFT: tuple[tuple[str, ...], ...] = (
@@ -86,6 +87,13 @@ GRID_SHIFT: tuple[tuple[str, ...], ...] = (
     ("A", "S", "D", "F", "G", "H", "J", "K", "L", '"'),
     ("Z", "X", "C", "V", "B", "N", "M", "_", "/", ":"),
 )
+
+GRID_SYMBOLS = tuple(tuple((string.punctuation + " " * 40)[i:i+10]) for i in range(0, 40, 10))
+
+
+def grid_for(state):
+    return GRID_SYMBOLS if state.symbols else (GRID_SHIFT if state.shifted else GRID_LOWER)
+
 
 # Row 4 action buttons: (id, label, start_col, end_col_inclusive)
 ACTION_KEYS: tuple[tuple[str, str, int, int], ...] = (
@@ -104,6 +112,8 @@ WHEEL_LOWER: tuple[str, ...] = (
     "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
     "-", ".", "/", "?", "!", "'", ":",
 )
+
+WHEEL_LOWER += tuple(c for c in string.punctuation if c not in WHEEL_LOWER)
 
 WHEEL_SHIFT: tuple[str, ...] = (
     " ",
@@ -206,6 +216,7 @@ class PopupState:
     text: str = ""
     cursor: int = 0
     shifted: bool = False
+    symbols: bool = False
     # Grid coordinates: row 0..4, col 0..9 (starts on home-row 'f' at row=2, col=3)
     row: int = 2
     col: int = 3
@@ -255,6 +266,15 @@ class PopupState:
     def move_cursor(self, delta: int) -> None:
         self.cursor = max(0, min(len(self.text), self.cursor + delta))
 
+    def toggle_shift(self):
+        if self.symbols:
+            self.symbols = self.shifted = False
+        elif self.shifted:
+            self.shifted = False
+            self.symbols = True
+        else:
+            self.shifted = True
+
     def toggle_mode(self) -> None:
         self.mode = "wheel" if self.mode == "grid" else "grid"
 
@@ -293,13 +313,13 @@ class PopupState:
         """Handle 'A' button press in current mode."""
         if self.mode == "grid":
             if self.row < 4:
-                grid = GRID_SHIFT if self.shifted else GRID_LOWER
+                grid = grid_for(self)
                 ch = grid[self.row][self.col]
                 self.insert(ch)
             else:
                 aid = ACTION_KEYS[self.active_action_index()][0]
                 if aid == "SHIFT":
-                    self.shifted = not self.shifted
+                    self.toggle_shift()
                 elif aid == "SPACE":
                     self.insert(" ")
                 elif aid == "BKSP":
@@ -401,7 +421,7 @@ def render_popup(screen: pygame.Surface, state: PopupState) -> None:
 
 
 def _render_grid(screen: pygame.Surface, state: PopupState, fonts: dict[str, pygame.font.Font]) -> None:
-    grid = GRID_SHIFT if state.shifted else GRID_LOWER
+    grid = grid_for(state)
     x0 = 13
     y0 = 68
     kw = 58
@@ -567,6 +587,7 @@ def run_popup_on_evdev(
     initial_mode: str = "grid",
     history_path: Path = Path("/var/lib/gpi-reader/ddgr_history.json"),
     quick_tokens: tuple[str, ...] | None = None,
+    record_history: bool = True,
 ) -> PopupResult:
     """Display the floating popup and process evdev events until Flag submits or B cancels."""
     import evdev  # imported lazily so unit tests can import pure state/render without /dev/input
@@ -582,7 +603,7 @@ def run_popup_on_evdev(
 
     state = PopupState(
         mode=initial_mode if initial_mode in ("grid", "wheel") else "grid",
-        history=load_history(history_path),
+        history=load_history(history_path) if record_history else [],
         quick_tokens=quick_tokens if quick_tokens is not None else DEFAULT_QUICK_TOKENS,
         clipboard_text=read_clipboard(),
     )
@@ -652,10 +673,8 @@ def run_popup_on_evdev(
                             flag_down_at = None
                             if held >= 0.85:
                                 state.exit_app = True
-                            elif state.text.strip():
-                                state.submitted = True
                             else:
-                                state.cancelled = True
+                                state.submitted = True
                         continue
 
                     if ev.value != 1:
@@ -672,16 +691,13 @@ def run_popup_on_evdev(
                         state.insert(" ")
                         dirty = True
                     elif ev.code == EV_BTN_X:
-                        state.shifted = not state.shifted
+                        state.toggle_shift()
                         dirty = True
                     elif ev.code == EV_BTN_SELECT:
                         state.toggle_mode()
                         dirty = True
                     elif ev.code == EV_BTN_START:
-                        if state.text.strip():
-                            state.submitted = True
-                        else:
-                            state.cancelled = True
+                        state.submitted = True
                     elif ev.code == EV_BTN_L:
                         if state.mode == "wheel":
                             state.step_wheel(-5)
@@ -697,11 +713,11 @@ def run_popup_on_evdev(
     finally:
         close_popup_window()
 
-    if state.submitted and state.text.strip():
+    if record_history and state.submitted and state.text.strip():
         save_history(history_path, state.text)
 
     return PopupResult(
-        submitted=state.submitted and bool(state.text.strip()),
+        submitted=state.submitted,
         text=state.text,
         mode=state.mode,
         exit_app=state.exit_app,

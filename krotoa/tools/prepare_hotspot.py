@@ -61,7 +61,8 @@ network={{
     proto=RSN
     pairwise=CCMP
     group=CCMP
-    priority=20
+    priority=0
+    disabled=1
     id_str="krotoa-hotspot"
 }}
 ''')

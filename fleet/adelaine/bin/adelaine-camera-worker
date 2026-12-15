@@ -1,0 +1,108 @@
+#!/usr/bin/python3
+"""Keep the C270 warm; atomically publish numbered JPEG stills at an interval."""
+import fcntl
+import os
+from pathlib import Path
+import signal
+import subprocess
+import time
+
+BASE = Path('/var/lib/adelaine')
+CONF = Path('/etc/adelaine.conf')
+STOP = False
+
+
+def stop(*_):
+    global STOP
+    STOP = True
+
+
+def atomic_text(path, value):
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(str(value) + '\n')
+    tmp.replace(path)
+
+
+def publish(staging, recover=False):
+    for path in sorted(staging.glob('*.jpg')):
+        ident = int(path.stem)
+        dest = BASE / 'images' / f'{ident}.jpg'
+        if dest.exists():
+            if not recover:
+                raise RuntimeError(f'refusing to overwrite completed photo {ident}')
+            # Interrupted publication or a stale counter must not brick capture.
+            # Preserve both frames; never overwrite an existing numbered image.
+            ident = max([int(p.stem) for p in (BASE / 'images').glob('*.jpg') if p.stem.isdigit()] + [ident]) + 1
+            dest = BASE / 'images' / f'{ident}.jpg'
+            print(f'Recovered staged {path.name} as image {ident}', flush=True)
+        # FFmpeg's atomic_writing publishes only complete images here.
+        path.replace(dest)
+        atomic_text(BASE / 'next_id', ident + 1)
+        link = BASE / '.latest-next'
+        link.unlink(missing_ok=True)
+        link.symlink_to(dest)
+        link.replace(BASE / 'latest.jpg')
+        atomic_text(BASE / 'latest_id', ident)
+
+
+def main():
+    global STOP
+    values = {}
+    for line in CONF.read_text().splitlines() if CONF.exists() else []:
+        if '=' in line and not line.lstrip().startswith('#'):
+            key, value = line.split('=', 1)
+            values[key.strip()] = value.strip()
+    seconds = int(values.get('capture_interval', '1'))
+    if not 1 <= seconds <= 3600:
+        raise ValueError('capture_interval must be 1–3600 seconds')
+    width, height = int(values.get('width', '640')), int(values.get('height', '480'))
+    device = subprocess.check_output(['/usr/local/sbin/adelaine-camera-device'], text=True).strip()
+    BASE.mkdir(parents=True, exist_ok=True)
+    (BASE / 'images').mkdir(exist_ok=True)
+    staging = BASE / '.frames'
+    staging.mkdir(exist_ok=True)
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    with open(BASE / 'capture.lock', 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        publish(staging, recover=True)  # Preserve staged frames even if their IDs collide.
+        for partial in staging.glob('*.tmp'):
+            partial.unlink()
+        counter = BASE / 'next_id'
+        recorded = int(counter.read_text()) if counter.exists() else 1
+        completed = [int(p.stem) for p in (BASE / 'images').glob('*.jpg') if p.stem.isdigit()]
+        first = max(recorded, max(completed, default=0) + 1)
+        atomic_text(counter, first)
+        if first < 1:
+            raise ValueError('invalid next_id')
+        atomic_text(BASE / 'camera_state', 'present' if Path(device).exists() else 'absent')
+        subprocess.run(['/usr/local/sbin/adelaine-led'], check=False, timeout=10)
+        command = ['ffmpeg', '-nostdin', '-y', '-hide_banner', '-loglevel', 'error',
+                   '-f', 'v4l2', '-input_format', 'mjpeg', '-video_size', f'{width}x{height}',
+                   '-framerate', '30', '-i', device,
+                   '-vf', f'select=gte(n\\,29),fps=1/{seconds}',
+                   '-c:v', 'mjpeg', '-q:v', '5', '-threads', '1',
+                   '-f', 'image2', '-atomic_writing', '1', '-start_number', str(first),
+                   str(staging / '%012d.jpg')]
+        process = subprocess.Popen(command)
+        print(f'Capture started: interval={seconds}s first_id={first}', flush=True)
+        try:
+            while not STOP and process.poll() is None:
+                publish(staging)
+                time.sleep(min(seconds, 1))
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+            publish(staging)
+        atomic_text(BASE / 'camera_state', 'stopped' if STOP else 'failed')
+        if not STOP:
+            raise RuntimeError(f'camera stream exited: {process.returncode}')
+
+
+if __name__ == '__main__':
+    main()

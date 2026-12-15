@@ -18,8 +18,6 @@ import subprocess
 import sys
 import threading
 import time
-import urllib.error
-import urllib.request
 
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 try:
@@ -104,6 +102,7 @@ class RadioState:
     status: str = "Press a face key"
     busy: bool = False  # True only while executing connect/disconnect
     scanning: bool = False
+    close_requested: bool = False
     seen: dict[str, int] = field(default_factory=dict)
     _lock: threading.RLock = field(default_factory=threading.RLock)
 
@@ -177,6 +176,14 @@ def build_radio_options(seen: dict[str, int]) -> list[RadioOption]:
         RadioOption("hotspot", f"Hotspot · {HOTSPOT_SSID}", rssi_detail(HOTSPOT_SSID)),
         RadioOption("disconnect", "Disconnect", "wlan0 down · BLE stays up"),
         RadioOption("rescan", "Rescan", "Refresh SSIDs / signal"),
+        RadioOption("screen-toggle", "Whisplay on / off", "Pause drawing and toggle backlight"),
+        RadioOption("grafo-connect", "Connect Grafo", "Wake the saved, paired keyboard first"),
+        RadioOption("camera-start", "Start camera", "Capture at the saved interval"),
+        RadioOption("camera-stop", "Stop camera", "Keep existing images; stay stopped after reboot"),
+        RadioOption("camera-interval 1", "Every second · 1 Hz", "Default capture interval"),
+        RadioOption("camera-interval 5", "Every 5 seconds", "0.2 Hz"),
+        RadioOption("camera-interval 10", "Every 10 seconds", "0.1 Hz"),
+        RadioOption("camera-interval 60", "Every minute", "One image per 60 seconds"),
     ]
     known = {HOME_SSID.casefold(), HOTSPOT_SSID.casefold()}
     extras = sorted(
@@ -207,51 +214,30 @@ def _candidate_hosts() -> list[str]:
     return out
 
 
-def _http_timeout_for(cmd: str) -> float:
-    if cmd in ("status", "net-status"):
-        return 6.0
-    if cmd in ("scan", "wifi-scan"):
-        return 35.0
-    if cmd in ("disconnect",):
-        return 8.0
-    if cmd in ("led-toggle", "led-on", "led-off", "start"):
-        return 20.0
-    return 90.0
+def _ssh_control(host: str, cmd: str, timeout: float = 90) -> str:
+    interval = re.fullmatch(r'camera-interval ([0-9]{1,4})', cmd)
+    if not interval and cmd not in {"status", "net-status", "connect-home", "connect-hotspot",
+                   "disconnect", "scan", "led-on", "led-off", "led-toggle",
+                   "start", "ble-on", "ble-off", "device-status", "screen-toggle",
+                   "screen-on", "screen-off", "grafo-connect", "camera-start", "camera-stop"}:
+        raise ValueError("unknown Adelaine command")
+    key = os.environ.get("ADELAINE_KEY", str(Path.home() / ".ssh/id_ed25519"))
+    result = subprocess.run(
+        ["ssh", "-4", "-F", "/dev/null", "-i", key,
+         "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
+         "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=3",
+         f"root@{host}", "/usr/local/sbin/adelaine-ctl", *cmd.split()],
+        capture_output=True, text=True, timeout=timeout, check=True,
+    )
+    return result.stdout.strip()
 
 
-def _ipv4_http_url(host: str, path: str) -> str:
-    """Build http:// URL using an A record only — skip mDNS/SLAAC AAAA traps."""
-    if ":" in host and not host.startswith("["):
-        # Already an IPv6 literal — refuse; we only speak IPv4 to Adelaine.
-        raise OSError(f"ipv6 refused for {host}")
-    try:
-        socket.inet_aton(host)
-        return f"http://{host}{path}"
-    except OSError:
-        pass
-    infos = socket.getaddrinfo(host, 80, socket.AF_INET, socket.SOCK_STREAM)
-    if not infos:
-        raise OSError(f"no A record for {host}")
-    return f"http://{infos[0][4][0]}{path}"
-
-
-def _http_control(host: str, cmd: str, timeout: float | None = None) -> str:
-    if timeout is None:
-        timeout = _http_timeout_for(cmd)
-    url = _ipv4_http_url(host, f"/control?cmd={cmd}")
-    with urllib.request.urlopen(url, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace").strip()
-
-
-def _resolve_http_host(timeout: float = 1.5) -> str | None:
-    # Probe /media only — never /control?cmd=status (CGI self-request deadlock).
+def _resolve_ssh_host() -> str | None:
     for host in _candidate_hosts():
         try:
-            url = _ipv4_http_url(host, "/media/latest")
-            with urllib.request.urlopen(url, timeout=timeout) as resp:
-                if 200 <= getattr(resp, "status", 200) < 600:
-                    return host
-        except (urllib.error.URLError, TimeoutError, OSError):
+            _ssh_control(host, "net-status", timeout=6)
+            return host
+        except (subprocess.SubprocessError, OSError):
             continue
     return None
 
@@ -281,6 +267,8 @@ def _ble_control(ble_cmd: str, timeout: float = 60.0) -> str:
     )
     out = (proc.stdout or "").strip()
     err = (proc.stderr or "").strip()
+    if proc.returncode:
+        raise RuntimeError(err or out or f"BLE failed ({proc.returncode})")
     if out:
         return out.splitlines()[-1].strip()
     if err:
@@ -298,19 +286,14 @@ _VERB_MAP = {
 
 
 def adelaine_ctl(verb: str) -> str:
-    """HTTP when reachable, else BLE — same policy as .adelaine_lib.sh."""
-    http_cmd, ble_cmd = _VERB_MAP.get(verb, (verb, verb))
-    host = _resolve_http_host()
+    """SSH when reachable, else BLE — same policy as .adelaine_lib.sh."""
+    ssh_cmd, ble_cmd = _VERB_MAP.get(verb, (verb, verb))
+    host = _resolve_ssh_host()
     if host:
-        try:
-            return _http_control(host, http_cmd)
-        except Exception as exc:
-            if verb != "disconnect":
-                # Fall through to BLE
-                try:
-                    return _ble_control(ble_cmd)
-                except Exception:
-                    raise RuntimeError(f"http://{host}: {exc}") from exc
+        # Once a mutation has been sent, its outcome may be unknown after a timeout.
+        # Do not repeat it on a different transport (especially screen-toggle).
+        return _ssh_control(host, ssh_cmd)
+
     return _ble_control(ble_cmd)
 
 
@@ -347,7 +330,7 @@ def render_radio(screen: "pygame.Surface", state: RadioState) -> None:
     pygame.draw.rect(screen, COL_BORDER, (0, 0, POPUP_W, POPUP_H), width=2, border_radius=8)
 
     pygame.draw.rect(screen, COL_HEADER, (2, 2, POPUP_W - 4, 30), border_radius=6)
-    screen.blit(f_hdr.render("Adelaine Radio  ·  press a key", True, COL_GREEN), (10, 7))
+    screen.blit(f_hdr.render("Adelaine Radio / Devices", True, COL_GREEN), (10, 7))
     pages = state.page_count()
     with state._lock:
         scanning = state.scanning
@@ -395,7 +378,7 @@ def render_radio(screen: "pygame.Surface", state: RadioState) -> None:
     pygame.draw.rect(screen, COL_HEADER, (2, POPUP_H - 40, POPUP_W - 4, 38), border_radius=6)
     screen.blit(f_sm.render(state.snapshot_status()[:74], True, COL_GREEN), (10, POPUP_H - 37))
     screen.blit(
-        f_xs.render("[A] home  [B] hotspot  [X] disconnect  [Y] rescan  ·  Flag: close", True, COL_MUTED),
+        f_xs.render("A/B/X/Y choose  ·  L/R pages  ·  Flag: close", True, COL_MUTED),
         (10, POPUP_H - 18),
     )
 
@@ -461,7 +444,7 @@ def _run_action(state: RadioState, opt: RadioOption, ctl) -> bool:
         out = ctl(opt.action)
         with state._lock:
             state.status = (out or "ok")[:74]
-        return bool(isinstance(out, str) and out.startswith("ok"))
+        return bool(opt.action in ('home', 'hotspot', 'disconnect') and isinstance(out, str) and out.startswith("ok"))
     except Exception as exc:
         with state._lock:
             state.status = f"FAIL: {exc}"[:74]
@@ -487,8 +470,16 @@ def _activate_face(state: RadioState, face: str, ctl, screen: "pygame.Surface") 
     render_radio(screen, state)
     pygame.display.flip()
 
-    should_close = _run_action(state, opt, ctl)
-    return should_close, True
+    if opt.action == "rescan" or not opt.enabled or opt.action == "noop":
+        return _run_action(state, opt, ctl), True
+    with state._lock:
+        state.busy = True
+    def worker():
+        should_close = _run_action(state, opt, ctl)
+        with state._lock:
+            state.close_requested = should_close
+    threading.Thread(target=worker, name="adelaine-radio-command", daemon=True).start()
+    return False, True
 
 
 def run_radio_deck_on_evdev(
@@ -520,9 +511,17 @@ def run_radio_deck_on_evdev(
     pygame.display.flip()
     _start_scan(state, ctl)
     was_scanning = True
+    last_status = state.snapshot_status()
 
     try:
         while True:
+            with state._lock:
+                current_status = state.status
+                if state.close_requested and close_after is None:
+                    close_after = time.monotonic() + 1.0
+            if current_status != last_status:
+                dirty = True
+                last_status = current_status
             if dirty:
                 render_radio(screen, state)
                 pygame.display.flip()

@@ -5,6 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 import sys
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 MENU_DIR = Path(__file__).resolve().parents[1] / "menu"
 if str(MENU_DIR) not in sys.path:
@@ -16,6 +18,17 @@ from system_ops import (  # noqa: E402
     parse_bt_device_lines,
     strip_ansi,
 )
+
+
+class TestBleConnection(unittest.TestCase):
+    def test_zero_exit_without_connected_state_is_not_success(self):
+        import system_ops
+        replies = [SimpleNamespace(returncode=0, stdout='', stderr=''),
+                   SimpleNamespace(returncode=0, stdout='', stderr=''),
+                   SimpleNamespace(returncode=0, stdout='Connected: no', stderr='')]
+        device = system_ops.BleDevice('AA:BB:CC:DD:EE:FF', 'Keyboard', paired=True)
+        with patch.object(system_ops, 'ensure_bt_powered'), patch.object(system_ops.Path, 'exists', return_value=False), patch.object(system_ops, '_btctl', side_effect=replies):
+            self.assertIn('Not connected', system_ops.pair_and_connect_ble(device))
 
 
 class TestBleParsing(unittest.TestCase):

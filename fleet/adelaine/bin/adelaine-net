@@ -1,175 +1,113 @@
-#!/bin/bash
-# Wi-Fi control for Adelaine. Does not rewrite DietPi wlan0.conf.
-# Usage: adelaine-net connect home|hotspot | disconnect | status | scan
-set -euo pipefail
+#!/usr/bin/python3
+"""Thin wpa_cli controls; Debian wpa-roam owns association and DHCP."""
+import os
+import subprocess
+import sys
+import time
 
-IFACE="${ADELAINE_WLAN_IFACE:-wlan0}"
-HOME_SSID="${ADELAINE_HOME_SSID:-Breakdown}"
-HOTSPOT_SSID="${ADELAINE_HOTSPOT_SSID:-Krotoa}"
-WPA_CONF="${ADELAINE_WPA_CONF:-/etc/wpa_supplicant/wpa_supplicant.conf}"
+IFACE = os.environ.get('ADELAINE_WLAN_IFACE', 'wlan0')
 
-wpa_running() {
-	wpa_cli -i "$IFACE" ping >/dev/null 2>&1
-}
+def run(*args, timeout=12):
+    result = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    if result.returncode:
+        raise RuntimeError((result.stderr or result.stdout).strip())
+    return result.stdout.strip()
 
-start_supplicant() {
-	ip link set "$IFACE" up
-	if wpa_running; then
-		return 0
-	fi
-	# Own wpa_supplicant — ifup's wpa-conf races static addressing.
-	systemctl stop "ifup@${IFACE}.service" >/dev/null 2>&1 || true
-	killall wpa_supplicant >/dev/null 2>&1 || true
-	wpa_supplicant -B -i "$IFACE" -c "$WPA_CONF"
-	sleep 1
-	wpa_cli -i "$IFACE" ping >/dev/null
-}
+def wpa(*args):
+    result = run('wpa_cli', '-i', IFACE, *args)
+    if result == 'FAIL' or result.startswith('FAIL-'):
+        raise RuntimeError('wpa_cli ' + args[0] + ': ' + result)
+    return result
 
-network_id_for_ssid() {
-	local want="$1" id ssid
-	while IFS=$'\t' read -r id ssid _; do
-		[[ "$id" =~ ^[0-9]+$ ]] || continue
-		[[ "$ssid" == "$want" ]] && { printf '%s\n' "$id"; return 0; }
-	done < <(wpa_cli -i "$IFACE" list_networks | tail -n +2)
-	return 1
-}
+def ready():
+    run('rfkill', 'unblock', 'wifi')
+    for attempt in range(20):
+        try:
+            if wpa('ping') == 'PONG':
+                return
+        except RuntimeError:
+            pass
+        if attempt == 0:
+            # A stopped watchdog may leave ifupdown's state file behind after
+            # killing its supplicant child. PONG is the live readiness check.
+            subprocess.run(['ifup', '--force', IFACE], timeout=20, check=False)
+        time.sleep(.5)
+    raise RuntimeError('Wi-Fi manager is not ready; inspect networking.service')
 
-select_only() {
-	local keep="$1" nid
-	while IFS=$'\t' read -r nid _; do
-		[[ "$nid" =~ ^[0-9]+$ ]] || continue
-		if [[ "$nid" == "$keep" ]]; then
-			wpa_cli -i "$IFACE" enable_network "$nid" >/dev/null
-		else
-			wpa_cli -i "$IFACE" disable_network "$nid" >/dev/null
-		fi
-	done < <(wpa_cli -i "$IFACE" list_networks | tail -n +2)
-}
+def scan_rows():
+    ready()
+    # The driver may reject a scan while association or another scan is active.
+    # Retry briefly; never substitute the saved-profile list for scan results.
+    for attempt in range(4):
+        try:
+            wpa('scan')
+            break
+        except RuntimeError:
+            if attempt == 3:
+                raise
+            time.sleep(2)
+    time.sleep(3)
+    rows=[]
+    for line in wpa('scan_results').splitlines()[1:]:
+        fields=line.split('\t',4)
+        if len(fields)==5 and fields[4]:
+            rows.append(fields)
+    return rows
 
-# Read address/gateway from DietPi static stanza (never rewrite the file).
-read_static_ipv4() {
-	local conf
-	conf=$(
-		grep -lE "iface[[:space:]]+${IFACE}[[:space:]]+inet[[:space:]]+static" \
-			/etc/network/interfaces /etc/network/interfaces.d/* 2>/dev/null | head -1
-	)
-	[[ -n "${conf:-}" ]] || return 1
-	awk -v OFS=' ' '
-		/^[[:space:]]*address[[:space:]]+/ { addr=$2 }
-		/^[[:space:]]*gateway[[:space:]]+/ { gw=$2 }
-		END { if (addr != "") print addr, gw }
-	' "$conf"
-}
+def status():
+    try:
+        fields=dict(line.split('=',1) for line in wpa('status').splitlines() if '=' in line)
+    except RuntimeError:
+        fields={}
+    result=subprocess.run(['ip','-4','-o','addr','show','dev',IFACE],capture_output=True,text=True)
+    addresses=[line.split()[3] for line in result.stdout.splitlines()]
+    print('ok status iface=%s ssid=%s wpa_state=%s ip=%s' % (IFACE,fields.get('ssid','-'),fields.get('wpa_state','offline'),','.join(addresses) or '-'))
 
-apply_ipv4() {
-	local addr gw cidr
-	if read -r addr gw < <(read_static_ipv4); then
-		cidr=$addr
-		[[ "$cidr" == */* ]] || cidr="${cidr}/24"
-		ip -4 addr flush dev "$IFACE"
-		ip addr replace "$cidr" dev "$IFACE"
-		if [[ -n "${gw:-}" ]]; then
-			ip route replace default via "$gw" dev "$IFACE"
-		fi
-		return 0
-	fi
-	if command -v dhclient >/dev/null; then
-		dhclient -r "$IFACE" >/dev/null 2>&1 || true
-		dhclient -4 -1 "$IFACE"
-		return 0
-	fi
-	echo "err no static config and no dhclient" >&2
-	return 1
-}
+def connect(target):
+    # home/hotspot are command aliases, never a network allowlist.
+    ssid={'home':os.environ.get('ADELAINE_HOME_SSID','Breakdown'),
+          'hotspot':os.environ.get('ADELAINE_HOTSPOT_SSID','Krotoa')}.get(target,target)
+    seen={row[4] for row in scan_rows()}
+    if ssid not in seen:
+        raise RuntimeError('Network is not in the current scan: '+ssid)
+    networks=[line.split('\t') for line in wpa('list_networks').splitlines()[1:]]
+    ident=next((row[0] for row in networks if len(row)>1 and row[1]==ssid),None)
+    if ident is None:
+        raise RuntimeError('Credentials are not saved for '+ssid+'; add them with dietpi-config or wpa_cli')
+    try:
+        wpa('select_network',ident)
+        deadline=time.monotonic()+45
+        while time.monotonic()<deadline:
+            state=dict(line.split('=',1) for line in wpa('status').splitlines() if '=' in line)
+            if state.get('wpa_state')=='COMPLETED' and state.get('ssid')==ssid:
+                status();return
+            time.sleep(1)
+        raise RuntimeError('Association timed out for '+ssid)
+    finally:
+        # select_network temporarily disables peers. Restore ordinary roaming.
+        wpa('enable_network','all')
 
-wait_completed() {
-	local want_ssid="$1" state ssid ip
-	local deadline=$((SECONDS + 45))
-	while (( SECONDS < deadline )); do
-		state=$(wpa_cli -i "$IFACE" status | awk -F= '/^wpa_state=/{print $2}')
-		ssid=$(wpa_cli -i "$IFACE" status | awk -F= '/^ssid=/{print $2}')
-		if [[ "$state" == "COMPLETED" && "$ssid" == "$want_ssid" ]]; then
-			apply_ipv4
-			ip=$(ip -4 -o addr show dev "$IFACE" | awk '{print $4}' | head -1)
-			if [[ -n "$ip" ]]; then
-				printf 'ok connect ssid=%s wpa_state=%s ip=%s\n' "$ssid" "$state" "$ip"
-				return 0
-			fi
-		fi
-		sleep 1
-	done
-	printf 'err connect timeout ssid=%s wpa_state=%s ip=%s\n' \
-		"${ssid:-}" "${state:-}" "${ip:-}" >&2
-	return 1
-}
+def main(args):
+    action=args[0] if args else 'status'
+    if action=='status':status()
+    elif action in ('scan','scan-table'):
+        rows=scan_rows()
+        if action=='scan-table':
+            print('SIGNAL  SECURITY               SSID')
+            for row in rows:print(f'{row[2]:>6}  {row[3]:22} {row[4]}')
+        else:
+            # Preserve the compact BLE protocol; CLI scan-table is untruncated.
+            print('ok scan '+' '.join(row[4].replace(' ','_')+':'+row[2] for row in rows))
+    elif action=='saved':
+        ready();print(wpa('list_networks'))
+    elif action in ('auto','reconnect'):
+        scan_rows();wpa('enable_network','all');wpa('reassociate');print('ok roaming enabled for all saved networks')
+    elif action=='connect' and len(args)>1:connect(args[1])
+    elif action=='disconnect':
+        wpa('disconnect');print('ok Wi-Fi disconnected; Bluetooth unchanged')
+    else:raise ValueError('Usage: adelaine-net status|scan|scan-table|saved|auto|connect SSID|disconnect')
 
-do_connect() {
-	local target="$1" ssid id
-	case "$target" in
-		home) ssid="$HOME_SSID" ;;
-		hotspot) ssid="$HOTSPOT_SSID" ;;
-		*)
-			echo "usage: adelaine-net connect home|hotspot" >&2
-			return 2
-			;;
-	esac
-	start_supplicant
-	id=$(network_id_for_ssid "$ssid") || {
-		echo "err unknown ssid=$ssid (check $WPA_CONF)" >&2
-		return 1
-	}
-	select_only "$id"
-	wpa_cli -i "$IFACE" select_network "$id" >/dev/null
-	wpa_cli -i "$IFACE" reassociate >/dev/null
-	wait_completed "$ssid"
-}
-
-do_disconnect() {
-	if wpa_running; then
-		wpa_cli -i "$IFACE" disconnect >/dev/null
-	fi
-	killall wpa_supplicant >/dev/null 2>&1 || true
-	systemctl stop "ifup@${IFACE}.service" >/dev/null 2>&1 || true
-	ip addr flush dev "$IFACE" >/dev/null 2>&1 || true
-	ip link set "$IFACE" down
-	printf 'ok disconnect iface=%s\n' "$IFACE"
-}
-
-do_status() {
-	local link state ssid ip route
-	link=$(cat "/sys/class/net/${IFACE}/operstate" 2>/dev/null || echo missing)
-	state=$(timeout 2 wpa_cli -i "$IFACE" status 2>/dev/null | awk -F= '/^wpa_state=/{print $2}' || true)
-	ssid=$(timeout 2 wpa_cli -i "$IFACE" status 2>/dev/null | awk -F= '/^ssid=/{print $2}' || true)
-	ip=$(ip -4 -o addr show dev "$IFACE" 2>/dev/null | awk '{print $4}' | head -1 || true)
-	route=$(ip -4 route show default 2>/dev/null | head -1 | tr ' ' _ || true)
-	printf 'ok status iface=%s link=%s ssid=%s wpa_state=%s ip=%s default_route=%s\n' \
-		"$IFACE" "$link" "${ssid:--}" "${state:--}" "${ip:--}" "${route:--}"
-}
-
-do_scan() {
-	ip link set "$IFACE" up
-	local compact
-	compact=$(
-		iw dev "$IFACE" scan 2>/dev/null | awk '
-			/^BSS / { sig=""; ssid=""; }
-			/signal:/ { sig=$2; }
-			/SSID:/ {
-				ssid=$0; sub(/^[[:space:]]*SSID:[[:space:]]*/, "", ssid);
-				gsub(/[[:space:]]/, "_", ssid);
-				if (ssid != "" && ssid != "\\x00") printf "%s:%.0f ", ssid, sig+0;
-			}
-		' | head -c 400
-	)
-	printf 'ok scan %s\n' "${compact:-none}"
-}
-
-case "${1:-}" in
-	connect) do_connect "${2:-}" ;;
-	disconnect) do_disconnect ;;
-	status) do_status ;;
-	scan) do_scan ;;
-	*)
-		echo "usage: adelaine-net connect home|hotspot | disconnect | status | scan" >&2
-		exit 2
-		;;
-esac
+if __name__=='__main__':
+    try:main(sys.argv[1:])
+    except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as exc:
+        print('err '+str(exc),file=sys.stderr);sys.exit(1)

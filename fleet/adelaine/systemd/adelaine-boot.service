@@ -1,5 +1,5 @@
 [Unit]
-Description=Adelaine boot — Wi-Fi, BLE, lighttpd
+Description=Adelaine boot — independent Bluetooth services
 After=local-fs.target bluetooth.service
 Wants=bluetooth.service
 

@@ -1,0 +1,40 @@
+#!/usr/bin/python3
+"""Fixed SSH request interface; usable as an authorized_keys forced command."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+STORE = Path('/var/lib/krotoa/adelaine')
+
+
+def main():
+    command = os.environ.get('SSH_ORIGINAL_COMMAND', '') or ' '.join(sys.argv[1:])
+    if command not in ('photo', 'request', 'status'):
+        raise ValueError('allowed commands: photo, request, status')
+    if command == 'status':
+        path = STORE / 'status.json'
+        print(path.read_text() if path.exists() else '{"state":"idle"}')
+        return
+    subprocess.run(['systemctl', 'start', 'krotoa-adelaine.service'], check=True, timeout=390)
+    status = json.loads((STORE / 'status.json').read_text())
+    if status.get('state') != 'complete':
+        raise RuntimeError('photo request did not complete')
+    info = json.loads((STORE / 'latest.json').read_text())
+    if command == 'request':
+        print(json.dumps(info))
+        return
+    data = Path(info['path']).read_bytes()
+    if hashlib.sha256(data).hexdigest() != info['sha256']:
+        raise ValueError('stored photo checksum mismatch')
+    sys.stdout.buffer.write(data)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as exc:
+        print('photo request: ' + str(exc), file=sys.stderr)
+        sys.exit(1)

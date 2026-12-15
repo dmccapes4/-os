@@ -1,0 +1,277 @@
+#!/usr/bin/python3
+"""Fetch one completed Adelaine photo; radios are leased only for the transfer.
+
+Uses Python's standard library and the installed SSH, NetworkManager and
+BlueZ gatttool commands. Run via krotoa-adelaine.service for enforced deadlines.
+"""
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import signal
+import subprocess
+import sys
+import time
+
+CONFIG = Path('/etc/krotoa/adelaine.json')
+STATE = Path('/run/krotoa-adelaine/radio.json')
+STORE = Path('/var/lib/krotoa/adelaine')
+AP = 'krotoa-hotspot'
+CMD_UUID = 'a1e10002-ade1-4000-8000-00000000ade1'
+STATUS_UUID = 'a1e10003-ade1-4000-8000-00000000ade1'
+
+
+def run(*args, timeout=15, check=True):
+    return subprocess.run(args, capture_output=True, timeout=timeout, check=check)
+
+
+def text(*args, **kwargs):
+    return run(*args, **kwargs).stdout.decode().strip()
+
+
+def save(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(data) + '\n')
+    temporary.replace(path)
+
+
+class Bluetooth:
+    def __init__(self, address):
+        if not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', address):
+            raise ValueError('invalid Adelaine Bluetooth address')
+        self.address = address
+        self.process = None
+
+    def exchange(self, command, pattern, timeout=15):
+        import select
+        self.process.stdin.write((command + '\n').encode())
+        self.process.stdin.flush()
+        output = ''
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            if not select.select([self.process.stdout], [], [], 0.5)[0]:
+                continue
+            data = os.read(self.process.stdout.fileno(), 4096)
+            if not data:
+                raise ConnectionError('BLE connection closed')
+            output += re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', data.decode(errors='replace'))
+            match = re.search(pattern, output)
+            if match:
+                return output, match
+            if 'Error:' in output or 'connect error:' in output:
+                raise ConnectionError(output.strip()[-200:])
+            if len(output) > 65536:
+                raise ValueError('Unexpected BLE output')
+        raise TimeoutError('BLE timed out waiting for ' + command.split()[0])
+
+    def open(self):
+        # One explicit LE connection survives the Wi-Fi switch. Generic BlueZ
+        # Connect selects BR/EDR on this dual-mode Pi. No background scanner.
+        self.process = subprocess.Popen(
+            ['gatttool', '-b', self.address, '-t', 'public', '-I'],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
+        self.exchange('connect', r'Connection successful', timeout=20)
+        output, _ = self.exchange('characteristics', CMD_UUID)
+        found = re.findall(r'char value handle: (0x[0-9a-f]+), uuid: ([0-9a-f-]+)', output)
+        handles = {uuid: handle for handle, uuid in found}
+        self.command_handle = handles[CMD_UUID]
+        self.status_handle = handles[STATUS_UUID]
+
+    def command(self, command, expected, timeout=85):
+        self.exchange('char-write-req ' + self.command_handle + ' ' + command.encode().hex(),
+                      r'Characteristic value was written successfully')
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            _, match = self.exchange('char-read-hnd ' + self.status_handle,
+                                     r'Characteristic value/descriptor: ([0-9a-f ]+)[\r\n]')
+            reply = bytes.fromhex(match[1]).decode()
+            if reply.startswith(expected):
+                return reply
+            if reply.startswith('err'):
+                raise RuntimeError(reply)
+            time.sleep(1)
+        raise TimeoutError('Adelaine did not confirm ' + command.split()[0])
+
+    def close(self):
+        if self.process is not None:
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+                self.process.wait(timeout=3)
+            self.process.stdin.close()
+            self.process.stdout.close()
+            self.process = None
+
+
+def ssh(config, host, command, timeout=12):
+    return run('ssh', '-F', '/dev/null', '-i', config['ssh_key'],
+               '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes',
+               '-o', 'StrictHostKeyChecking=yes', '-o', 'HostKeyAlias=adelaine-photo',
+               '-o', 'UserKnownHostsFile=' + config['known_hosts'],
+               '-o', 'ConnectTimeout=4', '-o', 'ServerAliveInterval=5',
+               '-o', 'ServerAliveCountMax=2', 'root@' + host, command, timeout=timeout).stdout
+
+
+def metadata(raw):
+    info = json.loads(raw)
+    if not re.fullmatch(r'[1-9][0-9]{0,11}', str(info.get('id', ''))):
+        raise ValueError('invalid image id')
+    if not isinstance(info.get('bytes'), int) or not 4 <= info['bytes'] <= 8 * 1024 * 1024:
+        raise ValueError('invalid image size')
+    if not re.fullmatch(r'[a-f0-9]{64}', info.get('sha256', '')):
+        raise ValueError('invalid image checksum')
+    return info
+
+
+def fetch(config, host, info):
+    data = ssh(config, host, 'image ' + info['id'], timeout=35)
+    if len(data) != info['bytes'] or hashlib.sha256(data).hexdigest() != info['sha256']:
+        raise ValueError('photo transfer length/checksum mismatch')
+    if not data.startswith(b'\xff\xd8') or not data.endswith(b'\xff\xd9'):
+        raise ValueError('photo is not a complete JPEG')
+    STORE.mkdir(parents=True, exist_ok=True)
+    path = STORE / (info['id'] + '.jpg')
+    temporary = path.with_suffix('.part')
+    temporary.write_bytes(data)
+    temporary.replace(path)
+    info.update(path=str(path), retrieved_at=time.time(), host=host)
+    save(STORE / 'latest.json', info)
+    print(json.dumps(info), flush=True)
+
+
+def cleanup(config, connected_ble=None):
+    if not STATE.exists():
+        return
+    state = json.loads(STATE.read_text())
+    errors = []
+    # Adelaine also has its own 180-second lease if this phone loses power.
+    if state.get('visit'):
+        ble = connected_ble or Bluetooth(config['bluetooth_address'])
+        try:
+            try:
+                reply = ssh(config, config['hotspot_host'], 'return ' + state['token']).decode().strip()
+                if reply != 'ok returning ' + state['token']:
+                    raise ValueError('unexpected return acknowledgement')
+            except (subprocess.SubprocessError, OSError, ValueError):
+                if ble.process is None:
+                    ble.open()
+                ble.command('return ' + state['token'], 'ok returned ' + state['token'])
+        except Exception as exc:
+            errors.append('Adelaine return: ' + str(exc))
+        finally:
+            try:
+                ble.close()
+            except Exception:
+                pass
+    if state.get('ap'):
+        run('systemctl', 'stop', 'krotoa-photo-ap-deadline.service', timeout=25, check=False)
+        result = run('nmcli', '--wait', '15', 'connection', 'down', AP, timeout=20, check=False)
+        active = text('nmcli', '-g', 'GENERAL.CONNECTION', 'device', 'show', 'wlan0')
+        if active == AP:
+            raise RuntimeError('HOTSPOT STILL ACTIVE: ' + result.stderr.decode())
+        if state.get('previous_uuid'):
+            result = run('nmcli', '--wait', '20', 'connection', 'up', 'uuid', state['previous_uuid'], timeout=25, check=False)
+            if result.returncode:
+                errors.append('prior Wi-Fi connection did not reconnect')
+        if state.get('wifi') == 'disabled':
+            run('nmcli', 'radio', 'wifi', 'off')
+    STATE.unlink(missing_ok=True)
+    if errors:
+        raise RuntimeError('; '.join(errors))
+
+
+def request(config, force_hotspot=False):
+    if STATE.exists():
+        cleanup(config)
+    if not force_hotspot:
+        try:
+            info = metadata(ssh(config, config['home_host'], 'info'))
+        except (subprocess.SubprocessError, OSError, ValueError):
+            pass
+        else:
+            fetch(config, config['home_host'], info)
+            return
+    # A manually started hotspot belongs to its user; do not take it over.
+    active = text('nmcli', '-g', 'GENERAL.CONNECTION', 'device', 'show', 'wlan0')
+    if active == AP or run('systemctl', 'is-active', '--quiet', 'krotoa-hotspot.service', check=False).returncode == 0:
+        raise RuntimeError('persistent hotspot is active; stop it before a photo request')
+    uuid = text('nmcli', '-g', 'GENERAL.CON-UUID', 'device', 'show', 'wlan0')
+    # Short nonce keeps command and acknowledgement within the default ATT MTU.
+    # Authentication is provided by SSH/HTTPS; this token identifies the lease.
+    state = {'token': secrets.token_hex(4), 'previous_uuid': uuid if uuid != '--' else '',
+             'wifi': text('nmcli', 'radio', 'wifi'), 'ap': False, 'visit': False}
+    ble = Bluetooth(config['bluetooth_address'])
+    save(STATE, state)
+    try:
+        ble.open()  # Do not bring up AP if the Pi is not nearby.
+        state['ap'] = True
+        save(STATE, state)  # Persist ownership before mutations, for ExecStopPost.
+        run('systemctl', 'start', 'krotoa-photo-ap-deadline.service')
+        run('nmcli', 'radio', 'wifi', 'on')
+        # Radio-on returns before iwd makes wlan0 available (~0.6 s measured).
+        deadline = time.monotonic() + 10
+        while text('nmcli', '-g', 'GENERAL.STATE', 'device', 'show', 'wlan0').split()[0] not in ('30', '100'):
+            if time.monotonic() > deadline:
+                raise TimeoutError('Wi-Fi did not become ready after radio-on')
+            time.sleep(0.5)
+        run('nmcli', '--wait', '25', 'connection', 'up', AP, 'ifname', 'wlan0', timeout=30)
+        state['visit'] = True
+        save(STATE, state)
+        ble.command('visit ' + state['token'], 'ok visit ' + state['token'], timeout=10)
+        ble.close()  # The Pi's shared radio now serves Wi-Fi; return uses SSH.
+        deadline = time.monotonic() + 65
+        while True:
+            try:
+                info = metadata(ssh(config, config['hotspot_host'], 'info'))
+                break
+            except (subprocess.SubprocessError, OSError, ValueError):
+                if time.monotonic() > deadline:
+                    raise TimeoutError('Adelaine did not become reachable on hotspot')
+                time.sleep(2)
+        fetch(config, config['hotspot_host'], info)
+    except BaseException as exc:
+        print('Transfer stage failed: ' + str(exc), file=sys.stderr, flush=True)
+        raise
+    finally:
+        try:
+            cleanup(config, ble)
+        finally:
+            ble.close()
+
+
+def main():
+    os.umask(0o077)
+    config = json.loads(CONFIG.read_text())
+    STORE.mkdir(parents=True, exist_ok=True)
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    with open(STATE.parent / 'lock', 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if len(sys.argv) > 1 and sys.argv[1] == 'cleanup':
+            cleanup(config)
+            status = STORE / 'status.json'
+            if status.exists() and json.loads(status.read_text()).get('state') == 'running':
+                save(status, {'state': 'failed', 'error': 'request interrupted', 'finished_at': time.time()})
+        else:
+            signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
+            save(STORE / 'status.json', {'state': 'running', 'started_at': time.time()})
+            try:
+                request(config, '--hotspot' in sys.argv)
+            except BaseException as exc:
+                save(STORE / 'status.json', {'state': 'failed', 'error': str(exc), 'finished_at': time.time()})
+                raise
+            else:
+                save(STORE / 'status.json', {'state': 'complete', 'finished_at': time.time()})
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as exc:
+        print('photo request failed: ' + str(exc), file=sys.stderr)
+        sys.exit(1)

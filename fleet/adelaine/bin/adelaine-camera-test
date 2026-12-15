@@ -1,0 +1,23 @@
+#!/bin/bash
+# Verify a fresh published frame without opening a second camera owner.
+set -euo pipefail
+/usr/local/sbin/adelaine-camera-device
+before=$(find /var/lib/adelaine/images -maxdepth 1 -name "*.jpg" -printf "%f\n" | sed "s/\.jpg$//" | sort -n | tail -1)
+before=${before:-0}
+marker=$(mktemp)
+trap 'rm -f "$marker"' EXIT
+/usr/local/sbin/adelaine-device camera-start
+interval=$(sed -n 's/^capture_interval=//p' /etc/adelaine.conf)
+deadline=$((SECONDS + ${interval:-1} + 20))
+while (( SECONDS < deadline )); do
+    now=$(cat /var/lib/adelaine/latest_id 2>/dev/null || echo 0)
+    if [[ "$now" =~ ^[0-9]+$ ]] && (( now > before )) && [[ "/var/lib/adelaine/images/$now.jpg" -nt "$marker" ]]; then
+        ffmpeg -nostdin -v error -i "/var/lib/adelaine/images/$now.jpg" -frames:v 1 -f null -
+        echo "PASS: fresh image $now captured and decoded"
+        exit 0
+    fi
+    sleep 1
+done
+echo 'FAIL: no fresh image published; camera log follows' >&2
+journalctl -u adelaine-camera.service -n 30 --no-pager >&2
+exit 1

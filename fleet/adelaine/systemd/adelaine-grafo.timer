@@ -1,0 +1,9 @@
+[Unit]
+Description=Retry Grafo connection independently of network availability
+[Timer]
+OnBootSec=5
+OnUnitInactiveSec=20
+AccuracySec=2
+Unit=adelaine-grafo.service
+[Install]
+WantedBy=timers.target

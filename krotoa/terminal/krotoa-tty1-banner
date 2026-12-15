@@ -1,0 +1,87 @@
+#!/usr/bin/python3
+import configparser
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import sys
+import textwrap
+import time
+
+if os.geteuid() != 0:
+    os.execvp("sudo", ["sudo", "/usr/bin/python3", *sys.argv])
+
+
+def ipv4_map() -> dict[str, str]:
+    out = {}
+    p = subprocess.run(["/sbin/ip", "-4", "-j", "addr", "show"], capture_output=True, text=True)
+    if p.returncode == 0 and p.stdout.strip():
+        for iface in json.loads(p.stdout):
+            name = iface.get("ifname", "")
+            for ai in iface.get("addr_info", []):
+                if ai.get("family") == "inet" and ai.get("local"):
+                    out[name] = ai["local"]
+                    break
+    return out
+
+
+hs_enabled = subprocess.run(
+    ["/bin/systemctl", "is-enabled", "krotoa-hotspot.service"],
+    capture_output=True, text=True,
+).stdout.strip() == "enabled"
+
+ips = ipv4_map()
+if hs_enabled and "wlan0" not in ips:
+    deadline = time.monotonic() + 20
+    while "wlan0" not in ips and time.monotonic() < deadline:
+        time.sleep(1.0)
+        ips = ipv4_map()
+
+wcon = subprocess.run(
+    ["/usr/bin/nmcli", "-g", "GENERAL.CONNECTION", "dev", "show", "wlan0"],
+    capture_output=True, text=True,
+).stdout.strip()
+hs_on = wcon == "krotoa-hotspot"
+
+host = socket.gethostname()
+wlan_ip = ips.get("wlan0", "")
+usb_ip = ips.get("usb0", "")
+lte_ip = next((v for k, v in ips.items() if k.startswith("qmapmux") or k.startswith("wwan")), "")
+primary_ip = wlan_ip or usb_ip or lte_ip or "unavailable"
+
+ssid = "Krotoa"
+psk = "(unavailable)"
+nm_path = Path("/etc/NetworkManager/system-connections/krotoa-hotspot.nmconnection")
+if nm_path.is_file():
+    cp = configparser.ConfigParser(interpolation=None)
+    cp.read(nm_path)
+    ssid = cp.get("wifi", "ssid", fallback=ssid)
+    psk = cp.get("wifi-security", "psk", fallback=psk)
+
+bat_cap = "?"
+try:
+    bat_cap = Path("/sys/class/power_supply/cw2217-battery/capacity").read_text().strip()
+except OSError:
+    pass
+
+print(textwrap.fill(f"Hello I am Krotoa my IPv4 address is {primary_ip} and my hostname is {host}.", width=56))
+print()
+print("SSH & Addresses:")
+if wlan_ip:
+    print(f"  Hotspot : {wlan_ip}  (ssh root@{wlan_ip})")
+if usb_ip:
+    print(f"  USB     : {usb_ip}  (ssh root@{usb_ip})")
+if lte_ip:
+    print(f"  LTE WAN : {lte_ip}")
+print()
+print(f"Hotspot ({'ON' if hs_on else 'OFF'}) | Battery: {bat_cap}%:")
+print(f"  SSID     : {ssid}")
+print(f"  Password : {psk}")
+print()
+print("Controls:")
+print("  make ramble new                    (Space=mic, Esc=save)")
+print("  qwen-chat | qwen-local (offline)   (Grafo: Win / Fn+Search)")
+print("  black-hotspot on | lte-only | off  (Power tap wakes)")
+print("  krotoa-power off | reboot          (Hold Power 3s = off)")
+print()

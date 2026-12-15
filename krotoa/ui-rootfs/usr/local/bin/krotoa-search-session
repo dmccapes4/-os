@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 export LANG=C.UTF-8
-export BROWSER='w3m -o confirm_qq=false -o use_mouse=1 %s'
+export BROWSER='w3m -o confirm_qq=false -o use_mouse=0 %s'
 export SDL_RENDER_DRIVER=software
 export PYGAME_HIDE_SUPPORT_PROMPT=1
 export OPENBLAS_NUM_THREADS=1
@@ -24,18 +24,17 @@ trap 'exit 0' TERM INT
 xset s off
 xset -dpms || true
 xsetroot -solid '#0f141e'
+# Native xterm selection and bracketed paste, shared by both persistent tabs.
+xterm_options=(-sl 10000 -sb -rightbar -sk
+    -xrm 'XTerm*selectToClipboard: true'
+    -xrm 'XTerm*VT100.translations: #override\nCtrl Shift <Key>c: copy-selection(CLIPBOARD)\nCtrl Shift <Key>v: insert-selection(CLIPBOARD)')
 xterm -name krotoa-search -title 'Krotoa Search' -geometry 70x34+0+0 \
     -fa 'DejaVu Sans Mono' -fs 16 -b 10 -bw 0 -bg '#0f141e' -fg '#eef2f9' \
-    -xrm 'XTerm*selectToClipboard: true' -e /bin/bash -c '
-        while :; do
-            clear
-            printf "DuckDuckGo\n\nTap the keys below, then GO.\nTap 1–4 to open a result.\n\n"
-            ddgr --show-browser-logs -n 4
-        done' &
+    "${xterm_options[@]}" -e make --no-print-directory -s -C /mk/ddgr run &
 terminal_pid=$!
 xterm -name krotoa-shell -title 'Krotoa Terminal' -geometry 70x34+0+0 \
     -fa 'DejaVu Sans Mono' -fs 16 -b 10 -bw 0 -bg '#0f141e' -fg '#eef2f9' \
-    -xrm 'XTerm*selectToClipboard: true' -e /bin/bash --login &
+    "${xterm_options[@]}" -e make --no-print-directory -s -C /mk/terminal run &
 shell_pid=$!
 /opt/krotoa-ui/venv/bin/python /opt/krotoa-ui/pad/touch_terminal.py "$terminal_pid" "$shell_pid" &
 panel_pid=$!
