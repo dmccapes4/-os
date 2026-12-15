@@ -154,5 +154,27 @@ claim that physical D-pad operation has been observed. Krotoa's restarted termin
 service remained active. The console verified all three devices reachable, ran
 Gadget Make help successfully, and rejected action requests without its token.
 
-Lightbringer deployment is pending SSH login authorization as of this record.
+Lightbringer deployment completed at `/home/dylan/dev/kyrios-os`, with a
+localhost user service and Fleet Controls desktop shortcut. Gadget SSH and
+Adelaine controls over BLE through Gadget are verified from the laptop. Direct
+Adelaine/Krotoa SSH authorization was approved but remains pending device
+reachability. Krotoa is no longer connected to the workstation's USB bus.
+
+The workstation retained the earlier device keys; only public key material is
+used to authorize the laptop. No private keys were copied between machines.
 No new packages or firmware images were installed for these changes.
+
+
+## Follow-up: overnight capture
+
+The requested 22:00–06:00 Pacific hourly schedule is implemented and committed.
+The worker closes FFmpeg after each overnight photo and blocks until the next
+hour; a persisted hour slot prevents duplicate captures on restart. At 06:00 the
+day interval resumes. Boundary and daylight-saving tests pass (92 tests total
+across the three test groups after adding these tests).
+
+Live installation is still pending: after the earlier successful roaming check,
+Adelaine associated with Breakdown without an IPv4 lease; subsequently its Wi-Fi
+manager went offline following the requested local interface restart. BLE stayed
+available. The diagnostic request is for the actual `ifup --force wlan0` output.
+Do not interpret the committed schedule as already running on the Pi.

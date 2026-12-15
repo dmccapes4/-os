@@ -52,3 +52,22 @@ can request Adelaine's existing Krotoa connection; it does not edit passwords.
 
 The dashboard does not turn Krotoa's AP on automatically. Use Hotspot on/off
 explicitly. Saving Adelaine's Krotoa profile does not require the AP to run.
+
+
+## Desktop installation
+
+Run `bash fleet/console/install-local.sh` from a checked-out copy. This adds a
+**Fleet Controls** application shortcut and a user service. No sudo or new package
+is required. Stop it with `systemctl --user stop fleet-console`; disable automatic
+startup with `systemctl --user disable --now fleet-console`.
+
+Optional SSH host/key overrides belong in `~/.config/fleet-console.env` as
+`NAME=value` lines. On Lightbringer, `GADGET_KEY`, `ADELAINE_KEY`, and `KROTOA_KEY`
+point to `/home/dylan/.ssh/id_ed25519`. Public-key authorization is separate from
+installing this app. The phone's USB network must be connected and configured
+on the laptop to use `172.16.43.1`; power-only USB does not provide SSH.
+
+Lightbringer's checkout is `/home/dylan/dev/kyrios-os`. It was copied using a Git
+bundle because HTTPS cloning requested GitHub authentication. Its origin remains
+`git@github.com:dmccapes4/-os.git`; future pulls require that laptop's GitHub access.
+Private SSH keys were not copied between machines.
