@@ -156,9 +156,8 @@ Gadget Make help successfully, and rejected action requests without its token.
 
 Lightbringer deployment completed at `/home/dylan/dev/kyrios-os`, with a
 localhost user service and Fleet Controls desktop shortcut. Gadget SSH and
-Adelaine controls over BLE through Gadget are verified from the laptop. Direct
-Adelaine/Krotoa SSH authorization was approved but remains pending device
-reachability. Krotoa is no longer connected to the workstation's USB bus.
+Adelaine controls over BLE through Gadget are verified from the laptop. Adelaine SSH authorization is also installed and verified through Gadget.
+Krotoa SSH authorization was approved but remains pending USB reachability. Krotoa is no longer connected to the workstation's USB bus.
 
 The workstation retained the earlier device keys; only public key material is
 used to authorize the laptop. No private keys were copied between machines.
@@ -170,11 +169,24 @@ No new packages or firmware images were installed for these changes.
 The requested 22:00–06:00 Pacific hourly schedule is implemented and committed.
 The worker closes FFmpeg after each overnight photo and blocks until the next
 hour; a persisted hour slot prevents duplicate captures on restart. At 06:00 the
-day interval resumes. Boundary and daylight-saving tests pass (92 tests total
+day interval resumes. Boundary and daylight-saving tests pass (93 tests total
 across the three test groups after adding these tests).
 
-Live installation is still pending: after the earlier successful roaming check,
-Adelaine associated with Breakdown without an IPv4 lease; subsequently its Wi-Fi
-manager went offline following the requested local interface restart. BLE stayed
-available. The diagnostic request is for the actual `ifup --force wlan0` output.
-Do not interpret the committed schedule as already running on the Pi.
+Live installation completed, backed up under
+`/var/backups/adelaine-night-20261215.A0HZBU`. The C270 was reconnected and an
+isolated forced-night test on the Pi captured one photo, exited FFmpeg, and
+entered its hourly wait with no capture child left running. A same-hour restart
+kept that same single photo; FFmpeg decoded it successfully. The normal service
+was restored with the actual 22:00–06:00 Pacific configuration and daytime 1 Hz.
+The next real overnight boundary has not yet elapsed.
+
+During deployment the Pi temporarily lacked a DHCP lease; logs showed repeated
+association/key-negotiation events and DHCP discovery. After the local interface
+restart, DHCP assigned `10.0.0.240`. Direct SSH from the workstation still timed
+out, while SSH through Gadget worked. The console now uses that relay as another
+verified-host SSH path. No static address or network allowlist was introduced.
+
+Lightbringer's local user-service installer now validates its generated unit
+before starting it. Its browser code has no internet/CDN dependency. This
+workstation need not remain running; remote controls still require a usable
+local SSH path, or Gadget for the implemented Adelaine BLE relay.

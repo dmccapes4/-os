@@ -18,13 +18,14 @@ Restart=on-failure
 RestartSec=5
 [Install]
 WantedBy=default.target
-'''.format(working=json.dumps(str(root)),script=json.dumps(str(root/'fleet/console/server.py')))
+'''.format(working=str(root).replace('%','%%'),script=json.dumps(str(root/'fleet/console/server.py')))
 (home/'.config/systemd/user/fleet-console.service').write_text(unit)
 launcher=home/'.local/bin/fleet-console'
 launcher.write_text('#!/bin/sh\nsystemctl --user start fleet-console.service\nexec xdg-open http://127.0.0.1:8769/\n')
 launcher.chmod(0o755)
 (home/'.local/share/applications/fleet-console.desktop').write_text('[Desktop Entry]\nType=Application\nName=Fleet Controls\nComment=Device radios and utilities\nExec='+json.dumps(str(launcher))+'\nIcon=network-wireless\nTerminal=false\nCategories=System;Network;\n')
 PY
+systemd-analyze --user verify "$HOME/.config/systemd/user/fleet-console.service"
 systemctl --user daemon-reload
 systemctl --user enable --now fleet-console.service
 systemctl --user restart fleet-console.service

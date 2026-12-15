@@ -40,9 +40,9 @@ def ssh_args(device,proxy=False,address=None):
     if device=='krotoa':
         args+=['-o','UserKnownHostsFile='+str(ROOT/'krotoa/config/krotoa-known-hosts-20261212')]
     if proxy:
-        base=ssh_args('krotoa')
+        base=ssh_args('gadget' if proxy=='gadget' else 'krotoa')
         phone=base[:-1]+['-W','%h:%p',base[-1]]
-        args+=['-o','HostKeyAlias=10.0.0.241','-o','ProxyCommand='+shlex.join(phone),'root@10.42.0.199']
+        args+=['-o','HostKeyAlias=10.0.0.241','-o','ProxyCommand='+shlex.join(phone),'root@'+address if proxy=='gadget' else 'root@10.42.0.199']
     else:
         if device=='adelaine':args+=['-o','HostKeyAlias=10.0.0.241']
         args.append('root@'+address if address else HOSTS[device])
@@ -51,12 +51,13 @@ def ssh_args(device,proxy=False,address=None):
 def remote(device,command,timeout=18):
     global ADELAINE_ADDRESS
     candidates=[(False,ADELAINE_ADDRESS),(False,None),(True,None)] if device=='adelaine' else [(False,None)]
+    if device=='adelaine' and ADELAINE_ADDRESS:candidates.insert(1,('gadget',ADELAINE_ADDRESS))
     errors=[]
     for proxy,address in dict.fromkeys(candidates):
         try:result=run(ssh_args(device,proxy,address)+[command],timeout)
         except subprocess.TimeoutExpired:
             result={'ok':False,'code':255,'output':'SSH timed out'}
-        result['via']='Krotoa USB → hotspot' if proxy else ('root@'+address if address else HOSTS[device])
+        result['via']='SSH through Gadget' if proxy=='gadget' else 'Krotoa USB → hotspot' if proxy else ('root@'+address if address else HOSTS[device])
         if result['code']!=255:return result
         errors.append(result['output'])
     # DHCP addresses can change on any network. Ask the Pi over its BLE service
@@ -68,12 +69,13 @@ def remote(device,command,timeout=18):
             address=str(ipaddress.IPv4Address(match[1]))
             if address!=ADELAINE_ADDRESS:
                 ADELAINE_ADDRESS=address
-                try:
-                    result=run(ssh_args(device,address=address)+[command],timeout)
-                    result['via']='root@'+address+' (address discovered over BLE)'
-                    if result['code']!=255:return result
-                    errors.append(result['output'])
-                except subprocess.TimeoutExpired:errors.append('Discovered address SSH timed out')
+                for relay in (False,'gadget'):
+                    try:
+                        result=run(ssh_args(device,proxy=relay,address=address)+[command],timeout)
+                        result['via']=('SSH through Gadget → ' if relay else 'root@')+address+' (address discovered over BLE)'
+                        if result['code']!=255:return result
+                        errors.append(result['output'])
+                    except subprocess.TimeoutExpired:errors.append('Discovered address SSH timed out')
     result['output']='\n'.join(errors)
     return result
 

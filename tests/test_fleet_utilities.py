@@ -58,4 +58,15 @@ class FleetUtilities(unittest.TestCase):
         self.assertIn('HostKeyAlias=10.0.0.241',argv)
         self.assertIn('StrictHostKeyChecking=yes',argv)
 
+    def test_adelaine_can_reach_ssh_through_gadget_after_dhcp_discovery(self):
+        bad={'code':255,'ok':False,'output':'unreachable'}
+        good={'code':0,'ok':True,'output':'ready'}
+        with patch.object(console,'ADELAINE_ADDRESS',None), patch.object(console,'run',side_effect=[dict(bad),dict(bad),dict(bad),dict(good)]) as run, patch.object(console,'ble_adelaine',return_value={'ok':True,'output':'ok status ip=10.0.0.240/24'}):
+            result=console.remote('adelaine','hostname')
+        self.assertTrue(result['ok'])
+        self.assertIn('Gadget',result['via'])
+        argv=run.call_args.args[0]
+        self.assertTrue(any('ProxyCommand=' in item and '10.0.0.159' in item for item in argv))
+        self.assertIn('HostKeyAlias=10.0.0.241',argv)
+
 if __name__=='__main__':unittest.main()

@@ -128,9 +128,9 @@ def main():
                         raise RuntimeError('night capture produced no complete image')
                     atomic_text(stamp, slot)
                 # FFmpeg has exited and closed the webcam. Block without polling.
-                atomic_text(BASE / 'camera_state', 'sleeping')
                 delay = night_wait(datetime.now(timezone))
                 atomic_text(BASE / 'next_capture_at', int(time.time() + delay))
+                atomic_text(BASE / 'camera_state', 'sleeping')
                 print(f'Night idle: camera released, next wake in {delay:.0f}s', flush=True)
                 WAKE.wait(delay)
                 continue

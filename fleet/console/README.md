@@ -36,9 +36,16 @@ laptop's own public keys on the devices; do not copy private keys from another
 machine. Known host verification remains enabled. Krotoa uses the repository's
 verified known-host file; the other two use the laptop's SSH known_hosts.
 
+The HTML, JavaScript and Python server all run on the laptop. No CDN, hosted
+website, internet connection or running workstation is needed. SSH controls
+need a local route to the device; Adelaine BLE fallback uses a reachable Gadget.
+The laptop does not yet speak Adelaine GATT directly through its own Bluetooth
+adapter.
+
 If the remembered SSH paths fail, the console asks Adelaine for its current
 DHCP address over BLE through Gadget and retries SSH using the saved host key.
-This handles address changes without tying the Pi to one Wi-Fi network.
+If direct SSH is unavailable, Gadget can also relay SSH to that discovered
+address. This handles address changes without tying the Pi to one Wi-Fi network.
 
 If Adelaine has no IP connection, camera, screen, Grafo and hotspot-join controls
 can use its BLE service through Gadget. Gadget itself must be reachable by SSH
