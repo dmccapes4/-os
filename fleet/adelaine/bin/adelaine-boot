@@ -8,9 +8,11 @@ log() { logger -t "$LOG_TAG" "$*"; printf '%s\n' "$*"; }
 
 rfkill unblock wifi bluetooth
 systemctl start bluetooth.service
-bluetoothctl power on
-bluetoothctl pairable on
-bluetoothctl discoverable on
+# bluetoothd may still be applying the adapter state while adelaine-ble starts.
+# These are desired states, not boot blockers; a transient Busy is harmless.
+bluetoothctl power on >/dev/null 2>&1 || true
+bluetoothctl pairable on >/dev/null 2>&1 || true
+bluetoothctl discoverable on >/dev/null 2>&1 || true
 systemctl start adelaine-ble.service
 
 /usr/local/sbin/adelaine-net connect home
