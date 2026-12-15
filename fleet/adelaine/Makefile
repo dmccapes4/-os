@@ -46,3 +46,9 @@ ble-saved:
 	bluetoothctl devices Paired
 wifi-edit:
 	dietpi-config
+
+.PHONY: camera-schedule
+camera-schedule:
+	@grep -E '^(capture_interval|capture_timezone|night_capture|night_start_hour|night_end_hour)=' /etc/adelaine.conf
+	@cat /var/lib/adelaine/camera_state
+	@if test -f /var/lib/adelaine/next_capture_at; then date -d @$$(cat /var/lib/adelaine/next_capture_at); fi

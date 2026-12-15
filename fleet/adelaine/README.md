@@ -233,3 +233,19 @@ old network policy.
 ## Field recovery and local camera tools
 
 See the [repair record](../../docs/audits/2026-12-14-field-recovery.md) for deployed changes, local Makefile commands, backups, verified tests and remaining field checks.
+
+
+## Overnight capture schedule
+
+From **22:00 to 06:00 America/Los_Angeles**, capture takes one warmed JPEG in
+each hour slot. FFmpeg exits after that image and closes the camera; the capture
+worker waits until the next hour without polling. At 06:00 the configured daytime
+`capture_interval` resumes (default one second). A restart within the same hour
+does not take a duplicate overnight shot. The Pi itself stays awake for Bluetooth,
+SSH and the keyboard; this is camera idle, not whole-system suspend.
+
+Settings are in `/etc/adelaine.conf`: `night_capture=on`, `night_start_hour=22`,
+`night_end_hour=6`, and `capture_timezone=America/Los_Angeles`. Restart
+`adelaine-camera.service` after editing. `make camera-schedule` shows the settings,
+current capture state and next wake, and `make camera-test` respects overnight
+sleep instead of reporting a false camera failure.

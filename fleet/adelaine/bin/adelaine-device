@@ -134,7 +134,7 @@ def main(args):
         elif op == 'device-status':
             probe = run('/usr/local/sbin/adelaine-camera-device', check=False)
             print('ok ' + json.dumps({'device': probe.stdout.strip() or None,
-                  'device_error': probe.stderr.strip(), 'camera': 'running' if active(CAMERA) else 'stopped',
+                  'device_error': probe.stderr.strip(), 'camera': ('sleeping' if Path('/var/lib/adelaine/camera_state').exists() and Path('/var/lib/adelaine/camera_state').read_text().strip() == 'sleeping' else 'running') if active(CAMERA) else 'stopped',
                   'interval_seconds': camera_interval(), 'screen': 'off' if SCREEN_OFF.exists() else 'on'}))
         else:
             raise ValueError('unknown device command')

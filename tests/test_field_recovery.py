@@ -37,8 +37,8 @@ class FieldRecovery(unittest.TestCase):
    links=system_ops.list_mobile_links()
   self.assertTrue(any(x.kind=='hotspot' and x.target=='Phone profile' for x in links))
  def test_button_password_tokens(self):
-  sequence=[(3,17,-1),(3,17,1),(3,17,-1),(3,17,1),(1,304,1),(1,304,1),(1,305,1)]
-  self.assertEqual([token_for(*event) for event in sequence],['up','down','up','down','b','b','a'])
+  sequence=[(3,17,1),(1,305,1),(3,17,-1),(1,304,1)]
+  self.assertEqual([token_for(*event) for event in sequence],['down','a','up','b'])
   self.assertIsNone(token_for(1,304,0))
  def test_missing_gatt_is_explicit(self):
   conn=ble.Bluetooth('B8:27:EB:0B:38:78')
