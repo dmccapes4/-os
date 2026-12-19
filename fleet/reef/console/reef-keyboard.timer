@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Reef keyboard connection once a minute
+
+[Timer]
+OnBootSec=20
+OnUnitInactiveSec=60
+Unit=reef-keyboard.service
+
+[Install]
+WantedBy=timers.target

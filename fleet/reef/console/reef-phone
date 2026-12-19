@@ -1,0 +1,51 @@
+#!/bin/sh
+# Calls/SMS use ModemManager; a command invocation is an explicit send request.
+set -eu
+MMCLI=${MMCLI:-/usr/bin/mmcli}
+action=${1:-status}
+number=${2:-}
+case "$action" in
+ phone|sms)
+    [ "$#" -eq 2 ] && printf '%s\n' "$number" | grep -Eq '^\+?[0-9]{3,15}$' || {
+        echo 'Usage: make phone NUMBER or make sms NUMBER (digits, optional leading +)' >&2; exit 2;
+    } ;;
+ status|calls|inbox|hangup) [ "$#" -le 1 ] || exit 2 ;;
+ *) echo 'Use status, phone NUMBER, sms NUMBER, calls, inbox, or hangup' >&2; exit 2 ;;
+esac
+listing=$("$MMCLI" -L)
+modem=$(printf '%s\n' "$listing" | grep -oE '/org/freedesktop/ModemManager1/Modem/[0-9]+' | head -1) || true
+[ -n "$modem" ] || { echo "$listing"; echo 'No modem detected. Check: systemctl status reef-radio ModemManager' >&2; exit 1; }
+case "$action" in
+ status) exec "$MMCLI" -m "$modem" ;;
+ calls) exec "$MMCLI" -m "$modem" --voice-list-calls ;;
+ inbox) exec "$MMCLI" -m "$modem" --messaging-list-sms ;;
+ hangup) exec "$MMCLI" -m "$modem" --voice-hangup-all ;;
+esac
+properties=$("$MMCLI" -m "$modem" -K)
+state=$(printf '%s\n' "$properties" | sed -n 's/^modem.generic.state[[:space:]]*:[[:space:]]*//p')
+case "$state" in
+ registered|connected) ;;
+ *) echo "Cannot $action: modem state is '$state'; carrier registration is required." >&2
+    echo 'Run make status for registration and SIM details.' >&2; exit 1 ;;
+esac
+if [ "$action" = phone ]; then
+    result=$("$MMCLI" -m "$modem" --voice-create-call="number=$number")
+    printf '%s\n' "$result"
+    call=$(printf '%s\n' "$result" | grep -oE '/org/freedesktop/ModemManager1/Call/[0-9]+' | head -1)
+    [ -n "$call" ] || { echo 'ModemManager returned no call object.' >&2; exit 1; }
+    "$MMCLI" -o "$call" --start
+    echo 'Call requested. make calls shows its state; make hangup ends it.'
+else
+    printf 'Message to %s (Enter sends; Ctrl+C cancels): ' "$number"
+    IFS= read -r text
+    [ -n "$text" ] || { echo 'Empty message; nothing sent.' >&2; exit 2; }
+    umask 077
+    message=$(mktemp)
+    trap 'rm -f "$message"' EXIT HUP INT TERM
+    printf '%s' "$text" >"$message"
+    result=$("$MMCLI" -m "$modem" --messaging-create-sms="number=$number" --messaging-create-sms-with-text="$message")
+    printf '%s\n' "$result"
+    sms=$(printf '%s\n' "$result" | grep -oE '/org/freedesktop/ModemManager1/SMS/[0-9]+' | head -1)
+    [ -n "$sms" ] || { echo 'ModemManager returned no SMS object.' >&2; exit 1; }
+    "$MMCLI" -s "$sms" --send
+fi

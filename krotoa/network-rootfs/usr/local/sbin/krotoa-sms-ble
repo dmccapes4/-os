@@ -1,0 +1,274 @@
+#!/usr/bin/python3
+"""Reply to new `hey` SMS messages and keep one configured BLE peer connected.
+
+This deliberately uses ModemManager and BlueZ command-line APIs already present
+on Krotoa. It never changes SIM, APN, modem storage, pairing, or carrier state.
+"""
+import ast
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import tempfile
+import time
+
+
+STATE = Path(os.environ.get("KROTOA_SMS_BLE_STATE", "/var/lib/krotoa-sms-ble/state.json"))
+RUNTIME = Path(os.environ.get("KROTOA_SMS_BLE_RUNTIME", "/run/krotoa-sms-ble"))
+ADDRESS_RE = re.compile(r"(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}\Z")
+NUMBER_RE = re.compile(r"[+0-9*#]{3,32}\Z")
+SMS_PATH_RE = re.compile(r"/org/freedesktop/ModemManager1/SMS/(\d+)")
+STOP = False
+
+
+def log(message):
+    print(message, flush=True)
+
+
+def command(args, timeout=20, check=True):
+    result = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    if check and result.returncode:
+        detail = (result.stderr or result.stdout).strip()
+        raise RuntimeError(f"{args[0]} failed ({result.returncode}): {detail}")
+    return result
+
+
+def integer(name, default, minimum, maximum):
+    raw = os.environ.get(name, str(default))
+    try:
+        value = int(raw)
+    except ValueError as error:
+        raise ValueError(f"{name} must be an integer") from error
+    if not minimum <= value <= maximum:
+        raise ValueError(f"{name} must be between {minimum} and {maximum}")
+    return value
+
+
+def configuration():
+    address = os.environ.get("BLE_ADDRESS", "").strip().upper()
+    if not ADDRESS_RE.fullmatch(address) or address in {
+        "00:00:00:00:00:00", "FF:FF:FF:FF:FF:FF"
+    }:
+        raise ValueError("BLE_ADDRESS must name the one intended BLE peer")
+    modem = os.environ.get("MODEM", "any").strip()
+    if modem != "any" and not modem.isdecimal():
+        raise ValueError("MODEM must be 'any' or a numeric ModemManager index")
+    trigger = os.environ.get("SMS_TRIGGER", "hey").strip().casefold()
+    reply = os.environ.get("SMS_REPLY", "sup").strip()
+    if not trigger or len(trigger) > 160 or not reply or len(reply) > 160:
+        raise ValueError("SMS trigger and reply must each contain 1 to 160 characters")
+    return {
+        "address": address,
+        "modem": modem,
+        "trigger": trigger,
+        "reply": reply,
+        "poll": integer("POLL_SECONDS", 3, 1, 60),
+        "ble_poll": integer("BLE_RECONNECT_SECONDS", 10, 2, 300),
+    }
+
+
+def unquote(value):
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+        try:
+            parsed = ast.literal_eval(value)
+            if isinstance(parsed, str):
+                return parsed
+        except (SyntaxError, ValueError):
+            return value[1:-1]
+    return value
+
+
+def parse_keyvalue(output):
+    values = {}
+    for line in output.splitlines():
+        match = re.match(r"\s*([^:]+?)\s*:\s*(.*?)\s*$", line)
+        if match:
+            values[match.group(1).strip()] = unquote(match.group(2))
+    return values
+
+
+def ending(values, suffix):
+    matches = [value for key, value in values.items() if key.endswith(suffix)]
+    return matches[0] if len(matches) == 1 else ""
+
+
+def parse_sms_list(output):
+    found = []
+    for line in output.splitlines():
+        match = SMS_PATH_RE.search(line)
+        if match and re.search(r"\(received\)\s*$", line, re.IGNORECASE):
+            found.append(match.group(1))
+    return found
+
+
+def load_state():
+    if not STATE.exists():
+        return {"initialized": False, "seen": {}}
+    data = json.loads(STATE.read_text())
+    if not isinstance(data.get("seen"), dict):
+        raise ValueError("invalid SMS state")
+    return data
+
+
+def save_state(state):
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    temporary = STATE.with_suffix(".tmp")
+    temporary.write_text(json.dumps(state, sort_keys=True) + "\n")
+    temporary.replace(STATE)
+
+
+def list_received(modem):
+    result = command(["mmcli", "-m", modem, "--messaging-list-sms"])
+    return parse_sms_list(result.stdout)
+
+
+def manager_generation():
+    result = command([
+        "systemctl", "show", "ModemManager.service",
+        "--property=InvocationID", "--value",
+    ], check=False)
+    value = result.stdout.strip()
+    if result.returncode == 0 and re.fullmatch(r"[0-9a-fA-F]{32}", value):
+        return value.lower()
+    return Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+
+
+def baseline(config, state, generation):
+    now = int(time.time())
+    received = list_received(config["modem"])
+    state = {
+        "initialized": True,
+        "initialized_at": now,
+        "modem_generation": generation,
+        "seen": {index: {"received_at": now, "reply": "baseline"}
+                 for index in received},
+    }
+    save_state(state)
+    log(f"SMS baseline recorded ({len(received)} existing messages ignored)")
+    return state
+
+
+def read_sms(index):
+    values = parse_keyvalue(command(["mmcli", "-s", index, "-K"]).stdout)
+    return {
+        "number": ending(values, ".number"),
+        "text": ending(values, ".text"),
+        "state": ending(values, ".state").lower(),
+    }
+
+
+def send_sms(modem, number, text):
+    if not NUMBER_RE.fullmatch(number):
+        raise ValueError("refusing malformed SMS sender number")
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", dir=RUNTIME, prefix="reply-", delete=True) as body:
+        body.write(text)
+        body.flush()
+        created = command([
+            "mmcli", "-m", modem,
+            "--messaging-create-sms=number=" + number,
+            "--messaging-create-sms-with-text=" + body.name,
+        ]).stdout
+    match = SMS_PATH_RE.search(created)
+    if not match:
+        raise RuntimeError("ModemManager created an SMS without returning its path")
+    outgoing = match.group(1)
+    try:
+        command(["mmcli", "-s", outgoing, "--send"], timeout=60)
+    finally:
+        command(["mmcli", "-m", modem, "--messaging-delete-sms=" + outgoing], check=False)
+
+
+def ensure_ble(address):
+    info = command(["bluetoothctl", "info", address], check=False)
+    if info.returncode == 0 and re.search(r"^\s*Connected:\s+yes\s*$", info.stdout, re.MULTILINE):
+        return True
+    result = command(["bluetoothctl", "connect", address], timeout=25, check=False)
+    connected = result.returncode == 0 and "successful" in result.stdout.lower()
+    if connected:
+        log("BLE connected to " + address)
+    else:
+        detail = (result.stderr or result.stdout).strip().replace("\n", " ")
+        log("BLE peer unavailable: " + (detail[-300:] or "no detail"))
+    return connected
+
+
+def handle_new_sms(config, state, index):
+    message = read_sms(index)
+    # Record intent before any external send: a daemon crash must not double-reply.
+    record = {
+        "received_at": int(time.time()),
+        "number": message["number"],
+        "matched": False,
+        "reply": "none",
+    }
+    state["seen"][index] = record
+    save_state(state)
+    if message["state"] != "received":
+        return
+    if message["text"].strip().casefold() != config["trigger"]:
+        return
+    record["matched"] = True
+    record["reply"] = "attempting"
+    save_state(state)
+    try:
+        send_sms(config["modem"], message["number"], config["reply"])
+    except Exception:
+        record["reply"] = "failed"
+        save_state(state)
+        raise
+    record["reply"] = "sent"
+    record["replied_at"] = int(time.time())
+    save_state(state)
+    log(f"SMS {index}: matched trigger and replied to {message['number']}")
+
+
+def stop(_signum, _frame):
+    global STOP
+    STOP = True
+
+
+def main():
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
+    config = configuration()
+    state = load_state()
+    generation = manager_generation()
+    # Baseline messages already present when the service is first enabled.
+    # A new ModemManager invocation can reuse D-Bus SMS indexes, so it receives
+    # a fresh baseline rather than confusing old indexes with new messages.
+    if not state.get("initialized") or state.get("modem_generation") != generation:
+        state = baseline(config, state, generation)
+    next_ble = 0.0
+    while not STOP:
+        now = time.monotonic()
+        if now >= next_ble:
+            try:
+                ensure_ble(config["address"])
+            except Exception as error:
+                log("BLE check failed: " + str(error))
+            next_ble = now + config["ble_poll"]
+        try:
+            current_generation = manager_generation()
+            if current_generation != generation:
+                generation = current_generation
+                state = baseline(config, state, generation)
+            for index in list_received(config["modem"]):
+                if index not in state["seen"]:
+                    try:
+                        handle_new_sms(config, state, index)
+                    except Exception as error:
+                        log(f"SMS {index} failed: {error}")
+        except Exception as error:
+            log("SMS poll failed: " + str(error))
+        deadline = time.monotonic() + config["poll"]
+        while not STOP and time.monotonic() < deadline:
+            time.sleep(min(0.25, deadline - time.monotonic()))
+
+
+if __name__ == "__main__":
+    main()
+

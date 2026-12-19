@@ -1,0 +1,13 @@
+[Unit]
+Description=Enable Reef cellular service
+Requires=reef-radio.service ModemManager.service
+After=reef-radio.service ModemManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/reef-modem-enable
+RemainAfterExit=yes
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

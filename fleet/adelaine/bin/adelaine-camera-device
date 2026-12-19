@@ -33,20 +33,20 @@ def find_device(config=Path('/etc/adelaine.conf')):
     found = []
     for node in sorted(Path('/dev').glob('video*')):
         hardware = (Path('/sys/class/video4linux') / node.name / 'device').resolve()
-        # Select the C270 by USB identity, not its changeable /dev/videoN number.
+        # Select USB capture interfaces; exclude codec and metadata nodes.
         for parent in hardware.parents:
             try:
                 identity = ((parent / 'idVendor').read_text().strip(),
                             (parent / 'idProduct').read_text().strip())
             except OSError:
                 continue
-            if identity == ('046d', '0825') and capture_device(node):
+            if capture_device(node):
                 found.append(str(node))
             break
     if len(found) == 1:
         return found[0]
-    raise RuntimeError('C270 capture device absent' if not found else
-                       'multiple C270 capture devices; set video_device in /etc/adelaine.conf')
+    raise RuntimeError('USB capture device absent' if not found else
+                       'multiple USB capture devices; set video_device in /etc/adelaine.conf')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,7 @@
+#!/bin/sh
+set -u
+cat /sys/class/remoteproc/remoteproc0/state
+mmcli -L
+timeout 10 qmicli -p -d qrtr://0 --dms-get-operating-mode
+timeout 10 qmicli -p -d qrtr://0 --uim-get-card-status
+timeout 10 qmicli -p -d qrtr://0 --nas-get-serving-system

@@ -1,0 +1,13 @@
+[Unit]
+Description=Reef Qualcomm firmware and private factory file service
+Requires=qrtr-ns.service
+After=qrtr-ns.service
+
+[Service]
+ExecStart=/usr/bin/tqftpserv
+WorkingDirectory=/var/lib/tqftpserv
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

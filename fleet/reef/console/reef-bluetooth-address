@@ -1,0 +1,47 @@
+#!/bin/sh
+# This controller has no factory address in its NVM; give Reef a stable identity.
+set -eu
+. /etc/reef/radio.conf
+actual=$(dd if=/dev/disk/by-partlabel/hw bs=1048576 count=1 status=none | sha256sum)
+[ "${actual%% *}" = "$REEF_HW_SHA256" ] || { echo 'Reef hardware identity mismatch.' >&2; exit 1; }
+address=02:4B:52:46:00:04
+attempt=0
+while [ ! -d /sys/class/bluetooth/hci0 ]; do
+    [ "$attempt" -lt 30 ] || { echo 'No onboard Bluetooth controller.' >&2; exit 1; }
+    attempt=$((attempt + 1))
+    sleep 1
+done
+case $(readlink -f /sys/class/bluetooth/hci0) in
+    *4a8c000.serial*) ;;
+    *) echo 'Refusing to change a different Bluetooth adapter.' >&2; exit 1 ;;
+esac
+# Keep stdin open: btmgmt can exit before its async reply on /dev/null.
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+mkfifo "$work/input"
+exec 3<>"$work/input"
+manage() { timeout 10 /usr/bin/btmgmt --index 0 "$@" <&3; }
+info=$(manage info 2>&1) || true
+if printf '%s\n' "$info" | grep -qi "addr $address"; then
+    echo "Bluetooth address already configured: $address"
+    exit 0
+fi
+if printf '%s\n' "$info" | grep -q 'current settings:.*powered'; then
+    manage power off
+fi
+# The management index disappears briefly while an unconfigured controller is
+# registered. Wait for readback rather than interpreting that race as failure.
+attempt=0
+while [ "$attempt" -lt 10 ]; do
+    manage public-addr "$address" || true
+    sleep 1
+    info=$(manage info 2>&1) || true
+    if printf '%s\n' "$info" | grep -qi "addr $address"; then
+        echo "Bluetooth address configured and verified: $address"
+        exit 0
+    fi
+    attempt=$((attempt + 1))
+done
+printf '%s\n' "$info" >&2
+echo 'Bluetooth address verification failed.' >&2
+exit 1

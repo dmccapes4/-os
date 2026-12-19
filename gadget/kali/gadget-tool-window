@@ -1,0 +1,7 @@
+#!/bin/bash
+# Keep diagnostics visible after a utility exits; SELECT returns to the menu.
+/usr/local/bin/gadget-utility "$@"
+result=$?
+printf '\nExit status: %s\nSTART closes this finished task. SELECT returns to the menu.\n' "$result"
+read -r
+exit "$result"

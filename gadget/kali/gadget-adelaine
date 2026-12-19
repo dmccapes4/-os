@@ -1,0 +1,19 @@
+#!/usr/bin/python3
+"""Read Adelaine status over a real LE GATT connection, independent of Wi-Fi."""
+from pathlib import Path
+import re
+import sys
+sys.path.insert(0, '/usr/local/lib/gadget')
+from adelaine_le import Bluetooth
+
+try:
+    if sys.argv[1:] not in ([], ['connect'], ['status']):
+        raise ValueError('Use gadget-adelaine [connect|status]')
+    address = Path('/etc/gadget/adelaine.address').read_text().strip()
+    if not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', address):
+        raise ValueError('Invalid saved Adelaine address')
+    with Bluetooth(address, attempts=1, connect_timeout=10) as client:
+        print(client.command('status', 'ok status', timeout=15))
+except (OSError, ValueError, RuntimeError, ConnectionError, TimeoutError) as error:
+    print('Adelaine BLE: ' + str(error), file=sys.stderr)
+    raise SystemExit(1)

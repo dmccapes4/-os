@@ -1,0 +1,42 @@
+#!/bin/sh
+# Reef only: own firmware and private modem files, explicit startup order.
+set -eu
+modem=/sys/class/remoteproc/remoteproc0
+[ "$(cat "$modem/name")" = modem ]
+. /etc/reef/radio.conf
+actual=$(dd if=/dev/disk/by-partlabel/hw bs=1048576 count=1 status=none | sha256sum)
+[ "${actual%% *}" = "$REEF_HW_SHA256" ] || { echo 'Reef hardware identity mismatch' >&2; exit 1; }
+case "${1:-status}" in
+ start)
+    if [ "$(cat "$modem/state")" = running ]; then
+        echo 'Modem is already running.'
+        exit 0
+    fi
+    [ "$(cat "$modem/state")" = offline ] || { echo 'Modem is not offline; inspect before restarting.' >&2; exit 1; }
+    for name in modem_fs1 modem_fs2 modem_fsc; do
+        file=/var/lib/reef/modem-storage/$name
+        [ -f "$file" ] && [ ! -L "$file" ]
+        [ "$(stat -c %a "$file")" = 600 ]
+    done
+    printf '%s' "$REEF_RADIO" >/sys/bus/platform/devices/mmi-unit-info/radio
+    printf reef/modem.mdt >"$modem/firmware"
+    # Do not loop the modem through repeated crashes during bring-up.
+    printf disabled >"$modem/recovery"
+    if [ ! -L /sys/bus/platform/devices/5840000.ipa/driver ]; then
+        previous=$(cat /sys/module/firmware_class/parameters/path)
+        trap 'printf "%s" "$previous" >/sys/module/firmware_class/parameters/path' EXIT
+        printf /usr/lib/firmware/reef/ipa >/sys/module/firmware_class/parameters/path
+        printf 5840000.ipa >/sys/bus/platform/drivers/ipa/bind
+        printf '%s' "$previous" >/sys/module/firmware_class/parameters/path
+        trap - EXIT
+    fi
+    printf start >"$modem/state"
+    sleep 3
+    timeout 10 qmicli -p -d qrtr://0 --dms-set-operating-mode=online
+    echo 'Reef modem started with private storage; use reef-lte-status to inspect.' 
+    ;;
+ stop)
+    [ "$(cat "$modem/state")" = offline ] || printf stop >"$modem/state"
+    ;;
+ *) echo 'Use reef-radio start or stop' >&2; exit 2 ;;
+esac

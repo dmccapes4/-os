@@ -1,0 +1,14 @@
+[Unit]
+Description=Set Reef's persistent Bluetooth controller identity
+Wants=systemd-udev-settle.service
+After=systemd-udev-settle.service
+Before=bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/reef-bluetooth-address
+RemainAfterExit=yes
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target

@@ -47,6 +47,7 @@ Pi to return home. Independent deadlines limit an abandoned visit. Adelaine
 continues capturing while offline; the request does not force a new exposure.
 
 - [Photo requests](PHOTO_REQUESTS.md): commands, deadlines, authentication and recovery.
+- [Temporary SMS/BLE profile](SMS_BLE.md): exact `hey`/`sup` responder and one BLE peer.
 - [Cellular and hotspot](HOTSPOT.md): addresses, manual operation and power policy.
 - [Workstation photo service](photo_service/README.md): HTTPS API, DNS, storage and model processing.
 - [Adelaine](../fleet/adelaine/README.md): capture, display, keyboard and network control.

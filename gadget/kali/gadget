@@ -1,0 +1,3 @@
+#!/bin/sh
+# Standard terminal menu; no display server required.
+exec /usr/local/bin/gadget-menu

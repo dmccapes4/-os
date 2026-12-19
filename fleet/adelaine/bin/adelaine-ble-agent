@@ -73,6 +73,17 @@ def _run(argv: list[str], timeout: float = 60.0) -> str:
 
 def handle_command(raw: str) -> str:
     cmd = raw.strip().lower().replace("\x00", "")
+    if os.environ.get("ADELAINE_BLE_STATUS_ONLY") == "1":
+        if cmd not in ("status", "device-status", "ping"):
+            return "err status-only service: use status or ping"
+        import json
+        import socket
+        result = subprocess.run(["ip", "-j", "address"], capture_output=True,
+                                text=True, timeout=5, check=True)
+        addresses = [item["local"] for interface in json.loads(result.stdout)
+                     for item in interface.get("addr_info", [])
+                     if item.get("family") == "inet" and item.get("scope") == "global"]
+        return "ok status host=" + socket.gethostname() + " ip=" + (",".join(addresses) or "none")
     LOG.info("command: %r", cmd)
     if cmd in ('device-status', 'screen-toggle', 'screen-on', 'screen-off',
                'grafo-connect', 'camera-start', 'camera-stop'):

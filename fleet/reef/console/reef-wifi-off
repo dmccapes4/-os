@@ -1,0 +1,5 @@
+#!/bin/sh
+# NetworkManager's radio switch leaves normal user controls available.
+set -eu
+nmcli radio wifi off
+echo 'Reef Wi-Fi disabled; USB and cellular unaffected.'

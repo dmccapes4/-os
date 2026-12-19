@@ -1,0 +1,12 @@
+[Unit]
+Description=Reconnect the saved Grafo keyboard when Bluetooth is enabled
+After=bluetooth.service
+ConditionPathExists=/etc/gadget/grafo.address
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/gadget-grafo auto
+TimeoutStartSec=35
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes

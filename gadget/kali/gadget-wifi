@@ -1,0 +1,139 @@
+#!/usr/bin/python3
+"""Control the existing supplicant; use stdin for credentials, never argv."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import sys
+import tempfile
+import time
+
+
+def ssid_text(value):
+    # wpa_supplicant escapes special SSID bytes as \xNN.
+    raw = re.sub(rb"\\x([0-9a-fA-F]{2})", lambda m: bytes([int(m[1], 16)]), value.encode())
+    return raw.decode("utf-8", errors="replace")
+
+
+class Supplicant:
+    def __enter__(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="gadget-wifi-")
+        self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
+        self.sock.settimeout(5)
+        self.sock.bind(self.temp.name + "/control")
+        self.sock.connect("/run/wpa_supplicant/wlan0")
+        return self
+
+    def __exit__(self, *args):
+        self.sock.close()
+        self.temp.cleanup()
+
+    def request(self, command):
+        self.sock.send(command.encode())
+        reply = self.sock.recv(65535).decode(errors="replace").strip()
+        if reply.startswith(("FAIL", "UNKNOWN COMMAND")):
+            # Avoid including a command that might contain credentials.
+            raise RuntimeError("Wi-Fi manager rejected " + command.split()[0] + ": " + reply)
+        return reply
+
+    def profiles(self):
+        rows = []
+        for line in self.request("LIST_NETWORKS").splitlines()[1:]:
+            fields = line.split("\t")
+            if len(fields) >= 4:
+                rows.append({"id": fields[0], "ssid": ssid_text(fields[1]), "flags": fields[3]})
+        return rows
+
+    def scan(self):
+        try:
+            self.request("SCAN")
+        except RuntimeError as error:
+            if "FAIL-BUSY" not in str(error):
+                raise
+        time.sleep(3)
+        saved = {p["ssid"] for p in self.profiles()}
+        status = dict(line.split("=", 1) for line in self.request("STATUS").splitlines() if "=" in line)
+        rows = {}
+        for line in self.request("SCAN_RESULTS").splitlines()[1:]:
+            fields = line.split("\t", 4)
+            if len(fields) != 5 or not fields[4]:
+                continue
+            ssid = ssid_text(fields[4])
+            row = {"ssid": ssid, "signal": int(fields[2]), "flags": fields[3],
+                   "saved": ssid in saved, "connected": ssid == status.get("ssid")}
+            if ssid not in rows or row["signal"] > rows[ssid]["signal"]:
+                rows[ssid] = row
+        return sorted(rows.values(), key=lambda r: (-r["signal"], r["ssid"]))
+
+    def join(self, data):
+        ssid = data["ssid"]
+        if not isinstance(ssid, str) or not 1 <= len(ssid.encode()) <= 32:
+            raise ValueError("SSID must contain 1–32 bytes")
+        password = data.get("password")
+        existing = next((p for p in self.profiles() if p["ssid"] == ssid), None)
+        if existing and password is None:
+            self.request("SELECT_NETWORK " + existing["id"])
+            return {"message": "Connecting to saved network " + ssid}
+        if "EAP" in data.get("flags", ""):
+            raise ValueError("Enterprise Wi-Fi needs certificate/account setup in a network tool")
+        secure = any(x in data.get("flags", "") for x in ("WPA", "RSN", "SAE", "WEP"))
+        if secure and (not isinstance(password, str) or not 8 <= len(password.encode()) <= 63):
+            raise ValueError("WPA passphrase must contain 8–63 bytes")
+        if "WEP" in data.get("flags", ""):
+            raise ValueError("WEP is not supported by this simple connection form")
+        if "SAE" in data.get("flags", "") and "PSK" not in data.get("flags", ""):
+            raise ValueError("WPA3-only Wi-Fi needs SAE configuration in wpa_cli")
+        ident = self.request("ADD_NETWORK")
+        if not ident.isdigit():
+            raise RuntimeError("Could not create a network profile")
+        try:
+            self.request(f"SET_NETWORK {ident} ssid {ssid.encode().hex()}")
+            self.request(f'SET_NETWORK {ident} id_str "home"')
+            if secure:
+                psk = hashlib.pbkdf2_hmac("sha1", password.encode(), ssid.encode(), 4096, 32).hex()
+                self.request(f"SET_NETWORK {ident} psk {psk}")
+            else:
+                self.request(f"SET_NETWORK {ident} key_mgmt NONE")
+            self.request(f"ENABLE_NETWORK {ident}")
+            self.request("SET update_config 1")
+            self.request("SAVE_CONFIG")
+            # Pi-Tail copies BOOT's file to /etc at the next boot.
+            source = Path("/etc/wpa_supplicant/wpa_supplicant.conf")
+            dest = Path("/boot/firmware/wpa_supplicant.conf")
+            backup = Path("/var/backups/gadget-controller/wpa_supplicant.before-menu.conf")
+            backup.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+            if not backup.exists():
+                with backup.open("xb") as f:
+                    os.chmod(backup, 0o600)
+                    f.write(dest.read_bytes())
+            temp = dest.with_suffix(".new")
+            with temp.open("wb") as f:
+                f.write(source.read_bytes()); f.flush(); os.fsync(f.fileno())
+            temp.replace(dest)
+        except Exception:
+            self.request("REMOVE_NETWORK " + ident)
+            raise
+        self.request("SELECT_NETWORK " + ident)
+        return {"message": "Saved profile; connecting to " + ssid}
+
+
+def main():
+    try:
+        with Supplicant() as wifi:
+            if sys.argv[1:] == ["scan"]:
+                answer = wifi.scan()
+            elif sys.argv[1:] == ["join"]:
+                answer = wifi.join(json.load(sys.stdin))
+            else:
+                raise ValueError("Use scan or join")
+        print(json.dumps(answer))
+        return 0
+    except Exception as exc:
+        print(json.dumps({"error": str(exc)}))
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

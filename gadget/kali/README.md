@@ -1,0 +1,216 @@
+# Gadget: Kali terminal utilities
+
+Raspberry Pi Zero 2 W in a RetroFlag GPi CASE 2W, Kali 2026.3 ARM 32-bit,
+640×480 Linux framebuffer console. The menu uses stock `dialog` in a `tmux`
+popup; it does not start X, GTK, QTerminal or Onboard.
+
+## Use
+
+Log in with the configured controller sequence and START. The existing user is
+`kali`. Normal Linux PAM verifies its password. The local profile then starts
+or reattaches tmux. SSH remains independent:
+
+```sh
+ssh -i ~/.ssh/id_gadget kali@10.0.0.160
+```
+
+The address is DHCP and may change.
+
+| Control | Login | Terminal/menu |
+|---|---|---|
+| D-pad | Sequence directions | Arrows / select row |
+| START | Submit password | Enter / open selection |
+| SELECT | Clear unfinished sequence | Escape / cancel menu |
+| RetroFlag | Unused | Open utility popup over current task |
+
+Release D-pad to neutral between presses. The bridge rejects incidental diagonal
+contacts during the same press. A/B were physically verified as 304/305 on this
+controller. Their console mappings type `a`/`b`; menu confirmation uses START.
+A/B are not interchangeable confirm/cancel buttons.
+
+`gadget` opens the menu explicitly. `make help` in `/home/kali` lists inspectable
+utilities. The popup returns to the prior terminal when closed; it does not kill
+that terminal task. Interactive programs such as nano and bluetoothctl keep their
+normal exit commands. SELECT cancels dialog screens; it does not universally
+terminate arbitrary Linux programs.
+
+Utilities: shell, Wi-Fi scan/connect, Bluetooth scan and bluetoothctl, SSH,
+nano notes, htop, system status, routes/connections, ping, boot warnings,
+services, storage, package update listing, and confirmed reboot/shutdown.
+Errors and command exit status remain visible. Update listing does not install
+or upgrade packages.
+
+## Files and deployment
+
+- `gadget-menu`: terminal dialog list, Wi-Fi selection and input forms.
+- `gadget-utility`: direct dispatch to inspectable standard Linux commands.
+- `gadget-wifi`: existing wpa_supplicant socket interface; credentials arrive on
+  stdin, not command arguments. Scan includes unsaved networks. New personal
+  WPA/WPA2 profiles persist to /etc and Pi-Tail's boot config. Enterprise, WEP,
+  and WPA3-only setup are rejected with errors by this simple form.
+- `gadget-pad.c`: blocking event-driven gamepad → Linux virtual keyboard bridge.
+- `/usr/local/bin/gadget-pad`: compiled natively during deployment, then run
+  directly by systemd. No boot-time compiler is used.
+- `gadget-pad.service`: enabled at boot, retries disconnected input devices.
+- `gadget-console.sh`: tty1-only authenticated login → tmux.
+- `gadget-tmux.conf`: F12/RetroFlag → terminal popup, 10,000-line history.
+- `controller-login.conf`: preselects kali but retains password authentication.
+
+For routine development copy source files to `/home/kali`, then:
+
+```sh
+make test
+sudo systemctl stop gadget-pad
+sudo make install
+```
+
+Rebuild with `make test` and install after source changes. Profile changes take effect at the next local login. Do not reflash the
+card for application changes.
+
+## Validation and remaining work
+
+Previously verified live: display, Wi-Fi/SSH, controller button mappings and
+successful sequence login. Local controller and Wi-Fi-helper tests pass.
+
+16 December: the terminal replacement was installed offline onto card BOOT UUID
+`3ACD-4EF3`, ROOTFS UUID `6b774760-d8bf-42a2-9619-f2230ee4c7c1`. Installed files
+were compared with source. The obsolete graphical session launchers were removed.
+Native compilation and terminal menu rendering have now passed on the Pi.
+Physical menu controls and the complete login-to-menu flow still need verification. The earlier graphical menu screenshot does not verify this version.
+
+A stock virtual keyboard for terminal-only use is still outstanding. Onboard
+requires a graphical session and is not used here. Arbitrary text fields
+currently require a physical keyboard or SSH. Do not claim a complete
+controller-only typing experience yet.
+
+Saved boot logs showed successful Breakdown association and DHCP at
+10.0.0.160. They did not establish a cause for the later connection loss.
+An earlier image boot had Broadcom firmware crashes; do not assume every later
+outage has that cause. The last inspected boot ended with a power-button shutdown.
+
+## Display and USB
+
+The existing GPi KMS configuration remains in `/boot/firmware/config.txt`:
+RGB666 padhi, 640×480, 19.2 MHz panel clock, PWM audio GPIO18/19. dwc2 is set
+`dr_mode=host` for the case USB gamepad (045e:028e, xpad).
+`pi-tailms.service` is disabled because mass-storage gadget mode claims the same
+USB controller. Use Wi-Fi SSH while the case gamepad is active.
+
+Pi-Tail copies `/boot/firmware/wpa_supplicant.conf` and `interfaces` at boot.
+Imager's separate `network-config` did not configure this installation's active
+supplicant; Breakdown credentials were transferred to its DHCP `home` profile.
+No network passwords are included in the repository.
+
+## Recovery and diagnostics
+
+```sh
+sudo journalctl -b -u gadget-pad
+sudo /usr/local/bin/gadget-pad --login-state
+cat /proc/bus/input/devices
+```
+
+Before offline replacement, installed launch files were backed up on the card
+under `/var/backups/gadget-terminal-20261216/`. Original display/network boot
+files are in the workstation's private `device-backups/gadget-kali-display-20261216/`.
+A root-only pre-password-change shadow backup exists on the Pi; do not commit it
+or restore it over subsequent unrelated account changes.
+
+To stop automatic tmux startup, remove `/etc/profile.d/gadget-console.sh`.
+To restore ordinary username/password console login, disable gadget-pad, remove
+`/etc/systemd/system/getty@tty1.service.d/controller-login.conf`, run
+`systemctl daemon-reload`, and restart getty@tty1 only after saving console work.
+SSH key access is independent of these local console controls.
+
+Controller startup regression: boot-time compilation failed under the service's
+read-only filesystem restrictions, leaving button login inactive. Removed
+boot-time compilation, compiled natively over SSH with an explicit temporary
+directory, passed self-tests, and restored direct binary startup. The service
+was verified active and recognizing the password prompt. No password change
+was needed for this repair.
+
+## Grafo keyboard
+
+`make grafo` reconnects the saved keyboard; `make grafo-status` reports its state.
+The terminal menu has matching entries. `gadget-grafo` uses standard bluetoothctl
+with bounded timeouts and visible errors; it does not depend on Wi-Fi or re-pair
+on each use. Wake the keyboard before connecting.
+
+After initial pairing, run `sudo gadget-grafo save ADDRESS`. This verifies an
+existing bond, trusts the device, and stores only its address in
+`/etc/gadget/grafo.address`. BlueZ stores bonding keys privately under
+`/var/lib/bluetooth`. Pairing and reconnect require live verification; installing
+the script alone does not establish a pairing.
+
+Live Grafo qualification: keyboard discovered as E7:2F:28:5F:A2:6D, paired,
+bonded and trusted on Gadget. Address saved to /etc/gadget/grafo.address.
+Linux registered Grafo keyboard and mouse input devices. The reconnect script
+successfully changed Connected:no to Connected:yes. A later check observed a
+remote disconnect; wake the keyboard before retrying. Sustained idle/reboot
+reconnection has not been qualified, and no periodic reconnection timer was added.
+
+## Grafo keyboard controls and reconnect
+
+Grafo works as a normal Linux HID keyboard. The account on this image is `kali`;
+when the console shows only `Password:`, the account is already selected. Typed
+password characters remain hidden. Physical Enter, Tab, Backspace, arrows and
+Ctrl+C are passed through the kernel rather than intercepted by the controller
+bridge.
+
+- Ctrl+G or F12 opens the terminal utility menu. Escape returns.
+- Tab and Enter work normally in prompts and utilities; Ctrl+C interrupts a
+  terminal command. Nano retains its stock Ctrl+O save / Ctrl+X exit shortcuts.
+- Shift+PageUp enters tmux scrollback; arrows/PageUp/PageDown move, q exits.
+- Standard tmux prefix Ctrl+B remains available: `[` enters copy mode, `]`
+  pastes the tmux buffer. This is local tmux copy/paste, not a desktop clipboard.
+- `make grafo` requests an immediate reconnect; `make grafo-status` reports state.
+
+`gadget-grafo.timer` checks every minute, starting shortly after boot. If already
+connected, it makes no connection attempt. If Bluetooth is deliberately off, it
+leaves it off. Reconnect uses the saved bonded address and never auto-pairs unknown
+devices. It has no Wi-Fi or network-online dependency. To stop automatic checks:
+`sudo systemctl disable --now gadget-grafo.timer`.
+
+Live reboot test preserved the bond, address and enabled timer. Grafo subsequently
+advertised a different static address (C3:87:50:41:A2:6D), which was explicitly
+paired, trusted and saved in place of the previous address. Its earlier saved
+bond had no IdentityResolvingKey section; the script cannot assume a newly
+advertised static address is the same trusted identity. Wake an existing pairing
+with a regular key; if its pairing mode changes identity, pair and save it again.
+No pairing keys or device address are hardcoded in the reconnect program.
+
+Owner confirmed successful physical Grafo login after charging and pairing its
+current identity. This validates password typing, punctuation and Enter; the
+separate Tab/arrows/Ctrl+C test remains unperformed.
+Software tests cover radio-off policy, already-connected behavior and refusal
+to save unpaired devices. The reconnect service completed successfully after
+configuration; scanning and pairable mode were turned off afterward.
+
+Latest live confirmation: Grafo was charged and re-paired as C3:63:AB:5F:A2:6D;
+BlueZ confirmed paired/trusted/connected and Linux registered its keyboard input.
+The address file was updated and the owner confirmed successful Grafo login.
+
+## New Adelaine BLE link (Armbian)
+
+The new Armbian device at 10.0.0.241 provides BLE service
+`a1e10001-ade1-4000-8000-00000000ade1`. Gadget's saved target is in
+`/etc/gadget/adelaine.address`. Run `make adelaine`,
+`sudo /usr/local/bin/gadget-adelaine status`, or select
+**Adelaine: connect over BLE / status** in the terminal utility list.
+
+The client opens an explicit LE connection using the already installed stock
+BlueZ gatttool, discovers the command/status characteristic handles, writes
+`status`, reads the reply, then closes the link. No Bleak dependency, IP routing,
+SSH session or Wi-Fi connection to Adelaine is used for that exchange. Status
+includes the device's current hostname and IPv4 address for later SSH use.
+
+Live test returned `ok status host=rpizero2w ip=10.0.0.241` from Gadget. This initial
+service is status-only; camera, image transfer and network-changing commands are
+not enabled on the new image. See fleet/adelaine/ble-status/README.md.
+
+Repeat-test limitation: after the first successful status exchange, Adelaine
+became unavailable over both SSH and BLE. A repeat connection timed out and its
+advertisement was absent. Cause and power state were not established. The new
+Gadget status client now makes one 10-second connection attempt, returning an
+error instead of spending over a minute retrying. Existing legacy transport
+callers keep their prior defaults. Grafo was disconnected/asleep during the
+repeat test, so simultaneous live keyboard and Adelaine links remain unqualified.

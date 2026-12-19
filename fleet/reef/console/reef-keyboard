@@ -1,0 +1,22 @@
+#!/bin/sh
+# Reconnect the explicitly paired keyboard without Wi-Fi or another computer.
+set -eu
+file=/etc/reef/keyboard.address
+[ -s "$file" ] || { echo 'No keyboard saved. Pair with bluetoothctl first.' >&2; exit 1; }
+address=$(cat "$file")
+printf '%s\n' "$address" | grep -Eq '^([[:xdigit:]]{2}:){5}[[:xdigit:]]{2}$'
+bluetoothctl show | grep -q 'Powered: yes' || { echo 'Bluetooth is off; leaving it off.'; exit 0; }
+info=$(bluetoothctl info "$address")
+printf '%s\n' "$info" | grep -q 'Paired: yes' || { echo 'Saved keyboard needs pairing.' >&2; exit 1; }
+if printf '%s\n' "$info" | grep -q 'Connected: yes'; then
+    echo 'Keyboard connected.'
+else
+    timeout 12 bluetoothctl connect "$address" || {
+        echo 'Bluetooth connection request failed or timed out.' >&2
+        exit 1
+    }
+    bluetoothctl info "$address" | grep -q 'Connected: yes' || {
+        echo 'Keyboard did not stay connected; wake it and retry make keyboard.' >&2
+        exit 1
+    }
+fi

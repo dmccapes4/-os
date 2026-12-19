@@ -1,0 +1,11 @@
+#!/bin/sh
+# Standard XTerm and Onboard keyboard; no desktop or custom input renderer.
+set -eu
+cd "$HOME"
+matchbox-window-manager -use_titlebar no &
+manager=$!
+onboard &
+keyboard=$!
+trap 'kill "$keyboard" "$manager" 2>/dev/null || true' EXIT HUP INT TERM
+xterm -fa 'DejaVu Sans Mono' -fs 20 -bg '#101010' -fg '#eeeeee' \
+    -b 6 -sb -rightbar -sl 3000 -title 'Reef shell' -e /bin/bash -l

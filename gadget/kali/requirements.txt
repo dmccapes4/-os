@@ -1,0 +1,4 @@
+# No pip dependencies.
+# Existing Kali system tools: python3, dialog, tmux, bash, gcc, libc6-dev,
+# linux-libc-dev, wpasupplicant, iw, bluez, htop, nano, openssh-client.
+# X11, GTK and Onboard are not required by this terminal menu.

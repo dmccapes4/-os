@@ -1,0 +1,25 @@
+[Unit]
+Description=Krotoa temporary SMS responder and BLE link
+After=ModemManager.service bluetooth.service
+Wants=ModemManager.service bluetooth.service
+ConditionPathExists=/etc/default/krotoa-sms-ble
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/default/krotoa-sms-ble
+ExecStart=/usr/local/sbin/krotoa-sms-ble
+Restart=on-failure
+RestartSec=5
+StateDirectory=krotoa-sms-ble
+RuntimeDirectory=krotoa-sms-ble
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/krotoa-sms-ble /run/krotoa-sms-ble
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
+

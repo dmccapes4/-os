@@ -249,3 +249,24 @@ Settings are in `/etc/adelaine.conf`: `night_capture=on`, `night_start_hour=22`,
 `adelaine-camera.service` after editing. `make camera-schedule` shows the settings,
 current capture state and next wake, and `make camera-test` respects overnight
 sleep instead of reporting a false camera failure.
+
+
+## Manual Brio development mode — 16 December 2026
+
+The live device now uses C.UTF-8 and UTC. Automatic capture's timer and path unit
+are disabled, and `night_capture=off`. The earlier overnight schedule is retained
+in the code but is not enabled. Both C270 and Brio are supported by selecting USB
+video-capture interfaces rather than a C270-only product ID. If several valid
+interfaces exist, set `video_device` explicitly; metadata/codec nodes are rejected.
+
+`make photo` captures a warmed still, publishes it using the shared capture lock
+and numbered-image counter, wakes the screen, and signals an immediate redraw.
+Ctrl+Enter triggers the same operation while the local photo viewer is running.
+It deliberately does not intercept the terminal after Ctrl+C. The shortcut
+listener reads keyboard events without grabbing the device and requires no Wi-Fi.
+Its service is `adelaine-photo-keys.service`. Physical chord confirmation remains
+pending; a Brio capture and decode succeeded as image 13567 during deployment.
+
+Deployment backup: `/var/backups/adelaine-manual-20261216.dVbPyG`. The old full
+installer enables automatic capture; do not run it to update this manual setup.
+Use targeted updates until the split-system installation plan is implemented.

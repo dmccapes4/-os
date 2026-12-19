@@ -11,9 +11,11 @@ CMD_UUID = "a1e10002-ade1-4000-8000-00000000ade1"
 STATUS_UUID = "a1e10003-ade1-4000-8000-00000000ade1"
 
 class Bluetooth:
-    def __init__(self, address):
+    def __init__(self, address, attempts=3, connect_timeout=20):
         if not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', address):
             raise ValueError('invalid Adelaine Bluetooth address')
+        self.attempts = attempts
+        self.connect_timeout = connect_timeout
         self.address = address
         self.process = None
 
@@ -42,13 +44,13 @@ class Bluetooth:
     def __enter__(self):
         # BlueZ can briefly retain the previous LE link after a client exits.
         # Retry opening only; never replay a command that may already have run.
-        for attempt in range(3):
+        for attempt in range(self.attempts):
             try:
                 self.open()
                 return self
             except (ConnectionError, TimeoutError):
                 self.close()
-                if attempt == 2:
+                if attempt == self.attempts - 1:
                     raise
                 time.sleep(1)
             except Exception:
@@ -64,7 +66,7 @@ class Bluetooth:
         self.process = subprocess.Popen(
             ['gatttool', '-b', self.address, '-t', 'public', '-I'],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
-        self.exchange('connect', r'Connection successful', timeout=20)
+        self.exchange('connect', r'Connection successful', timeout=self.connect_timeout)
         output, _ = self.exchange('characteristics', '(?s)(?=.*' + CMD_UUID + ')(?=.*' + STATUS_UUID + ').+')
         found = re.findall(r'char value handle\s*[:=]\s*(0x[0-9a-f]+), uuid: ([0-9a-f-]+)', output)
         handles = {uuid: handle for handle, uuid in found}

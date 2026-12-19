@@ -1,0 +1,10 @@
+[Unit]
+Description=Reconnect Reef's saved keyboard
+After=bluetooth.service
+ConditionPathExists=/etc/reef/keyboard.address
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/systemctl --quiet is-active bluetooth.service
+ExecStart=/usr/local/bin/reef-keyboard
+TimeoutStartSec=20

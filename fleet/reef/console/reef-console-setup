@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+# The previous appliance left the panel at 1% brightness and sometimes blanked.
+panel=/sys/class/backlight/5e94000.dsi.0
+if [ -f "$panel/brightness" ]; then
+    printf 400 >"$panel/brightness"
+fi
+printf 0 >/sys/class/graphics/fb0/blank
+setterm --term linux --blank 0 --powersave off --powerdown 0 </dev/tty1 >/dev/tty1

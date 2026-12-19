@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the saved Grafo keyboard connection
+
+[Timer]
+OnBootSec=15
+OnUnitInactiveSec=60
+AccuracySec=5
+Unit=gadget-grafo.service
+
+[Install]
+WantedBy=timers.target

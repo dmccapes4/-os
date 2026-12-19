@@ -1,0 +1,43 @@
+#!/bin/sh
+# NetworkManager owns AP, DHCP, DNS and sharing. No polling supervisor.
+set -eu
+cell=reef-cellular
+ap=reef-hotspot
+active() {
+    nmcli -g NAME connection show --active | grep -Fxq "$1"
+}
+case "${1:-on}" in
+ on)
+    if active "$ap"; then
+        echo 'Reef hotspot is already on.'
+    else
+        echo 'Connecting cellular data...'
+        nmcli --wait 90 connection up "$cell"
+        nmcli radio wifi on
+        if ! nmcli --wait 30 connection up "$ap"; then
+            echo 'Hotspot startup failed; turning Wi-Fi and this data connection off.' >&2
+            nmcli radio wifi off
+            if active "$cell"; then nmcli connection down "$cell"; fi
+            exit 1
+        fi
+    fi
+    echo 'Wi-Fi network: Reef'
+    echo 'Use make hotspot-password to show the saved password.'
+    nmcli -f GENERAL.STATE,GENERAL.CONNECTION,IP4.ADDRESS device show wlan0
+    ;;
+ off)
+    if active "$ap"; then nmcli connection down "$ap"; fi
+    nmcli radio wifi off
+    if active "$cell"; then nmcli connection down "$cell"; fi
+    echo 'Hotspot off; Wi-Fi off. LTE registration and USB remain available.'
+    ;;
+ status)
+    nmcli radio wifi
+    nmcli -f NAME,TYPE,DEVICE connection show --active
+    nmcli -f GENERAL.STATE,GENERAL.CONNECTION,IP4.ADDRESS device show wlan0
+    ;;
+ password)
+    nmcli --show-secrets -g 802-11-wireless-security.psk connection show "$ap"
+    ;;
+ *) echo 'Use reef-hotspot on, off, status, or password.' >&2; exit 2 ;;
+esac

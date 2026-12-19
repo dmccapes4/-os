@@ -1,0 +1,68 @@
+#!/usr/bin/python3
+"""Remember a paired keyboard and reconnect using stock BlueZ."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+CONFIG = Path('/etc/gadget/grafo.address')
+
+def bluetooth(*args, timeout=20):
+    result = subprocess.run(['bluetoothctl', *args],
+                            text=True, capture_output=True, timeout=timeout+3)
+    if result.stdout.strip(): print(result.stdout.strip())
+    if result.stderr.strip(): print(result.stderr.strip(), file=sys.stderr)
+    if result.returncode:
+        raise RuntimeError('Bluetooth command failed: ' + args[0])
+    return result.stdout
+
+def main():
+    args = sys.argv[1:] or ['connect']
+    if args[0] == 'save' and len(args) == 2:
+        address = args[1].upper()
+        if not re.fullmatch(r'(?:[0-9A-F]{2}:){5}[0-9A-F]{2}', address):
+            raise ValueError('Expected a Bluetooth device address')
+        info = bluetooth('info', address)
+        if 'Paired: yes' not in info and 'Bonded: yes' not in info:
+            raise ValueError('Pair the keyboard first; refusing to save an unpaired device')
+        bluetooth('trust', address)
+        CONFIG.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
+        CONFIG.write_text(address + '\n')
+        CONFIG.chmod(0o644)
+        print('Grafo address saved; BlueZ retains the pairing keys privately.')
+        return
+    if args[0] not in ('connect', 'status', 'auto') or len(args) != 1:
+        raise ValueError('Use connect, status, or save ADDRESS')
+    if not CONFIG.exists():
+        raise ValueError('Grafo not saved yet. Pair it, then run sudo gadget-grafo save ADDRESS')
+    address = CONFIG.read_text().strip()
+    if not re.fullmatch(r'(?:[0-9A-F]{2}:){5}[0-9A-F]{2}', address):
+        raise ValueError('Invalid saved Grafo address')
+    if args[0] == 'status':
+        bluetooth('info', address); return
+    if args[0] == 'auto':
+        controller = subprocess.run(['bluetoothctl', 'show'], text=True,
+                                    capture_output=True, timeout=5)
+        if 'Powered: yes' not in controller.stdout:
+            return  # Respect an intentionally disabled radio.
+        current = subprocess.run(['bluetoothctl', 'info', address], text=True,
+                                 capture_output=True, timeout=5)
+        if 'Connected: yes' in current.stdout:
+            return
+    else:
+        bluetooth('power', 'on')
+    info = bluetooth('info', address)
+    if 'Connected: yes' in info:
+        print('Grafo already connected'); return
+    bluetooth('connect', address, timeout=15)
+    info = bluetooth('info', address)
+    if 'Connected: yes' not in info:
+        raise RuntimeError('Grafo is not connected. Wake it and try again; do not erase its pairing.')
+    print('Grafo connected')
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
+        print(str(error), file=sys.stderr)
+        raise SystemExit(1)

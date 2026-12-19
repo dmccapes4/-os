@@ -1,0 +1,17 @@
+[Unit]
+Wants=systemd-udev-settle.service
+Description=Reef cellular modem startup with private storage
+Requires=reef-rmtfs.service reef-tqftp.service
+After=reef-rmtfs.service reef-tqftp.service systemd-udev-settle.service
+Before=ModemManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/reef-radio start
+ExecStop=/usr/local/sbin/reef-radio stop
+TimeoutStartSec=45
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+[Unit]
+Wants=systemd-udev-settle.service
+Description=Reef modem storage from private files
+Requires=qrtr-ns.service
+After=qrtr-ns.service systemd-udev-settle.service
+ConditionPathExists=/dev/qcom_rmtfs_mem1
+
+[Service]
+ExecStart=/usr/bin/rmtfs -o /var/lib/reef/modem-storage
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

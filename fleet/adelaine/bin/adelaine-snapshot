@@ -1,0 +1,24 @@
+#!/usr/bin/python3
+"""Capture one complete USB camera still and refresh the local photo view."""
+import importlib.util
+from importlib.machinery import SourceFileLoader
+from pathlib import Path
+import fcntl, subprocess
+spec=importlib.util.spec_from_loader('capture',SourceFileLoader('capture','/usr/local/sbin/adelaine-camera-worker'))
+m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+base=m.BASE;base.mkdir(parents=True,exist_ok=True)
+with open(base/'capture.lock','w') as lock:
+    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    values=dict(line.split('=',1) for line in m.CONF.read_text().splitlines() if '=' in line and not line.startswith('#'))
+    device=subprocess.check_output(['/usr/local/sbin/adelaine-camera-device'],text=True).strip()
+    (base/'images').mkdir(exist_ok=True)
+    staging=base/'.frames';staging.mkdir(exist_ok=True)
+    m.publish(staging,recover=True)
+    ids=[int(p.stem) for p in (base/'images').glob('*.jpg') if p.stem.isdigit()]
+    first=max(int((base/'next_id').read_text()) if (base/'next_id').exists() else 1,max(ids,default=0)+1)
+    subprocess.run(m.capture_command(device,int(values.get('width','640')),int(values.get('height','480')),staging,first,1,once=True),check=True,timeout=20)
+    m.publish(staging)
+    if not (base/'images'/f'{first}.jpg').exists():raise RuntimeError('No complete photo produced')
+    print('Captured',base/'images'/f'{first}.jpg',flush=True)
+subprocess.run(['/usr/local/sbin/adelaine-device','screen-on'],check=True)
+subprocess.run(['systemctl','kill','--kill-who=main','--signal=SIGUSR1','adelaine-display.service'],check=True)

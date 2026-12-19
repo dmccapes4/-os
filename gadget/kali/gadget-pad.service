@@ -1,0 +1,14 @@
+[Unit]
+Description=GPi controller keyboard for the Linux console
+After=systemd-udevd.service
+
+[Service]
+ExecStart=/usr/local/bin/gadget-pad /dev/input/by-id/platform-noserial-event-joystick
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

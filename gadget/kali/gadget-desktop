@@ -1,0 +1,45 @@
+#!/bin/sh
+set -eu
+mkdir -p "$HOME/.local/state/gadget"
+exec >>"$HOME/.local/state/gadget/desktop.log" 2>&1
+trap 'rm -f "$XDG_RUNTIME_DIR/gadget-input-mode"' EXIT HUP INT TERM
+export QT_QPA_PLATFORM=xcb
+export QT_AUTO_SCREEN_SCALE_FACTOR=0
+export GDK_SCALE=1
+export GDK_DPI_SCALE=1
+xsetroot -solid '#20242b'
+xset s 300
+xset +dpms
+xset dpms 0 0 300
+xfwm4 --compositor=off &
+xfsettingsd --replace --daemon
+# Explicit symbols for the detached navigation device; evdev may name these multimedia keys.
+xmodmap -e "keycode 191 = F13" -e "keycode 192 = F14" -e "keycode 193 = F15" -e "keycode 194 = F16" -e "keycode 195 = F17"
+# Explicitly bind only our three controller keys; keep other desktop shortcuts.
+xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/override --create -t bool -s true
+for binding in F12:menu F11:keyboard F10:back; do
+    key=${binding%%:*}
+    action=${binding#*:}
+    xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/$key" --create -t string -s "/usr/local/bin/gadget-menu $action"
+done
+xfconf-query -c xfwm4 -p /general/use_compositing --create -t bool -s false
+gsettings set org.onboard layout Compact
+gsettings set org.onboard start-minimized true
+gsettings set org.onboard show-status-icon false
+gsettings set org.onboard show-tooltips false
+gsettings set org.onboard.auto-show enabled false
+gsettings set org.onboard.typing-assistance.word-suggestions enabled false
+gsettings set org.onboard.window docking-enabled true
+gsettings set org.onboard.window docking-shrink-workarea true
+gsettings set org.onboard.window docking-edge bottom
+gsettings set org.onboard.window.landscape dock-height 200
+gsettings set org.onboard.window.landscape dock-width 640
+gsettings set org.onboard.window.landscape dock-expand true
+gsettings set org.onboard.scanner mode Directed
+gsettings set org.onboard.scanner device-name 'FEED:4751:4'
+gsettings set org.onboard.scanner device-detach true
+gsettings set org.onboard.scanner device-key-map '{65482: 1, 65483: 2, 65484: 3, 65485: 4, 65486: 5}'
+gsettings set org.onboard.scanner feedback-flash false
+gsettings set org.onboard.scanner enabled true
+onboard &
+/usr/local/bin/gadget-menu

@@ -27,6 +27,7 @@ shell_on_exit() {
 	exec /bin/bash -l
 }
 trap shell_on_exit INT
+trap 'render "$(latest_image)"' USR1
 
 latest_image() {
 	local id
@@ -70,7 +71,7 @@ write_overlay() {
 		printf 'Wi-Fi: %.22s\n' "$ssid"
 		printf 'IP: %s  BT: %s\n' "${ip:-none}" "$ble"
 		printf '%s\n' "${image##*/}"
-		printf 'Ctrl+C: terminal\n'
+		printf 'Ctrl+Enter: photo | Ctrl+C: terminal\n'
 	} > "$TEXT"
 }
 

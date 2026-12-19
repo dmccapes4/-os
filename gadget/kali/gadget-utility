@@ -1,0 +1,28 @@
+#!/bin/sh
+# Inspectable utility entry points. Arguments are passed without shell evaluation.
+set -eu
+action=${1:-status}
+shift || true
+case "$action" in
+    terminal) exec bash ;;
+    processes) exec htop ;;
+    editor) exec nano -- "${1:-$HOME/notes.txt}" ;;
+    files) exec thunar "${1:-$HOME}" ;;
+    adelaine) exec sudo -n /usr/local/bin/gadget-adelaine status ;;
+    grafo) exec sudo -n /usr/local/bin/gadget-grafo connect ;;
+    grafo-status) exec /usr/local/bin/gadget-grafo status ;;
+    bluetooth) exec bluetoothctl ;;
+    ble-scan) bluetoothctl --timeout 12 scan on; bluetoothctl devices ;;
+    status) hostname; uptime; free -h; df -h /; ip -brief address; rfkill list ;;
+    network) ip -brief address; ip route; ss -tun ;;
+    wifi) exec sudo -n /usr/local/bin/gadget-wifi scan ;;
+    logs) exec sudo -n journalctl -b -p warning --no-pager ;;
+    services) systemctl --failed --no-pager; systemctl list-units --type=service --state=running --no-pager ;;
+    storage) df -h; lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINTS ;;
+    ssh) case "${1:-}" in ''|-*) echo 'Enter user@host, without options.' >&2; exit 2;; esac; exec ssh -- "$1" ;;
+    ping) case "${1:-}" in ''|-*) echo 'Enter a hostname or IP address.' >&2; exit 2;; esac; exec ping -c 4 -- "$1" ;;
+    git) exec git -C "${1:-$HOME}" status ;;
+    updates) exec apt list --upgradable ;;
+    help) exec make -s -C /home/kali help ;;
+    *) echo "Unknown utility: $action" >&2; exit 2 ;;
+esac

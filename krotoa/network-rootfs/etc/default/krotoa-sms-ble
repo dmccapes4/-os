@@ -1,0 +1,9 @@
+# Installed values are written by krotoa/tools/install_sms_ble.py.
+# The service refuses to start until BLE_ADDRESS is an explicit device address.
+BLE_ADDRESS=
+MODEM=any
+SMS_TRIGGER=hey
+SMS_REPLY=sup
+POLL_SECONDS=3
+BLE_RECONNECT_SECONDS=10
+

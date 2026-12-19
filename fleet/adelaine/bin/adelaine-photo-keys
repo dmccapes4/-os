@@ -1,0 +1,30 @@
+#!/usr/bin/python3
+"""Ctrl+Enter in the local photo viewer; no keyboard grab or Wi-Fi dependency."""
+from pathlib import Path
+import selectors,struct,subprocess
+EVENT=struct.Struct('@llHHI')
+selector=selectors.DefaultSelector();devices={};ctrl=set()
+while True:
+    for path in Path('/dev/input').glob('event*'):
+        try:
+            name=(Path('/sys/class/input')/path.name/'device/name').read_text().lower()
+            if 'keyboard' not in name or str(path) in devices:continue
+            stream=open(path,'rb',buffering=0);devices[str(path)]=stream;selector.register(stream,selectors.EVENT_READ)
+        except OSError:continue
+    for key,_ in selector.select(timeout=5):
+        try:
+            data=key.fileobj.read(EVENT.size)
+            if len(data)!=EVENT.size:raise OSError('keyboard disconnected')
+            _,_,kind,code,value=EVENT.unpack(data)
+            if kind!=1:continue
+            token=(key.fd,code)
+            if code in (29,97):
+                if value:ctrl.add(token)
+                else:ctrl.discard(token)
+            if code in (28,96) and value==1 and any(fd==key.fd for fd,_ in ctrl):
+                pid=subprocess.check_output(['systemctl','show','-p','MainPID','--value','adelaine-display.service'],text=True).strip()
+                if pid!='0' and b'adelaine-display' in Path('/proc',pid,'cmdline').read_bytes():
+                    subprocess.run(['/usr/local/sbin/adelaine-snapshot'],check=False)
+        except OSError:
+            fd=key.fd;selector.unregister(key.fileobj);devices.pop(key.fileobj.name,None);key.fileobj.close()
+            ctrl={entry for entry in ctrl if entry[0]!=fd}

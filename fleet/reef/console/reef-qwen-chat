@@ -1,0 +1,14 @@
+#!/bin/sh
+# The model and inference engine are local files. No endpoint or server.
+set -eu
+engine=/usr/local/lib/reef/llama-completion
+model=/var/lib/reef/models/Qwen3-0.6B-Q4_K_M.gguf
+[ -x "$engine" ] && [ -r "$model" ] || {
+    echo 'Local Qwen engine/model missing; see ~/README.md.' >&2
+    exit 1
+}
+echo 'Qwen3-0.6B — on-device chat. Ctrl+D exits; Ctrl+C interrupts a reply.'
+exec "$engine" -m "$model" --conversation --jinja --offline --reasoning off \
+    --simple-io --threads 4 --ctx-size 2048 --n-predict 256 \
+    --temp 0.6 --log-verbosity 1 \
+    --system-prompt 'Answer clearly and concisely. Ask for clarification when essential.' "$@"

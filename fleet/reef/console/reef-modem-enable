@@ -1,0 +1,20 @@
+#!/bin/sh
+# ModemManager starts after the radio; enable normal service once it appears.
+set -eu
+attempt=0
+while [ "$attempt" -lt 90 ]; do
+    listing=$(mmcli -L)
+    modem=$(printf '%s\n' "$listing" | grep -oE '/org/freedesktop/ModemManager1/Modem/[0-9]+' | head -1) || true
+    if [ -n "$modem" ]; then
+        state=$(mmcli -m "$modem" -K | sed -n 's/^modem.generic.state[[:space:]]*:[[:space:]]*//p')
+        case "$state" in
+            registered|connected|searching|enabled) echo "Modem already enabled ($state)."; exit 0 ;;
+            initializing|unknown) sleep 1; attempt=$((attempt + 1)); continue ;;
+        esac
+        exec mmcli -m "$modem" --enable
+    fi
+    attempt=$((attempt + 1))
+    sleep 1
+done
+echo 'No ready modem appeared within 90 seconds; inspect reef-radio and ModemManager.' >&2
+exit 1

@@ -1,0 +1,99 @@
+#!/usr/bin/python3
+"""Utility list rendered by stock dialog in the current terminal."""
+import json
+import os
+import subprocess
+
+ITEMS = [
+    ('shell', 'Shell / return to terminal'),
+    ('wifi', 'Wi-Fi: scan nearby networks'),
+    ('adelaine', 'Adelaine: connect over BLE / status'),
+    ('grafo', 'Grafo keyboard: connect'),
+    ('grafo-status', 'Grafo keyboard: status'),
+    ('bluetooth', 'Bluetooth: manage and pair'),
+    ('ble-scan', 'Bluetooth: scan nearby'),
+    ('ssh', 'SSH: connect to a host'),
+    ('editor', 'Notes: nano'),
+    ('processes', 'Processes: htop'),
+    ('status', 'System status'),
+    ('network', 'Addresses, routes and connections'),
+    ('ping', 'Ping a host'),
+    ('logs', 'Boot warnings and errors'),
+    ('services', 'Running and failed services'),
+    ('storage', 'Storage and free space'),
+    ('updates', 'Available package updates'),
+    ('help', 'Make utility help'),
+    ('power', 'Reboot / shutdown'),
+]
+
+def dialog(*args):
+    result = subprocess.run(['dialog', '--stdout', '--no-mouse', '--no-shadow',
+        '--title', 'Gadget utilities', '--ok-label', 'START', '--cancel-label', 'Back',
+        *args], text=True, stdout=subprocess.PIPE)
+    return result.stdout if result.returncode == 0 else None
+
+def pause(message='START: return to menu'):
+    dialog('--msgbox', message, '8', '58')
+
+def run(action, *args):
+    subprocess.run(['clear'])
+    result = subprocess.run(['/usr/local/bin/gadget-utility', action, *args])
+    print(f'\nExit status: {result.returncode}. START returns to the menu.', flush=True)
+    # Leave output visible; Enter from START ends the pause.
+    try:
+        input()
+    except EOFError:
+        pass
+
+def wifi():
+    result = subprocess.run(['sudo', '-n', '/usr/local/bin/gadget-wifi', 'scan'], capture_output=True, text=True)
+    try:
+        networks = json.loads(result.stdout)
+    except ValueError:
+        pause(result.stderr or result.stdout or 'Wi-Fi scan failed'); return
+    if isinstance(networks, dict):
+        pause(networks.get('error', str(networks))); return
+    rows = []
+    for index, row in enumerate(networks):
+        marker = 'connected' if row['connected'] else 'saved' if row['saved'] else 'new'
+        rows.extend([str(index), f"{row['ssid']} ({row['signal']} dBm, {marker})"])
+    if not rows:
+        pause('No networks found.'); return
+    selected = dialog('--menu', 'All nearby networks. SELECT returns.', '20', '66', '12', *rows)
+    if selected is None:
+        return
+    row = networks[int(selected)]
+    if row['connected']:
+        pause('Already connected to ' + row['ssid']); return
+    data = {'ssid': row['ssid'], 'flags': row['flags']}
+    if not row['saved'] and any(s in row['flags'] for s in ('WPA', 'RSN', 'SAE', 'WEP')):
+        password = dialog('--insecure', '--passwordbox', 'Password for ' + row['ssid'] + '\nRequires a physical keyboard or SSH for text entry.', '10', '66')
+        if password is None: return
+        data['password'] = password
+    elif not row['saved']:
+        if dialog('--yesno', 'Connect to open network ' + row['ssid'] + '?', '8', '60') is None: return
+    result = subprocess.run(['sudo', '-n', '/usr/local/bin/gadget-wifi', 'join'], input=json.dumps(data), text=True, capture_output=True)
+    try:
+        answer = json.loads(result.stdout)
+        pause(answer.get('error', answer.get('message', str(answer))) + '\nRescan to verify connection.')
+    except ValueError:
+        pause(result.stderr or result.stdout or 'Connection failed')
+
+def main():
+    while True:
+        args = [value for item in ITEMS for value in item]
+        action = dialog('--menu', 'D-pad: scroll   START: open   SELECT: back', '22', '66', '15', *args)
+        if action is None or action == 'shell':
+            subprocess.run(['clear']); return 0
+        if action == 'wifi': wifi()
+        elif action in ('ssh', 'ping'):
+            target = dialog('--inputbox', 'Enter user@host:' if action == 'ssh' else 'Enter hostname or IP:', '10', '60')
+            if target: run(action, target)
+        elif action == 'power':
+            choice = dialog('--menu', 'Power', '12', '50', '3', 'back', 'Back', 'reboot', 'Reboot', 'poweroff', 'Shut down')
+            if choice in ('reboot', 'poweroff') and dialog('--defaultno', '--yesno', 'Confirm ' + choice + '?', '8', '50') is not None:
+                subprocess.run(['sudo', '-n', 'systemctl', choice])
+        else: run(action)
+
+if __name__ == '__main__':
+    raise SystemExit(main())

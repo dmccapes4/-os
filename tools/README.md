@@ -15,6 +15,7 @@ Operator and bench scripts for provisioning `onyx` (`valseir`), bridging Etherne
 | `valseir_kyrios_serial.py` | Python serial line client for talking to `kyrios` over UART |
 | `valseir_eth_check.py` / `valseir_eth_send.py` | Raw/link Ethernet connectivity probes from `valseir` |
 | `ssh_run.py` | Non-interactive SSH command helper |
+| `build_reef_key_rescue.py` | Re-key the reviewed Reef RAM rescue without flashing or mounting phone storage |
 
 ## Earlier Linux / toolchain bring-up scripts (historical)
 
