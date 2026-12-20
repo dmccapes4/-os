@@ -16,7 +16,7 @@ for name in adelaine-camera-worker adelaine-camera-device adelaine-camera-test a
     put "bin/$name" "/usr/local/sbin/$name" 755
 done
 put systemd/adelaine-camera.path /etc/systemd/system/adelaine-camera.path 644
-put systemd/adelaine-camera.service /etc/systemd/system/adelaine-camera.service 644
+put systemd/adelaine-camera-worker.service /etc/systemd/system/adelaine-camera.service 644
 put etc/90-adelaine-camera.rules /etc/udev/rules.d/90-adelaine-camera.rules 644
 put Makefile /scripts/adelaine.mk 644
 if [[ ! -f /scripts/Makefile ]]; then

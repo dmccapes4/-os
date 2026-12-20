@@ -1,0 +1,20 @@
+{
+  "target": "ZL8324ZNRK",
+  "address": "02:4B:52:43:00:04",
+  "factory_address": false,
+  "installed": true,
+  "unit_tests_passed": 4,
+  "fresh_uart_rebind_then_service_start": "passed",
+  "helper_repeat_preserves_identity": "passed",
+  "service_enabled": true,
+  "service_active": true,
+  "powered_at_completion": true,
+  "alias": "Krotoa",
+  "full_phone_reboot_tested": false,
+  "image_rebuilt": false,
+  "files": {
+    "rootfs/usr/local/sbin/krotoa-bluetooth-address": "3c44b6b0016abb91c83318edde20a604b42ac843b5e606abd15349ed1582641c",
+    "rootfs/etc/default/krotoa-bluetooth": "99a883fd43bbef45f8f5569cdb42b4181307e690100ea6fdaef6fec3ab081554",
+    "rootfs/etc/systemd/system/bluetooth.service.d/20-krotoa-address.conf": "ee606218ba98c25b4e791c4990ab7f196164b0c4fbb79cb8789997ea2bc55709"
+  }
+}

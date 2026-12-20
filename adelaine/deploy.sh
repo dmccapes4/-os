@@ -41,7 +41,7 @@ tar -C "$ROOT" -czf - \
 	systemd/adelaine-capture.service \
 	systemd/adelaine-capture.timer \
 	systemd/adelaine-camera.path \
-	systemd/adelaine-camera.service \
+	systemd/adelaine-camera-worker.service \
 	systemd/adelaine-ble.service \
 	systemd/adelaine-boot.service \
 	systemd/adelaine-visit.service \
@@ -79,7 +79,7 @@ install -m 755 /tmp/adelaine-deploy/bin/adelaine-grafo-pair /usr/local/sbin/adel
 install -m 644 /tmp/adelaine-deploy/systemd/adelaine-capture.service /etc/systemd/system/adelaine-capture.service
 install -m 644 /tmp/adelaine-deploy/systemd/adelaine-capture.timer /etc/systemd/system/adelaine-capture.timer
 install -m 644 /tmp/adelaine-deploy/systemd/adelaine-camera.path /etc/systemd/system/adelaine-camera.path
-install -m 644 /tmp/adelaine-deploy/systemd/adelaine-camera.service /etc/systemd/system/adelaine-camera.service
+install -m 644 /tmp/adelaine-deploy/systemd/adelaine-camera-worker.service /etc/systemd/system/adelaine-camera.service
 install -m 644 /tmp/adelaine-deploy/systemd/adelaine-ble.service /etc/systemd/system/adelaine-ble.service
 install -m 644 /tmp/adelaine-deploy/systemd/adelaine-boot.service /etc/systemd/system/adelaine-boot.service
 install -m 644 /tmp/adelaine-deploy/systemd/adelaine-visit.service /etc/systemd/system/adelaine-visit.service

@@ -11,7 +11,7 @@
     </application>
     <application name="krotoa-touch">
       <decor>no</decor><layer>above</layer><focus>no</focus>
-      <position force="yes"><x>0</x><y>920</y></position>
+      <!-- SDL positions the panel using its measured height and screen size. -->
     </application>
   </applications>
 </openbox_config>

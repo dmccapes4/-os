@@ -1,0 +1,79 @@
+#!/usr/bin/python3
+"""A bounded hotspot visit; systemd restores the prior network on every exit."""
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+import fcntl
+
+STATE = Path('/run/adelaine-visit.json')
+NET = '/usr/local/sbin/adelaine-net'
+UNIT = 'adelaine-visit.service'
+
+
+def run(*args, timeout=65, check=True):
+    return subprocess.run(args, capture_output=True, text=True, timeout=timeout, check=check)
+
+
+def main():
+    op = sys.argv[1]
+    if op == 'run':
+        run(NET, 'connect', 'hotspot')
+        while True:
+            time.sleep(3600)
+    elif op == 'restore':
+        if STATE.exists():
+            state = json.loads(STATE.read_text())
+            previous = state.get('previous_ssid')
+            # Compatibility for a visit started before this update.
+            if previous is None and state.get('previous') == 'home':
+                previous = 'home'
+            if previous:
+                result = run(NET, 'connect', previous, check=False)
+                if result.returncode:
+                    # The old AP may be gone. Resume ordinary saved-network roaming.
+                    run(NET, 'auto')
+            else:
+                run(NET, 'disconnect')
+            STATE.unlink(missing_ok=True)
+    else:
+        token = sys.argv[2]
+        if not re.fullmatch(r'[a-f0-9]{8}', token):
+            raise ValueError('invalid visit token')
+        with open('/run/adelaine-visit.lock', 'w') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if op == 'begin':
+                if STATE.exists():
+                    raise ValueError('another visit is active')
+                status = dict(line.split('=', 1) for line in run('wpa_cli', '-i', 'wlan0', 'status').stdout.splitlines() if '=' in line)
+                if status.get('ssid') == 'Krotoa':
+                    raise ValueError('hotspot already in use')
+                previous = status.get('ssid') if status.get('wpa_state') == 'COMPLETED' else None
+                STATE.write_text(json.dumps({'token': token, 'previous_ssid': previous}))
+                try:
+                    run('systemctl', 'start', '--no-block', UNIT)
+                except Exception:
+                    STATE.unlink(missing_ok=True)
+                    raise
+                print('ok visit ' + token)
+            elif op in ('end', 'end-async'):
+                if STATE.exists() and json.loads(STATE.read_text())['token'] != token:
+                    raise ValueError('visit token mismatch')
+                if op == 'end-async':
+                    run('systemctl', 'stop', '--no-block', UNIT, timeout=8)
+                    print('ok returning ' + token, flush=True)
+                else:
+                    run('systemctl', 'stop', UNIT, timeout=80)
+                    print('ok returned ' + token)
+            else:
+                raise ValueError('unknown visit command')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except Exception as exc:
+        print(f'err visit {exc}', file=sys.stderr)
+        sys.exit(1)

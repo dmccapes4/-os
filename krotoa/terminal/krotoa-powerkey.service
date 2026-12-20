@@ -1,0 +1,13 @@
+[Unit]
+Description=Krotoa physical Power button handler (wake from Black Hotspot / 3s hold poweroff)
+After=systemd-udevd.service multi-user.target
+ConditionPathExists=/sys/firmware/devicetree/base/serial-number
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/krotoa-powerkey
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+[Unit]
+Description=Krotoa Off-Mode USB Battery Charging Target
+DefaultDependencies=no
+Requires=sysinit.target krotoa-modules.service krotoa-offcharge.service
+After=sysinit.target krotoa-modules.service
+AllowIsolate=yes

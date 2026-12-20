@@ -1,0 +1,23 @@
+[Unit]
+Description=Krotoa Touch Terminal + Standard Keyboard + Qwen Chat
+After=systemd-user-sessions.service krotoa-modules.service krotoa-console.service krotoa-usb.service krotoa-hotspot.service
+Wants=krotoa-console.service
+Conflicts=getty@tty1.service
+
+[Service]
+Type=simple
+RuntimeDirectory=krotoa-terminal
+RuntimeDirectoryMode=0755
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+TTYVTDisallocate=yes
+ExecStart=/usr/local/sbin/krotoa-ui
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

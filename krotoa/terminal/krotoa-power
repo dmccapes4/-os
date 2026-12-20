@@ -1,0 +1,150 @@
+#!/usr/bin/python3
+"""Krotoa clean shutdown & warm-reboot controller (zero auto-reboot)."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def read_text(path: str, default: str = "") -> str:
+    try:
+        return Path(path).read_text(encoding="utf-8", errors="replace").strip()
+    except OSError:
+        return default
+
+
+def ensure_root(argv: list[str]) -> None:
+    if os.geteuid() != 0:
+        os.execvp("sudo", ["sudo", "-n", "/usr/local/sbin/krotoa-power", *argv])
+
+
+def detach_if_in_terminal_cgroup(argv: list[str]) -> bool:
+    if os.environ.get("KROTOA_DETACHED") == "1":
+        return False
+    cg = read_text("/proc/self/cgroup")
+    if "krotoa-terminal.service" in cg:
+        subprocess.run(
+            [
+                "/usr/bin/systemd-run",
+                "--quiet",
+                "--collect",
+                "--no-block",
+                "--setenv=KROTOA_DETACHED=1",
+                "/usr/local/sbin/krotoa-power",
+                *argv,
+            ],
+            check=True,
+        )
+        return True
+    return False
+
+
+def enforce_no_autoreboot_guards() -> None:
+    for p, val in (
+        ("/proc/sys/kernel/panic", "0"),
+        ("/proc/sys/kernel/panic_on_oops", "0"),
+        ("/proc/sys/kernel/hung_task_panic", "0"),
+    ):
+        try:
+            Path(p).write_text(f"{val}\n", encoding="ascii")
+        except OSError:
+            pass
+
+
+def blank_display_fast() -> None:
+    for bl in Path("/sys/class/backlight").glob("*"):
+        for name, val in (("brightness", "0"), ("bl_power", "4")):
+            try:
+                (bl / name).write_text(f"{val}\n", encoding="ascii")
+            except OSError:
+                pass
+    try:
+        Path("/sys/class/graphics/fb0/blank").write_text("4\n", encoding="ascii")
+    except OSError:
+        pass
+
+
+def get_status() -> dict[str, object]:
+    black_state = Path("/run/krotoa-black-hotspot.json")
+    black_mode = "off"
+    if black_state.exists():
+        try:
+            black_mode = json.loads(black_state.read_text()).get("mode", "hotspot")
+        except Exception:
+            black_mode = "hotspot"
+    cmdline = read_text("/proc/cmdline")
+    if "krotoa.bootmode=charger" in cmdline:
+        black_mode = "offcharge"
+    return {
+        "reboot_mode": read_text("/sys/kernel/reboot/mode", "unknown"),
+        "kernel_panic_sec": read_text("/proc/sys/kernel/panic", "unknown"),
+        "black_mode": black_mode,
+        "battery_capacity": read_text("/sys/class/power_supply/cw2217-battery/capacity", "unknown"),
+        "charger_status": read_text("/sys/class/power_supply/bq25890-charger-0/status", "unknown"),
+        "charger_online": read_text("/sys/class/power_supply/bq25890-charger-0/online", "0") == "1",
+    }
+
+
+def do_poweroff() -> int:
+    enforce_no_autoreboot_guards()
+    # Stop UI first and blank panel so user immediately sees Krotoa power down cleanly
+    subprocess.run(["/bin/systemctl", "stop", "krotoa-terminal.service"], check=False, timeout=10)
+    blank_display_fast()
+    os.sync()
+    rc = subprocess.run(["/bin/systemctl", "poweroff", "--no-wall"], check=False).returncode
+    return rc
+
+
+def do_reboot() -> int:
+    enforce_no_autoreboot_guards()
+    # SM6225 fogona requires warm PMIC PON reset; cold PSCI reset hangs in firmware
+    try:
+        Path("/sys/kernel/reboot/mode").write_text("warm\n", encoding="ascii")
+    except OSError:
+        pass
+    subprocess.run(["/bin/systemctl", "stop", "krotoa-terminal.service"], check=False, timeout=10)
+    blank_display_fast()
+    os.sync()
+    rc = subprocess.run(["/bin/systemctl", "reboot", "--no-wall"], check=False).returncode
+    return rc
+
+
+def main() -> int:
+    args = sys.argv[1:] or ["status"]
+    cmd = args[0].lower()
+
+    if cmd == "status":
+        st = get_status()
+        if "--json" in args:
+            print(json.dumps(st))
+        else:
+            print(
+                f"mode={st['black_mode']} reboot_mode={st['reboot_mode']} "
+                f"panic={st['kernel_panic_sec']} battery={st['battery_capacity']}% "
+                f"charger_online={st['charger_online']} ({st['charger_status']})"
+            )
+        return 0
+
+    if cmd in ("off", "poweroff", "shutdown", "halt"):
+        ensure_root(args)
+        if detach_if_in_terminal_cgroup(args):
+            print("Krotoa shutting down cleanly...")
+            return 0
+        return do_poweroff()
+
+    if cmd in ("reboot", "restart"):
+        ensure_root(args)
+        if detach_if_in_terminal_cgroup(args):
+            print("Krotoa rebooting cleanly (warm reset)...")
+            return 0
+        return do_reboot()
+
+    sys.stderr.write("Usage: krotoa-power [status [--json] | off | reboot]\n")
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

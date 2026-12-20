@@ -1,0 +1,122 @@
+#!/bin/bash
+# Render the latest Adelaine camera frame directly to the SPI framebuffer.
+# This intentionally avoids pygame/X11: ffmpeg produces one RGB565 frame and
+# the kernel framebuffer displays it. Ctrl+C exits the viewer into a shell.
+set -u
+
+FB=${ADELAINE_FRAMEBUFFER:-/dev/fb1}
+SYS=/sys/class/graphics/${FB##*/}
+IFS=, read -r WIDTH HEIGHT < "$SYS/virtual_size"
+DEPTH=$(cat "$SYS/bits_per_pixel")
+STRIDE=$(cat "$SYS/stride")
+if [[ "$DEPTH" != 16 || "$STRIDE" != "$((WIDTH * 2))" ]]; then
+	echo "Unsupported framebuffer layout: ${WIDTH}x${HEIGHT}, ${DEPTH} bits, stride $STRIDE" >&2
+	exit 1
+fi
+ROOT=/var/lib/adelaine
+IMAGES="$ROOT/images"
+TMP=${TMPDIR:-/run}/adelaine-display
+RAW="$TMP/frame.rgb565"
+TEXT="$TMP/overlay.txt"
+FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+
+mkdir -p "$TMP"
+
+shell_on_exit() {
+	printf '\033c'
+	exec /bin/bash -l
+}
+trap shell_on_exit INT
+
+latest_image() {
+	local id
+	if [[ -r "$ROOT/latest_id" ]]; then
+		read -r id < "$ROOT/latest_id" || id=
+		if [[ "$id" =~ ^[0-9]+$ && -s "$IMAGES/$id.jpg" ]]; then
+			printf '%s\n' "$IMAGES/$id.jpg"
+			return 0
+		fi
+	fi
+	find "$IMAGES" -maxdepth 1 -type f -name '*.jpg' -printf '%T@ %p\n' 2>/dev/null |
+		sort -nr | sed -n '1s/^[^ ]* //p'
+}
+
+wifi_name() {
+	local ssid
+	ssid=$(timeout 2 wpa_cli -i wlan0 status 2>/dev/null | sed -n 's/^ssid=//p' || true)
+	if [[ -n "$ssid" ]]; then printf '%s' "$ssid"; else printf 'offline'; fi
+}
+
+ip_address() {
+	ip -4 -o addr show dev wlan0 2>/dev/null | awk '{sub(/\/.*/, "", $4); print $4; exit}'
+}
+
+ble_state() {
+	if systemctl is-active --quiet bluetooth.service; then
+		if timeout 2 bluetoothctl show 2>/dev/null | grep -q 'Powered: yes'; then
+			printf 'on'
+		else
+			printf 'ready'
+		fi
+	else
+		printf 'off'
+	fi
+}
+
+write_overlay() {
+	local image=$1 ip=$2 ssid=$3 ble=$4
+	{
+		printf 'Adelaine  %s\n' "$(date '+%H:%M')"
+		printf 'Wi-Fi: %.22s\n' "$ssid"
+		printf 'IP: %s  BT: %s\n' "${ip:-none}" "$ble"
+		printf '%s\n' "${image##*/}"
+		printf 'Ctrl+C: terminal\n'
+	} > "$TEXT"
+}
+
+render() {
+	local image=$1
+	local ip ssid ble
+	ip=$(ip_address)
+	ssid=$(wifi_name)
+	ble=$(ble_state)
+	write_overlay "$image" "$ip" "$ssid" "$ble"
+	local input=(-i "$image")
+	if [[ ! -s "$image" ]]; then
+		input=(-f lavfi -i "color=c=0x183044:s=${WIDTH}x${HEIGHT}")
+	fi
+	if ! ffmpeg -nostdin -hide_banner -loglevel error -y "${input[@]}" \
+		-vf "scale=${WIDTH}:$((HEIGHT - 104)):force_original_aspect_ratio=decrease,pad=${WIDTH}:${HEIGHT}:(ow-iw)/2:104+(oh-104-ih)/2:color=black,drawtext=fontfile=${FONT}:textfile=${TEXT}:expansion=none:fontcolor=white:fontsize=12:line_spacing=4:x=12:y=12" \
+		-frames:v 1 -f rawvideo -pix_fmt rgb565le "$RAW"; then
+		return 1
+	fi
+	dd if="$RAW" of="$FB" bs=$((WIDTH * HEIGHT * 2)) count=1 status=none
+}
+
+if [[ ! -e "$FB" ]]; then
+	echo "Adelaine display unavailable: $FB is missing" >&2
+	echo "Connect the SPI display, then reboot or run this command again." >&2
+	exec /bin/bash -l
+fi
+
+while :; do
+    if [[ -e /run/adelaine-screen-off ]]; then
+        if IFS= read -rsn1 -t 30 wake; then
+            /usr/local/sbin/adelaine-device screen-on
+        fi
+        continue
+    fi
+	image=$(latest_image || true)
+	if [[ -n "$image" && -s "$image" ]]; then
+		render "$image" || render 'Image decode failed'
+	else
+		if ! detail=$(/usr/local/sbin/adelaine-camera-device 2>&1); then
+			render "$detail"
+		elif ! systemctl is-active --quiet adelaine-camera.service; then
+			render 'Camera stopped: make camera-start'
+		else
+			render 'No photo yet: make camera-logs'
+		fi
+	fi
+	sleep 5
+done

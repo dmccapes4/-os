@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-10T03:49:25.899943+00:00",
+  "verification": "Compared every expanded sparse byte to raw image; full logical SHA256 recorded",
+  "entries": [
+    {
+      "raw": "/home/dylanmccapes/dev/star_learning/kangaroo_park/device_build/linux/recovery/kangaroo-rootfs-reef-recovered-16g.ext4",
+      "sparse": "/home/dylanmccapes/dev/star_learning/kangaroo_park/device_build/linux/artifacts/kangaroo-rootfs-reef-recovered-16g.sparse.img",
+      "equal": true,
+      "expanded_sha256": "c9943d366bda5b9bac2affc660f67729e557d29549f57e0c32800b973c8543fc",
+      "logical_bytes": 17179869184,
+      "allocated_bytes": 9404899328,
+      "action": "remove redundant raw image; retain byte-equivalent Android sparse image",
+      "removed": true
+    },
+    {
+      "raw": "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/base-20261207-r2/krotoa-bookworm-4g.ext4",
+      "sparse": "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/base-20261207-r2/krotoa-bookworm-4g.sparse.img",
+      "equal": true,
+      "expanded_sha256": "fbf785026c8ad844731a3d541c624a2eae707b65e048443330a49da02594b33a",
+      "logical_bytes": 4294967296,
+      "allocated_bytes": 557498368,
+      "action": "remove redundant raw image; retain byte-equivalent Android sparse image",
+      "removed": true
+    },
+    {
+      "raw": "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/base-20261207-r3/krotoa-bookworm-4g.ext4",
+      "sparse": "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/base-20261207-r3/krotoa-bookworm-4g.sparse.img",
+      "equal": true,
+      "expanded_sha256": "775a3bfe5248ff08ae98fec1841d71f196ea12db16181e0ec204bbf02f8e3966",
+      "logical_bytes": 4294967296,
+      "allocated_bytes": 557584384,
+      "action": "remove redundant raw image; retain byte-equivalent Android sparse image",
+      "removed": true
+    },
+    {
+      "raw": "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/base-20261207-r4/krotoa-bookworm-4g.ext4",
+      "sparse": "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/base-20261207-r4/krotoa-bookworm-4g.sparse.img",
+      "equal": true,
+      "expanded_sha256": "6d7b71b42fd3fa29b083f82259fa40e409ddebf299a78ac70624c06424a49819",
+      "logical_bytes": 4294967296,
+      "allocated_bytes": 557588480,
+      "action": "remove redundant raw image; retain byte-equivalent Android sparse image",
+      "removed": true
+    },
+    {
+      "raw": "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/base-20261207/krotoa-bookworm-4g.ext4",
+      "sparse": "/home/dylanmccapes/dev/kyrios-os/krotoa/artifacts/base-20261207/krotoa-bookworm-4g.sparse.img",
+      "equal": true,
+      "expanded_sha256": "80c1d5b62379d4aaa3ca0fb3392708fcc0a922da564eb0504e089ace9f8ddc42",
+      "logical_bytes": 4294967296,
+      "allocated_bytes": 555720704,
+      "action": "remove redundant raw image; retain byte-equivalent Android sparse image",
+      "removed": true
+    }
+  ],
+  "allocated_bytes_to_reclaim": 11633291264,
+  "status": "completed"
+}

@@ -5,6 +5,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PAD_CANDIDATES=(
+	"$HOME/kyrios-os/gadget/handheld/pad/radio_deck.py"
 	/opt/gpi-pad/radio_deck.py
 	"${SCRIPT_DIR}/../pad/radio_deck.py"
 )

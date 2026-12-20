@@ -1,0 +1,14 @@
+[Unit]
+Description=Adelaine scheduled JPEG capture
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/adelaine-camera-worker
+Restart=on-failure
+RestartSec=5
+ExecCondition=/usr/local/sbin/adelaine-camera-device
+TimeoutStopSec=10
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

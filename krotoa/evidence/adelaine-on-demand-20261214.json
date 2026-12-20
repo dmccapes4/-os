@@ -1,0 +1,48 @@
+{
+  "checked_at": "2026-12-15T02:29:34.963687+00:00",
+  "local_date": "2026-12-14",
+  "final_cycle": {
+    "started_at_utc": "2026-12-15T02:28:15Z",
+    "finished_at_utc": "2026-12-15T02:28:34Z",
+    "status": "complete",
+    "photo": {
+      "id": "791",
+      "bytes": 13537,
+      "sha256": "bcdee69849af0eae06c4d487a841af4b19d760563d3603d946ef6932852da312",
+      "captured_at": 1797301690.4462068,
+      "path": "/var/lib/krotoa/adelaine/791.jpg",
+      "retrieved_at": 1797301711.762374,
+      "host": "10.42.0.199"
+    },
+    "decoded": {
+      "format": "JPEG",
+      "size": [
+        640,
+        480
+      ]
+    },
+    "hotspot_address_mode": "reserved static 10.42.0.199/24"
+  },
+  "installed_source_sha256": {
+    "krotoa/network-rootfs/usr/local/sbin/krotoa-adelaine": "87b54b6f63e0ba0cc5c0f04ecc033206d4f211cb154643420594311075375673",
+    "fleet/adelaine/bin/adelaine-net": "0458853d8f805ad1250d31b5a1f82f67a4b51cb5040e59746e128d0218f321c9",
+    "fleet/adelaine/bin/adelaine-export": "b10bf05ee767697d7dfe9f03bb346c325aa8c08642154e4f4c2efcd7d29533bd",
+    "fleet/adelaine/bin/adelaine-visit": "5d6cb2ea9f8e0455e315e75953be060a9a680e190f13c01eea53725dc69fbdf8"
+  },
+  "tests": {
+    "phone_failure_paths": 6,
+    "photo_server": 8,
+    "gadget_scripts": 1
+  },
+  "prior_failures": [
+    "BLE return timed out during Wi-Fi operation; changed return to restricted SSH command",
+    "DHCP intermittently timed out; switched to the exclusively reserved static address"
+  ],
+  "qualification_limits": [
+    "One complete final-revision cycle verified; no endurance or battery measurement",
+    "No public remote photo request passed: Cloudflare 522; origin IPv4 update pending",
+    "Remote listener remains disabled; no further hotspot tests requested"
+  ],
+  "public_endpoint_last_http": 522,
+  "local_https_unauthenticated_http": 401
+}

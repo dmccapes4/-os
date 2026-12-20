@@ -19,6 +19,7 @@ from adelaine_link import (
 
 # Return over SSH before stopping the radio or listener carrying the request.
 DEFER = ('systemd-run', '--quiet', '--collect', '--on-active=2s')
+MONITOR_MS = 60_000
 
 # Labels, remote commands, and optional arguments from the selected control.
 CONTROLS = (
@@ -91,6 +92,7 @@ class AdelainePhotos:
         self.current = None
         self.photo = None
         self.busy = False
+        self.monitoring = False
         self.preview = None
         self.after_preview = None
         self.closed = False
@@ -180,13 +182,14 @@ class AdelainePhotos:
         ttk.Label(root, textvariable=self.status, wraplength=620, padding=(8, 3)).pack(fill='x')
         self.pages = {
             'menu': (self.menu_page, self.menu, '↑/↓ select · B open · A exit'),
-            'photos': (self.photo_page, self.gallery, '↑/↓ browse · X capture · Start refresh · A menu'),
+            'photos': (self.photo_page, self.gallery, '↑/↓ browse · Select monitor · A menu'),
             'interval': (self.interval_page, self.interval_page, '←/→ presets · B apply · A menu'),
             'controls': (self.control_page, self.controls, '↑/↓ select · B run · A menu'),
         }
         self.show_page('menu')
         self.attach_gamepad()
         root.after(40, self.poll)
+        root.after(MONITOR_MS, self.monitor_latest)
 
     @staticmethod
     def list_pane(parent, width):
@@ -203,6 +206,8 @@ class AdelainePhotos:
         if self.preview is not None and page != 'photos':
             self.stop_preview(lambda: self.show_page(page))
             return
+        if page != 'photos':
+            self.monitoring = False
         self.page = page
         for pane, _, _ in self.pages.values():
             pane.pack_forget()
@@ -212,8 +217,41 @@ class AdelainePhotos:
         self.status.set(hint)
 
     def switch_page(self, _=None):
-        self.show_page('controls' if self.page == 'menu' else 'menu')
+        if self.page == 'photos':
+            self.monitoring = not self.monitoring
+            self.status.set('Monitoring latest photo · Select to pause' if self.monitoring
+                            else 'Monitor paused · Select to resume')
+            if self.monitoring:
+                self.check_latest()
+        else:
+            self.show_page('controls' if self.page == 'menu' else 'menu')
         return 'break'
+
+    def monitor_latest(self):
+        self.check_latest()
+        self.root.after(MONITOR_MS, self.monitor_latest)
+
+    def check_latest(self):
+        if self.page != 'photos' or not self.monitoring or self.busy or self.preview is not None:
+            return
+        current = self.current
+        size = self.photo_box()
+
+        def load():
+            name = self.client.latest_name()
+            if name == current:
+                return None
+            return name, render_photo(self.client.fetch(name), *size)
+
+        def finish(result):
+            if not self.monitoring or self.page != 'photos':
+                return
+            if result is None:
+                self.status.set(f'{current} · Monitoring · Select to pause')
+            else:
+                self.show_view_result(result)
+
+        self.run_job('Checking Adelaine’s latest photo…', load, finish)
 
     def shortcut(self, event, action):
         if event.widget not in (self.entry, self.interval_entry):
@@ -301,6 +339,7 @@ class AdelainePhotos:
         return (max(200, self.viewer.winfo_width()), max(160, self.viewer.winfo_height()))
 
     def browse_media(self):
+        self.monitoring = False
         self.show_page('photos')
         self.refresh()
 
@@ -370,12 +409,17 @@ class AdelainePhotos:
             self.gallery.see(index)
         self.photo = tk.PhotoImage(data=image, format='PPM')
         self.viewer.config(image=self.photo, text='')
-        self.status.set(f'{name} · X capture · Start refresh · A menu')
+        pixels = image.split(b'\n', 3)[-1][::97]
+        warning = ' · Nearly black frame' if pixels and sum(pixels) < 8 * len(pixels) else ''
+        hint = 'Monitoring · Select to pause' if self.monitoring else 'Select monitor · A menu'
+        self.status.set(f'{name}{warning} · {hint}')
 
     def capture(self):
+        self.monitoring = False
         self.view_action('Capturing a JPG on Adelaine…', self.client.capture)
 
     def latest(self):
+        self.monitoring = True
         self.view_action('Loading Adelaine’s latest photo…', self.client.latest)
 
     def view_action(self, message, action):
@@ -392,12 +436,12 @@ class AdelainePhotos:
             name, path = action()
             return name, render_photo(path, *size)
 
-        def display(result):
-            name, image = result
-            self.update_gallery({*self.images, name}, name)
-            self.display_photo(name, image)
+        self.run_job(message, take, self.show_view_result)
 
-        self.run_job(message, take, display)
+    def show_view_result(self, result):
+        name, image = result
+        self.update_gallery({*self.images, name}, name)
+        self.display_photo(name, image)
 
     def open_interval(self):
         if self.busy:

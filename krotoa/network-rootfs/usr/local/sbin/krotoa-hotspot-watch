@@ -4,16 +4,17 @@
 set -eu
 
 profile=krotoa-hotspot
+nmcli radio wifi on
 trap 'nmcli connection down "$profile" >/dev/null 2>&1 || true; exit 0' INT TERM
 
 while :; do
     active=$(nmcli -g GENERAL.CONNECTION dev show wlan0 2>/dev/null || true)
     if [ "$active" != "$profile" ]; then
         # Radio bring-up can lag NetworkManager by a few seconds. Retry at a
-        # modest 5-second cadence until wlan0 exists, then return to the
+        # 60-second cadence until wlan0 exists, then return to the
         # one-minute low-wake health check.
         if ! nmcli --wait 30 connection up "$profile"; then
-            sleep 5
+            sleep 60
             continue
         fi
     fi

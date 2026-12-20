@@ -1,0 +1,6 @@
+[gd_resource type="EditorSettings" format=3]
+
+[resource]
+interface/editor/display_scale = 7
+interface/editor/custom_display_scale = 0.7
+interface/editor/single_window_mode = true

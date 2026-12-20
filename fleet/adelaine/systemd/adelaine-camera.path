@@ -1,8 +1,8 @@
 [Unit]
-Description=Adelaine — watch for /dev/video0
+Description=Adelaine — watch for USB camera
 
 [Path]
-PathExists=/dev/video0
+PathExists=/dev/adelaine-camera
 
 [Install]
 WantedBy=multi-user.target

@@ -1,0 +1,2 @@
+# Visible masked feedback for the on-screen keyboard; sudo still authenticates.
+Defaults:dylan pwfeedback

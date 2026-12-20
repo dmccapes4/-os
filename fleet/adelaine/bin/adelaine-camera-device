@@ -1,0 +1,57 @@
+#!/usr/bin/python3
+"""Find a USB video capture node, excluding codec and metadata nodes."""
+import fcntl
+from pathlib import Path
+import struct
+import sys
+
+
+def capture_device(path):
+    data = bytearray(104)  # struct v4l2_capability, VIDIOC_QUERYCAP
+    try:
+        with open(path, 'rb', buffering=0) as stream:
+            fcntl.ioctl(stream, 0x80685600, data)
+    except OSError:
+        return False
+    capabilities, device_caps = struct.unpack_from('II', data, 84)
+    caps = device_caps if capabilities & 0x80000000 else capabilities
+    return bool(caps & 1) and bool(caps & 0x04000000)
+
+
+def find_device(config=Path('/etc/adelaine.conf')):
+    values = {}
+    if config.exists():
+        for line in config.read_text().splitlines():
+            if '=' in line and not line.lstrip().startswith('#'):
+                key, value = line.split('=', 1)
+                values[key.strip()] = value.strip()
+    explicit = values.get('video_device', 'auto')
+    if explicit != 'auto':
+        if capture_device(explicit):
+            return explicit
+        raise RuntimeError(f'configured camera {explicit} is absent or not a video capture device')
+    found = []
+    for node in sorted(Path('/dev').glob('video*')):
+        hardware = (Path('/sys/class/video4linux') / node.name / 'device').resolve()
+        # Select the C270 by USB identity, not its changeable /dev/videoN number.
+        for parent in hardware.parents:
+            try:
+                identity = ((parent / 'idVendor').read_text().strip(),
+                            (parent / 'idProduct').read_text().strip())
+            except OSError:
+                continue
+            if identity == ('046d', '0825') and capture_device(node):
+                found.append(str(node))
+            break
+    if len(found) == 1:
+        return found[0]
+    raise RuntimeError('C270 capture device absent' if not found else
+                       'multiple C270 capture devices; set video_device in /etc/adelaine.conf')
+
+
+if __name__ == '__main__':
+    try:
+        print(find_device())
+    except (OSError, RuntimeError) as exc:
+        print(str(exc), file=sys.stderr)
+        sys.exit(1)

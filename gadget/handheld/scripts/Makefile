@@ -14,7 +14,7 @@ BIND_R :=
 BIND_L :=
 
 .PHONY: list chmod-scripts btn-A btn-B btn-X btn-Y btn-R btn-L \
-	adelaine_setup adelaine_retrieve adelaine_monitor adelaine_recover \
+	adelaine_setup adelaine_retrieve adelaine_monitor adelaine_recover adelaine_hotspot_test \
 	adelaine_radio adelaine_disconnect adelaine_led hello_gadget qwen_chat sync_ggsd
 
 list:
@@ -43,6 +43,9 @@ adelaine_monitor:
 adelaine_recover:
 	@"$(SCRIPTS_DIR)/adelaine_recover.sh"
 
+adelaine_hotspot_test:
+	@"$(SCRIPTS_DIR)/adelaine.sh" hotspot-test
+
 adelaine_radio:
 	@"$(SCRIPTS_DIR)/adelaine_radio.sh"
 
@@ -60,3 +63,23 @@ qwen_chat:
 
 sync_ggsd:
 	@"$(SCRIPTS_DIR)/sync_ggsd.sh"
+
+.PHONY: adelaine_screen
+adelaine_screen:
+	@"$(SCRIPTS_DIR)/adelaine_screen.sh"
+
+.PHONY: adelaine_grafo
+adelaine_grafo:
+	@"$(SCRIPTS_DIR)/adelaine_grafo.sh"
+
+.PHONY: adelaine_camera_start
+adelaine_camera_start:
+	@"$(SCRIPTS_DIR)/adelaine_camera_start.sh"
+
+.PHONY: adelaine_camera_stop
+adelaine_camera_stop:
+	@"$(SCRIPTS_DIR)/adelaine_camera_stop.sh"
+
+.PHONY: adelaine_interval
+adelaine_interval:
+	@"$(SCRIPTS_DIR)/adelaine_interval.sh"

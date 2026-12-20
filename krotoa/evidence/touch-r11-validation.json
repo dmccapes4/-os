@@ -1,0 +1,29 @@
+{
+  "release": "touch-20261208-r11",
+  "device_serial": "ZL8324ZNRK",
+  "verification_date_pacific": "2026-12-09",
+  "deployment": "Installed through serial and root PARTUUID guarded installer; previous UI archived for rollback",
+  "local_tests": {"touch_and_terminal_key_tests_passed": 10, "diff_whitespace_check": "passed", "python_compile": "passed", "shell_syntax": "passed"},
+  "device_checks": {
+    "sudo_password_matches_operator_specification": true,
+    "sudo_permission_for_dylan": "ALL : ALL",
+    "prior_version_neutral_modifier_sudo_touch_test": "passed; original reported failure not reproduced",
+    "r11_password_reset": "Entered wrong partial password, enabled Shift and Ctrl, tapped Password, entered configured password and Enter; sudo succeeded",
+    "sudo_masked_feedback": "six asterisks observed in framebuffer screenshot; no password characters displayed",
+    "terminal_clipboard": "Drag-selected KROTOA_CLIPBOARD_OK, tapped Copy/Paste/Enter into shell read; result matched exactly",
+    "search_clipboard": "Same selection pasted into query field, visually verified, not submitted; field then cleared",
+    "terminal_scroll": "Numbered output; Scroll Up changed viewport and Scroll Down restored identical viewport pixel hash",
+    "ddgr_scroll": "Repeated native help output; Scroll Up changed viewport and Scroll Down restored identical viewport pixel hash",
+    "sudoers_validation": "visudo -c passed",
+    "krotoa_search_service": "active",
+    "service_restarts": 0
+  },
+  "limitations": [
+    "Tests used XTest pointer events through the on-device UI; physical finger interaction was not independently observed.",
+    "w3m page-key routing is covered by key tests; live webpage navigation was not exercised in this pass.",
+    "Only sudo is configured for masked password feedback; other password prompts may remain blank.",
+    "No phone reboot was required or performed."
+  ],
+  "screenshots": ["artifacts/touch-20261208-r11/password-feedback.png", "artifacts/touch-20261208-r11/search-paste.png"],
+  "xterm_reference": "https://invisible-island.net/xterm/manpage/xterm.html"
+}

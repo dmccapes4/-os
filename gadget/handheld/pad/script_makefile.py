@@ -42,6 +42,8 @@ def _is_script_candidate(path: Path) -> bool:
     low = name.lower()
     if low in ("makefile", "gnumakefile") or low.endswith((".mk", ".md", ".txt", ".swp", "~")):
         return False
+    if path.suffix.lower() not in ('', '.sh', '.py'):
+        return False
     return True
 
 

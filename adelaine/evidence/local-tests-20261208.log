@@ -1,0 +1,19 @@
+test_checksum_failure_never_publishes (test_offload.ArchiveTests.test_checksum_failure_never_publishes) ... ok
+test_existing_archive_is_never_overwritten (test_offload.ArchiveTests.test_existing_archive_is_never_overwritten) ... ok
+test_manifest_ignores_unmanaged_names (test_offload.ArchiveTests.test_manifest_ignores_unmanaged_names) ... ok
+test_resume_verified_then_skip_without_second_download (test_offload.ArchiveTests.test_resume_verified_then_skip_without_second_download) ... ok
+test_wrong_disk_and_readonly_mount_refuse_without_creating_directory (test_offload.ArchiveTests.test_wrong_disk_and_readonly_mount_refuse_without_creating_directory) ... ok
+test_constant_scene_and_uniform_brightness_change_do_not_trigger (test_record.MotionTests.test_constant_scene_and_uniform_brightness_change_do_not_trigger) ... ok
+test_moving_object_opens_and_closes_event (test_record.MotionTests.test_moving_object_opens_and_closes_event) ... ok
+test_budget_removes_oldest_and_preserves_other_files (test_record.StorageTests.test_budget_removes_oldest_and_preserves_other_files) ... Retention removed 20261208T200000Z-123456abcdef-clip-000000.mkv
+ok
+test_free_space_pressure_also_triggers_deletion (test_record.StorageTests.test_free_space_pressure_also_triggers_deletion) ... Retention removed 20261208T200000Z-123456abcdef-clip-000000.mkv
+ok
+test_low_disk_without_managed_clips_stops_without_deleting_unrelated (test_record.StorageTests.test_low_disk_without_managed_clips_stops_without_deleting_unrelated) ... ok
+test_no_deletion_of_active_segment_or_symlink_target (test_record.StorageTests.test_no_deletion_of_active_segment_or_symlink_target) ... ok
+test_publish_only_closed_csv_entries_and_recover_crash_tail (test_record.StorageTests.test_publish_only_closed_csv_entries_and_recover_crash_tail) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.011s
+
+OK

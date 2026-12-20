@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch, Mock
 
 PAD_DIR = Path(__file__).resolve().parents[1] / "pad"
 if str(PAD_DIR) not in sys.path:
@@ -13,7 +14,8 @@ if str(PAD_DIR) not in sys.path:
 from radio_deck import (  # noqa: E402
     HOME_SSID,
     HOTSPOT_SSID,
-    _http_timeout_for,
+    _ssh_control,
+    RadioState,
     build_radio_options,
     parse_scan_payload,
 )
@@ -35,15 +37,26 @@ class TestRadioDeck(unittest.TestCase):
         self.assertEqual([o.action for o in opts[:4]], ["home", "hotspot", "disconnect", "rescan"])
         self.assertIn("-50 dBm", opts[0].detail)
         self.assertIn("not seen", opts[1].detail)
-        self.assertEqual(opts[4].action, "noop")
-        self.assertFalse(opts[4].enabled)
-        self.assertEqual(opts[4].title, "OtherAP")
+        self.assertEqual(opts[-1].action, "noop")
+        self.assertFalse(opts[-1].enabled)
+        self.assertEqual(opts[-1].title, "OtherAP")
 
-    def test_http_timeouts_keep_gadget_responsive(self) -> None:
-        self.assertLessEqual(_http_timeout_for("status"), 6.0)
-        self.assertLessEqual(_http_timeout_for("net-status"), 6.0)
-        self.assertLessEqual(_http_timeout_for("scan"), 35.0)
-        self.assertGreaterEqual(_http_timeout_for("connect-home"), 60.0)
+    def test_device_pages_map_face_keys_without_changing_network_page(self):
+        state = RadioState(options=build_radio_options({}), page=1)
+        self.assertEqual(state.option_for_face('A').action, 'screen-toggle')
+        self.assertEqual(state.option_for_face('B').action, 'grafo-connect')
+        self.assertEqual(state.option_for_face('X').action, 'camera-start')
+        self.assertEqual(state.option_for_face('Y').action, 'camera-stop')
+        state.page = 2
+        self.assertEqual(state.option_for_face('A').action, 'camera-interval 1')
+
+    def test_ssh_interval_is_separate_validated_argument(self):
+        with patch('radio_deck.subprocess.run', return_value=Mock(stdout='ok interval 5s')) as run:
+            _ssh_control('10.0.0.241', 'camera-interval 5')
+            self.assertEqual(run.call_args.args[0][-2:], ['camera-interval', '5'])
+            with self.assertRaises(ValueError):
+                _ssh_control('10.0.0.241', 'camera-interval 5;reboot')
+            self.assertEqual(run.call_count, 1)
 
 
 if __name__ == "__main__":

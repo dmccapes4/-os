@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-10T11:28:47.792906+00:00",
+  "target_serial": "ZL8324ZNRK",
+  "device_deployed": false,
+  "blocker": "Phone absent from USB; SSH 172.16.43.1 times out.",
+  "ui_snapshot": "touch-20261210-workbench-r2",
+  "godot": {
+    "version": "4.3.stable.official",
+    "arm64_elf_verified": true,
+    "files": {
+      "godot": {
+        "bytes": 103604344,
+        "sha256": "8b8d7c6089d8b4238e6ec872f027ef1a4bfc5241ddb5f8aec452b058368d255b"
+      },
+      "solar_system_explorer.tar": {
+        "bytes": 631500800,
+        "sha256": "3027c77d4b8f55d351816bb0593ce630612d2fdbed468f0f053792d618531024"
+      }
+    },
+    "host_import": "pass after four GalacticView type fixes",
+    "host_opengl_game": "title rendered at 720x844 using llvmpipe",
+    "host_opengl_editor": "rendered at 720x844 with 70 percent editor scale",
+    "device_gpu_audio_touch": "not tested"
+  },
+  "tests": {
+    "keyboard_and_search": 11,
+    "photo_service": 5,
+    "pygame_home": "swipe, terminal, camera/back, Godot and Solar selection passed",
+    "nano_make": "workstation nano wrote a literal tab and make hello succeeded; phone pending"
+  },
+  "photos": {
+    "backend": "active user service at localhost:8786",
+    "real_model": "llama3.2-vision:latest",
+    "model_check": "completed against launcher screenshot in isolated test store",
+    "https_public": "pending nginx deployment and DNS",
+    "phone_camera": "driver/capture availability unverified"
+  },
+  "previews": [
+    "artifacts/launcher-20261210/home-workbench.png",
+    "artifacts/godot-workbench-4.3/solar-preview.png",
+    "artifacts/godot-workbench-4.3/editor-fitted.png"
+  ]
+}

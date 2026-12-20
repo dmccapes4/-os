@@ -1,0 +1,9 @@
+[Unit]
+Description=Hard limit on the photo-transfer hotspot
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/sleep 150
+ExecStopPost=-/usr/bin/nmcli --wait 15 connection down krotoa-hotspot
+TimeoutStopSec=20
+Restart=no

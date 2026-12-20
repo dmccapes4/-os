@@ -1,0 +1,112 @@
+#!/usr/bin/python3
+"""Wait on authenticated HTTPS, fetch one photo, upload, acknowledge.
+
+The HTTP stream carries a blank heartbeat every 30 seconds for the existing
+nginx timeout. No Wi-Fi scanning, inbound cellular ports, or periodic photos.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import time
+import urllib.request
+
+ROOT = Path('/var/lib/krotoa/adelaine')
+PENDING = ROOT / 'remote-pending.json'
+CONFIG = Path('/etc/krotoa/photo-remote.json')
+
+
+def save(data):
+    tmp = PENDING.with_suffix('.tmp')
+    with tmp.open('w') as file:
+        json.dump(data, file)
+        file.flush()
+        os.fsync(file.fileno())
+    tmp.replace(PENDING)
+
+
+def main():
+    os.umask(0o077)
+    ROOT.mkdir(parents=True, exist_ok=True)
+    config = json.loads(CONFIG.read_text())
+    base = config['url'].rstrip('/')
+    if not base.startswith('https://'):
+        raise ValueError('Remote requests require verified HTTPS')
+    token = Path(config['token_file']).read_text().strip()
+    if len(token) < 32:
+        raise ValueError('Missing remote authentication token')
+
+    def http(route, data=None, json_body=False):
+        if json_body:
+            data = json.dumps(data).encode()
+        request = urllib.request.Request(base + route, data=data, headers={
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json' if json_body else 'image/jpeg',
+            'User-Agent': 'KrotoaPhoto/1.0',
+            'Accept': 'application/json, application/x-ndjson',
+        })
+        return urllib.request.urlopen(request, timeout=60)
+
+    def deliver(job):
+        if job['stage'] == 'accepted':
+            # Interrupted after accepting: never repeat a radio operation.
+            job.update(stage='result', result={'state': 'failed', 'error': 'Phone restarted during retrieval; submit a new request'})
+            save(job)
+        if job['stage'] == 'retrieved':
+            info = job['photo']
+            data = Path(info['path']).read_bytes()
+            if hashlib.sha256(data).hexdigest() != info['sha256']:
+                job.update(stage='result', result={'state': 'failed', 'error': 'Stored photo checksum mismatch'})
+            else:
+                with http('/photos', data) as response:
+                    uploaded = json.load(response)
+                if uploaded['sha256'] != info['sha256']:
+                    raise ValueError('Upload checksum mismatch')
+                job.update(stage='result', result={'state': 'complete', 'photo_id': uploaded['id']})
+            save(job)
+        with http('/photos/requests/' + job['id'] + '/result', job['result'], json_body=True) as response:
+            json.load(response)
+        PENDING.unlink()
+        print('Remote photo request finished: ' + job['result']['state'], flush=True)
+
+    delay = 5
+    while True:
+        try:
+            if PENDING.exists():
+                deliver(json.loads(PENDING.read_text()))
+            with http('/photos/requests/wait') as stream:
+                print('Remote request stream connected', flush=True)
+                for line in stream:
+                    if not line.strip():
+                        continue
+                    if len(line) > 4096:
+                        raise ValueError('Oversized request')
+                    job = json.loads(line)
+                    if not re.fullmatch('[a-f0-9]{32}', job.get('id', '')) or job.get('action') != 'photo':
+                        raise ValueError('Unknown remote action')
+                    if job.get('expires_at', 0) < time.time():
+                        raise ValueError('Expired request')
+                    pending = {'id': job['id'], 'stage': 'accepted'}
+                    save(pending)
+                    try:
+                        subprocess.run(['systemctl', 'start', 'krotoa-adelaine.service'], check=True, timeout=390)
+                        state = json.loads((ROOT / 'status.json').read_text())
+                        if state.get('state') != 'complete':
+                            raise RuntimeError('Retrieval did not complete')
+                        pending.update(stage='retrieved', photo=json.loads((ROOT / 'latest.json').read_text()))
+                    except Exception as exc:
+                        pending.update(stage='result', result={'state': 'failed', 'error': str(exc)[:300]})
+                    save(pending)
+                    deliver(pending)
+                    break
+            delay = 5
+        except Exception as exc:
+            print(f'Remote link: {type(exc).__name__} {getattr(exc, "code", "")}; retry in {delay}s', flush=True)
+            time.sleep(delay)
+            delay = min(delay * 2, 300)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,78 @@
+#!/usr/bin/python3
+"""Physical Power button (pm8941_pwrkey) daemon for Krotoa:
+  - Short press (< 2.5s) while in Black Hotspot / LTE-Only mode -> wakes screen & Touch Terminal UI.
+  - Long hold (>= 3.0s) in any mode -> triggers clean shutdown (`krotoa-power off`, no auto-reboot).
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import select
+import struct
+import subprocess
+import time
+
+EVENT_FMT = "llHHi"
+EVENT_SIZE = struct.calcsize(EVENT_FMT)
+EV_KEY = 1
+KEY_POWER = 116
+HOLD_POWEROFF_SEC = 3.0
+BLACK_STATE = Path("/run/krotoa-black-hotspot.json")
+
+
+def find_pwrkey_device() -> str:
+    by_path = Path("/dev/input/by-path/platform-1c40000.spmi-platform-1c40000.spmi:pmic@0:pon@800:pwrkey-event")
+    if by_path.exists():
+        return str(by_path)
+    for name_file in sorted(Path("/sys/class/input").glob("event*/device/name")):
+        try:
+            if "pwrkey" in name_file.read_text(encoding="utf-8", errors="replace"):
+                return f"/dev/input/{name_file.parent.parent.name}"
+        except OSError:
+            continue
+    return "/dev/input/event0"
+
+
+def main() -> int:
+    dev_path = find_pwrkey_device()
+    fd = os.open(dev_path, os.O_RDONLY | os.O_NONBLOCK)
+    pressed_at: float | None = None
+    shutdown_triggered = False
+
+    try:
+        while True:
+            timeout = 0.1 if (pressed_at is not None and not shutdown_triggered) else None
+            rlist, _, _ = select.select([fd], [], [], timeout)
+
+            now = time.monotonic()
+            if pressed_at is not None and not shutdown_triggered and (now - pressed_at) >= HOLD_POWEROFF_SEC:
+                shutdown_triggered = True
+                subprocess.Popen(["/usr/local/sbin/krotoa-power", "off"])
+
+            if not rlist:
+                continue
+
+            try:
+                buf = os.read(fd, EVENT_SIZE * 16)
+            except BlockingIOError:
+                continue
+
+            for off in range(0, len(buf) - (len(buf) % EVENT_SIZE), EVENT_SIZE):
+                _sec, _usec, ev_type, ev_code, ev_val = struct.unpack_from(EVENT_FMT, buf, off)
+                if ev_type != EV_KEY or ev_code != KEY_POWER:
+                    continue
+                if ev_val == 1:  # key down
+                    pressed_at = time.monotonic()
+                    shutdown_triggered = False
+                elif ev_val == 0 and pressed_at is not None:  # key up
+                    held = time.monotonic() - pressed_at
+                    pressed_at = None
+                    if not shutdown_triggered and 0.03 <= held < 2.5:
+                        if BLACK_STATE.exists():
+                            subprocess.Popen(["/usr/local/sbin/krotoa-black-hotspot", "off"])
+    finally:
+        os.close(fd)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

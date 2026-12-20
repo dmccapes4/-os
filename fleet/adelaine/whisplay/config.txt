@@ -1,0 +1,8 @@
+# Whisplay HAT only: remove/disable the OSOYOO overlay before enabling.
+[all]
+dtparam=spi=on
+dtoverlay=mipi-dbi-spi,spi0-0,speed=10000000
+dtparam=width=240,height=280,width-mm=30,height-mm=37
+dtparam=reset-gpio=4,dc-gpio=27,y-offset=20,write-only
+# Whisplay backlight is active-low on physical pin 15 (BCM22).
+gpio=22=op,dl

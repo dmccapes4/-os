@@ -1,14 +1,32 @@
 [Unit]
-Description=Adelaine scheduled JPEG capture
+Description=Adelaine continuous webcam recorder with bounded SD storage
 After=local-fs.target
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
-ExecStart=/usr/local/sbin/adelaine-camera-worker
-Restart=on-failure
-RestartSec=5
-ExecCondition=/usr/local/sbin/adelaine-camera-device
-TimeoutStopSec=10
-Nice=10
-IOSchedulingClass=best-effort
-IOSchedulingPriority=7
+User=recorder
+Group=recordings
+SupplementaryGroups=video
+ExecStart=/usr/bin/python3 /usr/local/lib/adelaine-camera/record.py /etc/adelaine-camera.json
+Restart=always
+RestartSec=10
+KillMode=mixed
+TimeoutStopSec=20
+UMask=0027
+StateDirectory=adelaine-camera
+StateDirectoryMode=0750
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=10
+
+[Install]
+WantedBy=multi-user.target

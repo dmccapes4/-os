@@ -1,0 +1,248 @@
+#!/usr/bin/python3
+"""Instant BLE pairing & trust helper for Grafo (BK3633 mini BLE keyboard) on Krotoa.
+
+Handles Qualcomm WCN3990 <-> BK3633 BLE quirks:
+  1. Uses BlueZ `ExchangeMTU = 23` (`krotoa_ble_mtu23.so`) + HCI 27-octet default data length so
+     `ATT: Read By Group Type Request (0x2800)` never exceeds BK3633's 27-byte LL PDU limit.
+  2. Connects & pairs the instant `Grafo` advertises (before its pairing window expires).
+  3. Automatic pure-kernel `btmgmt` SMP fallback if concurrent GATT + SMP races during pairing.
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import re
+import select
+import subprocess
+import sys
+import time
+
+ADAPTER = "02:4B:52:43:00:04"
+
+
+def ensure_root() -> None:
+    if os.geteuid() != 0:
+        os.execvp("sudo", ["sudo", "-n", "/usr/local/sbin/krotoa-pair-grafo", *sys.argv[1:]])
+
+
+def prep_adapter() -> None:
+    subprocess.run(["/usr/sbin/rfkill", "unblock", "bluetooth"], check=False)
+    subprocess.run(["/bin/systemctl", "start", "bluetooth.service"], check=False)
+    time.sleep(0.6)
+    subprocess.run(["/usr/bin/btmgmt", "--index", "0", "power", "on"], capture_output=True, check=False)
+    subprocess.run(["/usr/bin/btmgmt", "--index", "0", "le", "on"], capture_output=True, check=False)
+    subprocess.run(["/usr/bin/btmgmt", "--index", "0", "bondable", "on"], capture_output=True, check=False)
+    subprocess.run(
+        ["/usr/bin/hcitool", "-i", "hci0", "cmd", "0x08", "0x0024", "1b", "00", "48", "01"],
+        capture_output=True,
+        check=False,
+    )
+
+
+def clear_unbonded_grafo_cache() -> None:
+    p = subprocess.run(["/usr/bin/bluetoothctl", "devices"], capture_output=True, text=True, check=False)
+    for line in p.stdout.splitlines():
+        parts = line.split(None, 2)
+        if len(parts) >= 2 and ("Grafo" in line or parts[1].endswith(":A2:6D")):
+            info = subprocess.run(
+                ["/usr/bin/bluetoothctl", "info", parts[1]], capture_output=True, text=True, check=False
+            ).stdout
+            if "Bonded: yes" not in info:
+                subprocess.run(["/usr/bin/bluetoothctl", "remove", parts[1]], capture_output=True, check=False)
+
+
+def wait_for_grafo_advertisement(timeout_sec: float = 45.0) -> str | None:
+    import pty
+
+    print(f"Scanning BLE for Grafo (up to {int(timeout_sec)}s) — put Grafo into pairing mode now...", flush=True)
+    master, slave = pty.openpty()
+    proc = subprocess.Popen(
+        ["/usr/bin/bluetoothctl"],
+        stdin=slave,
+        stdout=slave,
+        stderr=slave,
+        close_fds=True,
+    )
+    os.close(slave)
+    os.set_blocking(master, False)
+
+    time.sleep(0.35)
+    for cmd in ("power on", "pairable on", "agent NoInputNoOutput", "default-agent", "scan le"):
+        os.write(master, (cmd + "\n").encode("ascii"))
+        time.sleep(0.18)
+
+    buf = ""
+    deadline = time.monotonic() + timeout_sec
+    try:
+        while time.monotonic() < deadline:
+            r, _, _ = select.select([master], [], [], 0.25)
+            if not r:
+                continue
+            try:
+                chunk = os.read(master, 4096).decode("utf-8", errors="replace")
+            except OSError:
+                break
+            buf += chunk
+            while "\n" in buf:
+                line, buf = buf.split("\n", 1)
+                clean = re.sub(r"\x1b\[[0-9;]*m|\x01|\x02|\r", "", line)
+                m = re.search(r"Device ([0-9A-F:]{17})\s+(?:Grafo|[0-9A-F-]*A2-6D)", clean)
+                if m:
+                    found_mac = m.group(1)
+                    print(f"Found Grafo advertising at {found_mac}!", flush=True)
+                    os.write(master, b"scan off\nquit\n")
+                    time.sleep(0.4)
+                    return found_mac
+    finally:
+        try:
+            os.close(master)
+        except OSError:
+            pass
+        try:
+            proc.wait(timeout=2)
+        except Exception:
+            proc.kill()
+    return None
+
+
+def pair_via_bluetoothctl(mac: str) -> bool:
+    print(f"Pairing, trusting, and connecting {mac} (GATT MTU=23)...", flush=True)
+    proc = subprocess.Popen(
+        ["/usr/bin/bluetoothctl"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+    )
+    assert proc.stdin and proc.stdout
+    for cmd, w in (
+        ("agent NoInputNoOutput", 0.3),
+        ("default-agent", 0.3),
+        (f"trust {mac}", 0.4),
+        (f"pair {mac}", 7.5),
+        (f"connect {mac}", 5.0),
+        (f"info {mac}", 1.0),
+        ("quit", 0.3),
+    ):
+        proc.stdin.write(cmd + "\n")
+        proc.stdin.flush()
+        time.sleep(w)
+    out, _ = proc.communicate(timeout=8)
+    return "Paired: yes" in out and "Trusted: yes" in out
+
+
+def fallback_pure_kernel_smp(mac: str) -> bool:
+    print(f"Running pure-kernel SMP fallback (zero concurrent ATT traffic) for {mac}...", flush=True)
+    btmon_file = Path("/tmp/grafo-kernel-smp.btmon")
+    btmon_file.unlink(missing_ok=True)
+    subprocess.run(["/bin/systemctl", "stop", "bluetooth.service"], check=False)
+    btmon = subprocess.Popen(["/usr/bin/btmon", "-w", str(btmon_file)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        for args in (
+            ["power", "on"],
+            ["le", "on"],
+            ["bondable", "on"],
+        ):
+            subprocess.run(["/usr/bin/btmgmt", "--index", "0", *args], capture_output=True, check=False)
+        subprocess.run(
+            ["/usr/bin/hcitool", "-i", "hci0", "cmd", "0x08", "0x0024", "1b", "00", "48", "01"],
+            capture_output=True,
+            check=False,
+        )
+        subprocess.run(
+            ["/usr/bin/btmgmt", "--index", "0", "pair", "-c", "0x03", "-t", "0x02", mac],
+            timeout=12,
+            check=False,
+        )
+        time.sleep(0.5)
+    except subprocess.TimeoutExpired:
+        pass
+    finally:
+        btmon.terminate()
+        try:
+            btmon.wait(timeout=2)
+        except Exception:
+            btmon.kill()
+
+    trace = subprocess.run(["/usr/bin/btmon", "-r", str(btmon_file)], capture_output=True, text=True, check=False).stdout
+    # Parse MGMT New Long Term Key event or SMP Encryption Information + Central Identification
+    m_ltk = re.search(r"Encryption Information.*?Key:\s*([0-9a-f]{32})", trace, re.DOTALL | re.IGNORECASE)
+    m_id = re.search(r"Master Identification|Central Identification.*?EDIV:\s*0x([0-9a-f]{4}).*?Rand:\s*0x([0-9a-f]{16})", trace, re.DOTALL | re.IGNORECASE)
+    if m_ltk:
+        key_hex = m_ltk.group(1).upper()
+        ediv = int(m_id.group(1), 16) if (m_id and m_id.group(1)) else 0
+        rand = int(m_id.group(2), 16) if (m_id and m_id.group(2)) else 0
+        info_dir = Path(f"/var/lib/bluetooth/{ADAPTER}/{mac}")
+        info_dir.mkdir(parents=True, exist_ok=True)
+        (info_dir / "info").write_text(
+            f"""[General]
+Name=Grafo
+Appearance=0x03c1
+AddressType=static
+SupportedTechnologies=LE;
+Trusted=true
+Blocked=false
+Services=00001800-0000-1000-8000-00805f9b34fb;00001801-0000-1000-8000-00805f9b34fb;0000180a-0000-1000-8000-00805f9b34fb;00001812-0000-1000-8000-00805f9b34fb;
+
+[LongTermKey]
+Key={key_hex}
+Authenticated=0
+EncSize=16
+EDiv={ediv}
+Rand={rand}
+""",
+            encoding="utf-8",
+        )
+        os.chmod(info_dir, 0o700)
+        os.chmod(info_dir / "info", 0o600)
+
+    subprocess.run(["/bin/systemctl", "start", "bluetooth.service"], check=False)
+    time.sleep(1.2)
+    subprocess.run(["/usr/bin/bluetoothctl", "trust", mac], check=False)
+    subprocess.run(["/usr/bin/bluetoothctl", "--timeout", "8", "connect", mac], check=False)
+    info = subprocess.run(["/usr/bin/bluetoothctl", "info", mac], capture_output=True, text=True, check=False).stdout
+    return "Paired: yes" in info or "Bonded: yes" in info
+
+
+def list_grafo_inputs() -> list[str]:
+    found = []
+    for nf in sorted(Path("/sys/class/input").glob("event*/device/name")):
+        try:
+            nm = nf.read_text().strip()
+            if "Grafo" in nm:
+                found.append(f"/dev/input/{nf.parent.parent.name}: {nm}")
+        except OSError:
+            pass
+    return found
+
+
+def main() -> int:
+    ensure_root()
+    timeout_sec = float(sys.argv[1]) if len(sys.argv) > 1 else 45.0
+    prep_adapter()
+    clear_unbonded_grafo_cache()
+
+    mac = wait_for_grafo_advertisement(timeout_sec=timeout_sec)
+    if not mac:
+        print("Timed out waiting for Grafo pairing advertisement.", file=sys.stderr)
+        return 1
+
+    ok = pair_via_bluetoothctl(mac)
+    if not ok:
+        ok = fallback_pure_kernel_smp(mac)
+
+    time.sleep(2.0)
+    info = subprocess.run(["/usr/bin/bluetoothctl", "info", mac], capture_output=True, text=True, check=False).stdout
+    print(info)
+    inputs = list_grafo_inputs()
+    if inputs:
+        print("Input devices ready:")
+        for item in inputs:
+            print(f"  {item}")
+        return 0
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

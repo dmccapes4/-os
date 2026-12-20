@@ -1,0 +1,12 @@
+[Unit]
+Description=Krotoa silent off-mode USB charger guard (prevents USB VBUS auto-reboot on poweroff)
+DefaultDependencies=no
+Requires=krotoa-modules.service
+After=systemd-remount-fs.service systemd-udevd.service krotoa-modules.service
+Conflicts=shutdown.target multi-user.target krotoa-radio.service krotoa-terminal.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/sbin/krotoa-offcharge
+Restart=on-failure
+RestartSec=2

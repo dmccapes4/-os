@@ -1,0 +1,48 @@
+{
+  "date_pacific": "2026-12-14",
+  "transport": "Gadget to Adelaine over home LAN SSH",
+  "checks": {
+    "capture_1hz": {
+      "frames": 4,
+      "seconds": 4
+    },
+    "capture_5_second_interval": {
+      "observed_gap_seconds": 5.025
+    },
+    "camera_stop": {
+      "counter_unchanged_after_seconds": 2,
+      "interval_change_did_not_start_camera": true
+    },
+    "new_jpeg": {
+      "decoded": true,
+      "width": 640,
+      "height": 480,
+      "bytes": 14964
+    },
+    "screen_off_on_commands": "passed; final BCM22 low, screen state on",
+    "menu_pages": "pages 2 and 3 rendered with installed Gadget Pygame; page 2 image inspected",
+    "unit_tests_passed": 13,
+    "grafo": {
+      "paired": true,
+      "trusted": true,
+      "connected": true,
+      "note": "Repaired current advertised address; paired/trusted/connected; kernel Grafo Keyboard event0 and Mouse event1 registered. Previous bond retained. Physical input test pending.",
+      "address": "D1:E0:4C:41:A2:6D"
+    },
+    "ble_fallback": {
+      "qualified": false,
+      "error": "Control characteristic not found after connection; SSH controls work"
+    }
+  },
+  "final_state": {
+    "camera": "running",
+    "interval_seconds": 1,
+    "screen": "on",
+    "hotspot_activated": false
+  },
+  "limitations": [
+    "Physical buttons not user-qualified this turn",
+    "No retention policy added",
+    "No cold boot or endurance test"
+  ]
+}

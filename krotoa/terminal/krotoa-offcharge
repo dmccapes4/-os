@@ -1,0 +1,106 @@
+#!/usr/bin/python3
+"""Minimal silent off-mode USB charger loop for Krotoa (`krotoa.bootmode=charger`).
+
+When Krotoa is shut down while USB 5V VBUS is connected, Motorola ABL wakes boot_b with
+`androidboot.mode=charger`. U-Boot directs Linux into `krotoa-offcharge.target` so the phone
+does NOT auto-reboot into the OS/radios/UI:
+  - Display, backlight, ±5.9V panel/touch rails, Wi-Fi, LTE, Bluetooth, and Xorg remain OFF.
+  - `cw2217_readonly` + `krotoa_charger` keep battery charging safely with temperature protection.
+  - Unplugging USB immediately finishes full hardware power-off (`poweroff -f`).
+  - Holding the physical Power button (>= 1.0s) boots cleanly into normal Krotoa OS (`reboot` warm).
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import select
+import struct
+import subprocess
+import time
+
+EVENT_FMT = "llHHi"
+EVENT_SIZE = struct.calcsize(EVENT_FMT)
+EV_KEY = 1
+KEY_POWER = 116
+
+
+def write_text(path: str | Path, val: str) -> None:
+    try:
+        Path(path).write_text(val, encoding="ascii")
+    except OSError:
+        pass
+
+
+def read_text(path: str | Path, default: str = "") -> str:
+    try:
+        return Path(path).read_text(encoding="utf-8", errors="replace").strip()
+    except OSError:
+        return default
+
+
+def keep_dark() -> None:
+    for led in Path("/sys/class/leds").glob("*"):
+        write_text(led / "brightness", "0\n")
+    for bl in Path("/sys/class/backlight").glob("*"):
+        write_text(bl / "brightness", "0\n")
+        write_text(bl / "bl_power", "4\n")
+    write_text("/sys/class/graphics/fb0/blank", "4\n")
+
+
+def usb_online() -> bool:
+    for psy in Path("/sys/class/power_supply").glob("*charger*"):
+        return read_text(psy / "online", "1") == "1"
+    return True
+
+
+def main() -> int:
+    keep_dark()
+    pwr_dev = "/dev/input/by-path/platform-1c40000.spmi-platform-1c40000.spmi:pmic@0:pon@800:pwrkey-event"
+    if not Path(pwr_dev).exists():
+        pwr_dev = "/dev/input/event0"
+
+    fd = os.open(pwr_dev, os.O_RDONLY | os.O_NONBLOCK)
+    pressed_at: float | None = None
+    unplug_seen = 0
+
+    try:
+        while True:
+            rlist, _, _ = select.select([fd], [], [], 0.5)
+            now = time.monotonic()
+
+            if pressed_at is not None and (now - pressed_at) >= 1.0:
+                write_text("/sys/kernel/reboot/mode", "warm\n")
+                os.sync()
+                subprocess.run(["/sbin/reboot", "-f"], check=False)
+                return 0
+
+            if not usb_online():
+                unplug_seen += 1
+                if unplug_seen >= 2:
+                    os.sync()
+                    subprocess.run(["/sbin/poweroff", "-f"], check=False)
+                    return 0
+            else:
+                unplug_seen = 0
+
+            if not rlist:
+                continue
+
+            try:
+                buf = os.read(fd, EVENT_SIZE * 16)
+            except BlockingIOError:
+                continue
+
+            for off in range(0, len(buf) - (len(buf) % EVENT_SIZE), EVENT_SIZE):
+                _s, _u, ev_type, ev_code, ev_val = struct.unpack_from(EVENT_FMT, buf, off)
+                if ev_type == EV_KEY and ev_code == KEY_POWER:
+                    if ev_val == 1:
+                        pressed_at = time.monotonic()
+                    elif ev_val == 0:
+                        pressed_at = None
+    finally:
+        os.close(fd)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

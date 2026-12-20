@@ -177,4 +177,6 @@ EOF
 systemctl daemon-reload
 systemctl enable --now gpi-bluetooth-boot.service
 
+bash "$HANDHELD_SRC/install-field-recovery.sh"
+
 echo "Handheld application stack deployed for user '${TARGET_USER}'; existing session policy was preserved."

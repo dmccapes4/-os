@@ -1,0 +1,12 @@
+[Unit]
+Description=Reconnect and verify Grafo keyboard
+After=adelaine-bluetooth-ready.service
+Requires=adelaine-bluetooth-ready.service
+ConditionPathExists=/etc/adelaine/grafo.conf
+[Service]
+Type=oneshot
+RemainAfterExit=no
+ExecStart=/usr/local/sbin/adelaine-grafo-connect
+TimeoutStartSec=25
+[Install]
+WantedBy=multi-user.target

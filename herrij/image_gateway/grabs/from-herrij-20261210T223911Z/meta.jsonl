@@ -1,0 +1,3 @@
+{"at": "2026-12-10T22:34:34.315934+00:00", "event": "camera_attached", "source": "adelaine", "host": "adelaine", "device": "/dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_61EF2780-video-index0", "level": "info"}
+{"at": "2026-12-10T22:34:39.252866+00:00", "event": "upload_ok", "source": "adelaine", "host": "adelaine", "device": "/dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_61EF2780-video-index0", "seq": 20, "bytes": 51618, "level": "info"}
+{"at": "2026-12-10T22:38:48.226783+00:00", "event": "upload_ok", "source": "adelaine", "host": "adelaine", "device": "/dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_61EF2780-video-index0", "seq": 21, "bytes": 46148, "level": "info"}

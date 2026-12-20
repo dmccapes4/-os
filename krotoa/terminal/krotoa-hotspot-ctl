@@ -1,0 +1,122 @@
+#!/usr/bin/python3
+"""Turn Krotoa's Wi-Fi hotspot (ssid=Krotoa, 10.42.0.1/24) on or off cleanly.
+
+Usage:
+  krotoa-hotspot-ctl status [--json]
+  krotoa-hotspot-ctl on
+  krotoa-hotspot-ctl off
+  krotoa-hotspot-ctl toggle
+"""
+import argparse
+import configparser
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+NM_PROFILE = "krotoa-hotspot"
+NM_FILE = Path("/etc/NetworkManager/system-connections/krotoa-hotspot.nmconnection")
+SERVICE = "krotoa-hotspot.service"
+
+
+def require_root() -> None:
+    if os.geteuid() != 0:
+        os.execvp("sudo", ["sudo", sys.executable, *sys.argv])
+
+
+def run(*cmd: str, check: bool = False, timeout: int = 35) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, capture_output=True, text=True, check=check, timeout=timeout)
+
+
+def get_status() -> dict:
+    wcon = run("nmcli", "-g", "GENERAL.CONNECTION", "dev", "show", "wlan0").stdout.strip()
+    active = wcon == NM_PROFILE
+    ip_addr = ""
+    p_ip = run("ip", "-4", "-j", "addr", "show", "dev", "wlan0")
+    if p_ip.returncode == 0 and p_ip.stdout.strip():
+        for iface in json.loads(p_ip.stdout):
+            for ai in iface.get("addr_info", []):
+                if ai.get("family") == "inet":
+                    ip_addr = ai.get("local", "")
+                    break
+    ssid = "Krotoa"
+    if NM_FILE.is_file() and os.geteuid() == 0:
+        cp = configparser.ConfigParser(interpolation=None)
+        cp.read(NM_FILE)
+        ssid = cp.get("wifi", "ssid", fallback=ssid)
+    enabled = run("systemctl", "is-enabled", SERVICE).stdout.strip() == "enabled"
+    return {
+        "active": active,
+        "state": "ON" if active else "OFF",
+        "ssid": ssid,
+        "ip": ip_addr,
+        "boot_enabled": enabled,
+    }
+
+
+def wait_wifi_ready():
+    # Wi-Fi enable returns before NetworkManager finishes waking iwd/wlan0.
+    deadline = time.monotonic() + 15
+    last = 'unknown'
+    while time.monotonic() < deadline:
+        result = run('nmcli', '-g', 'GENERAL.STATE', 'device', 'show', 'wlan0')
+        last = result.stdout.strip() or result.stderr.strip()
+        if result.returncode == 0 and last.split() and last.split()[0].isdigit() and int(last.split()[0]) >= 30:
+            return
+        time.sleep(0.5)
+    raise RuntimeError('Wi-Fi did not become available after enabling it: ' + last)
+
+
+def set_hotspot(turn_on: bool) -> dict:
+    require_root()
+    if turn_on:
+        run("nmcli", "radio", "wifi", "on", check=True)
+        wait_wifi_ready()
+        # Activation verifies the AP, rather than merely starting a background loop.
+        run("nmcli", "--wait", "30", "connection", "up", NM_PROFILE,
+            "ifname", "wlan0", check=True, timeout=40)
+        run("systemctl", "start", SERVICE, check=True, timeout=40)
+    else:
+        run("systemctl", "stop", SERVICE, check=True)
+        current = get_status()
+        if current["active"]:
+            run("nmcli", "connection", "down", NM_PROFILE, check=True)
+    status = get_status()
+    if status["active"] != turn_on or (turn_on and not status["ip"]):
+        raise RuntimeError(f"Hotspot did not reach requested state: {status['state']}, IP={status['ip'] or 'none'}")
+    return status
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("action", nargs="?", default="status", choices=("status", "on", "off", "toggle"))
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+
+    if args.action == "status":
+        st = get_status()
+    elif args.action == "on":
+        st = set_hotspot(True)
+    elif args.action == "off":
+        st = set_hotspot(False)
+    else:
+        cur = get_status()
+        st = set_hotspot(not cur["active"])
+
+    if args.json:
+        print(json.dumps(st))
+    else:
+        detail = f" (SSID: {st['ssid']}, IP: {st['ip'] or '10.42.0.1'})" if st["active"] else ""
+        print(f"Hotspot: {st['state']}{detail}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (subprocess.SubprocessError, OSError, RuntimeError) as exc:
+        detail = getattr(exc, "stderr", None) or getattr(exc, "stdout", None) or str(exc)
+        print(f"Hotspot failed: {str(detail).strip()}", file=sys.stderr)
+        raise SystemExit(1)

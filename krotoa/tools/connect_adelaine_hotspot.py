@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sync Krotoa hotspot credentials to Adelaine (Pi Zero 2 W).
 
-Installs an explicit-only Krotoa wpa profile (priority=0, disabled=1) and leaves
-the prefer-hotspot timer masked — Gadget/adelaine-net owns when hotspot is used.
+Saves Krotoa as an ordinary autoconnect profile. Debian wpa-roam chooses from
+visible saved networks and renews DHCP; no custom priority or polling timer.
 Can still switch Adelaine onto Krotoa for a one-shot LTE HTTPS check.
 Never prints Wi-Fi PSKs.
 """
@@ -41,62 +41,6 @@ PI_HOTSPOT_SSH = [
     "root@10.42.0.199",
 ]
 
-ADELAINE_GUARD_SCRIPT = """#!/usr/bin/python3
-import re
-import subprocess
-import time
-
-def out(*cmd):
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
-    return p.stdout
-
-st_raw = out("/usr/sbin/wpa_cli", "-i", "wlan0", "status")
-st = dict(line.split("=", 1) for line in st_raw.splitlines() if "=" in line)
-ssid = st.get("ssid", "")
-wpa_state = st.get("wpa_state", "")
-ip_raw = out("/usr/sbin/ip", "-4", "-o", "addr", "show", "dev", "wlan0")
-ips = re.findall(r"inet (\\d+\\.\\d+\\.\\d+\\.\\d+)/", ip_raw)
-
-# 1. If connected to home Wi-Fi, scan for Krotoa and switch up to priority=20 hotspot when visible.
-if wpa_state == "COMPLETED" and ssid != "Krotoa":
-    out("/usr/sbin/wpa_cli", "-i", "wlan0", "scan")
-    time.sleep(3.5)
-    scans = out("/usr/sbin/wpa_cli", "-i", "wlan0", "scan_results")
-    for line in scans.splitlines()[1:]:
-        parts = line.split("\\t")
-        if len(parts) >= 5 and parts[4] == "Krotoa":
-            subprocess.run(["/usr/bin/systemctl", "restart", "ifup@wlan0.service"], check=True, timeout=45)
-            raise SystemExit(0)
-
-# 2. Keep DHCP lease/gateway synchronized if wpa_supplicant roamed between Krotoa and home Wi-Fi.
-on_hotspot_ip = any(ip.startswith("10.42.0.") for ip in ips)
-if wpa_state == "COMPLETED":
-    if (ssid == "Krotoa" and not on_hotspot_ip) or (ssid and ssid != "Krotoa" and on_hotspot_ip):
-        subprocess.run(["/usr/bin/systemctl", "restart", "ifup@wlan0.service"], check=True, timeout=45)
-"""
-
-ADELAINE_UNIT = """[Unit]
-Description=Prefer Krotoa cellular hotspot and keep wlan0 DHCP lease synced
-After=network.target ifup@wlan0.service
-
-[Service]
-Type=oneshot
-ExecStart=/usr/local/sbin/krotoa-prefer-hotspot
-"""
-
-ADELAINE_TIMER = """[Unit]
-Description=Periodically prefer Krotoa hotspot when in range
-
-[Timer]
-OnBootSec=25s
-OnUnitActiveSec=30s
-AccuracySec=5s
-
-[Install]
-WantedBy=timers.target
-"""
-
-
 def wait_for_krotoa_hotspot_and_lte() -> tuple[str, str, dict]:
     print("1/4 Waiting for Krotoa USB SSH (172.16.43.1), SIM LTE, and 'Krotoa' AP...")
     deadline = time.monotonic() + 120
@@ -129,7 +73,7 @@ def wait_for_krotoa_hotspot_and_lte() -> tuple[str, str, dict]:
 
 
 def configure_adelaine(ssid: str, psk: str) -> None:
-    print("2/4 Pushing hotspot credentials (priority=20) + preference timer to Adelaine...")
+    print("2/4 Saving hotspot credentials as an ordinary roaming profile...")
     # Reach Adelaine either on home LAN (10.0.0.241) or already on hotspot (10.42.0.199)
     target_ssh = PI_HOME_SSH
     if subprocess.run(PI_HOME_SSH + ["true"], capture_output=True, timeout=6).returncode != 0:
@@ -138,9 +82,6 @@ def configure_adelaine(ssid: str, psk: str) -> None:
     payload = json.dumps({
         "ssid": ssid,
         "psk": psk,
-        "guard": ADELAINE_GUARD_SCRIPT,
-        "unit": ADELAINE_UNIT,
-        "timer": ADELAINE_TIMER,
     })
 
     remote_installer = r"""
@@ -161,9 +102,9 @@ cleaned = re.sub(
     txt,
 ).rstrip() + "\n\n"
 
-# Explicit-only profile: Gadget/adelaine-net must enable this. Never win on boot.
+# Ordinary saved network, with no custom rank or disabled flag.
 block = (
-    "# Krotoa cellular hotspot; explicit-only (disabled until adelaine-net connect hotspot).\n"
+    "# Krotoa cellular hotspot; ordinary saved roaming network.\n"
     "network={\n"
     f'    ssid="{data["ssid"]}"\n'
     f'    psk="{data["psk"]}"\n'
@@ -171,23 +112,15 @@ block = (
     "    proto=RSN\n"
     "    pairwise=CCMP\n"
     "    group=CCMP\n"
-    "    priority=0\n"
-    "    disabled=1\n"
-    '    id_str="krotoa-hotspot"\n'
     "}\n"
 )
 conf.write_text(cleaned + block)
 os.chmod(conf, 0o600)
 
-guard = Path("/usr/local/sbin/krotoa-prefer-hotspot")
-guard.write_text(data["guard"])
-os.chmod(guard, 0o755)
-Path("/etc/systemd/system/krotoa-prefer-hotspot.service").write_text(data["unit"])
-Path("/etc/systemd/system/krotoa-prefer-hotspot.timer").write_text(data["timer"])
-subprocess.run(["systemctl", "daemon-reload"], check=True)
-# Gadget owns Wi-Fi: install the unit files but do NOT enable the 30s scanner.
+# Retire the old preference timer; DHCP is managed by wpa-roam.
 subprocess.run(["systemctl", "disable", "--now", "krotoa-prefer-hotspot.timer"], check=False)
-subprocess.run(["systemctl", "mask", "krotoa-prefer-hotspot.timer"], check=False)
+subprocess.run(["wpa_cli", "-i", "wlan0", "reconfigure"], check=True)
+subprocess.run(["wpa_cli", "-i", "wlan0", "enable_network", "all"], check=True)
 """
     p = subprocess.run(
         target_ssh + [f"python3 -c {shlex.quote(remote_installer)}"],
@@ -201,7 +134,7 @@ subprocess.run(["systemctl", "mask", "krotoa-prefer-hotspot.timer"], check=False
 
     print("3/4 Triggering Adelaine wlan0 association to 'Krotoa'...")
     subprocess.Popen(
-        target_ssh + ["nohup sh -c 'sleep 1; systemctl restart ifup@wlan0.service' >/dev/null 2>&1 &"],
+        target_ssh + ["nohup sh -c 'sleep 1; adelaine-net connect hotspot' >/dev/null 2>&1 &"],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )

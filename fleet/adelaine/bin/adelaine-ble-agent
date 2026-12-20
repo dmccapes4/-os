@@ -13,7 +13,10 @@ Commands (UTF-8, optional trailing newline):
 from __future__ import annotations
 
 import logging
+import base64
 import os
+from pathlib import Path
+import re
 import subprocess
 import sys
 import threading
@@ -45,6 +48,8 @@ AD_PATH = "/org/adelaine/ble/advertisement0"
 SVC_PATH = "/org/adelaine/ble/service0"
 CMD_PATH = "/org/adelaine/ble/service0/cmd"
 STATUS_PATH = "/org/adelaine/ble/service0/status"
+MEDIA_ROOT = Path("/var/lib/adelaine/images")
+MEDIA_CHUNK_BYTES = 240
 
 
 def _run(argv: list[str], timeout: float = 60.0) -> str:
@@ -69,6 +74,16 @@ def _run(argv: list[str], timeout: float = 60.0) -> str:
 def handle_command(raw: str) -> str:
     cmd = raw.strip().lower().replace("\x00", "")
     LOG.info("command: %r", cmd)
+    if cmd in ('device-status', 'screen-toggle', 'screen-on', 'screen-off',
+               'grafo-connect', 'camera-start', 'camera-stop'):
+        return _run(['/usr/local/sbin/adelaine-ctl', cmd], timeout=60)
+    interval = re.fullmatch(r'camera-interval ([0-9]{1,4})', cmd)
+    if interval:
+        return _run(['/usr/local/sbin/adelaine-ctl', 'camera-interval', interval[1]], timeout=60)
+    visit = re.fullmatch(r"(visit|return) ([a-f0-9]{8})", cmd)
+    if visit:
+        return _run(["/usr/local/sbin/adelaine-visit",
+                     "begin" if visit[1] == "visit" else "end", visit[2]], timeout=85)
     if cmd in ("home", "connect home", "connect(home)"):
         return _run(["/usr/local/sbin/adelaine-net", "connect", "home"], timeout=90)
     if cmd in ("hotspot", "connect hotspot", "connect(hotspot)"):
@@ -79,6 +94,38 @@ def handle_command(raw: str) -> str:
         return _run(["/usr/local/sbin/adelaine-net", "status"])
     if cmd in ("scan", "wifi-scan", "wifi_scan"):
         return _run(["/usr/local/sbin/adelaine-net", "scan"], timeout=30)
+    if cmd == "image-info":
+        latest_file = Path("/var/lib/adelaine/latest_id")
+        try:
+            image_id = latest_file.read_text().strip()
+            if not re.fullmatch(r"[1-9][0-9]*", image_id):
+                return "err image-info invalid latest id"
+            image = MEDIA_ROOT / f"{image_id}.jpg"
+            size = image.stat().st_size
+            return f"ok image-info id={image_id} bytes={size}"
+        except OSError as exc:
+            return f"err image-info {exc}"
+    if cmd.startswith("image-chunk "):
+        fields = cmd.split()
+        if len(fields) not in (3, 4) or not fields[1].isdigit() or not fields[2].isdigit():
+            return "err image-chunk usage=image-chunk id offset [size]"
+        image_id = fields[1]
+        offset = int(fields[2])
+        requested = int(fields[3]) if len(fields) == 4 else MEDIA_CHUNK_BYTES
+        if requested < 1 or requested > MEDIA_CHUNK_BYTES:
+            return f"err image-chunk size-max={MEDIA_CHUNK_BYTES}"
+        image = MEDIA_ROOT / f"{image_id}.jpg"
+        try:
+            with image.open("rb") as stream:
+                stream.seek(offset)
+                data = stream.read(requested)
+            if not data and offset != image.stat().st_size:
+                return "err image-chunk offset"
+            encoded = base64.b64encode(data).decode("ascii")
+            eof = int(offset + len(data) >= image.stat().st_size)
+            return f"ok image-chunk id={image_id} offset={offset} eof={eof} data={encoded}"
+        except OSError as exc:
+            return f"err image-chunk {exc}"
     if cmd == "start":
         return _run(["/usr/local/sbin/adelaine-ctl", "start"], timeout=90)
     if cmd == "led-toggle":
@@ -196,7 +243,10 @@ class Characteristic(dbus.service.Object):
 
     @dbus.service.method(GATT_CHRC_IFACE, in_signature="a{sv}", out_signature="ay")
     def ReadValue(self, options):
-        return self.value
+        # ATT long reads request successive offsets; repeating the whole value
+        # prevents clients from completing a status/image-chunk read.
+        offset = int(options.get("offset", 0))
+        return dbus.Array(self.value[offset:], signature="y")
 
     @dbus.service.method(GATT_CHRC_IFACE, in_signature="aya{sv}")
     def WriteValue(self, value, options):
@@ -279,6 +329,8 @@ class Advertisement(dbus.service.Object):
         return {
             LE_ADVERTISEMENT_IFACE: {
                 "Type": "peripheral",
+                "Discoverable": dbus.Boolean(True),
+                "DiscoverableTimeout": dbus.UInt16(0),
                 "ServiceUUIDs": dbus.Array([SERVICE_UUID], signature="s"),
                 "LocalName": "adelaine",
                 "IncludeTxPower": dbus.Boolean(True),
@@ -316,6 +368,7 @@ def prepare_adapter(bus: dbus.SystemBus, adapter_path: dbus.ObjectPath) -> None:
     except dbus.exceptions.DBusException:
         pass
     try:
+        props.Set(ADAPTER_IFACE, "DiscoverableTimeout", dbus.UInt32(0))
         props.Set(ADAPTER_IFACE, "Discoverable", dbus.Boolean(True))
         props.Set(ADAPTER_IFACE, "Pairable", dbus.Boolean(True))
     except dbus.exceptions.DBusException:
@@ -340,7 +393,11 @@ def main() -> int:
     def register_app_cb():
         LOG.info("GATT application registered")
 
+    registration_failed = False
+
     def register_app_error_cb(error):
+        nonlocal registration_failed
+        registration_failed = True
         LOG.error("Failed to register GATT application: %s", error)
         mainloop.quit()
 
@@ -348,7 +405,10 @@ def main() -> int:
         LOG.info("advertisement registered as adelaine")
 
     def register_ad_error_cb(error):
+        nonlocal registration_failed
+        registration_failed = True
         LOG.error("Failed to register advertisement: %s", error)
+        mainloop.quit()
 
     service_manager.RegisterApplication(
         app.get_path(),
@@ -376,7 +436,7 @@ def main() -> int:
         service_manager.UnregisterApplication(app.get_path())
     except dbus.exceptions.DBusException:
         pass
-    return 0
+    return 1 if registration_failed else 0
 
 
 if __name__ == "__main__":

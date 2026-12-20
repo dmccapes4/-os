@@ -161,11 +161,14 @@ class Adelaine:
             raise RuntimeError('Capture returned no saved photo path')
         return match[1], self.fetch(match[1], refresh=True)
 
-    def latest(self):
+    def latest_name(self):
         image_id = self.remote('cat', LATEST_ID).strip()
         if not re.fullmatch(rb'[1-9][0-9]*', image_id):
             raise RuntimeError('Adelaine did not report a latest photo')
-        name = image_id.decode('ascii') + '.jpg'
+        return image_id.decode('ascii') + '.jpg'
+
+    def latest(self):
+        name = self.latest_name()
         return name, self.fetch(name, refresh=True)
 
     def interval(self):

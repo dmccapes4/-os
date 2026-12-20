@@ -1,0 +1,35 @@
+{
+  "date_pacific": "2026-12-14",
+  "screen": {
+    "off_commands": [
+      "backlight BCM22 high",
+      "ST7789 0x28 display off",
+      "ST7789 0x10 sleep in"
+    ],
+    "wake_commands": [
+      "ST7789 0x11 sleep out",
+      "wait 120ms",
+      "ST7789 0x29 display on",
+      "backlight BCM22 low"
+    ],
+    "interface": "/sys/kernel/debug/dri/spi0.0/command through bound kernel driver",
+    "off_confirmed_by_user": "Completely dark",
+    "off_process_check": "display main process Ts+ (paused)",
+    "camera": "running at 1Hz while screen off",
+    "limitation": "Supply remains connected; internal sleep state cannot be read back"
+  },
+  "monitor": {
+    "original_255_reproduced": false,
+    "before_update_image": 1784,
+    "after_update_make_target": "adelaine_monitor",
+    "after_update_image": 1991,
+    "bytes": 15630,
+    "checksum_verified": true,
+    "timeout_seconds": 15,
+    "read_only_retries": 1,
+    "partial_transfer_retry_test": "passed",
+    "remote_command_error_no_retry_test": "passed",
+    "last_error_log": "~/.local/state/adelaine/last-ssh-error.log"
+  },
+  "hotspot_activated": false
+}

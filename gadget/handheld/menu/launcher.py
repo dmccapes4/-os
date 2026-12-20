@@ -10,6 +10,7 @@ import socket
 import subprocess
 import sys
 import time
+from wifi_nm import active_ssid
 
 from system_ops import (
     BleDevice,
@@ -25,29 +26,12 @@ from system_ops import (
     remove_ble,
     scan_ble_devices,
 )
-from wifi_nm import (
-    CANONICAL,
-    GRID,
-    SavedWifi,
-    WifiInputError,
-    WifiKeyboard,
-    active_ssid,
-    apply_commands,
-    best_visible,
-    boot_list,
-    list_saved,
-    once_name,
-    plan_add,
-    plan_delete,
-    plan_once,
-    plan_reorder,
-    scan_ssids,
-    scrub,
-    nmcli_password_command,
-)
+
 
 os.environ.setdefault("PYGAME_HIDE_SUPPORT_PROMPT", "1")
 import pygame
+
+os.environ["SUDO_ASKPASS"] = "/opt/gpi-pad/gadget_sudo_askpass.py"
 
 SCREEN_W = 640
 SCREEN_H = 480
@@ -290,14 +274,14 @@ def run_reboot_confirm_modal(screen: pygame.Surface) -> bool:
                 continue
             if ev.type == pygame.JOYBUTTONDOWN:
                 if ev.button == BTN_A and not rebooting:
-                    subprocess.Popen(["sudo", "-n", "systemctl", "reboot"])
+                    subprocess.Popen(["sudo", "-A", "systemctl", "reboot"])
                     rebooting = True
                     dirty = True
                 elif ev.button in (BTN_B, BTN_START, BTN_HOME):
                     return rebooting
             elif ev.type == pygame.KEYDOWN:
                 if ev.key == pygame.K_RETURN and not rebooting:
-                    subprocess.Popen(["sudo", "-n", "systemctl", "reboot"])
+                    subprocess.Popen(["sudo", "-A", "systemctl", "reboot"])
                     rebooting = True
                     dirty = True
                 elif ev.key in (pygame.K_ESCAPE, pygame.K_BACKSPACE, pygame.K_b):
@@ -344,14 +328,14 @@ def run_poweroff_confirm_modal(screen: pygame.Surface) -> bool:
                 continue
             if ev.type == pygame.JOYBUTTONDOWN:
                 if ev.button == BTN_A and not shutting_down:
-                    subprocess.Popen(["sudo", "-n", "systemctl", "poweroff"])
+                    subprocess.Popen(["sudo", "-A", "systemctl", "poweroff"])
                     shutting_down = True
                     dirty = True
                 elif ev.button in (BTN_B, BTN_X, BTN_HOME):
                     return shutting_down
             elif ev.type == pygame.KEYDOWN:
                 if ev.key == pygame.K_RETURN and not shutting_down:
-                    subprocess.Popen(["sudo", "-n", "systemctl", "poweroff"])
+                    subprocess.Popen(["sudo", "-A", "systemctl", "poweroff"])
                     shutting_down = True
                     dirty = True
                 elif ev.key in (pygame.K_ESCAPE, pygame.K_BACKSPACE, pygame.K_b):
@@ -575,20 +559,21 @@ def _render_ble_modal(
     footer = (
         "A: Confirm Unpair/Remove  ·  B: Cancel"
         if confirm_remove
-        else "Y: Scan BLE · A: Pair/Connect · X: Disconnect · Star: Remove · B: Back"
+        else "Y Scan · A Connect · L/R Saved · X Disconnect · Select Forget · B Back"
     )
     screen.blit(f_sm.render(footer, True, COL_MUTED), (14, SCREEN_H - 21))
 
 
 def run_ble_modal(screen: pygame.Surface) -> None:
     """BlueZ BLE & Classic Bluetooth peripheral discovery, pairing, and connection."""
-    _render_ble_modal(screen, "Querying BlueZ...", [], 0, "Loading paired & cached peripherals...")
+    _render_ble_modal(screen, "Querying BlueZ...", [], 0, "Scanning nearby Bluetooth devices (10s)...")
     pygame.display.flip()
     _on, _mac, ctrl_desc = bt_controller_summary()
-    devices = list_ble_devices()
+    all_devices, msg = scan_ble_devices(10)
+    devices = all_devices
+    saved_only = False
     index = 0
     confirm_remove = False
-    msg = "Press Y to scan BLE peripherals, or A to pair & connect."
     clock = pygame.time.Clock()
     dirty = True
     hat_prev = (0, 0)
@@ -640,10 +625,17 @@ def run_ble_modal(screen: pygame.Surface) -> None:
                 elif ev.button == BTN_START:
                     run_reboot_confirm_modal(screen)
                     dirty = True
+                elif ev.button in (BTN_L, BTN_R):
+                    saved_only = not saved_only
+                    devices = [d for d in all_devices if d.paired or d.trusted] if saved_only else all_devices
+                    index = 0
+                    msg = "Saved Bluetooth devices" if saved_only else "Discovered Bluetooth devices"
+                    dirty = True
                 elif ev.button == BTN_Y:
-                    _render_ble_modal(screen, ctrl_desc, devices, index, "Scanning nearby BLE & Bluetooth (5s)...")
+                    _render_ble_modal(screen, ctrl_desc, devices, index, "Scanning nearby BLE & Bluetooth (10s)...")
                     pygame.display.flip()
-                    devices, msg = scan_ble_devices(5)
+                    all_devices, msg = scan_ble_devices(10)
+                    devices = [d for d in all_devices if d.paired or d.trusted] if saved_only else all_devices
                     _on, _mac, ctrl_desc = bt_controller_summary()
                     index = min(index, max(0, len(devices) - 1))
                     dirty = True
@@ -784,7 +776,7 @@ def run_mobile_modal(screen: pygame.Surface) -> None:
                 elif ev.button == BTN_A and links:
                     chosen = links[index]
                     if chosen.kind == "hotspot-missing":
-                        run_wifi_modal(screen)
+                        screen = run_wifi_modal(screen)
                     else:
                         _render_mobile_modal(screen, links, index, f"Activating {chosen.label[:38]}...")
                         pygame.display.flip()
@@ -821,7 +813,7 @@ def _system_menu_items() -> list[tuple[str, str, str]]:
     _bt_on, _bt_mac, bt_desc = bt_controller_summary()
     return [
         ("adelaine_radio", "Adelaine Radio", "[A] home  [B] hotspot  [X] disconnect  [Y] rescan"),
-        ("wifi", "Wi-Fi Peripherals & Boot Priority", f"Active: {joined} · {local_ipv4()} · Breakdown -> iPhone -> Krotoa"),
+        ("wifi", "Wi-Fi", f"Active: {joined} · {local_ipv4()} · Nearby networks and saved connections"),
         ("ble", "BLE & Bluetooth Peripherals", f"{bt_desc} · Scan, Pair, Trust & Connect"),
         ("mobile", "Mobile Networking & Tethering", "Phone Hotspots, USB Tether (RNDIS/NCM) & Bluetooth PAN"),
         ("stats", "Raw System Stats Report", f"{mem_summary_mb()} · SoC Thermal, Storage, RF & Services (RetroFlag)"),
@@ -979,13 +971,14 @@ def run_sync_and_status_modal(screen: pygame.Surface) -> str | None:
                     items = _system_menu_items()
                     msg = "Returned from Adelaine Radio."
                 elif activate_key == "wifi":
-                    run_wifi_modal(screen)
+                    screen = run_wifi_modal(screen)
                     items = _system_menu_items()
                 elif activate_key == "ble":
                     run_ble_modal(screen)
                     items = _system_menu_items()
                 elif activate_key == "mobile":
                     run_mobile_modal(screen)
+                    screen = pygame.display.get_surface() or init_display()
                     items = _system_menu_items()
                 elif activate_key == "stats":
                     run_raw_stats_report_modal(screen)
@@ -1010,137 +1003,9 @@ def run_sync_and_status_modal(screen: pygame.Surface) -> str | None:
         return None
 
 
-def _load_wifi() -> tuple[list[SavedWifi], str]:
-    try:
-        items = boot_list(list_saved())
-    except (WifiInputError, OSError, subprocess.TimeoutExpired) as exc:
-        _note_failure(str(exc))
-        return [], str(exc)[:76]
-    missing = [ssid for ssid in CANONICAL if ssid not in {item.ssid for item in items}]
-    if missing:
-        return items, f"Not saved yet: {missing[0]}"
-    return items, "A rescans. The top saved network wins when it is visible."
-
-
-def _wifi_error(exc: Exception, secret: str = "") -> str:
-    _note_failure(scrub(repr(exc), secret))
-    return scrub(str(exc), secret)[:76]
-
-
-def run_wifi_modal(screen: pygame.Surface) -> None:
-    """Saved networks, rescan, add, modify, and one-time connect."""
-    _render_wifi_list(screen, [], 0, None, "", "Reading saved networks...")
-    pygame.display.flip()
-    items, msg = _load_wifi()
-    index = 0
-    seen: set[str] | None = None
-    current = active_ssid()
-    mode = "list"
-    entry_kind = "add"
-    kb = WifiKeyboard()
-    clock = pygame.time.Clock()
-    dirty = True
-    hat_prev = (0, 0)
-    hat_repeat_ms = 0
-    try:
-        while True:
-            now_ms = pygame.time.get_ticks()
-            hat = _hat_delta()
-            if hat != (0, 0):
-                dx, dy = hat
-                fresh = hat != hat_prev
-                if fresh or (dy and now_ms >= hat_repeat_ms):
-                    if mode == "list" and dx and not dy and fresh:
-                        items, index, msg = _reorder(items, index, 1 if dx > 0 else -1)
-                    elif mode != "list":
-                        kb.move(dx, dy)
-                    if dy:
-                        index = _wifi_index(mode, items, index, dy)
-                    hat_repeat_ms = now_ms + (280 if fresh else 110)
-                    dirty = True
-            hat_prev = hat
-
-            for ev in pygame.event.get():
-                if ev.type == pygame.QUIT:
-                    return
-                if ev.type == pygame.JOYDEVICEADDED:
-                    _add_joystick(ev.device_index)
-                    continue
-                if ev.type == pygame.JOYDEVICEREMOVED:
-                    _remove_joystick(ev.instance_id)
-                    continue
-                if ev.type == pygame.JOYBUTTONDOWN:
-                    if ev.button == BTN_HOME:
-                        run_raw_stats_report_modal(screen)
-                        dirty = True
-                        continue
-                    if ev.button == BTN_B:
-                        if mode == "list":
-                            return
-                        mode = "list"
-                        dirty = True
-                        continue
-                    outcome = _wifi_button(
-                        screen, ev.button, mode, entry_kind, items, index, seen, kb, msg
-                    )
-                    if outcome is None:
-                        return
-                    mode, entry_kind, items, index, seen, kb, msg = outcome
-                    if ev.button in (BTN_A, BTN_START, BTN_SELECT):
-                        current = active_ssid()
-                    dirty = True
-                elif ev.type == pygame.KEYDOWN:
-                    if ev.key in (pygame.K_ESCAPE, pygame.K_q):
-                        if mode == "list":
-                            return
-                        mode = "list"
-                    elif ev.key == pygame.K_UP:
-                        index = _wifi_index(mode, items, index, -1)
-                        if mode != "list":
-                            kb.move(0, -1)
-                    elif ev.key == pygame.K_DOWN:
-                        index = _wifi_index(mode, items, index, 1)
-                        if mode != "list":
-                            kb.move(0, 1)
-                    elif ev.key == pygame.K_LEFT:
-                        if mode == "list":
-                            items, index, msg = _reorder(items, index, -1)
-                        else:
-                            kb.move(-1, 0)
-                    elif ev.key == pygame.K_RIGHT:
-                        if mode == "list":
-                            items, index, msg = _reorder(items, index, 1)
-                        else:
-                            kb.move(1, 0)
-                    elif ev.key in (pygame.K_RETURN, pygame.K_SPACE) and mode != "list":
-                        kb.activate()
-                    elif ev.key == pygame.K_BACKSPACE and mode != "list":
-                        kb.backspace()
-                    elif ev.key == pygame.K_TAB and mode != "list":
-                        kb.switch_field(1)
-                    elif ev.key == pygame.K_F2 and mode != "list":
-                        mode, entry_kind, items, index, seen, kb, msg = _commit_entry(
-                            screen, entry_kind, items, index, seen, kb
-                        )
-                    else:
-                        continue
-                    dirty = True
-
-            if dirty:
-                if mode == "list":
-                    _render_wifi_list(screen, items, index, seen, current, msg)
-                elif mode == "confirm":
-                    _render_confirm(screen, items, index, current, msg)
-                else:
-                    _render_wifi(screen, kb, msg, entry_kind)
-                pygame.display.flip()
-                dirty = False
-            clock.tick(24)
-    except Exception as exc:
-        _note_failure(repr(exc))
-        _render_wifi_list(screen, items, index, seen, "", str(exc)[:76])
-        pygame.display.flip()
-        pygame.time.wait(1200)
+def run_wifi_modal(screen: pygame.Surface) -> pygame.Surface:
+    """Use NetworkManager's standard UI for nearby and saved connections."""
+    return _run_external_x11(['/bin/bash', '/opt/gpi-pad/network_session.sh'])
 
 
 def _hat_delta() -> tuple[int, int]:
@@ -1149,242 +1014,6 @@ def _hat_delta() -> tuple[int, int]:
         return (0, 0)
     hx, hy = pad.get_hat(0)
     return (hx, -hy)
-
-
-def _wifi_index(mode: str, items: list[SavedWifi], index: int, dy: int) -> int:
-    if mode != "list" or not items or dy == 0:
-        return index
-    return (index + dy) % len(items)
-
-
-def _wifi_move(mode: str, kb: WifiKeyboard, items: list[SavedWifi], index: int, dx: int, dy: int) -> None:
-    if mode == "list":
-        return
-    kb.move(dx, dy)
-
-
-def _wifi_button(screen, button, mode, entry_kind, items, index, seen, kb, msg):
-    if mode == "confirm":
-        if button == BTN_A:
-            return _delete_selected(screen, items, index, seen)
-        return mode, entry_kind, items, index, seen, kb, "Remove cancelled."
-    if mode == "entry":
-        if button == BTN_A:
-            kb.activate()
-        elif button in (BTN_L, BTN_R):
-            kb.switch_field(-1 if button == BTN_L else 1)
-        elif button == BTN_SELECT:
-            kb.reveal = not kb.reveal
-        elif button == BTN_X:
-            kb.backspace()
-        elif button == BTN_START:
-            return _commit_entry(screen, entry_kind, items, index, seen, kb)
-        return mode, entry_kind, items, index, seen, kb, msg
-    if button == BTN_A:
-        return _rescan(screen, items, index)
-    if button == BTN_Y:
-        kb = WifiKeyboard()
-        return "entry", "add", items, index, seen, kb, "Enter the SSID and password. Start saves it."
-    if button == BTN_X and items:
-        kb = WifiKeyboard(ssid=items[index].ssid, field=1, ssid_locked=True)
-        return "entry", "password", items, index, seen, kb, "Enter the new password. Start saves it."
-    if button == BTN_START:
-        kb = WifiKeyboard()
-        return "entry", "once", items, index, seen, kb, "One-time connect. It is not added to the boot list."
-    if button == BTN_L:
-        items, index, msg = _reorder(items, index, -1)
-    elif button == BTN_R:
-        items, index, msg = _reorder(items, index, 1)
-    elif button == BTN_SELECT and items:
-        return "confirm", entry_kind, items, index, seen, kb, f"Remove {items[index].ssid[:40]}? A confirms."
-    return mode, entry_kind, items, index, seen, kb, msg
-
-
-def _reorder(items: list[SavedWifi], index: int, delta: int) -> tuple[list[SavedWifi], int, str]:
-    ordered, new_index, commands = plan_reorder(items, index, delta)
-    if not commands:
-        edge = "That network is already at the end of the list." if delta > 0 else "That network is already first."
-        return items, index, edge
-    try:
-        apply_commands(commands)
-    except (WifiInputError, OSError, subprocess.TimeoutExpired) as exc:
-        return items, index, _wifi_error(exc)
-    return ordered, new_index, "Saved the new order."
-
-
-def _rescan(screen, items, index):
-    _render_wifi_list(screen, items, index, None, "", "Scanning...")
-    pygame.display.flip()
-    try:
-        found = scan_ssids()
-    except (WifiInputError, OSError, subprocess.TimeoutExpired) as exc:
-        return "list", "add", items, index, None, WifiKeyboard(), _wifi_error(exc)
-    seen = set(found)
-    current = active_ssid()
-    chosen = best_visible(items, seen)
-    if chosen is None:
-        return "list", "add", items, index, seen, WifiKeyboard(), "None of the saved networks are in the scan."
-    if chosen.ssid == current:
-        return "list", "add", items, index, seen, WifiKeyboard(), f"{chosen.ssid} is already the best visible network."
-    _render_wifi_list(screen, items, index, seen, "", f"Connecting to {chosen.ssid}...")
-    pygame.display.flip()
-    try:
-        apply_commands([["nmcli", "connection", "up", chosen.name, "ifname", "wlan0"]])
-    except (WifiInputError, OSError, subprocess.TimeoutExpired) as exc:
-        return "list", "add", items, index, seen, WifiKeyboard(), _wifi_error(exc)
-    return "list", "add", items, index, seen, WifiKeyboard(), f"Connected to {chosen.ssid}."
-
-
-def _commit_entry(screen, entry_kind, items, index, seen, kb):
-    secret = kb.password
-    title = "Saving..." if entry_kind != "once" else "Connecting once..."
-    _render_wifi(screen, kb, title, entry_kind)
-    pygame.display.flip()
-    try:
-        if entry_kind == "password":
-            if not items:
-                raise WifiInputError("No saved network is selected")
-            apply_commands([nmcli_password_command(items[index].name, kb.password)], secret)
-            fresh, msg = _load_wifi()
-            return "list", entry_kind, fresh or items, min(index, max(len(fresh) - 1, 0)), seen, kb, "Password saved."
-        if entry_kind == "once":
-            existing = next((item.name for item in list_saved() if item.ssid == kb.ssid.strip() and not item.autoconnect), None)
-            apply_commands(plan_once(kb.ssid, kb.password, existing_name=existing), secret)
-            return "list", entry_kind, boot_list(list_saved()), index, seen, kb, f"Connected once to {kb.ssid.strip()}."
-        apply_commands(plan_add(items, kb.ssid, kb.password), secret)
-        fresh = boot_list(list_saved())
-        saved_at = next((i for i, item in enumerate(fresh) if item.ssid == kb.ssid.strip()), 0)
-        return "list", entry_kind, fresh, saved_at, seen, kb, f"Saved {kb.ssid.strip()}."
-    except (WifiInputError, OSError, subprocess.TimeoutExpired) as exc:
-        return mode_after_error(entry_kind, items, index, seen, kb, _wifi_error(exc, secret))
-
-
-def mode_after_error(entry_kind, items, index, seen, kb, msg):
-    return "entry", entry_kind, items, index, seen, kb, msg
-
-
-def _delete_selected(screen, items, index, seen):
-    target = items[index]
-    _render_confirm(screen, items, index, active_ssid(), "Removing...")
-    pygame.display.flip()
-    try:
-        apply_commands(plan_delete(items, index))
-        fresh = boot_list(list_saved())
-    except (WifiInputError, OSError, subprocess.TimeoutExpired) as exc:
-        return "list", "add", items, index, seen, WifiKeyboard(), _wifi_error(exc)
-    new_index = min(index, max(len(fresh) - 1, 0))
-    return "list", "add", fresh, new_index, seen, WifiKeyboard(), f"Removed {target.ssid}."
-
-
-def _render_wifi_list(
-    screen: pygame.Surface,
-    items: list[SavedWifi],
-    index: int,
-    seen: set[str] | None,
-    current: str,
-    msg: str,
-    footer: str = "A Scan · Y Add · X Pass · L/R Order · Sel Remove · Start Once",
-) -> None:
-    f_lg = pick_font(UI_BOLD, 18)
-    f_b = pick_font(UI_BOLD, 16)
-    f_sm = pick_font(UI_SANS, 14)
-    screen.fill(COL_BG)
-    pygame.draw.rect(screen, COL_HEADER, (0, 0, SCREEN_W, 38))
-    screen.blit(f_lg.render("Wi-Fi", True, COL_GOLD), (14, 8))
-    now = f"Now: {current}" if current else "Now: not associated"
-    now_surf = f_sm.render(now[:42], True, COL_TEAL)
-    screen.blit(now_surf, (SCREEN_W - now_surf.get_width() - 14, 11))
-    y = 48
-    if not items:
-        screen.blit(f_b.render("No saved networks.", True, COL_TEXT), (28, y + 8))
-    for row_index, item in enumerate(items[:8]):
-        selected = row_index == index
-        pygame.draw.rect(screen, COL_CARD_SEL if selected else COL_CARD, (16, y, 608, 40), border_radius=6)
-        pygame.draw.rect(
-            screen,
-            COL_GOLD if selected else COL_BORDER,
-            (16, y, 608, 40),
-            width=2 if selected else 1,
-            border_radius=6,
-        )
-        label = f"{row_index + 1}  {item.ssid}"
-        screen.blit(f_b.render(label[:34], True, COL_TEXT), (28, y + 10))
-        if item.ssid == current:
-            mark = "connected"
-        elif seen is None:
-            mark = ""
-        elif item.ssid in seen:
-            mark = "visible"
-        else:
-            mark = "not in scan"
-        if mark:
-            mark_surf = f_sm.render(mark, True, COL_TEAL if mark != "not in scan" else COL_MUTED)
-            screen.blit(mark_surf, (608 - mark_surf.get_width(), y + 12))
-        y += 46
-    pygame.draw.rect(screen, COL_HEADER, (0, SCREEN_H - 48, SCREEN_W, 48))
-    screen.blit(f_b.render(msg[:76], True, COL_TEAL), (14, SCREEN_H - 42))
-    screen.blit(f_sm.render(footer[:78], True, COL_MUTED), (14, SCREEN_H - 22))
-
-
-def _render_confirm(
-    screen: pygame.Surface, items: list[SavedWifi], index: int, current: str, msg: str
-) -> None:
-    _render_wifi_list(screen, items, index, None, current, msg, "A confirms remove · B cancels")
-
-
-def _render_wifi(screen: pygame.Surface, kb: WifiKeyboard, msg: str, kind: str = "add") -> None:
-    f_lg = pick_font(UI_BOLD, 18)
-    f_b = pick_font(UI_BOLD, 16)
-    f_sm = pick_font(UI_SANS, 14)
-    f_key = pick_font(UI_BOLD, 15)
-    titles = {"add": "Add a network", "once": "Connect once", "password": "Change password"}
-    screen.fill(COL_BG)
-    pygame.draw.rect(screen, COL_HEADER, (0, 0, SCREEN_W, 38))
-    screen.blit(f_lg.render(titles.get(kind, "Wi-Fi"), True, COL_GOLD), (14, 8))
-
-    fields = (
-        ("SSID", kb.ssid, False),
-        ("Password", kb.display_password(), True),
-    )
-    y = 48
-    for index, (label, value, _secret) in enumerate(fields):
-        selected = index == kb.field
-        pygame.draw.rect(screen, COL_CARD, (16, y, 608, 40), border_radius=6)
-        pygame.draw.rect(
-            screen,
-            COL_GOLD if selected else COL_BORDER,
-            (16, y, 608, 40),
-            width=2 if selected else 1,
-            border_radius=6,
-        )
-        screen.blit(f_sm.render(label, True, COL_GOLD if selected else COL_MUTED), (28, y + 4))
-        shown = value if len(value) <= 42 else value[-42:]
-        screen.blit(f_b.render(shown, True, COL_TEXT), (120, y + 10))
-        y += 46
-
-    origin_y = y + 6
-    key_h = 46
-    for r, row in enumerate(GRID):
-        gap = 4
-        key_w = (SCREEN_W - 32 - gap * (len(row) - 1)) // len(row)
-        x = 16
-        for c, label in enumerate(row):
-            shown = label.upper() if kb.shifted and len(label) == 1 and label.isalpha() else label
-            here = r == kb.row and c == kb.col
-            rect = pygame.Rect(x, origin_y, key_w, key_h)
-            pygame.draw.rect(screen, COL_CARD_SEL if here else COL_CARD, rect, border_radius=5)
-            pygame.draw.rect(screen, COL_GOLD if here else COL_BORDER, rect, width=2 if here else 1, border_radius=5)
-            surf = f_key.render(shown, True, COL_GOLD if here else COL_TEXT)
-            screen.blit(surf, (rect.x + (rect.w - surf.get_width()) // 2, rect.y + (rect.h - surf.get_height()) // 2))
-            x += key_w + gap
-        origin_y += key_h + 4
-
-    pygame.draw.rect(screen, COL_HEADER, (0, SCREEN_H - 48, SCREEN_W, 48))
-    screen.blit(f_b.render(msg[:76], True, COL_TEAL), (14, SCREEN_H - 42))
-    screen.blit(
-        f_sm.render("A Type · L/R Field · Select Show · Start Save · B Back", True, COL_MUTED),
-        (14, SCREEN_H - 22),
-    )
 
 
 def main() -> int:
@@ -1403,29 +1032,6 @@ def main() -> int:
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         screen = init_display()
         _render_wheel(screen, apps, chk_sel % len(apps), "A: Open App  ·  Select: Terminal  ·  RetroFlag: Raw Stats  ·  Start: Reboot")
-        out_png.parent.mkdir(parents=True, exist_ok=True)
-        pygame.image.save(screen, str(out_png))
-        pygame.quit()
-        return 0
-
-    if "--wifi-selfcheck" in sys.argv:
-        out_idx = sys.argv.index("--wifi-selfcheck") + 1
-        out_png = Path(sys.argv[out_idx])
-        os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
-        screen = init_display()
-        sample_items = [
-            SavedWifi("Breakdown", "Breakdown", True, 100),
-            SavedWifi("Dylan McCapes's iPhone", "Dylan McCapes's iPhone", True, 90),
-            SavedWifi("Krotoa", "Krotoa", True, 80),
-        ]
-        _render_wifi_list(
-            screen,
-            sample_items,
-            0,
-            {"Breakdown"},
-            "Breakdown",
-            "Breakdown is already the best visible network.",
-        )
         out_png.parent.mkdir(parents=True, exist_ok=True)
         pygame.image.save(screen, str(out_png))
         pygame.quit()
@@ -1538,6 +1144,7 @@ def main() -> int:
             chosen = apps[sel_idx]
             if chosen.get("id") == "system-sync":
                 modal_action = run_sync_and_status_modal(screen)
+                screen = pygame.display.get_surface() or init_display()
                 if modal_action == "terminal":
                     screen = _run_external_x11(TERMINAL_CMD)
                     status = "Returned from Terminal."

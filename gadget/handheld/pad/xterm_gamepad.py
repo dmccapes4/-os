@@ -336,7 +336,8 @@ def terminate_target(target_pid: int) -> None:
 
 
 def main() -> int:
-    shell_mode = "--shell" in sys.argv[1:]
+    tui_mode = "--tui" in sys.argv[1:]
+    shell_mode = "--shell" in sys.argv[1:] or tui_mode
     pos_args = [a for a in sys.argv[1:] if not a.startswith("-")]
     target_pid = int(pos_args[0]) if pos_args else 0
     dev = find_gpi_gamepad()
@@ -345,17 +346,13 @@ def main() -> int:
 
     shell_hist = Path.home() / ".local/share/gpi-reader/shell_history.json"
     ddgr_hist = Path("/var/lib/gpi-reader/ddgr_history.json")
-    if shell_mode:
-        try:
-            sync_makefile(DEFAULT_SCRIPTS_DIR)
-        except Exception:
-            pass
 
     # Pre-warm Pygame fonts so popup opens in ~45 ms on Pi Zero 2 W
-    try:
-        get_fonts()
-    except Exception:
-        pass
+    if not shell_mode:
+        try:
+            get_fonts()
+        except Exception:
+            pass
 
     preferred_mode = "grid"
     debounce_until = 0.0
@@ -367,7 +364,7 @@ def main() -> int:
     scroll_repeat_at = 0.0
 
     def move_dpad_step(ui: UInput, dx: int, dy: int) -> None:
-        if shell_mode and tmux_move_copy_cursor(dx, dy):
+        if shell_mode and not tui_mode and tmux_move_copy_cursor(dx, dy):
             return
         if dx < 0:
             emit_tap(ui, e.KEY_LEFT)
@@ -389,7 +386,7 @@ def main() -> int:
     def paste_into_terminal(ui: UInput, text: str, press_enter: bool = False) -> None:
         if not text:
             return
-        if tmux_paste_text(text):
+        if not tui_mode and tmux_paste_text(text):
             if press_enter:
                 time.sleep(0.025)
                 emit_tap(ui, e.KEY_ENTER)
@@ -452,20 +449,27 @@ def main() -> int:
         hat_x = 0
         hat_y = 0
         scroll_dir = 0
-        if shell_mode:
+        if shell_mode and not tui_mode:
             tmux_cancel_copy_mode(clear_selection_first=False)
+            emit_tap(ui, e.KEY_L, ctrl=True)
+            time.sleep(0.05)
         in_w3m_before = (not shell_mode) and is_w3m_active(target_pid)
         if prefix_slash and in_w3m_before:
             emit_tap(ui, e.KEY_SLASH)
             time.sleep(0.03)
 
         try:
-            res = run_popup_on_evdev(
-                dev,
-                initial_mode=preferred_mode,
-                history_path=shell_hist if shell_mode else ddgr_hist,
-                quick_tokens=SHELL_QUICK_TOKENS if shell_mode else DEFAULT_QUICK_TOKENS,
-            )
+            if shell_mode:
+                from terminal_popup import run_terminal_popup
+                res = run_terminal_popup(dev)
+            else:
+                res = run_popup_on_evdev(
+                    dev,
+                    initial_mode=preferred_mode,
+                    history_path=shell_hist if shell_mode else ddgr_hist,
+                    quick_tokens=SHELL_QUICK_TOKENS if shell_mode else DEFAULT_QUICK_TOKENS,
+                    record_history=not shell_mode,
+                )
         except Exception:
             traceback.print_exc()
             close_popup_window()
@@ -479,10 +483,16 @@ def main() -> int:
             terminate_target(target_pid)
             return True
 
-        if res.submitted and res.text.strip():
+        if res.submitted:
             # Let Openbox settle focus back onto xterm after popup window unmaps
             time.sleep(0.055)
-            if shell_mode and res.text.strip() == "^C":
+            if getattr(res, "special", None) == "Tab":
+                emit_tap(ui, e.KEY_TAB)
+            elif getattr(res, "special", None) == "Ctrl+C":
+                emit_tap(ui, e.KEY_C, ctrl=True)
+            elif not res.text:
+                emit_tap(ui, e.KEY_ENTER)
+            elif shell_mode and res.text.strip() == "^C":
                 emit_tap(ui, e.KEY_C, ctrl=True)
             elif shell_mode:
                 paste_into_terminal(ui, res.text, press_enter=True)
@@ -492,37 +502,20 @@ def main() -> int:
         return False
 
     def summon_script_deck(ui: UInput) -> bool:
-        """Open RetroFlag Script Deck over xterm; return True if exiting terminal."""
         nonlocal debounce_until, flag_down_at, hat_x, hat_y, scroll_dir
         flag_down_at = None
-        hat_x = 0
-        hat_y = 0
-        scroll_dir = 0
-
-        try:
-            deck_res = run_script_deck_on_evdev(dev, DEFAULT_SCRIPTS_DIR)
-        except Exception:
-            traceback.print_exc()
-            close_popup_window()
-            debounce_until = time.monotonic() + 0.28
-            return False
-
-        debounce_until = time.monotonic() + 0.28
-
-        if deck_res.exit_app:
-            terminate_target(target_pid)
-            return True
-        if deck_res.open_radio:
-            return summon_radio_deck(ui)
-        if deck_res.open_keyboard:
-            return summon_popup(ui)
-        if deck_res.paste_clipboard:
-            time.sleep(0.055)
-            paste_into_terminal(ui, read_clipboard(), press_enter=False)
-            return False
-        if deck_res.run_slot:
-            time.sleep(0.055)
-            run_bound_slot(ui, deck_res.run_slot)
+        hat_x = hat_y = scroll_dir = 0
+        from make_menu import choose_target
+        target = choose_target(dev)
+        debounce_until = time.monotonic() + .28
+        if target:
+            subprocess.run(['/opt/gpi-pad/utility_session.sh', target], check=False)
+            # Discard the button events handled by the utility's own input bridge.
+            try:
+                while list(dev.read()):
+                    pass
+            except BlockingIOError:
+                pass
         return False
 
     caps = {e.EV_KEY: all_uinput_keycodes()}
@@ -581,7 +574,9 @@ def main() -> int:
                             if held >= 0.85:
                                 terminate_target(target_pid)
                                 return 0
-                            if shell_mode:
+                            if tui_mode:
+                                emit_tap(ui, e.KEY_ESC)
+                            elif shell_mode:
                                 if summon_script_deck(ui):
                                     return 0
                             else:
@@ -589,7 +584,7 @@ def main() -> int:
                                     return 0
                         continue
 
-                    if shell_mode and ev.code in (EV_BTN_L, EV_BTN_R):
+                    if shell_mode and not tui_mode and ev.code in (EV_BTN_L, EV_BTN_R):
                         # L/R are scroll only — Adelaine Radio lives in Script Deck / System menu.
                         if ev.value == 1:
                             scroll_dir = -1 if ev.code == EV_BTN_L else 1
@@ -607,6 +602,23 @@ def main() -> int:
                     if ev.code == EV_BTN_SELECT:
                         if summon_popup(ui):
                             return 0
+                        continue
+
+                    if shell_mode and ev.code == EV_BTN_START:
+                        if not tui_mode:
+                            tmux_cancel_copy_mode(clear_selection_first=False)
+                        emit_tap(ui, e.KEY_ENTER)
+                        continue
+
+                    if tui_mode:
+                        # Native ncurses navigation: no shell bindings or tmux interception.
+                        key = {EV_BTN_A:e.KEY_ENTER, EV_BTN_START:e.KEY_ENTER,
+                               EV_BTN_B:e.KEY_ESC, EV_BTN_Y:e.KEY_TAB,
+                               EV_BTN_L:e.KEY_TAB, EV_BTN_R:e.KEY_TAB}.get(ev.code)
+                        if key is not None:
+                            emit_tap(ui, key, shift=ev.code == EV_BTN_L)
+                        elif ev.code == EV_BTN_X:
+                            paste_into_terminal(ui, read_clipboard())
                         continue
 
                     if shell_mode:
@@ -634,21 +646,15 @@ def main() -> int:
                             continue
 
                         if ev.code == EV_BTN_X:
-                            x_cmd = bound_make_command("X", DEFAULT_SCRIPTS_DIR)
-                            shell_idle, _in_qwen_chat = shell_foreground_state(target_pid)
-                            if x_cmd and shell_idle:
-                                run_bound_slot(ui, "X")
-                            else:
-                                paste_into_terminal(ui, read_clipboard(), press_enter=False)
+                            paste_into_terminal(ui, read_clipboard(), press_enter=False)
                             continue
 
-                        if ev.code in _SLOT_BY_EV:
-                            shell_idle, _in_qwen_chat = shell_foreground_state(target_pid)
-                            if shell_idle:
-                                run_bound_slot(ui, _SLOT_BY_EV[ev.code])
-                            elif ev.code == EV_BTN_B:
-                                emit_tap(ui, e.KEY_C, ctrl=True)
-                            continue
+                        if ev.code == EV_BTN_A:
+                            emit_tap(ui, e.KEY_ENTER)
+                        elif ev.code == EV_BTN_B:
+                            emit_tap(ui, e.KEY_C, ctrl=True)
+                        elif ev.code == EV_BTN_Y:
+                            summon_script_deck(ui)
 
                         continue
 

@@ -10,7 +10,7 @@ import re
 import socket
 import subprocess
 
-from wifi_nm import CANONICAL, boot_list, list_saved, privilege_wrap, split_terse
+from wifi_nm import list_saved, privilege_wrap, split_terse
 
 
 _ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]|\x01|\x02")
@@ -145,7 +145,6 @@ def bt_controller_summary() -> tuple[bool, str, str]:
 def ensure_bt_powered() -> None:
     powered, mac, _ = bt_controller_summary()
     if mac and not powered:
-        _run(["/sbin/rfkill", "unblock", "bluetooth"], root=True, timeout=4.0)
         _btctl("power", "on", timeout=5.0, root=True)
 
 
@@ -157,19 +156,31 @@ def list_ble_devices() -> list[BleDevice]:
     return merge_ble_Inventory(all_r.stdout, paired_r.stdout, conn_r.stdout, trust_r.stdout)
 
 
-def scan_ble_devices(seconds: int = 5) -> tuple[list[BleDevice], str]:
-    ensure_bt_powered()
-    res = _btctl("--timeout", str(seconds), "scan", "on", timeout=seconds + 4.0)
-    if res.returncode not in (0, 124) and "Discovery" not in res.stdout:
-        # Retry via sudo if user lacks bluetooth group in active session
-        _btctl("--timeout", str(seconds), "scan", "on", timeout=seconds + 4.0, root=True)
-    devices = list_ble_devices()
-    return devices, f"Scan found {len(devices)} BLE/BT peripheral(s)."
+def scan_ble_devices(seconds: int = 10) -> tuple[list[BleDevice], str]:
+    try:
+        ensure_bt_powered()
+        res = _btctl("--timeout", str(seconds), "scan", "on", timeout=seconds + 5.0)
+        output = strip_ansi(res.stdout + "\n" + res.stderr)
+        devices = list_ble_devices()
+        if 'Discovery started' not in output and 'Discovering: yes' not in output:
+            return devices, 'Bluetooth scan failed: ' + output.strip()[-100:]
+        # Include unsaved devices; saved/trusted status is only a label.
+        return devices, f"Scan complete: {len(devices)} peripherals; A connects, L/R saved list."
+    except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+        return [], 'Bluetooth scan failed: ' + str(exc)[:100]
 
 
 def pair_and_connect_ble(dev: BleDevice) -> str:
     ensure_bt_powered()
     mac = dev.mac
+    address_file = Path('/etc/adelaine-ble-address')
+    if address_file.exists() and mac.upper() == address_file.read_text().strip().upper():
+        # Adelaine is a GATT service, not a keyboard or Bluetooth audio device.
+        result = _run(['/usr/bin/python3', '/scripts/adelaine_ble_cmd.py', 'status'], timeout=60)
+        lines = (result.stdout + '\n' + result.stderr).strip().splitlines()
+        if result.returncode == 0 and any(line.startswith('ok status ') for line in lines):
+            return 'Adelaine BLE control verified (connection closes after command).'
+        return 'Adelaine BLE failed: ' + (lines[-1] if lines else 'no acknowledgment')[:70]
     _btctl("trust", mac, timeout=6.0, root=True)
     if not dev.paired:
         pair_res = _btctl("--timeout", "12", "pair", mac, timeout=15.0, root=True)
@@ -179,10 +190,11 @@ def pair_and_connect_ble(dev: BleDevice) -> str:
             return (tail[-1] if tail else f"Pair failed for {dev.name}")[:74]
     conn_res = _btctl("--timeout", "10", "connect", mac, timeout=13.0, root=True)
     combined = strip_ansi(conn_res.stdout + "\n" + conn_res.stderr)
-    if "Connection successful" in combined or conn_res.returncode == 0:
+    info = _btctl("info", mac, timeout=5.0)
+    if "Connected: yes" in info.stdout:
         return f"Connected to {dev.name[:40]}."
     tail = [ln.strip() for ln in combined.splitlines() if ln.strip()]
-    return (tail[-1] if tail else f"Paired {dev.name[:34]} (idle).")[:74]
+    return (tail[-1] if tail else f"Not connected to {dev.name[:34]}.")[:74]
 
 
 def disconnect_ble(dev: BleDevice) -> str:
@@ -217,13 +229,13 @@ def list_mobile_links() -> list[MobileLink]:
     active_wifi_con = next((con for dev, kind, st, con in nm_devs if kind == "wifi" and st == "connected"), "")
 
     try:
-        saved = {item.ssid: item for item in boot_list(list_saved())}
+        saved = {item.ssid: item for item in list_saved()}
     except Exception:
         saved = {}
 
-    for ssid in ("Breakdown", "Dylan McCapes's iPhone", "Krotoa"):
+    for ssid in saved:
         prof = saved.get(ssid)
-        role = "Home Wi-Fi" if ssid == "Breakdown" else "Hotspot"
+        role = "Wi-Fi"
         if prof and prof.name == active_wifi_con:
             links.append(MobileLink("hotspot", f"{role}: {ssid}", prof.name, "active", f"Connected (prio {prof.priority})"))
         elif prof:
