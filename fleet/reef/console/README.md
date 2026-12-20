@@ -37,6 +37,11 @@ make hangup
 make sms +15551234567
 make inbox
 make keyboard
+make qwen-chat
+make hotspot
+make hotspot-status
+make hotspot-password
+make hotspot-off
 ```
 
 Replace the example number; do not type braces. SMS asks for a one-line message:
@@ -52,6 +57,68 @@ shell process without sudo. Root SSH has the same Makefile in `/root`.
 Reef registers on Verizon LTE and reports non-emergency voice support. Real
 call audio and recipient SMS delivery remain unqualified; no call or SMS was
 sent while testing the console.
+
+## Local Qwen
+
+`make qwen-chat` opens a native llama.cpp conversation with the existing
+Qwen3-0.6B Q4_K_M model. It runs entirely on Reef, without an HTTP server,
+workstation, Ollama daemon or network. Type a message and Enter; Ctrl+D exits.
+Ctrl+C interrupts generation. The model is small enough for this phone; answers
+from a 0.6B model can be inaccurate. Context is 2048 tokens, replies are capped
+at 256 tokens, and inference uses four threads only while the command runs.
+
+The engine is `/usr/local/lib/reef/llama-completion`, and the readable model is
+`/var/lib/reef-models/Qwen3-0.6B-Q4_K_M.gguf`. Modem runtime data remains private
+under `/var/lib/reef`; its permissions were not relaxed to expose the model.
+`/etc/reef/qwen-chat.jinja` is the model's own chat template with its native
+non-thinking branch enabled. This avoids spending battery producing hidden
+reasoning before a short reply.
+
+Build source: llama.cpp commit `39e0748777b8a47d1cf513f5f094fe7fc27f62df`,
+GCC 12 cross compiler in `krotoa-builder:v0.0.1`. CMake uses `armv8-a`,
+`GGML_NATIVE=OFF`, `GGML_CPU_KLEIDIAI=OFF`, `BUILD_SHARED_LIBS=OFF`,
+`LLAMA_CURL=OFF`, `LLAMA_OPENSSL=OFF`, `LLAMA_BUILD_TESTS=OFF`,
+`LLAMA_BUILD_EXAMPLES=OFF`, `LLAMA_BUILD_TOOLS=ON`, `LLAMA_BUILD_SERVER=OFF`;
+build target `llama-completion`. The older armv8.2+dotprod+fp16 binary is
+unsuitable for Reef's CPU. Source/build evidence and engine backup are retained
+privately in `device-backups/reef-touch-20261219/`.
+
+Model SHA256: `ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a`.
+Engine SHA256: `ac4b6899f57365387ea5661d27598dc27040ba92465bbafe2691043d97284338`.
+
+## On-demand LTE hotspot
+
+`make hotspot` starts NetworkManager's `reef-cellular` data profile, enables
+Wi-Fi, then activates `reef-hotspot`. Network **Reef** uses a saved private
+password, 2.4 GHz channel 6, and gateway `10.42.1.1/24`. NetworkManager provides
+DHCP, DNS and nftables sharing. `make hotspot-password` displays the saved
+password from the active local console; `make hotspot-status` reports state.
+The hotspot is metered cellular access; large downloads consume the SIM plan.
+
+`make hotspot-off` stops the AP, disables Wi-Fi and disconnects this cellular
+data profile. The modem stays registered for phone/SMS, and USB SSH remains
+available. Both profiles have autoconnect disabled. Wi-Fi is disabled at boot
+by `reef-wifi-off.service`; there is no hotspot watchdog or periodic restart.
+The startup helper waits at most 15 seconds for the Wi-Fi backend, and reports
+activation errors before cleaning up a failed AP attempt. It never suppresses
+NetworkManager's error output.
+
+The profiles live in root-only `/etc/NetworkManager/system-connections/` and
+are restricted to the `kangaroo` account. They are deliberately not in Git.
+Cellular APN is `TRACFONE.VZWENTP` for this Family Mobile SIM. USB is excluded
+from NetworkManager ownership. The temporary workstation USB default route has
+metric 900; cellular's metric 50 takes precedence during qualification.
+
+Wi-Fi uses stock wpa_supplicant and ath10k. Its board data was copied from
+Reef's own read-only `modem_b` mount (`bdwlan_fogona_epa.bin`, RET hardware),
+with generic firmware-5.bin from the retained Debian firmware-atheros package.
+No other phone's calibration or identity files were installed.
+
+Qualified: AP activation, SSID seen from the workstation, DHCP server range,
+NAT rules and forwarding on wlan0/data interfaces, LTE HTTPS with DNS, and
+local-console NetworkManager permission checks. Association/DHCP/internet from
+a separate Wi-Fi client still needs a client test. The workstation stayed on
+its normal network throughout.
 
 ## Startup files and keyboard settings
 

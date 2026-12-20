@@ -18,8 +18,14 @@ The pinned host key is in the private workstation evidence directory.
   identifiers and SIM details are not stored in this repository.
 - Service stop/start and a subsequent full normal reboot passed. The corrected
   late-IPA startup returned to registered LTE without a modem crash.
-- No carrier purchase, SIM PIN/PUK attempt, APN setting, PDC profile selection,
-  data bearer activation or successful cellular data transfer was performed.
+- On 2026-12-19, NetworkManager's on-demand `reef-cellular` profile established
+  a data bearer with APN `TRACFONE.VZWENTP`. DNS and HTTPS over the cellular
+  route succeeded, including after disconnect/reconnect. Reconnection took
+  around 75 seconds in one test; the command waits up to 90 seconds and shows
+  errors. No SIM PIN/PUK attempt, carrier purchase or PDC selection was made.
+- `make hotspot` and `make hotspot-off` control the AP and data connection from
+  the regular console. See [console commands](../console/README.md) for the
+  Wi-Fi setup, battery policy and remaining client qualification.
 
 ## Why startup order matters
 
@@ -94,8 +100,9 @@ Root authorized_keys was backed up before adding the dedicated operator key to
 /var/backups/reef-lte-20261218/authorized_keys.before.
 
 Host profile reef-usb-maintenance provides 172.16.42.2/24 on enx024b50000002 and
-USB internet sharing for package installation. The phone's runtime default route
-points to 172.16.42.2. This is separate from the phone's LTE data interface.
+USB internet sharing for package installation. The phone's temporary USB default
+route has metric 900; the LTE default route has metric 50 and takes precedence
+when connected. USB's connected management subnet remains reachable either way.
 
 ```sh
 journalctl -b -u reef-radio -u reef-rmtfs -u reef-tqftp -u ModemManager

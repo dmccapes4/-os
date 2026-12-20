@@ -1,20 +1,40 @@
 #!/bin/sh
 # NetworkManager owns AP, DHCP, DNS and sharing. No polling supervisor.
 set -eu
+export LC_ALL=C
 cell=reef-cellular
 ap=reef-hotspot
 active() {
     nmcli -g NAME connection show --active | grep -Fxq "$1"
 }
+start_ap() {
+    nmcli radio wifi on || return 1
+    # Wait only for this radio's initial supplicant startup, not a watchdog.
+    attempt=0
+    while [ "$attempt" -lt 15 ]; do
+        state=$(nmcli -g GENERAL.STATE device show wlan0) || return 1
+        code=${state%% *}
+        if [ "$code" -ge 30 ] && [ "$code" -le 100 ]; then
+            nmcli --wait 30 connection up "$ap" ifname wlan0
+            return $?
+        fi
+        attempt=$((attempt + 1))
+        sleep 1
+    done
+    echo 'Wi-Fi did not become ready within 15 seconds.' >&2
+    nmcli device show wlan0
+    return 1
+}
 case "${1:-on}" in
  on)
+    if ! active "$cell"; then
+        echo 'Connecting cellular data...'
+        nmcli --wait 90 connection up "$cell"
+    fi
     if active "$ap"; then
         echo 'Reef hotspot is already on.'
     else
-        echo 'Connecting cellular data...'
-        nmcli --wait 90 connection up "$cell"
-        nmcli radio wifi on
-        if ! nmcli --wait 30 connection up "$ap"; then
+        if ! start_ap; then
             echo 'Hotspot startup failed; turning Wi-Fi and this data connection off.' >&2
             nmcli radio wifi off
             if active "$cell"; then nmcli connection down "$cell"; fi
@@ -37,7 +57,12 @@ case "${1:-on}" in
     nmcli -f GENERAL.STATE,GENERAL.CONNECTION,IP4.ADDRESS device show wlan0
     ;;
  password)
-    nmcli --show-secrets -g 802-11-wireless-security.psk connection show "$ap"
+    password=$(nmcli --show-secrets -g 802-11-wireless-security.psk connection show "$ap")
+    if [ -z "$password" ]; then
+        echo "Password unavailable here; run make hotspot-password in Reef's local console." >&2
+        exit 1
+    fi
+    printf '%s\n' "$password"
     ;;
  *) echo 'Use reef-hotspot on, off, status, or password.' >&2; exit 2 ;;
 esac
