@@ -1,0 +1,33 @@
+#!/usr/bin/python3
+"""Bind tty1 to the SPI panel and keep the local console visible."""
+import fcntl
+import os
+import struct
+import subprocess
+import time
+
+# An explicit display restart or reboot restores the screen, including after
+# a runtime pause. Active-low Whisplay backlight on BCM22.
+subprocess.run(['pinctrl', 'set', '22', 'op', 'dl'], check=True)
+try:
+    os.unlink('/run/adelaine-screen-off')
+except FileNotFoundError:
+    pass
+
+for attempt in range(15):
+    if os.path.exists('/dev/fb1') and os.path.exists('/sys/kernel/debug/dri/spi0.0/command'):
+        break
+    time.sleep(1)
+
+subprocess.run(['/usr/local/sbin/adelaine-device', 'panel-wake'], check=True)
+
+with open('/dev/fb1', 'rb', buffering=0) as panel:
+    # FBIOPUT_CON2FBMAP: console 1, framebuffer 1.
+    fcntl.ioctl(panel, 0x4610, struct.pack('II', 1, 1))
+with open('/dev/tty1', 'r+b', buffering=0) as tty:
+    fcntl.ioctl(tty, 0x5606, 1)  # VT_ACTIVATE
+    fcntl.ioctl(tty, 0x5607, 1)  # VT_WAITACTIVE
+    fcntl.ioctl(tty, 0x4B3A, 0)  # KDSETMODE: KD_TEXT
+    subprocess.run(['setterm', '--blank', '0', '--powersave', 'off',
+                    '--powerdown', '0'], stdin=tty, stdout=tty,
+                   env={**os.environ, 'TERM': 'linux'}, check=True)

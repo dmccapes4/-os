@@ -1,0 +1,113 @@
+#!/usr/bin/python3
+"""Thin wpa_cli controls; Debian wpa-roam owns association and DHCP."""
+import os
+import subprocess
+import sys
+import time
+
+IFACE = os.environ.get('ADELAINE_WLAN_IFACE', 'wlan0')
+
+def run(*args, timeout=12):
+    result = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+    if result.returncode:
+        raise RuntimeError((result.stderr or result.stdout).strip())
+    return result.stdout.strip()
+
+def wpa(*args):
+    result = run('wpa_cli', '-i', IFACE, *args)
+    if result == 'FAIL' or result.startswith('FAIL-'):
+        raise RuntimeError('wpa_cli ' + args[0] + ': ' + result)
+    return result
+
+def ready():
+    run('rfkill', 'unblock', 'wifi')
+    for attempt in range(20):
+        try:
+            if wpa('ping') == 'PONG':
+                return
+        except RuntimeError:
+            pass
+        if attempt == 0:
+            # A stopped watchdog may leave ifupdown's state file behind after
+            # killing its supplicant child. PONG is the live readiness check.
+            subprocess.run(['ifup', '--force', IFACE], timeout=20, check=False)
+        time.sleep(.5)
+    raise RuntimeError('Wi-Fi manager is not ready; inspect networking.service')
+
+def scan_rows():
+    ready()
+    # The driver may reject a scan while association or another scan is active.
+    # Retry briefly; never substitute the saved-profile list for scan results.
+    for attempt in range(4):
+        try:
+            wpa('scan')
+            break
+        except RuntimeError:
+            if attempt == 3:
+                raise
+            time.sleep(2)
+    time.sleep(3)
+    rows=[]
+    for line in wpa('scan_results').splitlines()[1:]:
+        fields=line.split('\t',4)
+        if len(fields)==5 and fields[4]:
+            rows.append(fields)
+    return rows
+
+def status():
+    try:
+        fields=dict(line.split('=',1) for line in wpa('status').splitlines() if '=' in line)
+    except RuntimeError:
+        fields={}
+    result=subprocess.run(['ip','-4','-o','addr','show','dev',IFACE],capture_output=True,text=True)
+    addresses=[line.split()[3] for line in result.stdout.splitlines()]
+    print('ok status iface=%s ssid=%s wpa_state=%s ip=%s' % (IFACE,fields.get('ssid','-'),fields.get('wpa_state','offline'),','.join(addresses) or '-'))
+
+def connect(target):
+    # home/hotspot are command aliases, never a network allowlist.
+    ssid={'home':os.environ.get('ADELAINE_HOME_SSID','Breakdown'),
+          'hotspot':os.environ.get('ADELAINE_HOTSPOT_SSID','Krotoa')}.get(target,target)
+    seen={row[4] for row in scan_rows()}
+    if ssid not in seen:
+        raise RuntimeError('Network is not in the current scan: '+ssid)
+    networks=[line.split('\t') for line in wpa('list_networks').splitlines()[1:]]
+    ident=next((row[0] for row in networks if len(row)>1 and row[1]==ssid),None)
+    if ident is None:
+        raise RuntimeError('Credentials are not saved for '+ssid+'; add them with dietpi-config or wpa_cli')
+    try:
+        wpa('select_network',ident)
+        deadline=time.monotonic()+45
+        while time.monotonic()<deadline:
+            state=dict(line.split('=',1) for line in wpa('status').splitlines() if '=' in line)
+            if state.get('wpa_state')=='COMPLETED' and state.get('ssid')==ssid:
+                status();return
+            time.sleep(1)
+        raise RuntimeError('Association timed out for '+ssid)
+    finally:
+        # select_network temporarily disables peers. Restore ordinary roaming.
+        wpa('enable_network','all')
+
+def main(args):
+    action=args[0] if args else 'status'
+    if action=='status':status()
+    elif action in ('scan','scan-table'):
+        rows=scan_rows()
+        if action=='scan-table':
+            print('SIGNAL  SECURITY               SSID')
+            for row in rows:print(f'{row[2]:>6}  {row[3]:22} {row[4]}')
+        else:
+            # Preserve the compact BLE protocol; CLI scan-table is untruncated.
+            print('ok scan '+' '.join(row[4].replace(' ','_')+':'+row[2] for row in rows))
+    elif action=='saved':
+        ready();print(wpa('list_networks'))
+    elif action in ('auto','reconnect'):
+        scan_rows();wpa('enable_network','all');wpa('reassociate');print('ok roaming enabled for all saved networks')
+    elif action=='connect' and len(args)>1:connect(args[1])
+    elif action=='disconnect':
+        wpa('disconnect');print('ok Wi-Fi disconnected; Bluetooth unchanged')
+    else:raise ValueError('Usage: adelaine-net status|scan|scan-table|saved|auto|connect SSID|disconnect')
+
+if __name__=='__main__':
+    try:main(sys.argv[1:])
+    except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as exc:
+        print('err '+str(exc),file=sys.stderr);sys.exit(1)

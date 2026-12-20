@@ -1,0 +1,15 @@
+[Unit]
+Description=Adelaine SSH over USB Ethernet
+After=systemd-modules-load.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStartPre=/usr/local/lib/adelaine-armbian/usb-link
+ExecStartPre=/usr/bin/install -d -m 0755 /run/sshd
+ExecStart=/usr/sbin/sshd -D -e -f /etc/ssh/adelaine-usb.conf
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

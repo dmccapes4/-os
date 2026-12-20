@@ -1,0 +1,20 @@
+{
+  "device": "/dev/v4l/by-id/usb-046d_C270_HD_WEBCAM_61EF2780-video-index0",
+  "root": "/var/lib/adelaine-camera",
+  "size": "1280x720",
+  "input_fps": 5,
+  "fps": 1,
+  "bitrate": 250000,
+  "segment_seconds": 60,
+  "max_bytes": 107374182400,
+  "reserve_bytes": 8589934592,
+  "headroom_bytes": 134217728,
+  "stall_seconds": 45,
+  "motion_width": 160,
+  "motion_height": 90,
+  "motion_fps": 5,
+  "motion_pixel_delta": 20,
+  "motion_changed_fraction": 0.03,
+  "motion_confirm_frames": 2,
+  "motion_quiet_seconds": 10
+}

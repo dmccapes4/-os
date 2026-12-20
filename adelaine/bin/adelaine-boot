@@ -1,0 +1,5 @@
+#!/bin/sh
+# Wi-Fi is owned by Debian networking/wpa-roam. Bluetooth never waits for it.
+set -eu
+systemctl start adelaine-bluetooth-ready.service
+systemctl start adelaine-ble.service adelaine-grafo.timer

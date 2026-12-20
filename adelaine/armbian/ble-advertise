@@ -1,0 +1,70 @@
+#!/usr/bin/python3
+"""Broadcast a non-connectable Adelaine LE advertisement until interrupted."""
+import argparse
+import signal
+
+import dbus
+import dbus.mainloop.glib
+import dbus.service
+from gi.repository import GLib
+
+BLUEZ = 'org.bluez'
+ADAPTER = 'org.bluez.Adapter1'
+MANAGER = 'org.bluez.LEAdvertisingManager1'
+AD = 'org.bluez.LEAdvertisement1'
+PATH = '/org/adelaine/advertisement'
+
+
+class Advertisement(dbus.service.Object):
+    def __init__(self, bus, interval, loop):
+        super().__init__(bus, PATH)
+        self.interval = dbus.UInt32(interval)
+        self.loop = loop
+
+    @dbus.service.method('org.freedesktop.DBus.Properties', in_signature='s', out_signature='a{sv}')
+    def GetAll(self, interface):
+        if interface != AD:
+            raise dbus.exceptions.DBusException('Unknown interface',
+                                                name='org.freedesktop.DBus.Error.UnknownInterface')
+        return {'Type': 'broadcast', 'LocalName': 'Adelaine',
+                'MinInterval': self.interval, 'MaxInterval': self.interval}
+
+    @dbus.service.method(AD, in_signature='', out_signature='')
+    def Release(self):
+        self.loop.quit()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('interval', type=int, metavar='MILLISECONDS')
+    args = parser.parse_args()
+    if not 20 <= args.interval <= 10485:
+        parser.error('interval must be 20–10485 milliseconds')
+    dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
+    bus = dbus.SystemBus()
+    objects = dbus.Interface(bus.get_object(BLUEZ, '/'), 'org.freedesktop.DBus.ObjectManager')
+    adapters = [path for path, interfaces in objects.GetManagedObjects().items()
+                if MANAGER in interfaces and interfaces.get(ADAPTER, {}).get('Powered')]
+    if len(adapters) != 1:
+        parser.exit(1, 'Expected one powered LE advertising adapter.\n')
+    manager = dbus.Interface(bus.get_object(BLUEZ, adapters[0]), MANAGER)
+    loop = GLib.MainLoop()
+    advertisement = Advertisement(bus, args.interval, loop)
+    error = []
+
+    def failed(exc):
+        error.append(exc)
+        loop.quit()
+
+    GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGINT, loop.quit)
+    GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, loop.quit)
+    manager.RegisterAdvertisement(dbus.ObjectPath(PATH), {},
+                                  reply_handler=lambda: print('Advertising Adelaine', flush=True),
+                                  error_handler=failed)
+    loop.run()
+    if error:
+        parser.exit(1, f'BlueZ advertising: {error[0]}\n')
+
+
+if __name__ == '__main__':
+    main()

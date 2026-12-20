@@ -1,0 +1,12 @@
+[Unit]
+Description=Adelaine single-frame webcam capture (1 Hz while camera mounted)
+After=local-fs.target
+ConditionPathExists=/dev/video0
+
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+ExecStart=/usr/local/sbin/adelaine-capture
+# Camera handle is released when ffmpeg exits; keep the unit short-lived.

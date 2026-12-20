@@ -1,0 +1,24 @@
+[Unit]
+Description=Adelaine Whisplay photo viewer and local shell
+After=local-fs.target systemd-modules-load.service
+Conflicts=adelaine-display.service getty@tty2.service
+
+[Service]
+Type=simple
+Environment=ADELAINE_DISPLAY_MODE=photo ADELAINE_FRAMEBUFFER=auto ADELAINE_PHOTO_TTY=/dev/tty2 TERM=linux TMPDIR=/run/adelaine-whisplay
+RuntimeDirectory=adelaine-whisplay
+StandardInput=tty
+StandardOutput=journal
+TTYPath=/dev/tty2
+TTYReset=yes
+ExecStartPre=/usr/sbin/modprobe panel-mipi-dbi
+ExecStartPre=/usr/bin/pinctrl set 22 op dl
+ExecStartPre=/usr/bin/pinctrl set 23-25 op dh
+ExecStart=/usr/local/sbin/adelaine-display
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGHUP
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

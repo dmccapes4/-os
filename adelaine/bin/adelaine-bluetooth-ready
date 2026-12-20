@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+rfkill unblock bluetooth
+for attempt in 1 2 3 4 5 6; do
+    bluetoothctl power on || true
+    if bluetoothctl show | grep -q 'Powered: yes'; then exit 0; fi
+    sleep 1
+done
+echo 'Bluetooth did not become ready' >&2
+exit 1

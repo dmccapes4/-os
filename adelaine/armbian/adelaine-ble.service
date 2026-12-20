@@ -1,0 +1,18 @@
+[Unit]
+Description=Adelaine BLE identity and status service
+After=bluetooth.service
+Requires=bluetooth.service
+PartOf=bluetooth.service
+StartLimitIntervalSec=0
+
+[Service]
+Environment=ADELAINE_BLE_STATUS_ONLY=1 ADELAINE_BLE_INTERVAL_MS=10000
+ExecStart=/usr/local/sbin/adelaine-ble-agent
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

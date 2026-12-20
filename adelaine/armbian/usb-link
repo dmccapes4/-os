@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+
+modprobe g_ether
+for address in /sys/class/net/*/address; do
+    if [[ $(cat "$address") == 02:ad:e1:00:00:02 ]]; then
+        device=${address%/address}
+        device=${device##*/}
+        ip address replace 192.168.73.2/30 dev "$device"
+        ip link set dev "$device" up
+        exit 0
+    fi
+done
+echo 'Adelaine USB Ethernet interface is not present' >&2
+exit 1

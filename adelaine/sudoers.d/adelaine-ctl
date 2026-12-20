@@ -1,0 +1,2 @@
+# Allow lighttpd CGI (www-data) to run Adelaine control helpers.
+www-data ALL=(root) NOPASSWD: /usr/local/sbin/adelaine-ctl, /usr/local/sbin/adelaine-net, /usr/local/sbin/adelaine-led

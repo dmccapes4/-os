@@ -1,0 +1,249 @@
+#!/usr/bin/python3
+"""Capture scheduled stills or stream raw frames for the Whisplay preview."""
+import argparse
+import fcntl
+from datetime import datetime
+from zoneinfo import ZoneInfo
+import threading
+import os
+from pathlib import Path
+import signal
+import subprocess
+
+BASE = Path('/var/lib/adelaine')
+CONF = Path('/etc/adelaine.conf')
+STILL_TIMEOUT = 20
+STOP = False
+WAKE = threading.Event()
+
+
+def stop(*_):
+    global STOP
+    STOP = True
+    WAKE.set()
+
+
+def atomic_text(path, value):
+    tmp = path.with_suffix('.tmp')
+    with tmp.open('w') as stream:
+        stream.write(str(value) + '\n')
+        stream.flush()
+        os.fsync(stream.fileno())
+    tmp.replace(path)
+
+
+def sync_directory(path):
+    directory = os.open(path, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
+def publish(staging, recover=False):
+    for path in sorted(staging.glob('*.jpg')):
+        ident = int(path.stem)
+        dest = BASE / 'images' / f'{ident}.jpg'
+        if dest.exists():
+            if not recover:
+                raise RuntimeError(f'refusing to overwrite completed photo {ident}')
+            # Interrupted publication or a stale counter must not brick capture.
+            # Preserve both frames; never overwrite an existing numbered image.
+            ident = max([int(p.stem) for p in (BASE / 'images').glob('*.jpg') if p.stem.isdigit()] + [ident]) + 1
+            dest = BASE / 'images' / f'{ident}.jpg'
+            print(f'Recovered staged {path.name} as image {ident}', flush=True)
+        # FFmpeg closes the file before renaming it. Flush the bytes and rename
+        # before advancing the counter or pointing latest.jpg at the new image.
+        with path.open('rb') as frame:
+            if os.fstat(frame.fileno()).st_size == 0:
+                print(f'Discarding empty staged photo {path.name}', flush=True)
+                path.unlink()
+                continue
+            os.fsync(frame.fileno())
+        path.replace(dest)
+        sync_directory(dest.parent)
+        sync_directory(staging)
+        atomic_text(BASE / 'next_id', ident + 1)
+        link = BASE / '.latest-next'
+        link.unlink(missing_ok=True)
+        link.symlink_to(dest)
+        link.replace(BASE / 'latest.jpg')
+        atomic_text(BASE / 'latest_id', ident)
+        sync_directory(BASE)
+
+
+def is_night(now, start=22, end=6):
+    return now.hour >= start or now.hour < end if start > end else start <= now.hour < end
+
+
+def night_wait(now, seconds=3600):
+    # Epoch slots distinguish repeated wall-clock times at the DST transition.
+    return (int(now.timestamp()) // seconds + 1) * seconds - now.timestamp()
+
+
+def camera_input(device, width, height):
+    return ['ffmpeg', '-nostdin', '-y', '-hide_banner', '-loglevel', 'error',
+            '-f', 'v4l2', '-input_format', 'mjpeg', '-video_size', f'{width}x{height}',
+            '-framerate', '30', '-i', device]
+
+
+def capture_command(device, width, height, staging, first, seconds, once=False):
+    command = camera_input(device, width, height)
+    if once:
+        command += ['-vf', r'select=gte(n\,29)', '-frames:v', '1', '-fps_mode', 'vfr']
+    else:
+        command += ['-vf', rf'select=gte(n\,29),fps=1/{seconds}']
+    return command + ['-c:v', 'mjpeg', '-q:v', '5', '-threads', '1',
+                      '-f', 'image2', '-atomic_writing', '1', '-start_number', str(first),
+                      str(staging / '%012d.jpg')]
+
+
+def preview_command(device, width, height, screen_width, screen_height):
+    size = f'{screen_width}:{screen_height}'
+    filters = (r'select=isnan(prev_selected_t)+gte(t-prev_selected_t\,1),'
+               f'scale={size}:force_original_aspect_ratio=decrease,'
+               f'pad={size}:(ow-iw)/2:(oh-ih)/2:color=black')
+    return camera_input(device, width, height) + [
+        '-vf', filters, '-fps_mode', 'passthrough', '-threads:v', '1',
+        '-pix_fmt', 'rgb565le', '-f', 'rawvideo', 'pipe:1',
+    ]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--once', action='store_true', help='take one manual still')
+    modes.add_argument('--preview', nargs=2, type=int, metavar=('WIDTH', 'HEIGHT'),
+                       help='stream one RGB565 frame per second to standard output')
+    args = parser.parse_args()
+    values = {}
+    for line in CONF.read_text().splitlines() if CONF.exists() else []:
+        if '=' in line and not line.lstrip().startswith('#'):
+            key, value = line.split('=', 1)
+            values[key.strip()] = value.strip()
+    seconds = int(values.get('capture_interval', '1'))
+    if not 1 <= seconds <= 3600:
+        raise ValueError('capture_interval must be 1–3600 seconds')
+    # A short interval needs a persistent stream to avoid repeated warm-up.
+    day_stills = values.get('day_capture_mode', 'stream') == 'still' and seconds > STILL_TIMEOUT
+    timezone = ZoneInfo(values.get('capture_timezone', 'America/Los_Angeles'))
+    night_enabled = values.get('night_capture', 'on') == 'on'
+    night_start = int(values.get('night_start_hour', '22'))
+    night_end = int(values.get('night_end_hour', '6'))
+    night_seconds = int(values.get('night_capture_interval', '3600'))
+    if night_seconds < 1 or 3600 % night_seconds:
+        raise ValueError('night_capture_interval must divide 3600 seconds')
+    if not 0 <= night_start <= 23 or not 0 <= night_end <= 23 or night_start == night_end:
+        raise ValueError('night hours must be distinct values from 0 to 23')
+    def nighttime():
+        return night_enabled and is_night(datetime.now(timezone), night_start, night_end)
+    width, height = int(values.get('width', '640')), int(values.get('height', '480'))
+    device = subprocess.run(['/usr/local/sbin/adelaine-camera-device'],
+                            stdout=subprocess.PIPE, text=True)
+    if device.returncode:
+        parser.exit(device.returncode)
+    device = device.stdout.strip()
+    BASE.mkdir(parents=True, exist_ok=True)
+    with (BASE / 'capture.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            parser.exit(1, 'Camera already in use. Stop scheduled capture before taking a manual still.\n')
+        if args.preview:
+            command = preview_command(device, width, height, *args.preview)
+            os.set_inheritable(lock.fileno(), True)
+            os.execvp(command[0], command)
+
+        (BASE / 'images').mkdir(exist_ok=True)
+        staging = BASE / '.frames'
+        staging.mkdir(exist_ok=True)
+        signal.signal(signal.SIGTERM, stop)
+        signal.signal(signal.SIGINT, stop)
+        publish(staging, recover=True)  # Preserve staged frames even if their IDs collide.
+        for partial in staging.glob('*.tmp'):
+            partial.unlink()
+        counter = BASE / 'next_id'
+        recorded = int(counter.read_text()) if counter.exists() else 1
+        completed = [int(p.stem) for p in (BASE / 'images').glob('*.jpg') if p.stem.isdigit()]
+        first = max(recorded, max(completed, default=0) + 1)
+        atomic_text(counter, first)
+        if first < 1:
+            raise ValueError('invalid next_id')
+        atomic_text(BASE / 'camera_state', 'present' if Path(device).exists() else 'absent')
+        subprocess.run(['/usr/local/sbin/adelaine-led'], check=False, timeout=10,
+                       env={**os.environ, 'ADELAINE_VIDEO_DEVICE': device})
+
+        def still(first):
+            subprocess.run(capture_command(device, width, height, staging, first,
+                                           seconds, once=True), check=True, timeout=STILL_TIMEOUT)
+            publish(staging)
+            if int(counter.read_text()) <= first:
+                raise RuntimeError('capture produced no complete image')
+
+        if args.once:
+            still(first)
+            atomic_text(BASE / 'camera_state', 'stopped')
+            print(BASE / 'images' / f'{first}.jpg')
+            return
+
+        while not STOP:
+            first = int(counter.read_text())
+            now = datetime.now(timezone)
+            night = night_enabled and is_night(now, night_start, night_end)
+            if night or day_stills:
+                period = night_seconds if night else seconds
+                phase = 'Night' if night else 'Day'
+                slot = int(now.timestamp()) // period
+                stamp_name = f'{phase.lower()}_capture_slot_{period}'
+                if night and period == 3600:
+                    stamp_name = 'night_capture_slot'
+                stamp = BASE / stamp_name
+                previous = int(stamp.read_text()) if stamp.exists() else -1
+                if slot != previous:
+                    atomic_text(BASE / 'camera_state', 'present')
+                    print(f'{phase} still: {now.isoformat()} id={first}', flush=True)
+                    still(first)
+                    atomic_text(stamp, slot)
+                    sync_directory(BASE)
+                # FFmpeg has exited and closed the webcam. Block without polling.
+                current = datetime.now(timezone)
+                if STOP:
+                    break
+                if int(current.timestamp()) // period != slot or nighttime() != night:
+                    continue
+                delay = night_wait(current, period)
+                if night_enabled:
+                    # Check the schedule at the next local hour if a slot crosses it.
+                    wall_seconds = current.minute * 60 + current.second + current.microsecond / 1e6
+                    delay = min(delay, 3600 - wall_seconds)
+                atomic_text(BASE / 'next_capture_at', int(current.timestamp() + delay))
+                atomic_text(BASE / 'camera_state', 'sleeping')
+                print(f'{phase} idle: camera released, next wake in {delay:.0f}s', flush=True)
+                WAKE.wait(delay)
+                continue
+            (BASE / 'next_capture_at').unlink(missing_ok=True)
+            atomic_text(BASE / 'camera_state', 'present')
+            process = subprocess.Popen(capture_command(device, width, height, staging, first, seconds))
+            print(f'Day capture: interval={seconds}s first_id={first}', flush=True)
+            try:
+                while not STOP and process.poll() is None and not nighttime():
+                    publish(staging)
+                    WAKE.wait(min(seconds, 1))
+                unexpected_exit = not STOP and not nighttime()
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    try:
+                        process.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        process.kill()
+                        process.wait()
+                publish(staging)
+            if unexpected_exit:
+                atomic_text(BASE / 'camera_state', 'failed')
+                raise RuntimeError(f'camera stream exited: {process.returncode}')
+        atomic_text(BASE / 'camera_state', 'stopped')
+
+
+if __name__ == '__main__':
+    main()

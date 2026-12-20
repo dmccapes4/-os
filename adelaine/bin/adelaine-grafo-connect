@@ -1,0 +1,26 @@
+#!/usr/bin/python3
+"""Reconnect the saved keyboard and verify BlueZ's actual connection state."""
+from pathlib import Path
+import re
+import subprocess
+import sys
+import time
+
+def main():
+    match=re.search(r'^GRAFO_MAC=([0-9A-Fa-f:]{17})$',Path('/etc/adelaine/grafo.conf').read_text(),re.M)
+    if not match:raise RuntimeError('No saved Grafo pairing; run adelaine-grafo-pair ADDRESS')
+    mac=match[1]
+    def connected():
+        info=subprocess.run(['bluetoothctl','info',mac],capture_output=True,text=True,timeout=5)
+        return 'Connected: yes' in info.stdout
+    if connected():return
+    result=subprocess.run(['bluetoothctl','--timeout','10','connect',mac],capture_output=True,text=True,timeout=14)
+    # bluetoothctl can exit zero on timeout; connection state is authoritative.
+    for _ in range(3):
+        if connected():print('Grafo connected');return
+        time.sleep(1)
+    raise RuntimeError('Grafo not connected; it will retry when the keyboard wakes. '+result.stderr.strip())
+if __name__=='__main__':
+    try:main()
+    except (OSError,RuntimeError,subprocess.SubprocessError) as exc:
+        print(str(exc),file=sys.stderr);sys.exit(1)

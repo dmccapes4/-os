@@ -1,0 +1,47 @@
+#!/usr/bin/python3
+"""Restricted SSH photo export. No shell, uploads, or arbitrary file paths."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+BASE = Path("/var/lib/adelaine")
+MAX_BYTES = 8 * 1024 * 1024
+
+
+def main():
+    command = os.environ.get("SSH_ORIGINAL_COMMAND", "") or " ".join(sys.argv[1:])
+    if re.fullmatch(r"return [a-f0-9]{8}", command):
+        subprocess.run(['/usr/local/sbin/adelaine-visit', 'end-async', command.split()[1]],
+                       check=True, timeout=10)
+        return
+    if command == "info":
+        image_id = (BASE / "latest_id").read_text().strip()
+    elif re.fullmatch(r"image [1-9][0-9]{0,11}", command):
+        image_id = command.split()[1]
+    else:
+        raise ValueError("allowed commands: info, image NUMBER, return TOKEN")
+    if not re.fullmatch(r"[1-9][0-9]{0,11}", image_id):
+        raise ValueError("invalid latest image id")
+    path = BASE / "images" / f"{image_id}.jpg"
+    with path.open("rb") as stream:
+        data = stream.read(MAX_BYTES + 1)
+    if not 4 <= len(data) <= MAX_BYTES or not data.startswith(b"\xff\xd8") or not data.endswith(b"\xff\xd9"):
+        raise ValueError("invalid or oversized JPEG")
+    if command == "info":
+        print(json.dumps({"id": image_id, "bytes": len(data),
+                          "sha256": hashlib.sha256(data).hexdigest(),
+                          "captured_at": path.stat().st_mtime}))
+    else:
+        sys.stdout.buffer.write(data)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError) as exc:
+        print(f"photo export: {exc}", file=sys.stderr)
+        sys.exit(1)

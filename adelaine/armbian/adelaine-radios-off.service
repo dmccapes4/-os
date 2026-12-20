@@ -1,0 +1,11 @@
+[Unit]
+Description=Block Adelaine Wi-Fi and Bluetooth at boot
+After=unblock-rfkill.service NetworkManager.service bluetooth.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/rfkill block wlan
+ExecStart=/usr/sbin/rfkill block bluetooth
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,87 @@
+PS1='adelaine# '
+HISTFILE=/root/.adelaine_whisplay_history
+cd /opt/adelaine
+
+_adelaine_make() {
+    make --no-print-directory -s -C /opt/adelaine "$@"
+}
+
+_adelaine_use_camera() (
+    # Pause the scheduler while a foreground command owns the webcam.
+    local restore_unit=
+    if systemctl is-active --quiet adelaine-camera.path; then
+        restore_unit=adelaine-camera.path
+    elif systemctl is-active --quiet adelaine-camera.service; then
+        restore_unit=adelaine-camera.service
+    fi
+    restore_camera() {
+        if [[ -n "$restore_unit" ]]; then
+            systemctl start "$restore_unit"
+        fi
+    }
+    trap restore_camera EXIT
+    trap 'exit 130' INT
+    trap 'exit 129' HUP
+    trap 'exit 143' TERM
+    systemctl stop adelaine-camera.path adelaine-camera.service || return
+    "$@"
+)
+
+capture() {
+    if [[ ${1:-} == interval ]]; then
+        shift
+        capture-interval "$@"
+    elif (( $# )); then
+        printf 'Usage: capture [interval [seconds]]\n' >&2
+        return 2
+    else
+        _adelaine_make capture
+    fi
+}
+
+preview() {
+    if (( $# )); then
+        printf 'Usage: preview\n' >&2
+        return 2
+    fi
+    _adelaine_use_camera env ADELAINE_DISPLAY_MODE=preview /usr/local/sbin/adelaine-display
+}
+
+capture-interval() {
+    if (( $# == 0 )); then
+        grep -E '^[[:space:]]*(capture_interval|capture_timezone|night_start_hour|night_end_hour|night_capture_interval)[[:space:]]*=' /etc/adelaine.conf
+    elif (( $# == 1 )) && [[ "$1" =~ ^[0-9]{1,4}$ ]]; then
+        _adelaine_make capture-interval "INTERVAL=$1"
+    else
+        printf 'Usage: capture-interval [seconds]\n' >&2
+        return 2
+    fi
+}
+
+sleep-camera() { _adelaine_make sleep-camera; }
+wake-camera() { _adelaine_make wake-camera; }
+sleep() { if (( $# )); then command sleep "$@"; else sleep-camera; fi; }
+wake() { wake-camera; }
+wifi-scan() { _adelaine_make wifi-scan; }
+wifi-start() { _adelaine_make wifi-start; }
+wifi-stop() { _adelaine_make wifi-stop; }
+wifi-connect() {
+    if (( $# > 1 )); then
+        printf 'Usage: wifi-connect ["saved profile"]\n' >&2
+        return 2
+    fi
+    local profile=${1:-}
+    _adelaine_make wifi-connect "WIFI_PROFILE:=${profile//\$/\$\$}"
+}
+
+ble-scan() { _adelaine_make ble-scan; }
+ssh-status() { _adelaine_make ssh-status; }
+screen-off() { _adelaine_make screen-off && exit; }
+
+commands() {
+    printf '%s\n' 'preview  capture' 'capture interval [SECONDS]' 'sleep  wake  reboot' \
+        'wifi-scan  wifi-connect' 'wifi-start  wifi-stop' 'ble-scan  ssh-status' \
+        'screen-off  make help' 'make ssh-addresses' 'exit  (return to photos)'
+}
+
+commands

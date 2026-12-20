@@ -1,0 +1,198 @@
+#!/usr/bin/python3
+"""Explicit camera, Whisplay and saved-keyboard controls; no network changes."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import time
+
+CONF = Path('/etc/adelaine.conf')
+SCREEN_OFF = Path('/run/adelaine-screen-off')
+PHOTO_SCREEN_OFF = Path('/run/adelaine-whisplay/screen-off')
+CAMERA = 'adelaine-camera.service'
+CAMERA_PATH = 'adelaine-camera.path'
+DISPLAY = 'adelaine-display.service'
+
+
+def run(*args, check=True, timeout=25):
+    return subprocess.run(args, capture_output=True, text=True, timeout=timeout, check=check)
+
+
+def active(unit):
+    return run('systemctl', 'is-active', '--quiet', unit, check=False).returncode == 0
+
+
+def interval(value):
+    if not re.fullmatch(r'[0-9]{1,4}', value) or not 1 <= int(value) <= 3600:
+        raise ValueError('interval must be 1–3600 seconds (1 second = 1 Hz)')
+    return int(value)
+
+
+def setting(name, value):
+    lines = CONF.read_text().splitlines() if CONF.exists() else []
+    lines = [line for line in lines if not re.match(r'^\s*' + re.escape(name) + r'\s*=', line)]
+    temp = CONF.with_suffix('.tmp')
+    temp.write_text('\n'.join(lines + [f'{name}={value}']) + '\n')
+    temp.chmod(CONF.stat().st_mode & 0o777 if CONF.exists() else 0o644)
+    temp.replace(CONF)
+
+
+def camera_interval():
+    for line in CONF.read_text().splitlines() if CONF.exists() else []:
+        if line.strip().startswith('capture_interval='):
+            return interval(line.split('=', 1)[1].strip())
+    return 1
+
+
+def capture_once():
+    run('/usr/local/sbin/adelaine-camera-device')
+    restore = next((unit for unit in (CAMERA_PATH, CAMERA) if active(unit)), None)
+    try:
+        if restore:
+            run('systemctl', 'stop', CAMERA_PATH, CAMERA)
+        return run('/usr/local/sbin/adelaine-camera-worker', '--once', timeout=35).stdout.strip()
+    finally:
+        if restore:
+            run('systemctl', 'start', restore)
+
+
+def exit_on_signal(signum, _frame):
+    raise SystemExit(128 + signum)
+
+
+def panel_power(on):
+    # Use the bound kernel driver's serialized command interface, not spidev.
+    device = Path('/sys/kernel/debug/dri/spi0.0')
+    if 'panel-mipi-dbi' not in (device / 'name').read_text():
+        raise RuntimeError('Whisplay panel command interface unavailable')
+    command = device / 'command'
+    if on:
+        command.write_text('11\n')  # ST7789 sleep out
+        time.sleep(0.12)
+        command.write_text('29\n')  # display on
+    else:
+        command.write_text('28\n')  # display off
+        command.write_text('10\n')  # sleep in
+        time.sleep(0.12)
+
+
+def screen(on):
+    # Whisplay active-low backlight: BCM22, physical pin 15.
+    if Path('/sys/class/graphics/fb1/virtual_size').read_text().strip() != '240,280':
+        raise RuntimeError('expected the Whisplay 240x280 framebuffer')
+    if on:
+        panel_power(True)
+        run('pinctrl', 'set', '22', 'op', 'dl')
+        if active(DISPLAY):
+            run('systemctl', 'kill', '--kill-who=all', '--signal=SIGCONT', DISPLAY)
+        else:
+            run('systemctl', 'start', DISPLAY)
+        SCREEN_OFF.unlink(missing_ok=True)
+    else:
+        paused = active(DISPLAY)
+        # Cooperatively pause rendering; never freeze the service's local shell.
+        SCREEN_OFF.touch()
+        try:
+            run('pinctrl', 'set', '22', 'op', 'dh')
+            panel_power(False)
+        except Exception:
+            try:
+                panel_power(True)
+                run('pinctrl', 'set', '22', 'op', 'dl')
+            except Exception:
+                pass
+            SCREEN_OFF.unlink(missing_ok=True)
+            raise
+        SCREEN_OFF.touch()
+    return 'ok screen ' + ('on' if on else 'off')
+
+
+def whisplay_screen(on):
+    panels = Path('/sys/bus/spi/devices/spi0.0/graphics').glob('fb[0-9]*')
+    framebuffer = next((Path('/dev') / panel.name for panel in panels
+                        if (panel / 'name').read_text().startswith('panel-mipi-dbi')), None)
+    if framebuffer is None or not PHOTO_SCREEN_OFF.parent.is_dir():
+        raise RuntimeError('Whisplay photo viewer is unavailable')
+
+    with framebuffer.open('r+b', buffering=0) as panel:
+        if on:
+            fcntl.ioctl(panel, 0x4611, 0)  # FBIOBLANK, FB_BLANK_UNBLANK
+            run('pinctrl', 'set', '22', 'op', 'dl')
+            PHOTO_SCREEN_OFF.unlink(missing_ok=True)
+        else:
+            PHOTO_SCREEN_OFF.touch()
+            try:
+                run('pinctrl', 'set', '22', 'op', 'dh')
+                fcntl.ioctl(panel, 0x4611, 4)  # FBIOBLANK, FB_BLANK_POWERDOWN
+            except (OSError, subprocess.SubprocessError):
+                PHOTO_SCREEN_OFF.unlink(missing_ok=True)
+                run('pinctrl', 'set', '22', 'op', 'dl', check=False)
+                raise
+    return 'ok screen ' + ('on' if on else 'off')
+
+
+def main(args):
+    op = args[0] if args else 'device-status'
+    if op == 'panel-wake':  # Display ExecStartPre: avoid re-entering the control lock.
+        panel_power(True)
+        return
+    with open('/run/adelaine-device.lock', 'w') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if op in ('whisplay-screen-on', 'whisplay-screen-off'):
+            print(whisplay_screen(op == 'whisplay-screen-on'))
+        elif op in ('screen-toggle', 'screen-on', 'screen-off'):
+            print(screen(SCREEN_OFF.exists() if op == 'screen-toggle' else op == 'screen-on'))
+        elif op == 'grafo-connect':
+            values = Path('/etc/adelaine/grafo.conf').read_text()
+            match = re.search(r'^GRAFO_MAC=([0-9A-Fa-f:]{17})\s*$', values, re.M)
+            if not match or not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', match[1]):
+                raise ValueError('no saved Grafo pairing address')
+            run('bluetoothctl', 'power', 'on')
+            run('systemctl', 'restart', 'adelaine-grafo.service')
+            info = run('bluetoothctl', 'info', match[1]).stdout
+            if 'Connected: yes' not in info:
+                raise RuntimeError('Grafo not connected; wake the paired keyboard and try again')
+            print('ok grafo connected')
+        elif op == 'capture':
+            for signum in (signal.SIGINT, signal.SIGHUP, signal.SIGTERM):
+                signal.signal(signum, exit_on_signal)
+            print(capture_once())
+        elif op == 'camera-start':
+            device = run('/usr/local/sbin/adelaine-camera-device').stdout.strip()
+            run('systemctl', 'stop', 'adelaine-capture.timer', 'adelaine-capture.service')
+            run('systemctl', 'enable', '--now', 'adelaine-camera.path')
+            run('systemctl', 'start', CAMERA)
+            print(f'ok camera started interval={camera_interval()}s')
+        elif op == 'camera-stop':
+            # Stop the path first so a present camera cannot immediately restart us.
+            run('systemctl', 'disable', '--now', 'adelaine-camera.path')
+            run('systemctl', 'stop', 'adelaine-capture.timer', 'adelaine-capture.service', CAMERA)
+            print('ok camera stopped')
+        elif op == 'camera-interval':
+            if len(args) != 2:
+                raise ValueError('usage: camera-interval SECONDS')
+            seconds = interval(args[1])
+            setting('capture_interval', seconds)
+            if active(CAMERA):
+                run('systemctl', 'restart', CAMERA)
+            print(f'ok interval {seconds}s ({1/seconds:g} Hz)')
+        elif op == 'device-status':
+            probe = run('/usr/local/sbin/adelaine-camera-device', check=False)
+            print('ok ' + json.dumps({'device': probe.stdout.strip() or None,
+                  'device_error': probe.stderr.strip(), 'camera': ('sleeping' if Path('/var/lib/adelaine/camera_state').exists() and Path('/var/lib/adelaine/camera_state').read_text().strip() == 'sleeping' else 'running') if active(CAMERA) else 'stopped',
+                  'interval_seconds': camera_interval(), 'screen': 'off' if SCREEN_OFF.exists() else 'on'}))
+        else:
+            raise ValueError('unknown device command')
+
+
+if __name__ == '__main__':
+    try:
+        main(sys.argv[1:])
+    except Exception as exc:
+        detail = (exc.stderr or '').strip() if isinstance(exc, subprocess.CalledProcessError) else str(exc)
+        print('err ' + (detail or str(exc)), file=sys.stderr)
+        sys.exit(1)

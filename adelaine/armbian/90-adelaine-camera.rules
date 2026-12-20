@@ -1,0 +1,2 @@
+SUBSYSTEM=="video4linux", DRIVERS=="uvcvideo", ENV{ID_V4L_CAPABILITIES}=="*:capture:*", SYMLINK+="adelaine-camera"
+SUBSYSTEM=="net", ATTR{address}=="02:ad:e1:00:00:02", ENV{NM_UNMANAGED}="1"
