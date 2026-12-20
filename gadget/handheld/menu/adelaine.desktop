@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Adelaine
+Comment=Capture, set interval, browse media, download, and view the latest photo
+Exec=/usr/bin/python3 /opt/gpi-menu/adelaine_photos.py
+Icon=camera-photo
+Categories=Graphics;Photography;
+Terminal=false

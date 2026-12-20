@@ -53,6 +53,11 @@ fi
 install -d -m 0755 /opt/gpi-menu/apps /opt/gpi-reader/rules /opt/gpi-video /opt/gpi-pad
 install -m 0755 "$HANDHELD_SRC/menu/launcher.py" /opt/gpi-menu/launcher.py
 install -m 0755 "$HANDHELD_SRC/menu/adelaine_photos.py" /opt/gpi-menu/adelaine_photos.py
+install -m 0755 "$HANDHELD_SRC/menu/adelaine_terminal.py" /opt/gpi-menu/adelaine_terminal.py
+install -m 0644 "$HANDHELD_SRC/menu/adelaine_link.py" /opt/gpi-menu/adelaine_link.py
+install -m 0644 "$HANDHELD_SRC/menu/adelaine_le.py" /opt/gpi-menu/adelaine_le.py
+install -m 0644 "$HANDHELD_SRC/menu/gadget_gamepad.py" /opt/gpi-menu/gadget_gamepad.py
+install -Dm 0644 "$HANDHELD_SRC/menu/adelaine.desktop" /usr/local/share/applications/adelaine.desktop
 install -m 0644 "$HANDHELD_SRC/menu/wifi_nm.py" /opt/gpi-menu/wifi_nm.py
 install -m 0644 "$HANDHELD_SRC/menu/system_ops.py" /opt/gpi-menu/system_ops.py
 rm -f /opt/gpi-menu/apps/*.json

@@ -1,7 +1,7 @@
 {
   "id": "adelaine-photos",
   "badge": "CAM",
-  "name": "6. Adelaine Photos",
-  "subtitle": "View the latest camera frame · A refresh · B/Start back",
+  "name": "6. Adelaine",
+  "subtitle": "Capture · Set interval · Browse media · Download · Latest",
   "exec": ["/usr/bin/python3", "/opt/gpi-menu/adelaine_photos.py"]
 }
