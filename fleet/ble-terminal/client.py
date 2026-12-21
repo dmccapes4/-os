@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import json
 import os
+import signal
 import sys
 from bleak import BleakClient, BleakScanner
 from protocol import SERVICE, RX, TX
@@ -93,6 +94,13 @@ async def proxy(name, address, timeout):
             await asyncio.gather(writer, lost, return_exceptions=True)
 
 async def main():
+    # OpenSSH terminates its ProxyCommand when a connection ends or times out.
+    # Let the async context disconnect BlueZ instead of leaving an orphan link
+    # that prevents the peripheral from advertising for the next connection.
+    loop = asyncio.get_running_loop()
+    task = asyncio.current_task()
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        loop.add_signal_handler(sig, task.cancel)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name', nargs='?')
     parser.add_argument('--address')
@@ -112,6 +120,8 @@ if __name__ == '__main__':
         asyncio.run(main())
     except KeyboardInterrupt:
         raise SystemExit(130)
+    except asyncio.CancelledError:
+        raise SystemExit(143)
     except Exception as exc:
         print(f'Fleet BLE: {type(exc).__name__}: {exc or "connection timed out"}', file=sys.stderr)
         raise SystemExit(1)

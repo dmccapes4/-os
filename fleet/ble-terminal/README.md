@@ -36,6 +36,13 @@ connection or a locally verified fingerprint. Authorize the tablet's **public**
 key on that peer. Private keys stay on their originating device. Disconnect
 cleans up the local SSH socket; there is no background scan or render clock.
 
+The client handles SIGTERM/SIGHUP by cancelling its async operation, allowing
+Bleak to disconnect BlueZ before exit. Killing a ProxyCommand without cleanup
+had left an orphan radio connection after its process exited, preventing a new
+advertisement scan from finding Gadget. A live test opened Gadget's GATT stream,
+sent SIGTERM, observed exit status 143 and verified `Connected: no`. Only that
+peer link was disconnected; the adapter and other peripherals were not reset.
+
 The UUIDs are in `protocol.py`; RX uses acknowledged 20-byte writes and TX
 uses paced 20-byte notifications, including controllers with ATT MTU 23.
 Throughput is for interactive shells, not media transfer. No hardware claim
