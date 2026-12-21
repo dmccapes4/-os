@@ -7,6 +7,7 @@ test: ## Test camera commands, immutable image IDs and bounded chunks
 	$(PYTHON) -m unittest discover -s ../tests -p test_ble_camera.py
 install-camera: test ## Enable camera BLE on the existing Armbian capture setup (run as root)
 	test "$$(id -u)" -eq 0
+	command -v ffmpeg
 	test -x /usr/local/sbin/adelaine-device
 	test -d /var/lib/adelaine/images
 	install -d /usr/local/lib/adelaine-ble /etc/systemd/system/adelaine-ble.service.d

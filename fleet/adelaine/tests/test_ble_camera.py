@@ -1,5 +1,9 @@
 import importlib.util
 import subprocess
+import base64
+import hashlib
+import json
+import shutil
 from pathlib import Path
 import tempfile
 import unittest
@@ -67,3 +71,50 @@ class CameraCommands(unittest.TestCase):
             self.assertEqual(camera.handle_command('capture'),
                              'err capture result unknown: capture utility timed out; capture was not repeated')
         run.assert_called_once()
+
+    @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'FFmpeg tools required')
+    def test_thumbnail_is_small_cached_and_pinned_while_latest_changes(self):
+        original = self.root / 'images/1.jpg'
+        subprocess.run(['ffmpeg', '-nostdin', '-y', '-v', 'error', '-f', 'lavfi',
+                        '-i', 'testsrc2=size=1280x720:rate=1', '-frames:v', '1',
+                        '-threads', '1', '-q:v', '3', str(original)], check=True, timeout=10)
+        before = original.read_bytes()
+        info = camera.handle_command('thumbnail-info')
+        thumbnail = self.root / 'thumbnails/1.jpg'
+        data = thumbnail.read_bytes()
+        self.assertEqual(info, f'ok thumbnail-info id=1 bytes={len(data)} sha256={hashlib.sha256(data).hexdigest()}')
+        self.assertLess(len(data), len(before))
+        probe = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',
+                                         'stream=width,height', '-of', 'json', str(thumbnail)], timeout=5)
+        dimensions = json.loads(probe)['streams'][0]
+        self.assertEqual((dimensions['width'], dimensions['height']), (320, 180))
+        (self.root / 'latest_id').write_text('2\n')
+        with patch.object(camera.subprocess, 'run', side_effect=AssertionError('cached thumbnail must not regenerate')):
+            self.assertEqual(camera.handle_command('thumbnail-info 1'), info)
+            reply = camera.handle_command('thumbnail-chunk 1 0 240')
+            self.assertTrue(reply.startswith('ok thumbnail-chunk id=1 offset=0 eof=0 data='))
+            self.assertEqual(base64.b64decode(reply.split('data=')[1]), data[:240])
+        self.assertEqual(original.read_bytes(), before)
+        self.assertEqual(list(thumbnail.parent.glob('.*')), [])
+
+    def test_thumbnail_failure_does_not_publish_partial_cache(self):
+        with patch.object(camera.subprocess, 'run', return_value=subprocess.CompletedProcess([], 1, '', 'invalid JPEG')):
+            self.assertIn('thumbnail generation failed: invalid JPEG', camera.handle_command('thumbnail-info 1'))
+        self.assertFalse((self.root / 'thumbnails/1.jpg').exists())
+        self.assertEqual(list((self.root / 'thumbnails').iterdir()), [])
+
+    def test_thumbnail_cache_symlink_is_refused(self):
+        (self.root / 'thumbnails').mkdir()
+        (self.root / 'thumbnails/1.jpg').symlink_to(self.root / 'latest_id')
+        self.assertIn('thumbnail must be a stored file', camera.handle_command('thumbnail-info 1'))
+
+    def test_catalog_pages_ids_without_reading_or_transcoding_photos(self):
+        for ident in range(2, 21):
+            (self.root / 'images' / f'{ident}.jpg').write_bytes(b'photo')
+        (self.root / 'images/21.jpg').write_bytes(b'')
+        (self.root / 'images/22.jpg').symlink_to(self.root / 'latest_id')
+        with patch.object(camera.subprocess, 'run', side_effect=AssertionError('listing must not transcode')):
+            first = camera.handle_command('image-list')
+            self.assertEqual(first, 'ok image-list ids=' + ','.join(map(str, range(20, 4, -1))) + ' more=1')
+            self.assertEqual(camera.handle_command('image-list 5'), 'ok image-list ids=4,3,2,1 more=0')
+            self.assertEqual(camera.handle_command('image-list 1'), 'ok image-list ids= more=0')

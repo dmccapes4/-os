@@ -156,6 +156,33 @@ SSH key access is independent of these local console controls.
 
 ## Adelaine camera over BLE
 
+For small BLE transfers, use `make thumbnail` or the menu's latest-thumbnail
+entry. It retrieves a JPEG fitted within 320×240, preserving aspect ratio and
+never enlarging a smaller source. `make capture-thumbnail` takes one photo and
+retrieves that photo's thumbnail. `make latest` and `make capture` continue to
+retrieve full-size photos. Thumbnail files live separately under
+`~/adelaine-images/thumbnails/ID.jpg`; originals are not overwritten.
+
+`make photos` lists up to 16 newest nonempty stored IDs. To browse older pages
+or fetch a selected preview:
+
+```sh
+gadget-adelaine list --before 285
+gadget-adelaine thumbnail --id 284
+gadget-adelaine latest --id 284
+```
+
+Adelaine creates and atomically caches thumbnails with its existing FFmpeg;
+no additional Python packages are required. Cached bytes remain stable for
+resumed transfers. Metadata and chunks use separate `thumbnail-info` and
+`thumbnail-chunk` commands with the same checksum/offset checks as originals.
+
+An optional `--backend bluez` uses `python3-dbus` and public BlueZ GATT methods
+on hosts without gatttool. It requires BlueZ's experimental `PreferredBearer`
+property to select LE for this dual-mode peer, and closes only a connection it
+opened. Gadget keeps gatttool as its default. Kangaroo Pouch's native D-Bus
+transport is being qualified; do not infer LTE relay completion from host tests.
+
 `make adelaine`, `make capture` and `make latest` call `gadget-adelaine` directly
 over Bluetooth LE. They do not use TCP, Wi-Fi, SSH or a hotspot. The saved address
 in `/etc/gadget/adelaine.address` is a discovery hint; re-pairing/replacing the

@@ -9,6 +9,7 @@ fbkeyboard-LICENSE
 gadget
 gadget-adelaine
 adelaine_le.py
+adelaine_bluez.py
 gadget-console.issue
 gadget-console.sh
 gadget-grafo

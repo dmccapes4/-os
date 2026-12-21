@@ -13,14 +13,15 @@ class ImageClientTests(unittest.TestCase):
     def peer(self, data, corrupt=False):
         class Peer:
             def command(self, text, expected, timeout):
-                if text.startswith('image-info'):
-                    return f'ok image-info id=7 bytes={len(data)} sha256={hashlib.sha256(data).hexdigest()}'
+                kind = text.split('-')[0]
+                if text.split()[0].endswith('-info'):
+                    return f'ok {kind}-info id=7 bytes={len(data)} sha256={hashlib.sha256(data).hexdigest()}'
                 _, ident, offset, size = text.split()
                 offset, size = int(offset), int(size)
                 part = data[offset:offset+size]
                 if corrupt:
                     part = bytes([part[0]^1]) + part[1:]
-                return f'ok image-chunk id={ident} offset={offset} eof={int(offset+len(part)==len(data))} data={base64.b64encode(part).decode()}'
+                return f'ok {kind}-chunk id={ident} offset={offset} eof={int(offset+len(part)==len(data))} data={base64.b64encode(part).decode()}'
         return Peer()
 
     def test_complete_image_is_published_after_checksum(self):
@@ -91,3 +92,18 @@ class ImageClientTests(unittest.TestCase):
             with self.assertRaisesRegex(ConnectionError, 'capture result unknown.*Capture was not repeated'):
                 main()
             peer.command.assert_called_once_with('capture', 'ok capture', timeout=55)
+
+    def test_thumbnail_uses_only_thumbnail_bytes_and_separate_folder(self):
+        data = b'thumbnail JPEG bytes' * 20
+        peer = self.peer(data)
+        command = peer.command
+        with tempfile.TemporaryDirectory() as directory, patch.object(Path, 'home', return_value=Path(directory)), patch.object(peer, 'command', wraps=command) as requests, patch('builtins.print'):
+            original = Path(directory) / 'adelaine-images/7.jpg'
+            original.parent.mkdir()
+            original.write_bytes(b'full size original')
+            path = client['retrieve'](peer, thumbnail=True)
+            self.assertEqual(path, original.parent / 'thumbnails/7.jpg')
+            self.assertEqual(path.read_bytes(), data)
+            self.assertEqual(original.read_bytes(), b'full size original')
+            for call in requests.call_args_list:
+                self.assertTrue(call.args[0].startswith('thumbnail-'))

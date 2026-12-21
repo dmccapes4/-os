@@ -14,6 +14,20 @@ This does not deploy the legacy DietPi camera, display or network recovery stack
 
 ## Camera extension
 
+Thumbnail commands are `thumbnail-info [ID]` and
+`thumbnail-chunk ID OFFSET [SIZE]`. They return one cached JPEG fitted within
+320×240 (no enlargement), made from the stored original with the existing
+FFmpeg installation. The thumbnail cache is `/var/lib/adelaine/thumbnails/`;
+only a complete generated file is published. Full-image commands and originals
+are unchanged. Each variant has its own byte count and SHA-256, and chunk
+requests stay pinned to that variant and numeric ID.
+
+`image-list [BEFORE_ID]` lists at most 16 nonempty regular stored-image IDs in
+descending order, with a `more=0/1` flag. The response is bounded to fit the
+status characteristic. Use the last ID as the exclusive cursor for another
+page. Listing does not read or transmit image contents or generate thumbnails.
+On Gadget these are `make thumbnail`, `make capture-thumbnail`, and `make photos`.
+
 The owner requested direct Gadget → Adelaine camera commands and image retrieval
 over BLE, without SSH or a shared network. `camera_commands.py` adds that narrow
 surface when `ADELAINE_BLE_CAMERA_ONLY=1`; `camera.conf` explicitly opts into it.

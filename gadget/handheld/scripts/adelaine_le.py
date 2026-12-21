@@ -95,14 +95,11 @@ class Bluetooth:
 
     def command(self, command, expected, timeout=85):
         deadline = time.monotonic() + timeout
-        self.exchange('char-write-req ' + self.command_handle + ' ' + command.encode().hex(),
-                      r'Characteristic value was written successfully', timeout=min(15, timeout))
+        self.write_command(command, min(15, timeout))
         read_errors = 0
         while time.monotonic() < deadline:
             try:
-                _, match = self.exchange('char-read-hnd ' + self.status_handle,
-                                         r'Characteristic value/descriptor: ([0-9a-f ]+)[\r\n]',
-                                         timeout=min(15, deadline - time.monotonic()))
+                reply = self.read_status(min(15, deadline - time.monotonic()))
             except ReadError:
                 read_errors += 1
                 if read_errors >= 3:
@@ -111,7 +108,6 @@ class Bluetooth:
                 # particular a capture must not be submitted twice.
                 time.sleep(0.25)
                 continue
-            reply = bytes.fromhex(match[1]).decode()
             if reply.startswith('ok running') or reply == 'ok idle':
                 time.sleep(0.25)
                 continue
@@ -121,6 +117,15 @@ class Bluetooth:
                 raise RuntimeError(reply)
             time.sleep(1)
         raise TimeoutError('Adelaine did not confirm ' + command.split()[0])
+
+    def write_command(self, command, timeout):
+        self.exchange('char-write-req ' + self.command_handle + ' ' + command.encode().hex(),
+                      r'Characteristic value was written successfully', timeout=timeout)
+
+    def read_status(self, timeout):
+        _, match = self.exchange('char-read-hnd ' + self.status_handle,
+                                r'Characteristic value/descriptor: ([0-9a-f ]+)[\r\n]', timeout=timeout)
+        return bytes.fromhex(match[1]).decode()
 
     def close(self):
         if self.process is not None:

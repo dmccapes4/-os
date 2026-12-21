@@ -11,6 +11,9 @@ case "$action" in
     adelaine) exec /usr/local/bin/gadget-adelaine status ;;
     capture) exec /usr/local/bin/gadget-adelaine capture ;;
     latest) exec /usr/local/bin/gadget-adelaine latest ;;
+    thumbnail) exec /usr/local/bin/gadget-adelaine thumbnail ;;
+    capture-thumbnail) exec /usr/local/bin/gadget-adelaine capture --thumbnail ;;
+    photos) exec /usr/local/bin/gadget-adelaine list ;;
     keyboard) exec sudo -n systemctl kill --kill-whom=main --signal=SIGUSR1 gadget-keyboard.service ;;
     grafo) exec sudo -n /usr/local/bin/gadget-grafo connect ;;
     grafo-status) exec /usr/local/bin/gadget-grafo status ;;

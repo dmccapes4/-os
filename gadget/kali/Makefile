@@ -1,7 +1,7 @@
 CC ?= cc
 CFLAGS ?= -O2 -Wall -Wextra -Werror
 
-.PHONY: help test install install-tools apply status wifi bluetooth keyboard capture latest update deploy
+.PHONY: help test install install-tools apply status wifi bluetooth keyboard capture latest thumbnail capture-thumbnail photos update deploy
 PYTHON ?= python3
 help: ## Show utility commands
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z_-]+:.*## / {printf "%-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -45,6 +45,7 @@ install-tools: ## Install only inspectable utilities; keep the active controller
 	install -m 755 gadget-menu gadget-utility gadget-adelaine /usr/local/bin/
 	install -d /usr/local/lib/gadget
 	install -m 644 adelaine_le.py /usr/local/lib/gadget/
+	install -m 644 adelaine_bluez.py /usr/local/lib/gadget/
 
 apply: ## Rebuild natively, test, install and restart console input
 	$(MAKE) -B gadget-pad gadget-keyboard
@@ -117,3 +118,12 @@ capture: ## Take and retrieve one photo over BLE; no shared Wi-Fi required
 
 latest: ## Retrieve Adelaine's latest complete JPEG over BLE
 	/usr/local/bin/gadget-adelaine latest
+
+thumbnail: ## Retrieve a small preview of Adelaine's latest photo over BLE
+	/usr/local/bin/gadget-adelaine thumbnail
+
+capture-thumbnail: ## Capture once and retrieve its small preview over BLE
+	/usr/local/bin/gadget-adelaine capture --thumbnail
+
+photos: ## List the newest stored photo IDs over BLE
+	/usr/local/bin/gadget-adelaine list

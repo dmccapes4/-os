@@ -2,3 +2,4 @@
 # Native dependencies: C compiler, Linux fbdev/uinput, make, BlueZ (gatttool),
 # OpenSSH, rsync, dialog, tmux, vim, nano, htop, iw, wpa_supplicant, systemd.
 # BLE camera operations do not depend on an IP network or SSH.
+# Optional --backend bluez: Debian's python3-dbus and BlueZ PreferredBearer API.
