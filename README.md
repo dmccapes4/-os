@@ -10,6 +10,10 @@ For the current handheld/camera work, start with [Krotoa](krotoa/README.md),
 ordinary Linux filesystems; they are distinct from the bare-metal `kyrios`
 kernel. Routine app changes use Git and targeted SSH deployment, not reflashing.
 
+The [ONN 7 Core Arch bootstrap](fleet/onn7core/README.md) now boots native
+Arch Linux ARM from microSD with USB SSH. Its stock kernel and vendor drivers
+remain in place; local display and radio support still need qualification.
+
 As of 14 December 2026, local Adelaine → Krotoa photo retrieval works with a
 temporary hotspot and SSH. Lighttpd is retired, the hotspot is off while idle,
 and the public request listener is connected over cellular. No new photo

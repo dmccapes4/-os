@@ -1,0 +1,105 @@
+#!/bin/busybox sh
+# First native boot: stock kernel/vendor ramdisk, custom init_boot only.
+# Keep BOOT_MODE=rescue until USB access and the SD mount are verified.
+/bin/busybox --install -s /bin
+export PATH=/bin:/sbin
+export HOME=/root
+export TERM=vt100
+mkdir -p /proc /sys /dev /run /arch
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t tmpfs tmpfs /dev
+mkdir -p /dev/pts
+mknod /dev/console c 5 1
+mknod /dev/null c 1 3
+mknod /dev/kmsg c 1 11
+chmod 666 /dev/null
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /run
+exec >>/run/onn-bootstrap.log 2>&1
+# A failed first test requests a restart; this firmware performs a normal boot.
+# An SSH operator can keep the rescue session with this marker.
+(sleep 180; [ -e /run/onn-keep-running ] || exec /sbin/bootloader-reboot) &
+recovery_timer=$!
+echo 'ONN Linux bootstrap: starting stock vendor modules'
+
+# Android's vendor ramdisk supplies matching modules and filename dependencies.
+for dir in /lib/modules /first_stage_ramdisk/lib/modules; do
+    [ -f "$dir/modules.load" ] || continue
+    while read -r module args; do
+        case "$module" in ''|\#*) continue ;; esac
+        file="$dir/$module"
+        [ -f "$file" ] || file="$file.ko"
+        if [ -f "$file" ]; then
+            echo "Loading $file"
+            /sbin/onn-load-module "$file" || echo "Module failed: $file"
+        else
+            echo "Module missing: $module"
+        fi
+    done < "$dir/modules.load"
+done
+mdev -s
+if [ -e /dev/watchdog ]; then
+    watchdog -T 60 -t 5 /dev/watchdog &
+fi
+
+# Some MediaTek USB drivers need this handshake before exposing the gadget.
+for flag in /sys/module/musb_hdrc/parameters/kernel_init_done \
+            /sys/devices/platform/*/musb-hdrc.*/kernel_init_done \
+            /sys/devices/platform/*/musb-hdrc.*/device/kernel_init_done; do
+    [ -f "$flag" ] && echo 1 > "$flag"
+done
+mkdir -p /sys/kernel/config
+mount -t configfs configfs /sys/kernel/config
+g=/sys/kernel/config/usb_gadget/onn
+mkdir -p "$g"
+echo 0x1d6b > "$g/idVendor"
+echo 0x0104 > "$g/idProduct"
+mkdir -p "$g/strings/0x409" "$g/configs/c.1/strings/0x409"
+echo onn-arch-bootstrap > "$g/strings/0x409/serialnumber"
+echo ONN > "$g/strings/0x409/manufacturer"
+echo 'Arch SD bootstrap' > "$g/strings/0x409/product"
+echo 'USB maintenance' > "$g/configs/c.1/strings/0x409/configuration"
+mkdir -p "$g/functions/ncm.usb0"
+echo 02:4f:4e:4e:00:01 > "$g/functions/ncm.usb0/dev_addr"
+echo 02:4f:4e:4e:00:02 > "$g/functions/ncm.usb0/host_addr"
+ln -s "$g/functions/ncm.usb0" "$g/configs/c.1/ncm.usb0"
+for controller in /sys/class/udc/*; do
+    [ -e "$controller" ] || continue
+    basename "$controller" > "$g/UDC"
+    break
+done
+ip link set usb0 up
+ip addr add 172.16.44.1/24 dev usb0
+udhcpd -f /etc/udhcpd.conf &
+mkdir -p /etc/dropbear
+dropbear -F -R -j -k -p 172.16.44.1:22 -P /run/dropbear.pid &
+echo 'USB SSH: root@172.16.44.1 (public key only)'
+
+root_device=
+for attempt in $(seq 1 30); do
+    mdev -s
+    root_device=$(findfs UUID=c6afddb7-e46b-469f-8010-e00db8aa4c8e 2>/dev/null)
+    [ -n "$root_device" ] && break
+    sleep 1
+done
+if [ -n "$root_device" ] && mount -t ext4 -o rw,noatime "$root_device" /arch; then
+    echo "Arch SD mounted at /arch from $root_device"
+    mkdir -p /arch/var/log
+    cp /run/onn-bootstrap.log /arch/var/log/onn-bootstrap.log
+    BOOT_MODE=rescue
+    [ ! -f /arch/etc/onn-bootstrap.conf ] || . /arch/etc/onn-bootstrap.conf
+    if [ "$BOOT_MODE" = arch ]; then
+        kill "$recovery_timer"
+        echo 'Switching to Arch systemd'
+        for dir in dev proc sys run; do
+            mkdir -p "/arch/$dir"
+            mount --move "/$dir" "/arch/$dir"
+        done
+        exec switch_root /arch /usr/lib/systemd/systemd
+    fi
+else
+    echo 'Arch SD mount failed; USB rescue remains available'
+fi
+echo 'Rescue mode: inspect /run/onn-bootstrap.log and /arch before enabling Arch boot'
+while :; do sleep 3600; done
