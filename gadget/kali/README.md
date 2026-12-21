@@ -21,7 +21,8 @@ The address is DHCP and may change.
 | D-pad | Sequence directions | Arrows / select row |
 | START | Submit password | Enter / open selection |
 | SELECT | Clear unfinished sequence | Escape / cancel menu |
-| RetroFlag | Unused | Open utility popup over current task |
+| RetroFlag | Bottom keyboard | Open utility popup over current task |
+| X | Bottom keyboard | Bottom keyboard |
 
 Release D-pad to neutral between presses. The bridge rejects incidental diagonal
 contacts during the same press. A/B were physically verified as 304/305 on this
@@ -56,16 +57,20 @@ or upgrade packages.
 - `gadget-tmux.conf`: F12/RetroFlag → terminal popup, 10,000-line history.
 - `controller-login.conf`: preselects kali but retains password authentication.
 
-For routine development copy source files to `/home/kali`, then:
+For routine development, deploy the explicit source manifest from a workstation:
 
 ```sh
-make test
-sudo systemctl stop gadget-pad
-sudo make install
+make -C gadget/kali deploy DEVICE=kali@10.0.0.160 SSH_KEY="$HOME/.ssh/id_gadget"
 ```
 
-Rebuild with `make test` and install after source changes. Profile changes take effect at the next local login. Do not reflash the
-card for application changes.
+The key must already be authorized and the host identity verified. The deploy
+script copies source, follows the shared BLE-helper symlink, builds natively,
+runs the device tests, then installs/restarts the input services. It never
+copies a workstation executable onto the ARM device. It preserves passwords,
+network profiles and unrelated files. On Gadget, `make update` applies source
+already copied into `/home/kali`. `requirements.txt` records native dependencies;
+these utilities need no pip packages. Profile changes take effect at the next
+local login. Do not reflash the card for application changes.
 
 ## Validation and remaining work
 
@@ -78,10 +83,25 @@ were compared with source. The obsolete graphical session launchers were removed
 Native compilation and terminal menu rendering have now passed on the Pi.
 Physical menu controls and the complete login-to-menu flow still need verification. The earlier graphical menu screenshot does not verify this version.
 
-A stock virtual keyboard for terminal-only use is still outstanding. Onboard
-requires a graphical session and is not used here. Arbitrary text fields
-currently require a physical keyboard or SSH. Do not claim a complete
-controller-only typing experience yet.
+A bottom console keyboard is installed as `gadget-keyboard.service`. It adapts
+the GPL fbkeyboard approach to the existing GPi controller and Linux console
+font, using fbdev and uinput. X opens it; D-pad selects a key; START types;
+SELECT/X closes it. Physical keyboards remain normal Linux keyboards. The
+keyboard includes comma, digits, punctuation, Enter, Backspace, Tab and
+modifiers. Opening it in the shell sends Ctrl+L and reserves terminal space
+above it; opening it at login never inserts Ctrl+L into the password. It waits
+for input, without a display clock or graphical server. Its source and license
+are installed under `/usr/local/share/gadget/`.
+
+The service runs on the Pi and a framebuffer capture shows the keyboard, but
+the owner reported that it was not visible on the panel. Physical rendering
+and controller typing remain unqualified. Do not describe this as completed
+until the panel test passes.
+
+Linux `LOGIN_KEEP_USERNAME yes` keeps `kali` selected after a mistyped password.
+A real pseudo-terminal login test confirmed that PAM rejects the wrong password
+and asks for the password again without asking for a username. Authentication
+and the configured password remain normal Linux login behavior.
 
 Saved boot logs showed successful Breakdown association and DHCP at
 10.0.0.160. They did not establish a cause for the later connection loss.
@@ -95,6 +115,12 @@ RGB666 padhi, 640×480, 19.2 MHz panel clock, PWM audio GPIO18/19. dwc2 is set
 `dr_mode=host` for the case USB gamepad (045e:028e, xpad).
 `pi-tailms.service` is disabled because mass-storage gadget mode claims the same
 USB controller. Use Wi-Fi SSH while the case gamepad is active.
+
+The case switch is a kernel `gpio-shutdown` input on BCM26. Logind requests
+poweroff; `gpio-poweroff,gpiopin=27,active_low=1` releases the case's power hold
+after shutdown. `configure-console.sh` installs this configuration without
+driving GPIO27 low on a running system. A reboot is required to load the new
+overlay. The subsequent physical switch/power-release test is still pending.
 
 Pi-Tail copies `/boot/firmware/wpa_supplicant.conf` and `interfaces` at boot.
 Imager's separate `network-config` did not configure this installation's active
@@ -120,6 +146,28 @@ To restore ordinary username/password console login, disable gadget-pad, remove
 `/etc/systemd/system/getty@tty1.service.d/controller-login.conf`, run
 `systemctl daemon-reload`, and restart getty@tty1 only after saving console work.
 SSH key access is independent of these local console controls.
+
+## Adelaine camera over BLE
+
+`make adelaine`, `make capture` and `make latest` call `gadget-adelaine` directly
+over Bluetooth LE. They do not use TCP, Wi-Fi, SSH or a hotspot. The saved address
+in `/etc/gadget/adelaine.address` is a discovery hint; re-pairing/replacing the
+device requires checking that address. `gatttool` opens an explicit LE link and
+negotiates its MTU before discovering the command/status characteristics.
+
+Adelaine needs the camera-only extension in `fleet/adelaine/ble-status/`.
+`capture` takes one photo and retrieves its published numbered image. `latest`
+retrieves the most recent complete stored JPEG without taking another. Transfers
+are pinned to one numeric ID, show byte progress and verify SHA-256 before
+atomically replacing the destination in `~/adelaine-images/`. An interrupted or
+corrupt transfer leaves an existing file intact. A capture timeout never
+automatically repeats the capture. Errors and a nonzero exit status remain
+visible in the utility terminal.
+
+Camera command/chunk/checksum tests pass on the workstation. The installed
+Gadget client currently times out connecting to Adelaine; live capture and JPEG
+retrieval remain unqualified. The separate fleet terminal transport carries
+SSH **over BLE**, but the camera commands above do not invoke it.
 
 Controller startup regression: boot-time compilation failed under the service's
 read-only filesystem restrictions, leaving button login inactive. Removed

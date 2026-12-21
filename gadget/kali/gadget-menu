@@ -8,6 +8,9 @@ ITEMS = [
     ('shell', 'Shell / return to terminal'),
     ('wifi', 'Wi-Fi: scan nearby networks'),
     ('adelaine', 'Adelaine: connect over BLE / status'),
+    ('capture', 'Adelaine: capture and retrieve over BLE'),
+    ('latest', 'Adelaine: retrieve latest over BLE'),
+    ('keyboard', 'Bottom keyboard: toggle (X)'),
     ('grafo', 'Grafo keyboard: connect'),
     ('grafo-status', 'Grafo keyboard: status'),
     ('bluetooth', 'Bluetooth: manage and pair'),
@@ -67,7 +70,7 @@ def wifi():
         pause('Already connected to ' + row['ssid']); return
     data = {'ssid': row['ssid'], 'flags': row['flags']}
     if not row['saved'] and any(s in row['flags'] for s in ('WPA', 'RSN', 'SAE', 'WEP')):
-        password = dialog('--insecure', '--passwordbox', 'Password for ' + row['ssid'] + '\nRequires a physical keyboard or SSH for text entry.', '10', '66')
+        password = dialog('--insecure', '--passwordbox', 'Password for ' + row['ssid'] + '\nX opens the bottom keyboard. START types; SELECT closes it.', '10', '66')
         if password is None: return
         data['password'] = password
     elif not row['saved']:
@@ -92,7 +95,9 @@ def main():
         elif action == 'power':
             choice = dialog('--menu', 'Power', '12', '50', '3', 'back', 'Back', 'reboot', 'Reboot', 'poweroff', 'Shut down')
             if choice in ('reboot', 'poweroff') and dialog('--defaultno', '--yesno', 'Confirm ' + choice + '?', '8', '50') is not None:
-                subprocess.run(['sudo', '-n', 'systemctl', choice])
+                result = subprocess.run(['sudo', '-n', 'systemctl', choice], text=True, capture_output=True)
+                if result.returncode:
+                    pause(result.stderr or result.stdout or f'{choice} failed: {result.returncode}')
         else: run(action)
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-# No pip dependencies.
-# Existing Kali system tools: python3, dialog, tmux, bash, gcc, libc6-dev,
-# linux-libc-dev, wpasupplicant, iw, bluez, htop, nano, openssh-client.
-# X11, GTK and Onboard are not required by this terminal menu.
+# Python utilities use only the standard library; no pip packages are required.
+# Native dependencies: C compiler, Linux fbdev/uinput, make, BlueZ (gatttool),
+# OpenSSH, rsync, dialog, tmux, vim, nano, htop, iw, wpa_supplicant, systemd.
+# BLE camera operations do not depend on an IP network or SSH.

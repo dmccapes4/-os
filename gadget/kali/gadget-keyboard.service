@@ -1,0 +1,12 @@
+[Unit]
+Description=Bottom console keyboard for the GPi controller
+After=systemd-udevd.service getty@tty1.service
+[Service]
+ExecStart=/usr/local/bin/gadget-keyboard /dev/input/by-id/platform-noserial-event-joystick
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+[Install]
+WantedBy=multi-user.target

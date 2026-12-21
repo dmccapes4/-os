@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/ioctl.h>
+#include <sys/wait.h>
 #include <unistd.h>
 
 static int keyboard = -1, navigation = -1;
@@ -115,6 +116,19 @@ static bool foreground_is(const char *first, const char *second) {
 }
 
 static bool at_login(void) { return foreground_is("login", "agetty"); }
+static void toggle_console_keyboard(bool login) {
+    if (testing) { test_key=KEY_F11; test_device=keyboard; return; }
+    pid_t pid=fork();
+    if (pid<0) fail("start keyboard toggle");
+    if (!pid) {
+        execl("/usr/bin/systemctl", "systemctl", "kill", "--kill-whom=main",
+              login?"--signal=SIGUSR2":"--signal=SIGUSR1", "gadget-keyboard.service", NULL);
+        _exit(127);
+    }
+    int status;
+    if (waitpid(pid,&status,0)<0 || !WIFEXITED(status) || WEXITSTATUS(status))
+        fprintf(stderr,"Console keyboard toggle failed; inspect gadget-keyboard.service\n");
+}
 static void scan_key(unsigned code) {
     int saved = keyboard;
     keyboard = navigation;
@@ -140,6 +154,9 @@ static void handle(unsigned type, unsigned code, int value, bool login) {
                                   : (value < 0 ? KEY_UP : KEY_DOWN));
     }
     if (type != EV_KEY || value != 1) return;
+    if (code == BTN_NORTH || (login && code == BTN_MODE)) {
+        toggle_console_keyboard(login); tokens=0; return;
+    }
     if (!login && code == BTN_MODE) {
         tap(KEY_F12);
         return;

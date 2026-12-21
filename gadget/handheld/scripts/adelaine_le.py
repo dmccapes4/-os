@@ -67,6 +67,7 @@ class Bluetooth:
             ['gatttool', '-b', self.address, '-t', 'public', '-I'],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         self.exchange('connect', r'Connection successful', timeout=self.connect_timeout)
+        self.exchange('mtu 512', r'MTU was exchanged successfully')
         output, _ = self.exchange('characteristics', '(?s)(?=.*' + CMD_UUID + ')(?=.*' + STATUS_UUID + ').+')
         found = re.findall(r'char value handle\s*[:=]\s*(0x[0-9a-f]+), uuid: ([0-9a-f-]+)', output)
         handles = {uuid: handle for handle, uuid in found}

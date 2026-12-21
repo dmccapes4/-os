@@ -12,6 +12,43 @@ operation. No package lock was removed or process killed.
 Deploy only the existing bin/adelaine-ble-agent and the service in this directory.
 This does not deploy the legacy DietPi camera, display or network recovery stack.
 
+## Camera extension
+
+The owner requested direct Gadget → Adelaine camera commands and image retrieval
+over BLE, without SSH or a shared network. `camera_commands.py` adds that narrow
+surface when `ADELAINE_BLE_CAMERA_ONLY=1`; `camera.conf` explicitly opts into it.
+The initial status-only service remains the default until that drop-in is installed.
+
+From this directory in a complete repository checkout on Adelaine:
+
+```sh
+make help
+make test
+make install-camera  # root, on the existing Armbian camera installation
+make status
+```
+
+The installer updates only the BLE agent/module/drop-in. It does not install the
+legacy capture stack, alter camera schedules or change Wi-Fi. Its prerequisite
+is the working native `/usr/local/sbin/adelaine-device capture` command and
+`/var/lib/adelaine/images/`. Keep its existing implementation on this Armbian
+image; do not overwrite it with the older DietPi deployment script.
+
+Commands are `status`, `capture`, `image-info [ID]` and
+`image-chunk ID OFFSET [SIZE]`. Capture calls the local capture utility once;
+failure or failure to publish a new stored image returns an error. Image info
+pins a numeric ID, byte count and SHA-256. Chunks are at most 240 bytes, base64
+encoded with an exact offset and end marker. Numbered regular files are
+exported; arbitrary paths, symlinks, shell commands and network configuration
+are rejected. This camera surface uses the existing unauthenticated GATT
+service; it is not an authenticated fleet terminal or an access-control change.
+
+The Gadget client verifies the complete image before publishing it to disk and
+never replays a timed-out capture. Tests pass for immutable IDs, bounds, symlink
+rejection, visible capture failures and preservation of existing files on a
+corrupt transfer. Deployment and end-to-end image transfer on the replacement
+Adelaine are still pending while that device is unreachable.
+
 The unit sets ADELAINE_BLE_STATUS_ONLY=1. That mode accepts status, device-status,
 and ping; other commands receive an explicit rejection. Status reports hostname
 and global IPv4 addresses. BLE access is unauthenticated for this limited status

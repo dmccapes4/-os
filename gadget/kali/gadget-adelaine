@@ -1,19 +1,83 @@
 #!/usr/bin/python3
-"""Read Adelaine status over a real LE GATT connection, independent of Wi-Fi."""
+"""Adelaine camera controls and verified JPEGs over BLE; no network or SSH."""
+import argparse
+import base64
+import hashlib
 from pathlib import Path
 import re
 import sys
 sys.path.insert(0, '/usr/local/lib/gadget')
 from adelaine_le import Bluetooth
 
-try:
-    if sys.argv[1:] not in ([], ['connect'], ['status']):
-        raise ValueError('Use gadget-adelaine [connect|status]')
+
+def retrieve(client, ident=None, output=None):
+    info = client.command('image-info' + (' ' + ident if ident else ''), 'ok image-info', timeout=15)
+    match = re.fullmatch(r'ok image-info id=([1-9][0-9]*) bytes=([1-9][0-9]*) sha256=([a-f0-9]{64})', info)
+    if not match:
+        raise ValueError('Invalid BLE image metadata: ' + info)
+    ident, length, digest = match.groups()
+    total = int(length)
+    destination = Path(output).expanduser() if output else Path.home() / 'adelaine-images' / f'{ident}.jpg'
+    if destination.is_file() and destination.stat().st_size == total and hashlib.sha256(destination.read_bytes()).hexdigest() == digest:
+        print('Already stored: ' + str(destination))
+        return destination
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_name('.' + destination.name + '.ble.tmp')
+    offset = 0
+    checksum = hashlib.sha256()
+    try:
+        with temporary.open('wb') as stream:
+            while offset < total:
+                reply = client.command(f'image-chunk {ident} {offset} 240', 'ok image-chunk', timeout=15)
+                part = re.fullmatch(rf'ok image-chunk id={ident} offset=([0-9]+) eof=([01]) data=(.*)', reply)
+                if not part or int(part[1]) != offset:
+                    raise ValueError(f'Invalid image chunk at {offset}')
+                data = base64.b64decode(part[3], validate=True)
+                if not data or offset + len(data) > total:
+                    raise ValueError('Empty or oversized image chunk')
+                stream.write(data); checksum.update(data); offset += len(data)
+                if (part[2] == '1') != (offset == total):
+                    raise ValueError('Incorrect end-of-image marker')
+                print(f'\rBLE image {ident}: {offset}/{total} bytes', end='', flush=True)
+            stream.flush()
+            import os
+            os.fsync(stream.fileno())
+        if checksum.hexdigest() != digest:
+            raise ValueError('Image checksum mismatch; existing file retained')
+        temporary.replace(destination)
+    finally:
+        temporary.unlink(missing_ok=True)
+    print('\nSaved: ' + str(destination))
+    return destination
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', nargs='?', choices=['connect', 'status', 'capture', 'latest'], default='status')
+    parser.add_argument('--output')
+    args = parser.parse_args()
     address = Path('/etc/gadget/adelaine.address').read_text().strip()
     if not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', address):
         raise ValueError('Invalid saved Adelaine address')
-    with Bluetooth(address, attempts=1, connect_timeout=10) as client:
-        print(client.command('status', 'ok status', timeout=15))
-except (OSError, ValueError, RuntimeError, ConnectionError, TimeoutError) as error:
-    print('Adelaine BLE: ' + str(error), file=sys.stderr)
-    raise SystemExit(1)
+    with Bluetooth(address, attempts=1, connect_timeout=15) as client:
+        if args.action in ('connect', 'status'):
+            print(client.command('status', 'ok status', timeout=15))
+            return 0
+        ident = None
+        if args.action == 'capture':
+            # A timeout never replays a capture: it might already have run.
+            reply = client.command('capture', 'ok capture', timeout=55)
+            match = re.fullmatch(r'ok capture id=([1-9][0-9]*)', reply)
+            if not match:
+                raise ValueError('Invalid capture response: ' + reply)
+            ident = match[1]
+        retrieve(client, ident, args.output)
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, RuntimeError, ConnectionError, TimeoutError) as error:
+        print('Adelaine BLE: ' + str(error), file=sys.stderr)
+        raise SystemExit(1)

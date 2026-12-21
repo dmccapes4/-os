@@ -7,8 +7,11 @@ case "$action" in
     terminal) exec bash ;;
     processes) exec htop ;;
     editor) exec nano -- "${1:-$HOME/notes.txt}" ;;
-    files) exec thunar "${1:-$HOME}" ;;
-    adelaine) exec sudo -n /usr/local/bin/gadget-adelaine status ;;
+    files) exec ls -lah -- "${1:-$HOME}" ;;
+    adelaine) exec /usr/local/bin/gadget-adelaine status ;;
+    capture) exec /usr/local/bin/gadget-adelaine capture ;;
+    latest) exec /usr/local/bin/gadget-adelaine latest ;;
+    keyboard) exec sudo -n systemctl kill --kill-whom=main --signal=SIGUSR1 gadget-keyboard.service ;;
     grafo) exec sudo -n /usr/local/bin/gadget-grafo connect ;;
     grafo-status) exec /usr/local/bin/gadget-grafo status ;;
     bluetooth) exec bluetoothctl ;;

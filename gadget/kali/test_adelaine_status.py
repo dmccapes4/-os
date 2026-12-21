@@ -7,6 +7,8 @@ import unittest
 from unittest.mock import patch
 
 source = Path(__file__).resolve().parents[2] / 'fleet/adelaine/bin/adelaine-ble-agent'
+if not source.exists():
+    raise unittest.SkipTest('Adelaine server tests run in the repository checkout, not on Gadget')
 tree = ast.parse(source.read_text())
 handler = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'handle_command')
 namespace = {'os': os, 'subprocess': subprocess}

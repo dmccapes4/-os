@@ -1,6 +1,7 @@
 [Unit]
 Description=GPi controller keyboard for the Linux console
 After=systemd-udevd.service
+Wants=gadget-keyboard.service
 
 [Service]
 ExecStart=/usr/local/bin/gadget-pad /dev/input/by-id/platform-noserial-event-joystick
