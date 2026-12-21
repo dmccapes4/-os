@@ -39,7 +39,7 @@ static const char *shifted = "!@#$%^&*()_+{}|:\"~<>~!@#$%^&*?";
 static const char *controls[7] = {"Shift","Ctrl","Alt","Tab","Space","Bksp","Enter"};
 static const char *bottom[7] = {"123","Esc","Up","Down","Left","Right","Close"};
 static const unsigned other[6] = {KEY_ESC,KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,0};
-static int row=0, col=0, page=0, keyboard=-1, pad=-1, console=-1;
+static int row=0, col=0, page=0, keyboard=-1, pad=-1, console=-1, fb=-1;
 static bool shown, shift, control, alt;
 static volatile sig_atomic_t toggle, stop_requested, login_toggle;
 static struct winsize original;
@@ -50,6 +50,13 @@ static unsigned fw, fh, font_stride;
 static int top, cell=24;
 
 static void fail(const char *what) { perror(what); exit(1); }
+static void refresh_console(void) {
+ /* getty/login hang up old terminal handles. Each toggle needs the current
+  * tty1, including after an unsuccessful login or a new shell session. */
+ if(console>=0)close(console);
+ console=open("/dev/tty1",O_RDWR|O_NOCTTY|O_CLOEXEC);
+ if(console<0)fail("open tty1");
+}
 static void signal_handler(int sig) {
  if (sig==SIGTERM || sig==SIGINT) stop_requested=1;
  else { toggle=1; login_toggle=(sig==SIGUSR2); }
@@ -108,10 +115,17 @@ static void draw(void) {
   else label=c==0?(page?"ABC":"123"):bottom[c];
   text(x+4,y+(cell-(int)fh)/2,label);
  }
+ /* DRM fbdev may keep a shadow mapping. Its write operation reports damage
+  * to the real scanout; changing mmap bytes alone is not a panel update. */
+ size_t offset=(top+screen.yoffset)*fixed.line_length;
+ size_t length=(screen.yres-top)*fixed.line_length;
+ if(pwrite(fb,pixels+offset,length,(off_t)offset)!=(ssize_t)length)
+  perror("flush keyboard to panel");
 }
 static void hide(void) {
  if(!shown) return;
  if(ioctl(pad,EVIOCGRAB,0)<0) perror("release controller");
+ refresh_console();
  if(ioctl(console,TIOCSWINSZ,&original)<0) perror("restore console size");
  /* Resize asks the real console to redraw; no saved screenshot or emulation. */
  shown=false;shift=control=alt=false;
@@ -119,10 +133,10 @@ static void hide(void) {
 }
 static void show(bool login) {
  if(shown) {hide();return;}
+ refresh_console();
  if(ioctl(console,TIOCGWINSZ,&original)<0) fail("console size");
  struct winsize reduced=original;
- unsigned font_height=original.ws_row?screen.yres/original.ws_row:fh;
- reduced.ws_row=top/font_height;
+ reduced.ws_row=top/fh;
  reduced.ws_ypixel=top;
  if(ioctl(console,TIOCSWINSZ,&reduced)<0) fail("reserve keyboard space");
  if(ioctl(pad,EVIOCGRAB,1)<0) {ioctl(console,TIOCSWINSZ,&original);fail("capture controller for keyboard");}
@@ -157,12 +171,12 @@ static void self_test(void) {
 int main(int argc,char **argv) {
  if(argc==2 && !strcmp(argv[1],"--self-test")) {self_test();return 0;}
  if(argc!=2) {fprintf(stderr,"Usage: gadget-keyboard INPUT_GAMEPAD\n");return 2;}
- console=open("/dev/tty1",O_RDWR|O_NOCTTY|O_CLOEXEC);if(console<0)fail("open tty1");
+ refresh_console();
  struct console_font_op op={.op=KD_FONT_OP_GET,.width=32,.height=32,.charcount=512,.data=font};
  if(ioctl(console,KDFONTOP,&op)<0)fail("read Linux console font");
  fw=op.width;fh=op.height;font_stride=((fw+7)/8)*32;
  if(fw>32||fh>32||!fw||!fh)fail("unsupported console font");
- int fb=open("/dev/fb0",O_RDWR|O_CLOEXEC);if(fb<0)fail("open framebuffer");
+ fb=open("/dev/fb0",O_RDWR|O_CLOEXEC);if(fb<0)fail("open framebuffer");
  if(ioctl(fb,FBIOGET_VSCREENINFO,&screen)<0||ioctl(fb,FBIOGET_FSCREENINFO,&fixed)<0)fail("read framebuffer");
  if(screen.bits_per_pixel!=16&&screen.bits_per_pixel!=24&&screen.bits_per_pixel!=32) {fprintf(stderr,"Unsupported framebuffer format\n");return 1;}
  pixels=mmap(NULL,fixed.smem_len,PROT_READ|PROT_WRITE,MAP_SHARED,fb,0);if(pixels==MAP_FAILED)fail("map framebuffer");

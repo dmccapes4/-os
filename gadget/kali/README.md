@@ -71,8 +71,9 @@ network profiles and unrelated files. On Gadget, `make update` applies source
 already copied into `/home/kali`. `requirements.txt` records native dependencies;
 these utilities need no pip packages. Profile changes take effect at the next
 local login. Do not reflash the card for application changes.
-`apply` forces the native C rebuild before testing, so differing workstation and
-device clocks cannot leave an older executable installed after a source update.
+`apply` always rebuilds the native C programs before testing, so installation
+verifies the current source rather than relying on timestamps. The workstation
+and Gadget epoch clocks were checked and agree; their displayed timezones differ.
 
 ## Validation and remaining work
 
@@ -95,10 +96,14 @@ above it; opening it at login never inserts Ctrl+L into the password. It waits
 for input, without a display clock or graphical server. Its source and license
 are installed under `/usr/local/share/gadget/`.
 
-The service runs on the Pi and a framebuffer capture shows the keyboard, but
-the owner reported that it was not visible on the panel. Physical rendering
-and controller typing remain unqualified. Do not describe this as completed
-until the panel test passes.
+The first panel test failed. Its journal later showed `console size: Input/output
+error`: getty/login had hung up the terminal handle retained by the keyboard.
+The service now reopens tty1 for each toggle and reports framebuffer damage
+through the fbdev write operation. This version was rebuilt, tested and installed
+on the Pi; a live toggle reserves 30 rows above the keyboard without an error.
+The owner confirmed that the bottom keyboard is visible, the D-pad moves its
+highlight, X opens/closes it, and SELECT closes it. START emits normal Linux key
+events. Physical power-off remains a separate check.
 
 Linux `LOGIN_KEEP_USERNAME yes` keeps `kali` selected after a mistyped password.
 A real pseudo-terminal login test confirmed that PAM rejects the wrong password
@@ -166,10 +171,22 @@ corrupt transfer leaves an existing file intact. A capture timeout never
 automatically repeats the capture. Errors and a nonzero exit status remain
 visible in the utility terminal.
 
-Camera command/chunk/checksum tests pass on the workstation. The installed
-Gadget client currently times out connecting to Adelaine; live capture and JPEG
-retrieval remain unqualified. The separate fleet terminal transport carries
-SSH **over BLE**, but the camera commands above do not invoke it.
+Live qualification on 21 December: Gadget retrieved all 20,027 bytes of
+Adelaine image 284 over BLE and verified SHA-256
+`b49b9081e09d75985711ce61d2e7b1fccb764a07e3dbf4bb90b76c04ccc8b1a0`.
+The transfer took about 27 seconds and saved `/home/kali/adelaine-images/284.jpg`.
+The replacement Adelaine's effective service mode is now camera-enabled, not
+status-only. Its USB bus currently contains no camera; capture reports
+`UVC capture device absent`. Capturing with a connected camera remains pending.
+The separate fleet terminal transport carries SSH **over BLE**, but the camera
+commands above do not invoke it.
+
+One earlier Wi-Fi outage was captured as `brcmf_fw_crashed` / a firmware trap,
+after which wlan0 disappeared. The Kali image has Nexmon firmware and its DKMS
+driver installed. Power cycling restored wlan0 and DHCP. A live Wi-Fi scan then
+returned saved and unsaved networks. The firmware-crash cause has not yet been
+reproduced or fixed; no new network allowlist, firmware replacement or Wi-Fi
+watchdog was installed as part of this repair.
 
 Controller startup regression: boot-time compilation failed under the service's
 read-only filesystem restrictions, leaving button login inactive. Removed

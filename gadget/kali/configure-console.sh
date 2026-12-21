@@ -7,6 +7,9 @@ from pathlib import Path
 import re
 p=Path('/etc/login.defs');data=p.read_text()
 data=re.sub(r'^LOGIN_KEEP_USERNAME\s+.*\n?', '', data, flags=re.M)
+for comment in ('# Retain the preselected account after a mistyped password.',
+                '# Keep the preselected console account after a mistyped password.'):
+    data=data.replace(comment+'\n','')
 p.write_text(data.rstrip()+'\n\n# Retain the preselected account after a mistyped password.\nLOGIN_KEEP_USERNAME yes\n')
 PY
 config=/boot/firmware/config.txt
