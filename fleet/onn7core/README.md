@@ -3,14 +3,16 @@
 ONN model **36020962**, codename `onn7core`, board `mid7030_mx_64`, MediaTek
 MT8786 / MT6768 platform, ARM64, 4 GB RAM. Native Arch has booted on hardware
 with **systemd as PID 1 and the SD mounted as `/`**. USB SSH and SD read/write
-work. Display, touch, radios and suspend still need qualification.
+work. The native DRM status screen starts on boot at 600×1024. Physical screen
+confirmation, touch, radios and suspend still need qualification.
 
 ## Boot architecture
 
-Only **`init_boot_a`** was replaced. The original kernel (`boot_a`), vendor
-ramdisk/device tree (`vendor_boot_a`), DTBO, Android system and Android data
-remain. Android does not start through the replaced startup image. The unlocked
-bootloader still displays its orange warning.
+The boot partition changed is **`init_boot_a`**. The original kernel (`boot_a`),
+vendor ramdisk/device tree (`vendor_boot_a`) and DTBO remain. Android's `super`
+and `userdata` volumes have now been discarded and formatted as Linux ext4
+storage. The original bootloader still displays its ONN splash and unlocked
+orange warning before Linux takes over the display.
 
 The [Android 13+ boot layout](https://source.android.com/docs/core/architecture/partitions/generic-boot)
 lets us replace the generic ramdisk while retaining the installed kernel and
@@ -56,6 +58,56 @@ set local credentials before providing a local login interface.
 Use `systemctl poweroff` before moving the root card into a workstation reader.
 Its `/etc`, `/usr`, `/root` and application files are ordinary Linux files.
 Preserve ownership/permissions. Never remove the running root card.
+
+## Native screen and retired Android storage
+
+`onn-linux-screen.service` runs `start-screen.sh`, which decompresses a stock
+Arch console font and starts `drm-screen`. It draws the Arch heading, SD root
+description and USB SSH address through standard DRM ioctls. It draws once,
+then waits without a render loop. This is a status screen; it does not provide
+a local shell or desktop yet. `drm-screen --list` inspects display resources
+without changing the screen.
+
+`startup.sh COMPILED_ARM64_DRM_SCREEN` installs/enables that service on Arch.
+The static diagnostic is built in the existing toolchain container:
+
+```sh
+aarch64-linux-gnu-gcc -static -O2 -Wall -Wextra -Werror \
+  -I/usr/include/libdrm drm-screen.c -o /output/drm-screen
+```
+
+Once the tools and Make are available on the tablet, `make screen`,
+`make screen-stop` and `make screen-status` control it. Output/errors remain
+visible in the systemd journal. It has passed an actual reboot test: the
+service is active and the connected DSI display has an active 600×1024 CRTC.
+
+After preserving firmware and all three DLKM sets, `retire-android.sh --erase`
+discarded only these two partitions, keeping their original GPT entries:
+
+| Former Android partition | Linux mount | Filesystem UUID |
+| --- | --- | --- |
+| `super`, `/dev/mmcblk0p47` (9 GiB) | `/srv/extra` | `6d6dae07-a05a-44b6-b2e3-1b48d733e9f7` |
+| `userdata`, `/dev/mmcblk0p48` (48 GiB) | `/srv/storage` | `e7e1532a-b41c-47ea-82b5-dada95cc72a6` |
+
+Both mount automatically by UUID; SD remains `/`. Android system/apps and data
+are erased. Bootloader, calibration, kernel and boot hardware partitions were
+kept. The tablet subsequently rebooted into Arch with both mounts, SSH and the
+screen service active, and no failed systemd services.
+
+The vendor kernel's initial device events did not populate systemd's device
+units, although udev identified the disks. `50-onn-block-discovery.conf` settles
+the initial udev queue and reloads the manager once to enumerate that database.
+This keeps standard fstab UUID mounts, without a polling daemon. The drop-in
+is installed by `startup.sh`.
+
+The retirement script defaults to `--inspect`. Its destructive option checks
+the Arch SD root, exact partition names/sizes, mount state, dependent mappings,
+preserved hardware marker and original Android super geometry. It refuses to
+erase already-converted Linux storage. It is never invoked by `startup.sh`.
+
+Firmware is saved at `/usr/lib/firmware/onn7core`; preserved DLKM files/config
+are at `/usr/local/share/onn-hardware`. The off-device archive also retains
+vendor libraries/config and original logo assets for future driver work.
 
 ## Prepare or recover the card
 
@@ -139,13 +191,18 @@ write/direct-read checksum test.
 `backup-hardware.sh` exported one compressed bundle, privately retained at
 `~/dev/device-backups/onn7core-20261220/stock-hardware.tar.gz`. All embedded
 hashes were checked after transfer. It contains original `boot_a`,
-`vendor_boot_a`, `dtbo_a`, `vbmeta_a` and inactive `init_boot_b`.
+`vendor_boot_a`, `dtbo_a`, `vbmeta_a`, inactive `init_boot_b`, logo assets,
+vendor firmware/libraries/config and all DLKM sets. The expanded archive is
+about 225 MiB and its 2,097 preserved file hashes were verified. Archive SHA-256:
+`5527045c4e6517dcd9d7ec56138641fcf04b403f24e7866ee02ed79e7d0a4f5e`.
 **Original `init_boot_a` was replaced before export. Slot B failed an earlier
-boot test. This is not a complete Android rollback image.** Keep the remaining
-vendor/system partitions until needed drivers/firmware have been preserved.
+boot test. Android system/data have since been erased. This is not a complete
+Android rollback image.**
 
-A DRM card node exists, but a local UI is unqualified. The stock kernel has no
-VT console or devtmpfs. Its journal contains vendor display/BPF/ACL warnings
+A DRM status screen now starts, but an interactive local UI is unqualified.
+The stock kernel has no VT console or devtmpfs. Dynamically-created mapper
+devices therefore needed explicit device nodes during the read-only backup.
+Its journal contains vendor display/BPF/ACL warnings
 and an SD tuning warning; the SD read/write test passed. Sustained storage,
 battery reporting, charging, suspend, radios, display and touch need separate
 tests. A clean systemd service list does not establish full hardware support.

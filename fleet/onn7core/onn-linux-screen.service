@@ -1,0 +1,9 @@
+[Unit]
+Description=Native Arch display status
+After=systemd-udevd.service
+ConditionPathExists=/dev/dri/card0
+[Service]
+Type=simple
+ExecStart=/usr/local/lib/onn-bootstrap/start-screen.sh
+[Install]
+WantedBy=multi-user.target
