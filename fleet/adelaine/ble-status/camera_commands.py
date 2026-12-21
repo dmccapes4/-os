@@ -1,6 +1,7 @@
 """Camera-only BLE commands; no Wi-Fi or arbitrary execution."""
 import base64
 import hashlib
+import logging
 from pathlib import Path
 import re
 import socket
@@ -8,6 +9,7 @@ import subprocess
 
 ROOT = Path('/var/lib/adelaine')
 CHUNK = 240
+LOG = logging.getLogger(__name__)
 
 
 def image_info(ident=None):
@@ -32,7 +34,12 @@ def handle_command(command):
             previous = (ROOT / 'latest_id').read_text().strip() if (ROOT / 'latest_id').exists() else None
             result = subprocess.run(['/usr/local/sbin/adelaine-device', 'capture'], capture_output=True, text=True, timeout=50)
             if result.returncode:
-                return 'err capture ' + (result.stderr or result.stdout or f'exit {result.returncode}').strip()[-250:]
+                detail = (result.stderr or result.stdout or f'exit {result.returncode}').strip()
+                LOG.warning('Local capture failed: %s', detail)
+                timed_out = re.search(r'timed out after ([0-9.]+) seconds', detail)
+                if timed_out:
+                    return f'err capture camera frame timed out after {timed_out[1]}s; no new image confirmed'
+                return 'err capture ' + detail.removeprefix('err ')[-250:]
             published = re.findall(r'^' + re.escape(str(ROOT / 'images')) + r'/([1-9][0-9]*)\.jpg$', result.stdout, re.M)
             if len(published) != 1:
                 raise ValueError('capture did not publish an image id')
@@ -62,5 +69,8 @@ def handle_command(command):
             return (f'ok image-chunk id={ident} offset={offset} eof={int(offset+len(data)==total)} '
                     + 'data=' + base64.b64encode(data).decode())
         return 'err camera service: use status, capture, image-info or image-chunk'
-    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+    except subprocess.TimeoutExpired as exc:
+        LOG.warning('Local capture result unknown: %s', exc)
+        return 'err capture result unknown: capture utility timed out; capture was not repeated'
+    except (OSError, ValueError) as exc:
         return 'err camera ' + str(exc)[-250:]

@@ -52,11 +52,44 @@ STATUS_ONLY=0. Gadget retrieved image 284 directly over BLE: 20,027 bytes,
 SHA-256 `b49b9081e09d75985711ce61d2e7b1fccb764a07e3dbf4bb90b76c04ccc8b1a0`,
 in about 27 seconds. The native camera worker prints the exact captured path;
 the BLE response uses that ID even if scheduled capture advances latest_id.
-The USB bus currently contains no camera, so capture returns an explicit
-`UVC capture device absent` error. A real new capture requires a connected UVC
-camera and remains unqualified.
+When USB device `349c:3601` (“HD video”) exposed only mass storage, capture
+returned `UVC capture device absent`. Selecting PC-camera mode exposed UVC
+interfaces and new photos were published. USB enumeration alone does not
+establish camera readiness.
 
-The unit sets ADELAINE_BLE_STATUS_ONLY=1. That mode accepts status, device-status,
+Gadget displays both bytes and KiB: 55,965 bytes is one 54.7 KiB JPEG (image 285),
+not 55 MB or all stored images. Its updated client reconnects interrupted image
+reads at the same pinned ID/offset, with two reconnect attempts per request.
+Characteristic-read errors retain the actual Bluetooth error text. Status-read
+retries do not repeat the command write, especially capture. If capture's result
+cannot be confirmed, it reports that uncertainty and suggests `make latest`
+instead of taking another photo automatically.
+
+Live recovery test: Gadget retrieved all 55,965 bytes of image 285 after its
+test Bluetooth process was deliberately terminated at 480 bytes. Reconnection
+continued at the same ID/offset and SHA-256 matched Adelaine's original:
+`c18f5e4296d2cc5327ca5c0cc14936896312fbb51b7113d18635a1c7bd54e2e2`.
+An earlier transfer of image 293 reached 61,920 of 75,728 bytes before both
+SSH and BLE disappeared; Adelaine's next boot log confirmed a reboot. The
+client reported failure rather than publishing that partial file.
+
+Manual-capture qualification remains incomplete: a later test submitted capture
+once and exercised an invalid characteristic read, then the BLE client process
+closed while Adelaine also stopped answering SSH. Gadget reported an unknown
+capture result without resubmitting capture. The successful stored-image test
+does not establish successful camera capture. Whether Grafo reconnection
+attempts contributed to the radio failures is unproven.
+
+A subsequent capture returned a definite local 20-second frame timeout over
+BLE. The module now preserves full local capture errors in the service journal
+and sends a short, readable frame-timeout response instead of the truncated tail
+of FFmpeg's arguments. A timeout of the complete capture utility is explicitly
+reported as an unknown result. Neither case repeats capture. Standalone first-
+frame tests failed at both 1280×720 and 640×480, alongside kernel USB-controller
+`dwc2_hc_halt() Channel can't be halted` errors; new camera capture is unresolved.
+
+The base unit sets ADELAINE_BLE_STATUS_ONLY=1. Without the camera drop-in, that
+mode accepts status, device-status,
 and ping; other commands receive an explicit rejection. Status reports hostname
 and global IPv4 addresses. BLE access is unauthenticated for this limited status
 surface; it does not grant SSH, arbitrary execution, or camera control.
@@ -85,10 +118,7 @@ Diagnostics: systemctl status adelaine-ble; journalctl -u adelaine-ble -b.
 Disable: systemctl disable --now adelaine-ble. Existing Wi-Fi, SSH, camera and
 other installed components are left managed by their existing setup.
 
-Repeat-test limitation: after the first successful status exchange, Adelaine
-became unavailable over both SSH and BLE. A repeat connection timed out and its
-advertisement was absent. Cause and power state were not established. The new
-Gadget status client now makes one 10-second connection attempt, returning an
-error instead of spending over a minute retrying. Existing legacy transport
-callers keep their prior defaults. Grafo was disconnected/asleep during the
-repeat test, so simultaneous live keyboard and Adelaine links remain unqualified.
+The initial Gadget connection uses three attempts with a 10-second connect
+timeout each, before sending a command. Read-only transfer recovery is bounded
+separately as described above. Existing legacy transport callers keep their prior
+defaults. Simultaneous live Grafo keyboard and Adelaine links remain unqualified.

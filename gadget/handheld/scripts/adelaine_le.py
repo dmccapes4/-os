@@ -6,9 +6,15 @@ Addresses come from BLE service discovery. All handles are discovered per connec
 import os
 import re
 import subprocess
+import sys
 import time
 CMD_UUID = "a1e10002-ade1-4000-8000-00000000ade1"
 STATUS_UUID = "a1e10003-ade1-4000-8000-00000000ade1"
+
+
+class ReadError(ConnectionError):
+    """An ATT read completed with an error; the command may still have run."""
+
 
 class Bluetooth:
     def __init__(self, address, attempts=3, connect_timeout=20):
@@ -23,6 +29,7 @@ class Bluetooth:
         import select
         self.process.stdin.write((command + '\n').encode())
         self.process.stdin.flush()
+        received = bytearray()
         output = ''
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
@@ -31,14 +38,22 @@ class Bluetooth:
             data = os.read(self.process.stdout.fileno(), 4096)
             if not data:
                 raise ConnectionError('BLE connection closed')
-            output += re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', data.decode(errors='replace'))
+            received.extend(data)
+            # Escape sequences, UTF-8 and hex replies can span pipe reads.
+            output = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', received.decode(errors='replace'))
+            failure = re.search(r'(?:^|[\r\n])([^\r\n]*(?:[Ee]rror:|[Ff]ailed:)[^\r\n]*)[\r\n]', output)
+            if failure:
+                message = failure[1].strip()[-300:]
+                if 'Characteristic value/descriptor read failed:' in message:
+                    raise ReadError(message)
+                raise ConnectionError(message)
             match = re.search(pattern, output)
             if match:
                 return output, match
-            if 'Error:' in output or 'connect error:' in output:
-                raise ConnectionError(output.strip()[-200:])
             if len(output) > 65536:
                 raise ValueError('Unexpected BLE output')
+        # Do not include the echoed command arguments: legacy callers can send
+        # network credentials. Explicit ATT errors above retain their reason.
         raise TimeoutError('BLE timed out waiting for ' + command.split()[0])
 
     def __enter__(self):
@@ -48,10 +63,12 @@ class Bluetooth:
             try:
                 self.open()
                 return self
-            except (ConnectionError, TimeoutError):
+            except (ConnectionError, TimeoutError) as error:
                 self.close()
                 if attempt == self.attempts - 1:
                     raise
+                print(f'BLE connection failed: {error}. Opening again '
+                      f'({attempt + 2}/{self.attempts}); no command sent.', file=sys.stderr, flush=True)
                 time.sleep(1)
             except Exception:
                 self.close()
@@ -77,12 +94,23 @@ class Bluetooth:
         self.status_handle = handles[STATUS_UUID]
 
     def command(self, command, expected, timeout=85):
-        self.exchange('char-write-req ' + self.command_handle + ' ' + command.encode().hex(),
-                      r'Characteristic value was written successfully')
         deadline = time.monotonic() + timeout
+        self.exchange('char-write-req ' + self.command_handle + ' ' + command.encode().hex(),
+                      r'Characteristic value was written successfully', timeout=min(15, timeout))
+        read_errors = 0
         while time.monotonic() < deadline:
-            _, match = self.exchange('char-read-hnd ' + self.status_handle,
-                                     r'Characteristic value/descriptor: ([0-9a-f ]+)[\r\n]')
+            try:
+                _, match = self.exchange('char-read-hnd ' + self.status_handle,
+                                         r'Characteristic value/descriptor: ([0-9a-f ]+)[\r\n]',
+                                         timeout=min(15, deadline - time.monotonic()))
+            except ReadError:
+                read_errors += 1
+                if read_errors >= 3:
+                    raise
+                # Retry the completed read, never the command write. In
+                # particular a capture must not be submitted twice.
+                time.sleep(0.25)
+                continue
             reply = bytes.fromhex(match[1]).decode()
             if reply.startswith('ok running') or reply == 'ok idle':
                 time.sleep(0.25)

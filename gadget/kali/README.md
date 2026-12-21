@@ -165,19 +165,52 @@ negotiates its MTU before discovering the command/status characteristics.
 Adelaine needs the camera-only extension in `fleet/adelaine/ble-status/`.
 `capture` takes one photo and retrieves its published numbered image. `latest`
 retrieves the most recent complete stored JPEG without taking another. Transfers
-are pinned to one numeric ID, show byte progress and verify SHA-256 before
-atomically replacing the destination in `~/adelaine-images/`. An interrupted or
-corrupt transfer leaves an existing file intact. A capture timeout never
-automatically repeats the capture. Errors and a nonzero exit status remain
-visible in the utility terminal.
+are pinned to one numeric ID, show the size in bytes and KiB, and verify SHA-256
+before atomically replacing the destination in `~/adelaine-images/`.
+For example, `480/55965 bytes` means 480 of **55,965 bytes (54.7 KiB)** of one
+JPEG, not 55 MB or a collection of photos. Interrupted image reads reconnect at
+the same ID and offset, with at most two reconnect attempts per read. A failed
+or corrupt transfer leaves an existing file intact.
+
+The transport recognizes Bluetooth characteristic read failures and retains
+their actual reason. It retries a failed status read up to three times without
+repeating the command write. An uncertain capture result explicitly says that
+capture was not repeated; use `make latest` to retrieve a photo that may already
+have been taken. Errors and a nonzero exit status remain visible in the utility
+terminal.
 
 Live qualification on 21 December: Gadget retrieved all 20,027 bytes of
 Adelaine image 284 over BLE and verified SHA-256
 `b49b9081e09d75985711ce61d2e7b1fccb764a07e3dbf4bb90b76c04ccc8b1a0`.
 The transfer took about 27 seconds and saved `/home/kali/adelaine-images/284.jpg`.
-The replacement Adelaine's effective service mode is now camera-enabled, not
-status-only. Its USB bus currently contains no camera; capture reports
-`UVC capture device absent`. Capturing with a connected camera remains pending.
+The replacement Adelaine's effective service mode is camera-enabled. A later
+test retrieved image 285, **55,965 bytes**, with SHA-256
+`c18f5e4296d2cc5327ca5c0cc14936896312fbb51b7113d18635a1c7bd54e2e2`.
+The test terminated only its own Bluetooth client at 480 bytes; reconnection
+resumed the same image and the complete checksum matched. The verified photo is
+stored at `/home/kali/adelaine-images/285.jpg`.
+
+Capture returned `UVC capture device absent` while Generic `349c:3601` “HD video”
+exposed only USB mass storage. Selecting PC-camera mode exposed UVC interfaces
+and Adelaine produced new photos. One earlier 75,728-byte transfer was
+interrupted by Adelaine rebooting at 61,920 bytes; its boot log confirmed the
+restart. Do not treat a device reboot as a completed transfer.
+
+A later manual-capture test sent the capture write, deliberately exercised an
+invalid status read, then lost the BLE process while Adelaine also stopped
+answering SSH. The client reported `capture result unknown` and did not repeat
+capture. A successful new capture/download is still unqualified; do not infer it
+from the successful stored-image recovery test. Grafo reconnect attempts were
+also present, but their involvement in either outage has not been established.
+
+The subsequent unmodified capture command returned a definite camera error over
+BLE: FFmpeg received no frame before its 20-second timeout. The server now sends
+`err capture camera frame timed out after 20s; no new image confirmed` and logs
+the complete local error in `journalctl -u adelaine-ble`. Standalone one-frame
+tests also failed at 1280×720 and 640×480; the kernel reported
+`dwc2_hc_halt() Channel can't be halted`. This camera/USB fault remains separate
+from the verified stored-photo transfer. No camera worker, schedule or network
+configuration was replaced by the BLE update.
 The separate fleet terminal transport carries SSH **over BLE**, but the camera
 commands above do not invoke it.
 
@@ -268,16 +301,13 @@ The client opens an explicit LE connection using the already installed stock
 BlueZ gatttool, discovers the command/status characteristic handles, writes
 `status`, reads the reply, then closes the link. No Bleak dependency, IP routing,
 SSH session or Wi-Fi connection to Adelaine is used for that exchange. Status
-includes the device's current hostname and IPv4 address for later SSH use.
+reports the hostname, latest image ID and camera service mode. The camera
+extension supersedes the original status-only installation; see
+[Adelaine's BLE setup](../../fleet/adelaine/ble-status/README.md) and the camera
+commands above. Network-changing commands are not part of the camera service.
 
-Live test returned `ok status host=rpizero2w ip=10.0.0.241` from Gadget. This initial
-service is status-only; camera, image transfer and network-changing commands are
-not enabled on the new image. See fleet/adelaine/ble-status/README.md.
-
-Repeat-test limitation: after the first successful status exchange, Adelaine
-became unavailable over both SSH and BLE. A repeat connection timed out and its
-advertisement was absent. Cause and power state were not established. The new
-Gadget status client now makes one 10-second connection attempt, returning an
-error instead of spending over a minute retrying. Existing legacy transport
-callers keep their prior defaults. Grafo was disconnected/asleep during the
-repeat test, so simultaneous live keyboard and Adelaine links remain unqualified.
+Initial connection allows three attempts with a 10-second connect timeout each;
+failed attempts display their reason. These retries happen before sending any
+command. Read-only image requests may reconnect as documented above; controller
+commands are never automatically replayed. Simultaneous live Grafo keyboard and
+camera links still need physical qualification.

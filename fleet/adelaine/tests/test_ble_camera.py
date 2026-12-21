@@ -53,3 +53,17 @@ class CameraCommands(unittest.TestCase):
         with patch.object(camera.subprocess,'run',return_value=subprocess.CompletedProcess([],1,'','camera absent')) as run:
             self.assertEqual(camera.handle_command('capture'),'err capture camera absent')
             run.assert_called_once()
+
+    def test_frame_timeout_is_readable_and_full_detail_is_logged(self):
+        detail = "err Command '['ffmpeg', '-i', '/dev/video0', 'many arguments']' timed out after 20 seconds"
+        with patch.object(camera.subprocess, 'run', return_value=subprocess.CompletedProcess([], 1, '', detail)) as run, self.assertLogs(camera.LOG, 'WARNING') as logs:
+            self.assertEqual(camera.handle_command('capture'),
+                             'err capture camera frame timed out after 20s; no new image confirmed')
+        self.assertIn(detail, logs.output[0])
+        run.assert_called_once()
+
+    def test_utility_timeout_is_unknown_and_never_replayed(self):
+        with patch.object(camera.subprocess, 'run', side_effect=subprocess.TimeoutExpired('capture', 50)) as run, self.assertLogs(camera.LOG, 'WARNING'):
+            self.assertEqual(camera.handle_command('capture'),
+                             'err capture result unknown: capture utility timed out; capture was not repeated')
+        run.assert_called_once()
