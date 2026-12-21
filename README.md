@@ -35,7 +35,7 @@ See [the request runbook](krotoa/PHOTO_REQUESTS.md) for qualification limits.
 | **pico2w-meter** (`herrij`, Pico 2 W `RP2350`) | Freestanding `ROSC`-clocked BLE 5.2 / `UART0` 3-channel ADC voltmeter whose internal ring oscillator is disciplined in Q28 fixed-point against `CYW43439` `37.4 MHz` BLE connection events. | [`pico2w-meter/`](pico2w-meter/README.md) |
 | **gadget** (RetroFlag GPi Case 2W, Pi Zero 2 W) | Kali ARM32 terminal, stock tmux/dialog utilities and controller input. The earlier Debian reader/app build is preserved separately for Talent. | [`gadget/kali/`](gadget/kali/README.md) · [earlier reader](gadget/README.md) |
 | **krotoa** (Moto G Play 2024, fogona) | Debian ARM64 phone, USB maintenance, cellular service and on-demand Adelaine photo relay. | [`krotoa/`](krotoa/README.md) |
-| **adelaine** (Pi Zero 2 W, Armbian) | Vivitar USB camera, Whisplay display and Grafo keyboard. Replacement BLE status qualified; direct BLE camera/image extension awaits live deployment. Older DietPi deployment is historical. | [replacement BLE setup](fleet/adelaine/ble-status/README.md) · [earlier stack](fleet/adelaine/README.md) |
+| **adelaine** (Pi Zero 2 W, Armbian) | Vivitar USB camera, Whisplay display and Grafo keyboard. Direct BLE image retrieval verified from Gadget; the currently disconnected USB camera gives an explicit capture error. Older DietPi deployment is historical. | [replacement BLE setup](fleet/adelaine/ble-status/README.md) · [earlier stack](fleet/adelaine/README.md) |
 | **minnakht** (ONN 7 Core, MT8786/MT6768) | Native Arch Linux ARM on SD, USB maintenance and peripheral hub under hardware qualification. | [`fleet/minnakht/`](fleet/minnakht/README.md) |
 
 ## Repository layout

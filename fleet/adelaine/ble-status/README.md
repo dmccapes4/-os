@@ -46,8 +46,15 @@ service; it is not an authenticated fleet terminal or an access-control change.
 The Gadget client verifies the complete image before publishing it to disk and
 never replays a timed-out capture. Tests pass for immutable IDs, bounds, symlink
 rejection, visible capture failures and preservation of existing files on a
-corrupt transfer. Deployment and end-to-end image transfer on the replacement
-Adelaine are still pending while that device is unreachable.
+corrupt transfer. The extension is installed on the replacement Adelaine;
+`systemctl show adelaine-ble -p Environment` confirms CAMERA_ONLY=1 and
+STATUS_ONLY=0. Gadget retrieved image 284 directly over BLE: 20,027 bytes,
+SHA-256 `b49b9081e09d75985711ce61d2e7b1fccb764a07e3dbf4bb90b76c04ccc8b1a0`,
+in about 27 seconds. The native camera worker prints the exact captured path;
+the BLE response uses that ID even if scheduled capture advances latest_id.
+The USB bus currently contains no camera, so capture returns an explicit
+`UVC capture device absent` error. A real new capture requires a connected UVC
+camera and remains unqualified.
 
 The unit sets ADELAINE_BLE_STATUS_ONLY=1. That mode accepts status, device-status,
 and ping; other commands receive an explicit rejection. Status reports hostname

@@ -22,6 +22,10 @@ class CameraCommands(unittest.TestCase):
         (self.root/'latest_id').write_text('2\n')
         self.assertIn('id=1 offset=0 eof=1',camera.handle_command('image-chunk 1 0 240'))
 
+    def test_status_does_not_require_network_commands(self):
+        with patch.object(camera.subprocess,'run',side_effect=AssertionError('status must not query the network')):
+            self.assertIn('transport=ble mode=camera',camera.handle_command('status'))
+
     def test_invalid_requests_never_execute_commands(self):
         with patch.object(camera.subprocess,'run') as run:
             for text in ('hotspot','wifi-stop','reboot','capture; reboot','image-info ../secret','image-chunk 1 0 0','image-chunk 1 0 241','image-chunk 1 99'):
@@ -33,8 +37,17 @@ class CameraCommands(unittest.TestCase):
         self.assertTrue(camera.handle_command('image-info 2').startswith('err'))
 
     def test_capture_cannot_report_an_old_image_as_success(self):
-        with patch.object(camera.subprocess,'run',return_value=subprocess.CompletedProcess([],0,'','')):
+        with patch.object(camera.subprocess,'run',return_value=subprocess.CompletedProcess([],0,str(self.root/'images/1.jpg')+'\n','')):
             self.assertIn('without publishing a new image',camera.handle_command('capture'))
+
+    def test_capture_uses_the_worker_image_when_latest_advances(self):
+        def capture(*args,**kwargs):
+            (self.root/'images/2.jpg').write_bytes(b'captured')
+            (self.root/'images/3.jpg').write_bytes(b'scheduled')
+            (self.root/'latest_id').write_text('3\n')
+            return subprocess.CompletedProcess([],0,str(self.root/'images/2.jpg')+'\n','')
+        with patch.object(camera.subprocess,'run',side_effect=capture):
+            self.assertEqual(camera.handle_command('capture'),'ok capture id=2')
 
     def test_capture_failure_is_visible_and_not_replayed(self):
         with patch.object(camera.subprocess,'run',return_value=subprocess.CompletedProcess([],1,'','camera absent')) as run:

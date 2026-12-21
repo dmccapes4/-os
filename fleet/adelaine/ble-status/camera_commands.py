@@ -27,15 +27,16 @@ def handle_command(command):
     try:
         if command in ('status', 'device-status', 'ping'):
             ident = (ROOT / 'latest_id').read_text().strip() if (ROOT / 'latest_id').exists() else 'none'
-            return f'ok status host={socket.gethostname()} latest={ident} transport=ble'
+            return f'ok status host={socket.gethostname()} latest={ident} transport=ble mode=camera'
         if command in ('capture', 'snapshot'):
             previous = (ROOT / 'latest_id').read_text().strip() if (ROOT / 'latest_id').exists() else None
             result = subprocess.run(['/usr/local/sbin/adelaine-device', 'capture'], capture_output=True, text=True, timeout=50)
             if result.returncode:
                 return 'err capture ' + (result.stderr or result.stdout or f'exit {result.returncode}').strip()[-250:]
-            ident = (ROOT / 'latest_id').read_text().strip()
-            if not re.fullmatch(r'[1-9][0-9]*', ident):
+            published = re.findall(r'^' + re.escape(str(ROOT / 'images')) + r'/([1-9][0-9]*)\.jpg$', result.stdout, re.M)
+            if len(published) != 1:
                 raise ValueError('capture did not publish an image id')
+            ident = published[0]
             if ident == previous:
                 raise ValueError('capture returned without publishing a new image')
             image_info(ident)  # A successful response must name a complete stored file.
