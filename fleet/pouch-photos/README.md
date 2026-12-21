@@ -118,10 +118,12 @@ over BLE, recovering interrupted reads, then uploaded those exact bytes over
 LTE to the photo inbox. Uploaded SHA-256:
 `3d1c810ccb4901cad9494436c65f01cc235a0c9673a51066327295a446e8fb31`.
 The successful BLE diagnostic temporarily paused Adelaine Wi-Fi with an
-automatically verified restoration timer; SSH returned afterward. The capture
-and network configuration was not replaced. Simultaneous Wi-Fi/BLE reliability,
-the complete automatic request→BLE→upload chain, and new capture with the
-replacement camera remain under qualification.
+automatically verified restoration timer; SSH returned afterward. A subsequent
+complete automatic request→LTE listener→BLE thumbnail→upload→acknowledgement
+passed in **11.6 seconds**, request `aab8fdbbdf0a1d7b633187b172794592`, returning
+the same photo checksum above. The capture and network configuration was not
+replaced. Radio endurance, full-size relay, live browsing and capture with the
+replacement camera still need the [additional tests](TESTING.md).
 
 Host tests cover upload retry without another capture, unknown-capture recovery,
 catalog requests, checksum failure and queue separation. `pouch-photos.service`
