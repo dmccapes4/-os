@@ -17,7 +17,8 @@ Linux tools and a local fleet hub. [Fleet terminals over BLE](fleet/ble-terminal
 carry normal authenticated SSH without requiring a shared Wi-Fi network.
 Minnakht → Gadget login, stream integrity and concurrent terminal channels
 passed live tests; tablet cold-boot radios, landscape and secure Badwolf startup
-remain under qualification. The current recovery boot keeps those app units off.
+remain under qualification. A tablet reboot now preserves USB access and powered
+Bluetooth with zero failed services; the desktop remains off during display work.
 
 As of 14 December 2026, local Adelaine → Krotoa photo retrieval works with a
 temporary hotspot and SSH. Lighttpd is retired, the hotspot is off while idle,

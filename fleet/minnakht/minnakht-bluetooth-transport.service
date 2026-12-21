@@ -1,9 +1,16 @@
 [Unit]
 Description=Tablet Bluetooth through Linux hci_uart
 Requires=minnakht-connsys.service
+Wants=bluetooth.service
 After=minnakht-connsys.service
 Before=bluetooth.service
+StartLimitIntervalSec=30
+StartLimitBurst=3
 [Service]
 ExecStart=/usr/local/libexec/minnakht/stp-hci-bridge
+# The vendor firmware daemon starts chip calibration asynchronously. Its first
+# BT open can return EIO during calibration; retry briefly, with a fixed limit.
+Restart=on-failure
+RestartSec=2
 [Install]
 WantedBy=multi-user.target

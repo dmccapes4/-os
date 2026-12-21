@@ -141,14 +141,14 @@ suspend and battery use still require their own qualification. The kernel
 battery capacity reading is invalid; do not use it as a battery gauge.
 
 Recovery qualification on 21 December: the original startup image was restored
-and read back with its original SHA-256; normal Arch USB SSH returned. New
-desktop/radio units are currently disabled at boot so the basic recovery path
-stays available. Starting X11 again produced display-underflow errors, and the
+and read back with its original SHA-256; normal Arch USB SSH returned. Desktop
+units remain disabled at boot so the basic recovery path stays available.
+Starting X11 again produced display-underflow errors, and the
 tablet restarted during further qualification. SD-controller logs include CRC
 messages during tuning, while its normal command/data error counters are zero;
 those tuning messages do not establish a storage fault. A temporary lower clock
 test did not persist because the driver restored its operating frequency. The
-cause of those restarts is not established.
+cause of the display-underflow failure is not established.
 The saved `console-ramoops` crash log then identified the radio failure:
 `request_firmware` could not find `WMT_SOC.cfg` through the retained Android
 `/vendor/firmware` path; failed WMT initialization led to a vendor power-domain
@@ -156,9 +156,14 @@ cleanup BUG. `radio-modules.sh` now checks the preserved config and sets the
 kernel firmware search path to `/usr/lib/firmware/onn7core` before loading or
 initializing the radio. A fresh live initialization passed, connsys supplied
 the preserved firmware, and BlueZ exposed a powered hci0 with central/peripheral
-roles. Reboot persistence still needs qualification. The earlier successful
-BLE/SSH tests do not by themselves establish cold-boot readiness; the desktop
-remains disabled pending its separate display fix.
+roles. The first reboot also exposed an asynchronous calibration race: the
+transport could open before the firmware daemon finished. Its service now
+requests BlueZ in the same dependency transaction and permits three startup
+attempts within 30 seconds, two seconds apart, for transient open failures.
+The subsequent reboot passed with USB SSH, initialized WMT, running firmware
+daemon, powered BlueZ and zero failed services. Device nodes and radio services
+are now enabled at boot; the desktop remains disabled. A full power-cycle and
+actual keyboard typing still require their own tests.
 
 The internal boot image is for startup/recovery. Routine app changes are SD
 files, packages, `requirements.txt` and this `startup.sh`; they need no new
