@@ -14,6 +14,7 @@ async def discover(timeout):
             if SERVICE in [uuid.lower() for uuid in advert.service_uuids]]
 
 async def proxy(name, address, timeout):
+    print(f'Fleet BLE: looking for {name}', file=sys.stderr, flush=True)
     if address:
         # A saved observation avoids a full scan delay on every reconnect.
         peer = await BleakScanner.find_device_by_filter(
@@ -26,6 +27,7 @@ async def proxy(name, address, timeout):
                    if (advert.local_name or device.name or '').casefold() == name.casefold()]
     if len(matches) != 1:
         raise RuntimeError(f'Expected one {name!r} fleet BLE service; found {len(matches)}. Run fleet scan.')
+    print(f'Fleet BLE: connecting to {matches[0].address}', file=sys.stderr, flush=True)
     loop = asyncio.get_running_loop()
     disconnected = asyncio.Event()
     incoming = asyncio.Queue(maxsize=16)
@@ -56,6 +58,7 @@ async def proxy(name, address, timeout):
         await client.start_notify(TX, received)
         # An empty write opens the peer's fixed localhost SSH socket.
         await client.write_gatt_char(RX, b'', response=True)
+        print('Fleet BLE: SSH byte stream opened', file=sys.stderr, flush=True)
         os.set_blocking(stdin_fd, False)
         loop.add_reader(stdin_fd, readable)
 
