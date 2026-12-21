@@ -3,8 +3,8 @@
 ONN model **36020962**, codename `onn7core`, board `mid7030_mx_64`, MediaTek
 MT8786 / MT6768 platform, ARM64, 4 GB RAM. Native Arch has booted on hardware
 with **systemd as PID 1 and the SD mounted as `/`**. USB SSH and SD read/write
-work. The native DRM status screen starts on boot at 600×1024. Physical screen
-confirmation, touch, radios and suspend still need qualification.
+work. The native DRM status screen starts on boot at 600×1024, and the owner
+confirmed the Arch screen is visible. Touch, radios and suspend still need qualification.
 
 ## Boot architecture
 
