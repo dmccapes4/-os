@@ -149,10 +149,16 @@ messages during tuning, while its normal command/data error counters are zero;
 those tuning messages do not establish a storage fault. A temporary lower clock
 test did not persist because the driver restored its operating frequency. The
 cause of those restarts is not established.
-The radio initializer found chip 0x6768 but failed a module-initialization ioctl;
-its services are not yet reliable across boot. The earlier successful BLE/SSH
-tests above do not establish current cold-boot readiness. Do not enable the full
-desktop/radio startup until these failures are resolved.
+The saved `console-ramoops` crash log then identified the radio failure:
+`request_firmware` could not find `WMT_SOC.cfg` through the retained Android
+`/vendor/firmware` path; failed WMT initialization led to a vendor power-domain
+cleanup BUG. `radio-modules.sh` now checks the preserved config and sets the
+kernel firmware search path to `/usr/lib/firmware/onn7core` before loading or
+initializing the radio. A fresh live initialization passed, connsys supplied
+the preserved firmware, and BlueZ exposed a powered hci0 with central/peripheral
+roles. Reboot persistence still needs qualification. The earlier successful
+BLE/SSH tests do not by themselves establish cold-boot readiness; the desktop
+remains disabled pending its separate display fix.
 
 The internal boot image is for startup/recovery. Routine app changes are SD
 files, packages, `requirements.txt` and this `startup.sh`; they need no new
