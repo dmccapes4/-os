@@ -35,6 +35,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--install", action="store_true", required=True)
     parser.parse_args()
+    if not (ROOT / 'artifacts/base-20261207-r4/krotoa-bookworm-4g.ext4').is_file():
+        parser.error('Historical R4 installation input was retired during cleanup. See config/retained-backups.json and tools/flash_krotoa.py for the retained Krotoa baseline.')
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     receipt = ROOT / "evidence" / f"bookworm-rescue-install-{now}.json"
     record = {"serial": SERIAL, "steps": [], "status": "preflight"}

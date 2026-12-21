@@ -1,17 +1,30 @@
 #!/usr/bin/env python3
-"""Copy only the recovered hardware bundle, verifying every copied byte."""
+"""Verify the retained hardware bundle, or import from an explicit recovered rootfs."""
+import argparse
 import hashlib
 import json
 import shutil
 from pathlib import Path
 
 workspace = Path(__file__).resolve().parents[1]
-source = Path('/home/dylanmccapes/dev/star_learning/kangaroo_park/device_build/linux/recovery/reef-rootfs')
 target = workspace / 'artifacts/reference/hardware'
 release = json.loads((workspace / 'config/build.json').read_text())['kernel_release']
 
 def digest(path):
     return hashlib.file_digest(path.open('rb'), 'sha256').hexdigest()
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--source', type=Path, help='Explicit recovered rootfs to import; default verifies the retained bundle without changing its provenance')
+args = parser.parse_args()
+if args.source is None:
+    manifest = json.loads((workspace / 'config/hardware_inputs.json').read_text())
+    for row in manifest['files']:
+        path = target / row['path']
+        if not path.is_file() or path.stat().st_size != row['bytes'] or digest(path) != row['sha256']:
+            raise SystemExit(f'Retained hardware input missing or changed: {path}')
+    print(f"Verified {len(manifest['files'])} retained hardware files; provenance unchanged.")
+    raise SystemExit(0)
+source = args.source.resolve(strict=True)
 
 # These are required, separately recovered charging modules; never mix versions.
 expected = {

@@ -13,6 +13,8 @@ import subprocess
 w = Path('/work')
 base = w / 'build/rootfs'
 config = json.loads((w / 'config/build.json').read_text())
+if not base.is_dir():
+    raise SystemExit('No userspace staging tree. Recreate it with build_base.sh before building a new rescue; retained recovery images are listed in config/retained-backups.json.')
 r = w / 'build' / config['rescue_release']
 out = w / 'artifacts' / config['rescue_release']
 assert Path('/.dockerenv').exists() and os.getuid() == 0

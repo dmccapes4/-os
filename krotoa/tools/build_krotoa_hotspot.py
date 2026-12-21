@@ -17,7 +17,8 @@ assert Path("/.dockerenv").exists(), "Run inside krotoa-builder:v0.0.1"
 WORK = Path("/work")
 OUT = WORK / "artifacts/krotoa-0.0.1"
 KERN_DIR = WORK / "artifacts/krotoakernel-0.0.1"
-BACKUP_TAR = WORK / "artifacts/installation/kangarookrotoa-20261210/rootfs.tar.gz"
+# Private, device-specific firmware/config subset; not a whole installed-system backup.
+BACKUP_TAR = WORK / "artifacts/reference/krotoa-hardware-recovery.tar.gz"
 ROOTFS = Path("/tmp/krotoa-0.0.1-rootfs")
 
 KERNEL_REL = "0.0.1-krotoakernel"

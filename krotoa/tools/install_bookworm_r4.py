@@ -37,6 +37,8 @@ def main():
     args = parser.parse_args()
     if args.install:
         parser.error("Motorola refused userdata flashing; this route is disabled. Use the verified RAM-rescue installer.")
+    if not (ROOT / IMAGES['userdata'][0]).is_file():
+        parser.error('Historical R4 image was retired during cleanup. See config/retained-backups.json for the retained Krotoa baseline.')
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     receipt = ROOT / "evidence" / f"bookworm-install-{stamp}.json"
     record = {"target_serial": SERIAL, "install_requested": args.install,

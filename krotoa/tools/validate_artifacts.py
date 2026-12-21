@@ -10,6 +10,8 @@ import subprocess
 
 w = Path('/work')
 config = json.loads((w / 'config/build.json').read_text())
+if not (w / 'artifacts' / config['base_release'] / 'krotoa-bookworm-4g.sparse.img').is_file():
+    raise SystemExit('Historical base image was retired. Retained images and hashes are listed in config/retained-backups.json; this validator is for a freshly rebuilt historical candidate.')
 record = w / 'evidence/validation' / ('artifacts-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
 record.mkdir(parents=True)
 

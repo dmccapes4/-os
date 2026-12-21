@@ -1,0 +1,31 @@
+{
+  "policy": "One full-system recovery image per device; small bootloaders/rescues and private hardware/configuration inputs are separate.",
+  "images": [
+    {
+      "device": "krotoa",
+      "path": "kyrios-os/krotoa/artifacts/krotoa-0.0.1/krotoa-0.0.1.sparse.img",
+      "bytes": 517518140,
+      "sha256": "178016ceb3d6061f4fb1ac219d67e6dce39474292e7bdd11b9ca849b92947dfa",
+      "scope": "historical recovery baseline; not a snapshot of subsequent on-device edits"
+    },
+    {
+      "device": "reef",
+      "path": "star_learning/kangaroo_park/device_build/linux/artifacts/kangaroo-rootfs-reef-recovered-16g.sparse.img",
+      "bytes": 9256053720,
+      "sha256": "590423cbaff1b0a7f9354c700f8a73c6cc462b725f39d5e0d0c744cd9fab88cb",
+      "scope": "historical recovery baseline; not a snapshot of subsequent on-device edits"
+    },
+    {
+      "device": "kyrios",
+      "path": "device-backups/kyrios-20261216/sd-original/kyrios-original-32gb.img.zst",
+      "bytes": 682327633,
+      "sha256": "06d73c86174d96acb79d5e0e12a114760903fb7e8c602fe00784cea628b5dc73",
+      "scope": "historical recovery baseline; not a snapshot of subsequent on-device edits"
+    }
+  ],
+  "recovery_kits": [
+    "kyrios-os/krotoa/artifacts/maintenance",
+    "kyrios-os/krotoa/artifacts/rescue-20261212-ssh-recovery",
+    "device-backups/reef-touch-20261219/artifacts/reef-ufs-fix-rescue.itb"
+  ]
+}

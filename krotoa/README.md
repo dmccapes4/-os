@@ -105,6 +105,13 @@ stop the request service so its cleanup can run.
 The working phone can be maintained over SSH. A source edit, package update,
 or service change does not require a new kernel or disk image.
 
+Storage retention is now one full-system recovery image per device, plus small
+boot/recovery tools and private hardware inputs. See the
+[retained-image manifest](config/retained-backups.json) and
+[20 December cleanup record](../CLEANUP_REPORT_20261220.md). Historical R4 images
+and their full filesystem staging/backups were retired; they are not the
+current installation or an ordinary application-update path.
+
 From the workstation repository root:
 
 ```sh
