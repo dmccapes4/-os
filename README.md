@@ -12,7 +12,12 @@ kernel. Routine app changes use Git and targeted SSH deployment, not reflashing.
 
 The [ONN 7 Core Arch bootstrap](fleet/onn7core/README.md) now boots native
 Arch Linux ARM from microSD with USB SSH. Its stock kernel and vendor drivers
-remain in place; local display and radio support still need qualification.
+remain in place. The tablet is [Minnakht](fleet/minnakht/README.md), with stock
+Linux tools and a local fleet hub. [Fleet terminals over BLE](fleet/ble-terminal/README.md)
+carry normal authenticated SSH without requiring a shared Wi-Fi network.
+Minnakht → Gadget login, stream integrity and concurrent terminal channels
+passed live tests; tablet cold-boot radios, landscape and secure Badwolf startup
+remain under qualification. The current recovery boot keeps those app units off.
 
 As of 14 December 2026, local Adelaine → Krotoa photo retrieval works with a
 temporary hotspot and SSH. Lighttpd is retired, the hotspot is off while idle,
@@ -27,9 +32,10 @@ See [the request runbook](krotoa/PHOTO_REQUESTS.md) for qualification limits.
 | **poetry_journal** (bench → `kyrios`) | OCR ingestion, five-role local Llama 3.2 enrichment pipeline, native tool-port bridge (`7040`–`7044`), and verified host/SSH run exports. | [`poetry_journal/`](poetry_journal/README.md) |
 | **ottentos** (desktop / peripheral bench) | Standalone SDL2 (`pygame`) polytonic Greek editor, 3×3 Onset × Cadence JSONL phonotactic engine, spoken 15-accent tutorial, and Logeion / MorphGNT / local-LLM study workbench. | [`ottentos/`](ottentos/README.md) · [`ottentos/BREATH_CADENCE_MATRIX.md`](ottentos/BREATH_CADENCE_MATRIX.md) |
 | **pico2w-meter** (`herrij`, Pico 2 W `RP2350`) | Freestanding `ROSC`-clocked BLE 5.2 / `UART0` 3-channel ADC voltmeter whose internal ring oscillator is disciplined in Q28 fixed-point against `CYW43439` `37.4 MHz` BLE connection events. | [`pico2w-meter/`](pico2w-meter/README.md) |
-| **gadget** (RetroFlag GPi Case 2W, Pi Zero 2 W) | Hardware-verified KMS DPI/audio/shutdown config, English X11 launcher, and 640×480 gamepad Koine Greek Reader (`SBLGNT` + MorphGNT English lexicon + spoken audio + `ddgr`/`w3m`) on Debian 12 arm64. | [`gadget/`](gadget/README.md) |
+| **gadget** (RetroFlag GPi Case 2W, Pi Zero 2 W) | Kali ARM32 terminal, stock tmux/dialog utilities and controller input. The earlier Debian reader/app build is preserved separately for Talent. | [`gadget/kali/`](gadget/kali/README.md) · [earlier reader](gadget/README.md) |
 | **krotoa** (Moto G Play 2024, fogona) | Debian ARM64 phone, USB maintenance, cellular service and on-demand Adelaine photo relay. | [`krotoa/`](krotoa/README.md) |
-| **adelaine** (Pi Zero 2 W, DietPi) | C270 still capture, Whisplay display, Grafo keyboard and SSH photo export with BLE control. | [`fleet/adelaine/`](fleet/adelaine/README.md) |
+| **adelaine** (Pi Zero 2 W, Armbian) | Vivitar USB camera, Whisplay display and Grafo keyboard. Replacement BLE status qualified; direct BLE camera/image extension awaits live deployment. Older DietPi deployment is historical. | [replacement BLE setup](fleet/adelaine/ble-status/README.md) · [earlier stack](fleet/adelaine/README.md) |
+| **minnakht** (ONN 7 Core, MT8786/MT6768) | Native Arch Linux ARM on SD, USB maintenance and peripheral hub under hardware qualification. | [`fleet/minnakht/`](fleet/minnakht/README.md) |
 
 ## Repository layout
 

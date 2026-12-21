@@ -1,0 +1,4 @@
+bleak>=0.22,<4
+dbus-python>=1.3
+# PyGObject is provided by the distribution (python-gobject / python3-gi).
+# Create .venv with --system-site-packages to use the packaged D-Bus/GLib bindings.

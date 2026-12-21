@@ -1,0 +1,11 @@
+[Unit]
+Description=Minnakht persistent shared terminal
+After=local-fs.target
+[Service]
+Type=oneshot
+User=dylan
+WorkingDirectory=/home/dylan
+ExecStart=/usr/bin/tmux new-session -Ad -s fleet -c /home/dylan
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target

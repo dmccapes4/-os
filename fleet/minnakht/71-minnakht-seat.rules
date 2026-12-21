@@ -1,0 +1,3 @@
+# A non-seat0 X server does not require the stock kernel's missing VT console.
+SUBSYSTEM=="drm", KERNEL=="card0", ENV{ID_SEAT}="seat-minnakht", TAG+="seat"
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_SEAT}="seat-minnakht", TAG+="seat"

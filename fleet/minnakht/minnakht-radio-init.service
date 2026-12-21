@@ -1,0 +1,8 @@
+[Unit]
+Description=Initialize preserved MediaTek connsys drivers
+After=systemd-udev-trigger.service minnakht-devices.service
+Before=minnakht-connsys.service
+[Service]
+Type=oneshot
+ExecStart=/opt/minnakht/radio-modules.sh
+RemainAfterExit=yes

@@ -1,0 +1,10 @@
+[Unit]
+Description=Device nodes for the tablet vendor kernel
+After=systemd-udev-trigger.service
+Before=minnakht-radio-init.service
+[Service]
+Type=simple
+ExecStartPre=/usr/local/libexec/minnakht/busybox mdev -s
+ExecStart=/usr/local/libexec/minnakht/busybox mdev -df
+[Install]
+WantedBy=multi-user.target

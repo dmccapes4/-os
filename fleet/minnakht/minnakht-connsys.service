@@ -1,0 +1,7 @@
+[Unit]
+Description=MediaTek firmware requests for the tablet radio
+Requires=minnakht-radio-init.service
+After=minnakht-radio-init.service
+Before=minnakht-bluetooth-transport.service
+[Service]
+ExecStart=/usr/local/libexec/minnakht/mtdaemon -p /usr/lib/firmware/onn7core

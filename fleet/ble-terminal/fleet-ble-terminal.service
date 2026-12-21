@@ -1,0 +1,11 @@
+[Unit]
+Description=Fleet terminal over BLE
+After=bluetooth.service sshd.service ssh.service
+Wants=bluetooth.service
+ConditionPathExists=/sys/class/bluetooth/hci0
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/fleet-ble/.venv/bin/python /opt/fleet-ble/server.py --name %H
+[Install]
+WantedBy=multi-user.target

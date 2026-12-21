@@ -1,0 +1,10 @@
+[Unit]
+Description=Minnakht stock X11 server
+After=systemd-udev-trigger.service
+Conflicts=onn-linux-screen.service
+Before=minnakht-desktop.service
+[Service]
+ExecStartPre=/opt/minnakht/prepare-session.sh
+ExecStart=/usr/bin/Xorg :0 -seat seat-minnakht -novtswitch -sharevts -nolisten tcp -auth /home/dylan/.Xauthority -extension MIT-SHM -logfile /var/log/Xorg.minnakht.log
+[Install]
+WantedBy=graphical.target

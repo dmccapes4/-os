@@ -1,0 +1,15 @@
+# Build and Python / BlueZ bindings
+gcc make ninja pkgconf git python python-pip python-bleak python-dbus python-gobject
+bluez bluez-utils tmux
+# Stock X11 desktop and browser engine
+xorg-server xorg-xinit xorg-xauth xorg-xrandr xorg-xinput xorg-xset xorg-xsetroot
+xorg-xdpyinfo xorg-xmodmap xorg-xev xorg-xwd xf86-input-libinput
+xterm openbox dmenu ttf-dejavu webkit2gtk-4.1 libsecret onboard blueman
+# Filesystems and stock file manager
+pcmanfm gvfs udisks2 dosfstools exfatprogs ntfs-3g rsync unzip zip 7zip
+# Images, audio, video, documents
+imagemagick libjpeg-turbo optipng jpegoptim ffmpeg mpv poppler
+zathura zathura-pdf-poppler mousepad cmark glow
+gst-plugins-base gst-plugins-good gst-libav
+# Normal Linux diagnostics; NetworkManager is not automatically enabled here
+ripgrep fd fzf jq btop tree ncdu usbutils networkmanager wpa_supplicant iw

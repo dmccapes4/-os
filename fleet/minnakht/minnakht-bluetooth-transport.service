@@ -1,0 +1,9 @@
+[Unit]
+Description=Tablet Bluetooth through Linux hci_uart
+Requires=minnakht-connsys.service
+After=minnakht-connsys.service
+Before=bluetooth.service
+[Service]
+ExecStart=/usr/local/libexec/minnakht/stp-hci-bridge
+[Install]
+WantedBy=multi-user.target

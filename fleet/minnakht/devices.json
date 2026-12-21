@@ -1,0 +1,11 @@
+{
+  "gadget": {"user": "kali", "host": "10.0.0.160", "session": "gadget", "role": "Pi Zero 2 W / Kali terminal"},
+  "adelaine": {"user": "root", "host": "10.0.0.241", "session": "fleet", "role": "Vivitar camera / Whisplay"},
+  "krotoa": {"user": "root", "host": "krotoa.local", "session": "fleet", "role": "Moto G Play 2024 / cellular"},
+  "kangaroo-pouch": {"user": "root", "host": "kangaroo-pouch.local", "session": "fleet", "role": "Moto G Play 2024"},
+  "heuristic-friction": {"user": "dylanmccapes", "host": "heuristic-friction.local", "session": "fleet", "role": "Workstation"},
+  "lightbringer": {"user": "dylan", "host": "lightbringer.local", "session": "fleet", "role": "Victus / Kali"},
+  "kyrios": {"role": "Bare-metal Pi 5; needs its own terminal adapter"},
+  "herrij": {"role": "Pico meter; BLE measurements, no Linux shell"},
+  "talent": {"role": "Reader / media device; planned"}
+}

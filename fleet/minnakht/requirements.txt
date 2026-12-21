@@ -1,0 +1,5 @@
+# The hub itself uses Python's standard library.
+# Install distribution python-bleak, python-dbus and python-gobject packages;
+# the device venv uses --system-site-packages for their native bindings.
+bleak>=0.22,<4
+dbus-python>=1.3

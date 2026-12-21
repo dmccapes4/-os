@@ -1,0 +1,13 @@
+[Unit]
+Description=Minnakht Openbox and standard terminal
+Requires=minnakht-x11.service
+Wants=minnakht-terminal.service
+After=minnakht-x11.service minnakht-terminal.service
+PartOf=minnakht-x11.service
+[Service]
+User=dylan
+WorkingDirectory=/home/dylan
+Environment=DISPLAY=:0 XAUTHORITY=/home/dylan/.Xauthority XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/usr/bin/dbus-run-session /opt/minnakht/start-session.sh
+[Install]
+WantedBy=graphical.target
