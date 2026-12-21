@@ -71,6 +71,8 @@ network profiles and unrelated files. On Gadget, `make update` applies source
 already copied into `/home/kali`. `requirements.txt` records native dependencies;
 these utilities need no pip packages. Profile changes take effect at the next
 local login. Do not reflash the card for application changes.
+`apply` forces the native C rebuild before testing, so differing workstation and
+device clocks cannot leave an older executable installed after a source update.
 
 ## Validation and remaining work
 

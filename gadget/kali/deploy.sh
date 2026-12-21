@@ -15,4 +15,4 @@ if [[ -n ${SSH_KEY:-} ]]; then
 fi
 printf -v transport '%q ' ssh "${ssh_args[@]}"
 rsync --checksum --copy-links --files-from=deploy-files.txt -e "$transport" ./ "$device:./"
-ssh "${ssh_args[@]}" "$device" 'make test && sudo -n make apply'
+ssh "${ssh_args[@]}" "$device" 'sudo -n make apply'

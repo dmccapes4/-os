@@ -46,10 +46,12 @@ install-tools: ## Install only inspectable utilities; keep the active controller
 	install -d /usr/local/lib/gadget
 	install -m 644 adelaine_le.py /usr/local/lib/gadget/
 
-apply: install ## Apply rebuilt controller and keyboard after the source tests pass
+apply: ## Rebuild natively, test, install and restart console input
+	$(MAKE) -B gadget-pad gadget-keyboard
+	$(MAKE) install
 	systemctl restart gadget-keyboard.service gadget-pad.service
 
-update: test ## Apply updated source files already copied to Gadget
+update: ## Apply updated source files already copied to Gadget
 	sudo -n $(MAKE) apply
 
 deploy: test ## Copy source to DEVICE=user@host, test and apply on Gadget
