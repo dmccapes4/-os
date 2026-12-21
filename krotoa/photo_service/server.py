@@ -66,10 +66,13 @@ class Store:
         self.ledger=self.root/'krotoa_cam.jsonl'
         self.ledger.touch(exist_ok=True,mode=0o600)
         self.requests = RequestQueue(self.root, atomic_json)
+        self.pouch_requests = RequestQueue(self.root, atomic_json, '.pouch-requests')
     def event(self,job,event):
         with self.ledger.open('a') as f:
             f.write(json.dumps({'event':event,**job},ensure_ascii=False)+'\n'); f.flush(); os.fsync(f.fileno())
-    def receive(self,data):
+    def receive(self,data,source='krotoa'):
+        if not re.fullmatch('[a-z0-9][a-z0-9-]{0,62}', source):
+            raise ValueError('Invalid fleet source')
         meta=inspect_image(data); ident=hashlib.sha256(data).hexdigest()
         with self.lock:
             path=self.jobs/(ident+'.json')
@@ -81,7 +84,7 @@ class Store:
             os.replace(temp,self.pending/filename)
             sync_directory(self.pending)
             job={'id':ident,'sha256':ident,'received_at':now(),'status':'queued','bytes':len(data),
-                 'source':'krotoa','pending':filename,'image':meta,'model':MODEL,'attempts':0}
+                 'source':source,'pending':filename,'image':meta,'model':MODEL,'attempts':0}
             atomic_json(path,job); self.event(job,'received')
             return job
     def read(self,ident):
@@ -138,6 +141,12 @@ class Store:
 
 def handler(store, token):
     class Handler(BaseHTTPRequestHandler):
+        def request_route(self):
+            for prefix, queue in (('/photos/pouch/requests', store.pouch_requests),
+                                  ('/photos/requests', store.requests)):
+                if self.path == prefix or self.path.startswith(prefix + '/'):
+                    return prefix, queue
+            return None, None
         def setup(self):
             super().setup(); self.connection.settimeout(30)
         def authorized(self):
@@ -150,8 +159,9 @@ def handler(store, token):
         def do_GET(self):
             if self.path=='/photos/health': return self.reply(200,{'service':'krotoa-photos','model':MODEL})
             if not self.authorized(): return self.reply(401,{'error':'Authentication required'})
-            if self.path == '/photos/requests/wait':
-                if not store.requests.listener.acquire(blocking=False):
+            prefix, queue = self.request_route()
+            if prefix and self.path == prefix + '/wait':
+                if not queue.listener.acquire(blocking=False):
                     return self.reply(409, {'error': 'A phone connection is already waiting'})
                 try:
                     self.send_response(200)
@@ -160,7 +170,7 @@ def handler(store, token):
                     self.send_header('X-Accel-Buffering', 'no')
                     self.end_headers()
                     while True:
-                        job = store.requests.claim()
+                        job = queue.claim()
                         if job:
                             self.wfile.write(json.dumps(job).encode() + b'\n')
                             self.wfile.flush()
@@ -169,14 +179,14 @@ def handler(store, token):
                         # The phone blocks on its socket; no radio scans or polling.
                         self.wfile.write(b'\n')
                         self.wfile.flush()
-                        with store.requests.changed:
-                            store.requests.changed.wait(timeout=30)
+                        with queue.changed:
+                            queue.changed.wait(timeout=30)
                 except (OSError, TimeoutError):
                     return
                 finally:
-                    store.requests.listener.release()
-            if self.path.startswith('/photos/requests/'):
-                try: return self.reply(200, store.requests.read(self.path.rsplit('/', 1)[-1]))
+                    queue.listener.release()
+            if prefix and self.path.startswith(prefix + '/'):
+                try: return self.reply(200, queue.read(self.path.rsplit('/', 1)[-1]))
                 except (ValueError, FileNotFoundError): return self.reply(404, {'error': 'Unknown request'})
             if self.path.endswith('/image'):
                 try:
@@ -197,7 +207,8 @@ def handler(store, token):
             self.reply(200,job)
         def do_POST(self):
             if not self.authorized(): return self.reply(401,{'error':'Authentication required'})
-            if self.path.startswith('/photos/requests'):
+            prefix, queue = self.request_route()
+            if prefix:
                 try:
                     length = int(self.headers.get('Content-Length', '0'))
                     if self.headers.get('Transfer-Encoding') or not 0 <= length <= 2048:
@@ -206,12 +217,12 @@ def handler(store, token):
                     if len(data) != length: raise ValueError('Incomplete request')
                     result = json.loads(data or b'{}')
                     if not isinstance(result, dict): raise ValueError('Expected JSON object')
-                    if self.path == '/photos/requests':
-                        return self.reply(202, store.requests.create())
-                    match = re.fullmatch(r'/photos/requests/([a-f0-9]{32})/result', self.path)
+                    if self.path == prefix:
+                        return self.reply(202, queue.create(result if queue is store.pouch_requests else None))
+                    match = re.fullmatch(re.escape(prefix) + r'/([a-f0-9]{32})/result', self.path)
                     if match:
-                        if result.get('state') == 'complete': store.read(result.get('photo_id', ''))
-                        return self.reply(200, store.requests.finish(match[1], result))
+                        if result.get('state') == 'complete' and queue.read(match[1])['action'] != 'list': store.read(result.get('photo_id', ''))
+                        return self.reply(200, queue.finish(match[1], result))
                     return self.reply(404, {'error': 'Unknown request route'})
                 except (ValueError, FileNotFoundError): return self.reply(400, {'error': 'Invalid request'})
             if self.path!='/photos': return self.reply(404,{'error':'Unknown route'})
@@ -221,7 +232,7 @@ def handler(store, token):
                 if self.headers.get('Transfer-Encoding'): return self.reply(400,{'error':'Content-Length required'})
                 data=self.rfile.read(length)
                 if len(data)!=length: raise ValueError('Incomplete upload')
-                job=store.receive(data)
+                job=store.receive(data, self.headers.get('X-Fleet-Source', 'krotoa'))
             except (ValueError,OSError,Image.DecompressionBombError) as error:
                 return self.reply(400,{'error':str(error)[:200]})
             self.reply(200 if job['status']=='complete' else 202,job)

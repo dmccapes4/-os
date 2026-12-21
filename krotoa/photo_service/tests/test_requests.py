@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from server import Store, ThreadingHTTPServer, handler
+from requests_queue import photo_options
 
 
 class PhotoRequests(unittest.TestCase):
@@ -33,6 +34,22 @@ class PhotoRequests(unittest.TestCase):
         with patch('requests_queue.time.time', return_value=first['expires_at'] + 1):
             self.assertIsNone(self.store.requests.claim())
             self.assertEqual('failed', self.store.requests.read(first['id'])['state'])
+
+    def test_pouch_queue_is_separate_and_validates_fixed_operations(self):
+        legacy = self.store.requests.create()
+        photo = self.store.pouch_requests.create({'action': 'thumbnail', 'image_id': '7'})
+        self.assertEqual(photo['id'], self.store.pouch_requests.create({'action': 'thumbnail', 'image_id': '7'})['id'])
+        listing = self.store.pouch_requests.create({'action': 'list', 'before': '7'})
+        self.assertNotEqual(listing['id'], photo['id'])
+        self.assertEqual(self.store.requests.claim()['id'], legacy['id'])
+        self.assertEqual(self.store.pouch_requests.claim()['id'], photo['id'])
+        self.assertEqual(self.store.pouch_requests.claim()['id'], listing['id'])
+        done = self.store.pouch_requests.finish(listing['id'], {'state': 'complete', 'catalog': {'ids': ['6', '5'], 'more': False}})
+        self.assertEqual(done['catalog']['ids'], ['6', '5'])
+        for options in ({'action': 'shell'}, {'action': 'capture', 'image_id': '7'},
+                        {'action': 'thumbnail', 'image_id': '../secret'}, {'url': 'http://elsewhere'}):
+            with self.assertRaises(ValueError):
+                photo_options(options)
 
     def test_authenticated_stream_receives_only_fixed_photo_request(self):
         server = ThreadingHTTPServer(('127.0.0.1', 0), handler(self.store, 'test-secret'))

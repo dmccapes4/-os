@@ -121,6 +121,13 @@ rotation rules apply to this directory.
 
 ## API
 
+Kangaroo Pouch uses a separate typed queue at `/photos/pouch/requests` with
+`latest`, `thumbnail`, `capture`, and `list` actions. Its `/wait`, `/ID` and
+`/ID/result` routes mirror the older request API; list results contain a
+`catalog` object instead of a photo ID. Original Krotoa requests are unchanged.
+Uploads identify their sender through the validated `X-Fleet-Source` header.
+See [the LTE/BLE relay runbook](../../fleet/pouch-photos/README.md).
+
 All routes below require `Authorization: Bearer TOKEN`, except health. The
 private token must not appear in Git, examples, screenshots or command history.
 Use the supplied tools, which read the token from its private file.

@@ -3,7 +3,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import sys
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from adelaine_bluez import Bluetooth
 
@@ -46,3 +46,11 @@ class BlueZClientTests(unittest.TestCase):
         client.close()
         device.Disconnect.assert_called_once_with(timeout=3)
         bus.close.assert_called_once()
+
+    def test_att_read_retry_does_not_repeat_capture_write(self):
+        client = self.client()
+        client.status_characteristic.ReadValue.side_effect = [RuntimeError('Operation failed with ATT error: 0x0e'), b'ok capture id=8']
+        with patch('adelaine_le.time.sleep'):
+            self.assertEqual(client.command('capture', 'ok capture', timeout=1), 'ok capture id=8')
+        client.command_characteristic.WriteValue.assert_called_once()
+        self.assertEqual(client.status_characteristic.ReadValue.call_count, 2)

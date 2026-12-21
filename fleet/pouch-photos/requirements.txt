@@ -1,0 +1,5 @@
+# Python standard library plus Debian's python3-dbus; no pip packages on phone.
+# Native dependencies: BlueZ with Experimental=true (PreferredBearer),
+# NetworkManager, ModemManager and the existing LTE radio/firmware services.
+# systemd-timesyncd keeps the handset's nonpersistent clock valid for HTTPS.
+# Thumbnail generation uses FFmpeg on Adelaine, not on this phone.

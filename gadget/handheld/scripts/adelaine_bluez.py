@@ -1,6 +1,6 @@
 """Adelaine camera client through public BlueZ D-Bus APIs (python3-dbus)."""
 import time
-from adelaine_le import Bluetooth as GatttoolBluetooth, CMD_UUID, STATUS_UUID
+from adelaine_le import Bluetooth as GatttoolBluetooth, CMD_UUID, STATUS_UUID, ReadError
 
 
 class Bluetooth(GatttoolBluetooth):
@@ -80,6 +80,8 @@ class Bluetooth(GatttoolBluetooth):
         try:
             return bytes(self.status_characteristic.ReadValue({}, timeout=timeout)).decode()
         except self.dbus.DBusException as error:
+            if 'ATT error' in str(error):
+                raise ReadError(str(error)) from error
             raise ConnectionError(str(error)) from error
 
     def close(self):

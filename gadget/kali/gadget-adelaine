@@ -113,7 +113,7 @@ def main():
     transport = Bluetooth
     if args.backend == 'bluez':
         from adelaine_bluez import Bluetooth as transport
-    with transport(address, attempts=3, connect_timeout=10) as client:
+    with transport(address, attempts=3, connect_timeout=30 if args.backend == 'bluez' else 10) as client:
         if args.action in ('connect', 'status'):
             print(client.command('status', 'ok status', timeout=15))
             return 0

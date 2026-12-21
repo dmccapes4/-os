@@ -1,0 +1,21 @@
+[Unit]
+Description=Kangaroo Pouch LTE request and Adelaine BLE photo relay
+After=NetworkManager.service bluetooth.service ModemManager.service
+Wants=NetworkManager.service bluetooth.service ModemManager.service
+
+[Service]
+User=kangaroo
+SupplementaryGroups=bluetooth
+Environment=PYTHONPATH=/usr/local/lib/pouch-photos
+ExecStart=/usr/local/bin/pouch-photos run
+Restart=on-failure
+RestartSec=10
+StateDirectory=pouch-photos
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadOnlyPaths=/etc/pouch-photos
+
+[Install]
+WantedBy=multi-user.target

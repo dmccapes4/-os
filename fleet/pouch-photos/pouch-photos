@@ -1,0 +1,196 @@
+#!/usr/bin/python3
+"""Authenticated LTE requests → Adelaine BLE → verified HTTPS photo inbox."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import sys
+import time
+import urllib.request
+
+sys.path.insert(0, '/usr/local/lib/pouch-photos')
+from requests_queue import photo_options
+
+ROOT = Path('/var/lib/pouch-photos')
+CONFIG = Path('/etc/pouch-photos/config.json')
+QUEUE = '/photos/pouch/requests'
+
+
+def save(path, value):
+    temporary = path.with_suffix('.tmp')
+    with temporary.open('w') as stream:
+        json.dump(value, stream)
+        stream.write('\n')
+        stream.flush()
+        os.fsync(stream.fileno())
+    temporary.replace(path)
+    directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
+class Relay:
+    def __init__(self, config, root=ROOT, camera=None, transport=None):
+        self.config, self.root = config, Path(root)
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.pending = self.root / 'pending.json'
+        self.base = config['url'].rstrip('/')
+        if not self.base.startswith('https://'):
+            raise ValueError('Photo relay requires verified HTTPS')
+        self.token = Path(config['token_file']).read_text().strip()
+        if len(self.token) < 32:
+            raise ValueError('Photo inbox authentication token missing')
+        if not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', config['address']):
+            raise ValueError('Invalid saved Adelaine BLE address')
+        if camera is None:
+            import adelaine_camera as camera
+        if transport is None:
+            from adelaine_bluez import Bluetooth as transport
+        self.camera, self.transport = camera, transport
+
+    def http(self, route, data=None):
+        content_type = 'image/jpeg'
+        if isinstance(data, dict):
+            content_type = 'application/json'
+            data = json.dumps(data).encode()
+        request = urllib.request.Request(self.base + route, data=data, headers={
+            'Authorization': 'Bearer ' + self.token,
+            'Content-Type': content_type,
+            'User-Agent': 'KangarooPouchPhotos/1.0',
+            'X-Fleet-Source': 'kangaroo-pouch',
+        })
+        return urllib.request.urlopen(request, timeout=60)
+
+    def accept(self, message):
+        if not re.fullmatch('[a-f0-9]{32}', message.get('id', '')):
+            raise ValueError('Invalid remote request ID')
+        if message.get('expires_at', 0) <= time.time():
+            raise ValueError('Photo request has expired')
+        options = photo_options({key: message[key] for key in ('action', 'image_id', 'before', 'thumbnail') if key in message})
+        job = {'id': message['id'], 'options': options, 'phase': 'accepted'}
+        save(self.pending, job)  # Durable before any camera write.
+        return job
+
+    def retrieve(self, job):
+        options = job['options']
+        action = options['action']
+        # An interrupted capture without a confirmed ID must never be replayed.
+        if job.get('resuming') and job['phase'] == 'accepted' and action == 'capture':
+            raise RuntimeError('Capture result unknown after restart; capture was not repeated')
+        with self.transport(self.config['address'], attempts=3, connect_timeout=30) as client:
+            if action == 'list':
+                job.update(phase='result', result={'state': 'complete', 'catalog': self.camera.catalog(client, options.get('before'))})
+                save(self.pending, job)
+                return
+            ident = job.get('image_id', options.get('image_id'))
+            thumbnail = action == 'thumbnail' or options.get('thumbnail', False)
+            if action == 'capture' and job['phase'] == 'accepted':
+                try:
+                    reply = client.command('capture', 'ok capture', timeout=55)
+                except (ConnectionError, TimeoutError) as error:
+                    raise RuntimeError(f'Capture result unknown: {error}; capture was not repeated') from error
+                match = re.fullmatch(r'ok capture id=([1-9][0-9]*)', reply)
+                if not match:
+                    raise ValueError('Invalid capture confirmation')
+                ident = match[1]
+                job.update(phase='captured', image_id=ident)
+                save(self.pending, job)  # Restart resumes this ID, not capture.
+            if ident is None:
+                reply = self.camera.image_command(client, 'image-info', 'ok image-info')
+                match = re.fullmatch(r'ok image-info id=([1-9][0-9]*) bytes=[1-9][0-9]* sha256=[a-f0-9]{64}', reply)
+                if not match:
+                    raise ValueError('Invalid image metadata')
+                ident = match[1]
+            folder = self.root / 'images'
+            folder.mkdir(exist_ok=True)
+            path = self.camera.retrieve(client, ident, folder / (job['id'] + '.jpg'), thumbnail)
+            digest = hashlib.sha256(path.read_bytes()).hexdigest()
+            job.update(phase='retrieved', image_id=ident, path=str(path), sha256=digest, thumbnail=thumbnail)
+            save(self.pending, job)
+
+    def deliver(self, job):
+        if job['phase'] in ('accepted', 'captured'):
+            try:
+                self.retrieve(job)
+            except Exception as error:
+                job.update(phase='result', result={'state': 'failed', 'error': str(error)[:400]})
+                save(self.pending, job)
+        if job['phase'] == 'retrieved':
+            data = Path(job['path']).read_bytes()
+            if hashlib.sha256(data).hexdigest() != job['sha256']:
+                raise ValueError('Saved photo checksum changed; refusing upload')
+            with self.http('/photos', data) as response:
+                uploaded = json.load(response)
+            if uploaded.get('sha256') != job['sha256']:
+                raise ValueError('Photo inbox checksum mismatch')
+            job.update(phase='result', result={'state': 'complete', 'photo_id': uploaded['id']})
+            save(self.pending, job)
+        with self.http(QUEUE + '/' + job['id'] + '/result', job['result']) as response:
+            result = json.load(response)
+        save(self.root / 'last-result.json', {**job, 'acknowledged': result})
+        self.pending.unlink()
+        print(f'Photo request {job["id"]}: {job["result"]["state"]}', flush=True)
+        return result
+
+    def run(self):
+        lock = (self.root / '.lock').open('a')
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        delay = 5
+        while True:
+            try:
+                if self.pending.exists():
+                    job = json.loads(self.pending.read_text())
+                    job['resuming'] = True
+                    self.deliver(job)
+                with self.http(QUEUE + '/wait') as stream:
+                    print('Authenticated LTE photo-request stream connected', flush=True)
+                    for line in stream:
+                        if not line.strip():
+                            continue
+                        if len(line) > 4096:
+                            raise ValueError('Oversized remote photo request')
+                        self.deliver(self.accept(json.loads(line)))
+                        break
+                delay = 5
+            except Exception as error:
+                print(f'Photo relay: {type(error).__name__}: {error}; retry in {delay}s', flush=True)
+                time.sleep(delay)
+                delay = min(300, delay * 2)
+
+
+def main():
+    def stop(_signum, _frame):
+        raise SystemExit(0)  # Unwind the BLE context and release owned links.
+    for signum in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(signum, stop)
+    os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['run', 'latest', 'thumbnail', 'capture', 'list'])
+    parser.add_argument('--id')
+    parser.add_argument('--before')
+    parser.add_argument('--thumbnail', action='store_true')
+    args = parser.parse_args()
+    relay = Relay(json.loads(CONFIG.read_text()))
+    if args.action == 'run':
+        relay.run()
+    else:
+        options = {'action': args.action}
+        if args.id: options['image_id'] = args.id
+        if args.before: options['before'] = args.before
+        if args.thumbnail: options['thumbnail'] = True
+        with relay.http(QUEUE, photo_options(options)) as response:
+            print(json.dumps(json.load(response), indent=2))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError) as error:
+        print('Pouch photos: ' + str(error), file=sys.stderr)
+        raise SystemExit(1)
