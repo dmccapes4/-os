@@ -89,6 +89,20 @@ The processor marking is not legible enough in the photographs to identify
 reliably. Historical USB identity `349c:3601` must be checked against the
 currently attached camera before using it as an identifier.
 
+Later photographs of camera hardware with the operator in Davis show processor
+marking `3602C12` / `AS067HHA`, an eight-pin `MengXW ME25L32AM1G` marking,
+and a display flex ending `096002H13-V0`. These are observed markings; an exact
+processor datasheet/USB mode-control protocol has not been located. Do not
+assume that an HX3602-labelled product listing establishes the exact chip or
+that a donor board is identical to Wedjat in Napa. Compare the complete donor
+and recipient flex identifiers, pin orientation and electrical pinout before
+a display swap; the pictured 13-contact display flex is directly soldered.
+The metal `32.768` part appears to be a clock crystal, with frequency units
+unconfirmed. A Nordic ShockBurst radio has not been identified in these photos.
+The round perforated capsule and opened round component are consistent with
+an electret microphone. FCC interference boilerplate alone does not identify
+a wireless interface.
+
 No host-issued USB mode-switch command has been verified. The manual documents
 button selection, which does not establish whether a vendor USB command also
 exists. Capture the current descriptors in each manually selected mode before
@@ -98,6 +112,16 @@ vendor ID or generic serial string resembles earlier observations. A possible
 hardware alternative is isolated emulation of Mode and Power/Shutter presses;
 button wiring and logic levels still need measurement before a circuit is
 designed or connected.
+
+The remote-hotspot proposal needs two independently available paths: a way to
+instruct Pouch over LTE, and a maintenance connection carried back over LTE
+once Adelaine joins its local AP. The deployed Pouch photo action allowlist
+does not contain hotspot or maintenance operations, so a server-only change
+cannot activate them. The [hotspot helper source](../reef/console/README.md#on-demand-lte-hotspot)
+now preserves LTE on AP stop/startup failure, preventing those operations from
+disconnecting the relay. That correction passed six source tests but is not
+installed on the phone. Do not invoke the old Krotoa request queue as a
+substitute for a verified Pouch maintenance command.
 
 The operator changed cameras at the end of this session. The successful
 thumbnail above came from an existing photo, **not a new capture with the

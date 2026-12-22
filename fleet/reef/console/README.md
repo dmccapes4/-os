@@ -95,13 +95,23 @@ DHCP, DNS and nftables sharing. `make hotspot-password` displays the saved
 password from the active local console; `make hotspot-status` reports state.
 The hotspot is metered cellular access; large downloads consume the SIM plan.
 
-`make hotspot-off` stops the AP, disables Wi-Fi and disconnects this cellular
-data profile. The modem stays registered for phone/SMS, and USB SSH remains
-available. Both profiles have autoconnect disabled. Wi-Fi is disabled at boot
-by `reef-wifi-off.service`; there is no hotspot watchdog or periodic restart.
+`make hotspot-off` stops the AP and disables Wi-Fi while preserving LTE data.
+AP startup failure also preserves LTE, including a pre-existing remote relay
+connection. Neither path disconnects `reef-cellular`. This source correction
+was tested on 22 December 2026; it has **not been deployed to the unattended
+Kangaroo Pouch in Napa**. Its older installed helper may still disconnect LTE
+when stopping the hotspot or cleaning up failed startup.
+
+Initial console provisioning disabled both profiles' autoconnect; the later
+Pouch photo-relay installation enabled cellular autoconnect. The helper leaves
+those saved preferences unchanged. Wi-Fi is disabled at boot by
+`reef-wifi-off.service`; there is no hotspot watchdog or periodic restart.
 The startup helper waits at most 15 seconds for the Wi-Fi backend, and reports
 activation errors before cleaning up a failed AP attempt. It never suppresses
-NetworkManager's error output.
+NetworkManager's error output. A local AP alone does not establish a remote
+maintenance connection from the workstation: the deployed Pouch LTE photo
+client has no hotspot/log/shell action. Provision an outbound maintenance
+channel on the phone before relying on remote AP/SSH recovery.
 
 The profiles live in root-only `/etc/NetworkManager/system-connections/` and
 are restricted to the `kangaroo` account. They are deliberately not in Git.

@@ -35,9 +35,8 @@ case "${1:-on}" in
         echo 'Reef hotspot is already on.'
     else
         if ! start_ap; then
-            echo 'Hotspot startup failed; turning Wi-Fi and this data connection off.' >&2
+            echo 'Hotspot startup failed; turning Wi-Fi off and preserving LTE.' >&2
             nmcli radio wifi off
-            if active "$cell"; then nmcli connection down "$cell"; fi
             exit 1
         fi
     fi
@@ -48,8 +47,7 @@ case "${1:-on}" in
  off)
     if active "$ap"; then nmcli connection down "$ap"; fi
     nmcli radio wifi off
-    if active "$cell"; then nmcli connection down "$cell"; fi
-    echo 'Hotspot off; Wi-Fi off. LTE registration and USB remain available.'
+    echo 'Hotspot off; Wi-Fi off. LTE data and USB remain available.'
     ;;
  status)
     nmcli radio wifi
