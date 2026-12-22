@@ -284,11 +284,26 @@ class CommandCharacteristic(Characteristic):
         super().__init__(bus, CMD_PATH, CMD_UUID, ["write", "write-without-response"], service)
         self.status = status
         self._lock = threading.Lock()
+        if os.environ.get('ADELAINE_BLE_CAMERA_ONLY') == '1':
+            from command_dispatch import PeerCommands
+            self.status.commands = PeerCommands(handle_command, GLib.idle_add)
 
     @dbus.service.method(GATT_CHRC_IFACE, in_signature="aya{sv}")
     def WriteValue(self, value, options):
         # Return immediately — long connect/scan must not block BlueZ WriteValue.
         raw = bytes(value).decode("utf-8", errors="replace")
+        if getattr(self.status, 'commands', None) is not None:
+            from command_dispatch import BusyError
+            peer = str(options.get('device', ''))
+            if not peer:
+                raise InvalidArgsException('BlueZ peer identity required')
+            if len(value) > 128:
+                raise InvalidArgsException('camera command exceeds 128 bytes')
+            try:
+                self.status.commands.submit(peer, raw)
+            except BusyError as error:
+                raise dbus.exceptions.DBusException(str(error), name='org.bluez.Error.InProgress')
+            return
         self.status.set_status(f"ok running {raw.strip()[:40]}")
 
         def _work() -> None:
@@ -309,7 +324,21 @@ class StatusCharacteristic(Characteristic):
             service,
         )
         self.notifying = False
+        self.commands = None
         self.set_status("ok idle")
+
+    @dbus.service.method(GATT_CHRC_IFACE, in_signature="a{sv}", out_signature="ay")
+    def ReadValue(self, options):
+        if self.commands is None:
+            return super().ReadValue(options)
+        peer = str(options.get('device', ''))
+        if not peer:
+            raise InvalidArgsException('BlueZ peer identity required')
+        try:
+            payload = self.commands.read(peer, int(options.get('offset', 0)))
+        except ValueError as error:
+            raise dbus.exceptions.DBusException(str(error), name='org.bluez.Error.InvalidOffset')
+        return dbus.Array([dbus.Byte(b) for b in payload], signature='y')
 
     def set_status(self, text: str) -> None:
         payload = text.encode("utf-8")[:480]

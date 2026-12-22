@@ -25,6 +25,11 @@ required, not a statement that every camera/radio path is qualified.
   **55,965-byte, 1280×720 JPEG**, SHA-256
   `c18f5e4296d2cc5327ca5c0cc14936896312fbb51b7113d18635a1c7bd54e2e2`.
   This was one existing original, not a fresh capture or all stored images.
+- After the reported resets, read-only catalog request
+  `6058a343e9dcc834768f6439b8fbd0ca` completed through Pouch and Adelaine BLE
+  in **8.1 seconds**, returning IDs 349 through 334 and `more=true`. This
+  establishes reachability and one live catalog page, not when those photos
+  were captured or successful pagination across multiple pages.
 - The initial successful BLE diagnostic temporarily paused Adelaine Wi-Fi with
   an automatic restoration timer. SSH returned afterward; the later automatic
   request completed after restoration. This is one successful run, not radio
@@ -43,6 +48,29 @@ Pouch requests use **`/photos/pouch/requests`**. The proposed
 ## Highest-priority tests before relying on new capture
 
 ### 1. Qualify the replacement camera
+
+The operator has named the current camera **`wedjat`**. They report that BLE
+capture/retrieval failures can coincide with Adelaine crashing and Wedjat
+returning to its USB mode-selection screen. Timed-capture overlap is a
+hypothesis, not a confirmed cause. Avoid additional capture requests solely
+to reproduce the failure while the devices are unattended in Napa.
+
+The current LTE photo relay has no remote log/maintenance action. On the next
+maintenance connection, retain the installed native capture scripts and
+service definitions, then inspect current/prior-boot journals for camera,
+USB/dwc2, OOM, watchdog and power/undervoltage events. Record the Pi boot ID
+and uptime before/after an intentional test so a host reboot can be separated
+from a camera or USB reset. Do not infer a Pi reboot merely from a BLE timeout
+or a camera mode-selection screen. Persistent previous-boot logs may not be
+available; collect what remains before another reboot.
+
+The [BLE source hardening](../adelaine/ble-status/README.md#concurrency-hardening-awaiting-device-deployment)
+adds bounded work, per-peer replies, nonqueued concurrent capture rejection
+and boot/USB status fields. It is tested in source but **not deployed** to
+Adelaine. It does not establish timer/worker exclusion or fix USB/power faults.
+After native deployment, test simultaneous Gadget/Pouch image reads, capture
+with another client's stored-image read, and one intentional capture near a
+scheduled tick while retaining logs and exact new image IDs.
 
 Field request `9451d6c8f72401e7d275d5df6dcd262b` submitted `capture`
 once over the public Pouch queue and returned

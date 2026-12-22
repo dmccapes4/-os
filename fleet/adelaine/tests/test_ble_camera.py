@@ -6,6 +6,7 @@ import json
 import shutil
 from pathlib import Path
 import tempfile
+import threading
 import unittest
 from unittest.mock import patch
 
@@ -29,6 +30,31 @@ class CameraCommands(unittest.TestCase):
     def test_status_does_not_require_network_commands(self):
         with patch.object(camera.subprocess,'run',side_effect=AssertionError('status must not query the network')):
             self.assertIn('transport=ble mode=camera',camera.handle_command('status'))
+
+    def test_status_distinguishes_boot_identity_from_usb_video_interfaces(self):
+        proc = self.root / 'proc'
+        (proc / 'sys/kernel/random').mkdir(parents=True)
+        boot = 'c2ded85b-33d1-4203-928a-1643e885e46c'
+        (proc / 'sys/kernel/random/boot_id').write_text(boot)
+        (proc / 'uptime').write_text('42.89 20.00\n')
+        usb = self.root / 'usb'
+        for name, kind in [('1-1:1.0', '0e'), ('1-1:1.1', '0e'), ('1-1:1.4', '08')]:
+            (usb / name).mkdir(parents=True)
+            (usb / name / 'bInterfaceClass').write_text(kind)
+        with patch.object(camera, 'PROC', proc), patch.object(camera, 'USB', usb), patch.object(camera.subprocess, 'run') as run:
+            reply = camera.handle_command('status')
+            self.assertIn('boot=' + boot, reply)
+            self.assertIn('uptime_s=42 usb_video_interfaces=2', reply)
+            self.assertLessEqual(len(reply.encode()), 480)
+            run.assert_not_called()
+            (usb / '1-1:1.0/bInterfaceClass').unlink()
+            (usb / '1-1:1.1/bInterfaceClass').unlink()
+            self.assertIn('boot=' + boot, camera.handle_command('status'))
+            self.assertIn('usb_video_interfaces=0', camera.handle_command('status'))
+
+    def test_missing_diagnostics_do_not_break_status(self):
+        with patch.object(camera, 'PROC', self.root / 'missing-proc'), patch.object(camera, 'USB', self.root / 'missing-usb'):
+            self.assertIn('boot=unknown uptime_s=unknown usb_video_interfaces=0', camera.handle_command('status'))
 
     def test_invalid_requests_never_execute_commands(self):
         with patch.object(camera.subprocess,'run') as run:
@@ -71,6 +97,36 @@ class CameraCommands(unittest.TestCase):
             self.assertEqual(camera.handle_command('capture'),
                              'err capture result unknown: capture utility timed out; capture was not repeated')
         run.assert_called_once()
+
+    def test_concurrent_capture_is_refused_while_stored_reads_still_work(self):
+        started, release = threading.Event(), threading.Event()
+        replies = []
+        def execute(*args, **kwargs):
+            started.set()
+            if not release.wait(2):
+                raise TimeoutError('test capture was not released')
+            return subprocess.CompletedProcess([], 1, '', 'camera absent')
+        with patch.object(camera.subprocess, 'run', side_effect=execute) as run:
+            worker = threading.Thread(target=lambda: replies.append(camera.handle_command('capture')))
+            worker.start()
+            try:
+                self.assertTrue(started.wait(2))
+                self.assertIn('capture busy', camera.handle_command('capture'))
+                self.assertIn('id=1 offset=0 eof=1', camera.handle_command('image-chunk 1 0'))
+                self.assertTrue(camera.handle_command('image-info 1').startswith('ok image-info'))
+            finally:
+                release.set()
+                worker.join(3)
+            self.assertFalse(worker.is_alive())
+            run.assert_called_once()
+        self.assertEqual(replies, ['err capture camera absent'])
+        self.assertFalse(camera.CAPTURE_LOCK.locked())
+
+    def test_thumbnail_generation_busy_does_not_start_another_encoder(self):
+        with camera.THUMBNAIL_LOCK, patch.object(camera.subprocess, 'run') as run:
+            self.assertIn('thumbnail generation busy', camera.handle_command('thumbnail-info 1'))
+            run.assert_not_called()
+        self.assertFalse(camera.THUMBNAIL_LOCK.locked())
 
     @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'FFmpeg tools required')
     def test_thumbnail_is_small_cached_and_pinned_while_latest_changes(self):

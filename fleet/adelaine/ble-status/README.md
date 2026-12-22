@@ -14,6 +14,44 @@ This does not deploy the legacy DietPi camera, display or network recovery stack
 
 ## Camera extension
 
+### Concurrency hardening awaiting device deployment
+
+The operator reports that failed BLE capture/retrieval can coincide with
+Adelaine crashing and the camera returning to its USB mode-selection screen.
+Whether the Pi reboots, the camera alone resets, or the USB link drops is not
+yet established. The devices are in Napa and the workstation is in Davis;
+the installed Pouch LTE relay exposes photo actions, not remote journals or a
+maintenance shell. These source changes are **not installed on the field
+devices**, and do not establish a crash fix:
+
+- Camera replies are kept separately for each BlueZ `device` path, including
+  offset reads. Another client's image chunks or capture result cannot replace
+  that peer's reply. This camera protocol uses explicit `ReadValue` responses;
+  peer-specific data is not broadcast through shared notifications.
+- At most four camera command workers can run, with one pending command per
+  peer and sixteen cached peer responses. Busy requests are explicitly refused
+  before execution. Worker exceptions produce a logged error and release the
+  slot; reply updates return to the GLib thread.
+- Only one BLE-triggered physical capture runs at a time. Another capture is
+  refused immediately, rather than queued to execute after its caller gives up.
+  Stored-image reads can proceed during that capture. Only one uncached
+  thumbnail encoder runs at a time; cached reads remain available.
+- Status adds `boot`, `uptime_s` and `usb_video_interfaces`, read from procfs
+  and sysfs without opening or resetting the camera. `mode=camera` continues
+  to identify the BLE service surface, not the camera's selected USB mode.
+  Interface enumeration alone still does not prove frames can be captured.
+
+The capture guard coordinates BLE requests only. Coordination with timed
+capture still belongs to the installed native capture utility/worker, which
+has not been inspected during this incident. Do not replace that Armbian
+worker with the historical DietPi implementation to install these changes.
+The narrow installer now includes `command_dispatch.py`; when copying an
+explicit source manifest, include it and all three `tests/test_ble_*.py` files.
+Twenty-five server tests pass, including concurrent clients, bounded work,
+capture non-replay, stored reads during capture and real thumbnail generation.
+D-Bus routing tests use binding substitutes; native BlueZ/device qualification
+and a timed-capture overlap test remain required.
+
 Thumbnail commands are `thumbnail-info [ID]` and
 `thumbnail-chunk ID OFFSET [SIZE]`. They return one cached JPEG fitted within
 320×240 (no enlargement), made from the stored original with the existing
