@@ -1,6 +1,6 @@
 # Remaining fleet photo testing
 
-Status: 21 December 2026. This is a handoff for the additional testing still
+Status: 22 December 2026 UTC. This is a handoff for the additional testing still
 required, not a statement that every camera/radio path is qualified.
 
 ## What passed on real devices
@@ -19,6 +19,12 @@ required, not a statement that every camera/radio path is qualified.
 - That request returned photo SHA-256
   `3d1c810ccb4901cad9494436c65f01cc235a0c9673a51066327295a446e8fb31`.
   It matches the received/uploaded thumbnail.
+- A subsequent full-original request also passed through the public LTE/BLE
+  relay: `af84398a550384b921a5df1c450301ae`, `latest` pinned to image 285,
+  completed in **54.6 seconds**. The workstation downloaded and verified the
+  **55,965-byte, 1280×720 JPEG**, SHA-256
+  `c18f5e4296d2cc5327ca5c0cc14936896312fbb51b7113d18635a1c7bd54e2e2`.
+  This was one existing original, not a fresh capture or all stored images.
 - The initial successful BLE diagnostic temporarily paused Adelaine Wi-Fi with
   an automatic restoration timer. SSH returned afterward; the later automatic
   request completed after restoration. This is one successful run, not radio
@@ -37,6 +43,33 @@ Pouch requests use **`/photos/pouch/requests`**. The proposed
 ## Highest-priority tests before relying on new capture
 
 ### 1. Qualify the replacement camera
+
+Field request `9451d6c8f72401e7d275d5df6dcd262b` submitted `capture`
+once over the public Pouch queue and returned
+`err capture UVC capture device absent` in about 8.6 seconds. This establishes
+a fresh LTE request/response through Pouch and Adelaine BLE, but it produced
+no verified new photo. The error alone does not distinguish storage mode,
+the camera's USB selection screen, a disconnected camera, or a driver failure.
+
+Operator photographs identify PCB marking `MINI-109LCD VER2.1`. The supplied
+manual describes a USB selection screen: Mode cycles Memory / PC Cam / Video,
+and Power/Shutter confirms the selection. The
+[QingTeng/Mikona 109 product page](https://www.mikona-tech.com/e/action/ShowInfo.php?classid=7&id=3)
+closely matches the manual's display, lens, formats and specification wording;
+this is a likely OEM family, not proof of the exact processor or firmware.
+The processor marking is not legible enough in the photographs to identify
+reliably. Historical USB identity `349c:3601` must be checked against the
+currently attached camera before using it as an identifier.
+
+No host-issued USB mode-switch command has been verified. The manual documents
+button selection, which does not establish whether a vendor USB command also
+exists. Capture the current descriptors in each manually selected mode before
+implementing automatic switching. Do not reuse firmware addresses or vendor
+commands from the different `349c:3301` HX3302B/X9S camera merely because its
+vendor ID or generic serial string resembles earlier observations. A possible
+hardware alternative is isolated emulation of Mode and Power/Shutter presses;
+button wiring and logic levels still need measurement before a circuit is
+designed or connected.
 
 The operator changed cameras at the end of this session. The successful
 thumbnail above came from an existing photo, **not a new capture with the
@@ -105,8 +138,9 @@ Substitute numeric IDs from the preceding catalog. Verify descending pages of
 at most 16 IDs, correct `more` flags, and no duplicate IDs across pages. Empty
 files and symlinks must be excluded. Verify the chosen thumbnail/original is
 the requested photo and that the final downloaded bytes match the returned
-SHA-256. Full-size Pouch relay transfer and live paginated browsing have not yet
-passed an end-to-end device test.
+SHA-256. Full-size Pouch relay transfer passed once for image 285 as recorded
+above; live paginated browsing and full retrieval of a newly captured photo
+still need end-to-end device tests.
 
 ## Boot, independence and radio reliability
 
