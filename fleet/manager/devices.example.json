@@ -1,0 +1,8 @@
+{
+  "devices": {
+    "adelaine": {"user":"root", "maintenance_host":"10.0.0.241", "identity_file":"~/.ssh/id_adelaine", "known_hosts_file":"~/.ssh/known_hosts"},
+    "kangaroo-pouch": {"user":"root", "maintenance_host":"172.16.42.1", "identity_file":"~/.ssh/kangaroo-reef", "known_hosts_file":"~/.ssh/known_hosts"},
+    "gadget": {"user":"kali", "maintenance_host":"10.0.0.160", "identity_file":"~/.ssh/id_gadget", "known_hosts_file":"~/.ssh/known_hosts"},
+    "minnakht": {"user":"root", "maintenance_host":"172.16.44.1", "identity_file":"~/.ssh/id_gadget", "known_hosts_file":"~/.ssh/known_hosts"}
+  }
+}

@@ -16,7 +16,7 @@ from urllib.parse import parse_qs
 HERE = Path(__file__).resolve().parent
 CONFIG = Path.home() / '.config/fleet'
 CACHE = Path.home() / '.cache/fleet'
-BLE = Path(os.environ.get('FLEET_BLE_DIR', '/opt/fleet-ble'))
+sys.path.insert(0, '/opt/fleet-blessh/current/fleet/blessh')
 PYTHON = Path.home() / '.local/share/minnakht-venv/bin/python'
 
 
@@ -36,11 +36,8 @@ def command(args, timeout=12):
 
 
 def scan():
-    result = subprocess.run([str(PYTHON), str(BLE / 'client.py'), '--scan', '--timeout', '10'],
-                            text=True, capture_output=True, timeout=20)
-    if result.returncode:
-        raise RuntimeError(result.stderr.strip() or 'BLE scan failed')
-    found = json.loads(result.stdout)
+    from fleet_ssh import scan as fleet_scan
+    found = fleet_scan()
     CACHE.mkdir(parents=True, exist_ok=True)
     record = {'at': datetime.now(timezone.utc).isoformat(), 'devices': found}
     temp = CACHE / 'ble.json.tmp'
@@ -53,22 +50,16 @@ def ssh_args(name, transport, terminal=True):
     peer = devices()[name]
     if 'user' not in peer:
         raise ValueError(f'{name}: {peer["role"]}; no Linux SSH endpoint configured')
+    if transport == 'ble':
+        from fleet_ssh import ssh_args as fleet_args
+        args = fleet_args(name, terminal=terminal)
+        if terminal:
+            args += [shlex.join(['tmux', 'new-session', '-A', '-s', peer.get('session', 'fleet')])]
+        return args
     args = ['ssh', '-o', 'StrictHostKeyChecking=yes', '-o', f'HostKeyAlias=fleet-{name}',
             '-o', 'ConnectTimeout=20', '-o', 'ControlMaster=auto', '-o', 'ControlPersist=120',
             '-o', f'ControlPath={CACHE}/ssh-%C']
-    if transport == 'ble':
-        proxy = [str(PYTHON), str(BLE / 'client.py'), name]
-        cache = CACHE / 'ble.json'
-        if cache.exists():
-            # An observation is only a connection hint, never an admission list.
-            observations = json.loads(cache.read_text())['devices']
-            matches = [d for d in observations if (d.get('name') or '').casefold() == name.casefold()]
-            if len(matches) == 1:
-                proxy += ['--address', matches[0]['address']]
-        args += ['-o', f'ProxyCommand={shlex.join(proxy)}']
-        host = name
-    else:
-        host = peer.get('host', name + '.local')
+    host = peer.get('host', name + '.local')
     if terminal:
         args.append('-t')
     args.append(f'{peer["user"]}@{host}')

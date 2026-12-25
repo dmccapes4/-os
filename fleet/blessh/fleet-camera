@@ -1,0 +1,78 @@
+#!/usr/bin/python3
+"""Local camera CLI. SSH carries JSON replies and raw JPEG stdout, never GATT chunks."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import sys
+
+sys.path.insert(0, '/opt/fleet-blessh/current/fleet/blessh')
+import camera_store as store
+from fleet_ssh import MAX_IMAGE, image_id
+RUN = Path('/run')
+
+
+def selected(ident=None, thumbnail=False):
+    ident = image_id(ident or (store.ROOT / 'latest_id').read_text().strip())
+    path = store.image_path(ident, thumbnail)
+    if not 0 < path.stat().st_size <= MAX_IMAGE:
+        raise ValueError('Image exceeds transfer limit')
+    return ident, path
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['status', 'list', 'capture', 'info', 'export'])
+    parser.add_argument('id', nargs='?'); parser.add_argument('--before')
+    parser.add_argument('--thumbnail', action='store_true')
+    args = parser.parse_args(argv)
+    if args.action == 'status':
+        value = {'host': store.socket.gethostname(), 'transport': 'blessh', 'diagnostics': store.boot_status()}
+    elif args.action == 'list':
+        before = int(image_id(args.before)) if args.before else None
+        ids = sorted((int(p.stem) for p in (store.ROOT / 'images').glob('*.jpg')
+                      if re.fullmatch('[1-9][0-9]{0,19}', p.stem) and not p.is_symlink()
+                      and p.is_file() and p.stat().st_size and (before is None or int(p.stem) < before)), reverse=True)
+        value = {'ids': [str(ident) for ident in ids[:16]], 'more': len(ids) > 16}
+    elif args.action == 'capture':
+        # Cross-process serialization as every SSH command has its own process.
+        with (RUN / 'fleet-camera-capture.lock').open('a') as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise ValueError('Capture busy; request not queued')
+            result = store.capture()
+            match = re.fullmatch(r'ok capture id=([1-9][0-9]{0,19})', result)
+            if not match:
+                raise RuntimeError(result)
+            value = {'id': match[1]}
+    else:
+        # Thumbnail generation also needs a cross-process lock.
+        with (RUN / 'fleet-camera-thumbnail.lock').open('a') as lock:
+            if args.thumbnail:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    raise ValueError('Thumbnail generation busy')
+            ident, path = selected(args.id, args.thumbnail)
+            with path.open('rb') as stream:
+                if args.action == 'export':
+                    if args.id is None:
+                        raise ValueError('Export requires a pinned image ID')
+                    shutil.copyfileobj(stream, sys.stdout.buffer, 65536)
+                    return
+                value = {'id': ident, 'bytes': os.fstat(stream.fileno()).st_size,
+                         'sha256': hashlib.file_digest(stream, 'sha256').hexdigest()}
+    print(json.dumps(value), flush=True)
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError) as error:
+        print('Camera: ' + str(error), file=sys.stderr)
+        raise SystemExit(1)

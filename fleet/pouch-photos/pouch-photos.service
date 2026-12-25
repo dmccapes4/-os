@@ -7,6 +7,7 @@ Wants=NetworkManager.service bluetooth.service ModemManager.service
 User=kangaroo
 SupplementaryGroups=bluetooth
 Environment=PYTHONPATH=/usr/local/lib/pouch-photos
+Environment=XDG_CACHE_HOME=/var/lib/pouch-photos/cache
 ExecStart=/usr/local/bin/pouch-photos run
 Restart=on-failure
 RestartSec=10

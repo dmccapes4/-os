@@ -4,6 +4,7 @@ import argparse
 import fcntl
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -13,6 +14,7 @@ import time
 import urllib.request
 
 sys.path.insert(0, '/usr/local/lib/pouch-photos')
+sys.path.insert(0, '/opt/fleet-blessh/current/fleet/blessh')
 from requests_queue import photo_options
 
 ROOT = Path('/var/lib/pouch-photos')
@@ -36,7 +38,7 @@ def save(path, value):
 
 
 class Relay:
-    def __init__(self, config, root=ROOT, camera=None, transport=None):
+    def __init__(self, config, root=ROOT, camera=None):
         self.config, self.root = config, Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
         self.pending = self.root / 'pending.json'
@@ -46,13 +48,10 @@ class Relay:
         self.token = Path(config['token_file']).read_text().strip()
         if len(self.token) < 32:
             raise ValueError('Photo inbox authentication token missing')
-        if not re.fullmatch(r'(?:[0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}', config['address']):
-            raise ValueError('Invalid saved Adelaine BLE address')
         if camera is None:
-            import adelaine_camera as camera
-        if transport is None:
-            from adelaine_bluez import Bluetooth as transport
-        self.camera, self.transport = camera, transport
+            from fleet_ssh import Camera
+            camera = Camera(config.get('camera_peer', 'adelaine'))
+        self.camera = camera
 
     def http(self, route, data=None):
         content_type = 'image/jpeg'
@@ -65,12 +64,28 @@ class Relay:
             'User-Agent': 'KangarooPouchPhotos/1.0',
             'X-Fleet-Source': 'kangaroo-pouch',
         })
-        return urllib.request.urlopen(request, timeout=60)
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                raise ValueError('Photo API redirects are not permitted')
+        return urllib.request.build_opener(NoRedirect()).open(request, timeout=60)
+
+    @staticmethod
+    def response(response):
+        data = response.read(65537)
+        if len(data) > 65536:
+            raise ValueError('Oversized photo API response')
+        value = json.loads(data)
+        if not isinstance(value, dict):
+            raise ValueError('Photo API response must be an object')
+        return value
 
     def accept(self, message):
-        if not re.fullmatch('[a-f0-9]{32}', message.get('id', '')):
+        if not isinstance(message, dict) or not isinstance(message.get('id'), str) or not re.fullmatch('[a-f0-9]{32}', message['id']):
             raise ValueError('Invalid remote request ID')
-        if message.get('expires_at', 0) <= time.time():
+        expires = message.get('expires_at')
+        if type(expires) not in (int, float) or not math.isfinite(expires):
+            raise ValueError('Invalid request expiry')
+        if expires <= time.time():
             raise ValueError('Photo request has expired')
         options = photo_options({key: message[key] for key in ('action', 'image_id', 'before', 'thumbnail') if key in message})
         job = {'id': message['id'], 'options': options, 'phase': 'accepted'}
@@ -83,36 +98,24 @@ class Relay:
         # An interrupted capture without a confirmed ID must never be replayed.
         if job.get('resuming') and job['phase'] == 'accepted' and action == 'capture':
             raise RuntimeError('Capture result unknown after restart; capture was not repeated')
-        with self.transport(self.config['address'], attempts=3, connect_timeout=30) as client:
-            if action == 'list':
-                job.update(phase='result', result={'state': 'complete', 'catalog': self.camera.catalog(client, options.get('before'))})
-                save(self.pending, job)
-                return
-            ident = job.get('image_id', options.get('image_id'))
-            thumbnail = action == 'thumbnail' or options.get('thumbnail', False)
-            if action == 'capture' and job['phase'] == 'accepted':
-                try:
-                    reply = client.command('capture', 'ok capture', timeout=55)
-                except (ConnectionError, TimeoutError) as error:
-                    raise RuntimeError(f'Capture result unknown: {error}; capture was not repeated') from error
-                match = re.fullmatch(r'ok capture id=([1-9][0-9]*)', reply)
-                if not match:
-                    raise ValueError('Invalid capture confirmation')
-                ident = match[1]
-                job.update(phase='captured', image_id=ident)
-                save(self.pending, job)  # Restart resumes this ID, not capture.
-            if ident is None:
-                reply = self.camera.image_command(client, 'image-info', 'ok image-info')
-                match = re.fullmatch(r'ok image-info id=([1-9][0-9]*) bytes=[1-9][0-9]* sha256=[a-f0-9]{64}', reply)
-                if not match:
-                    raise ValueError('Invalid image metadata')
-                ident = match[1]
-            folder = self.root / 'images'
-            folder.mkdir(exist_ok=True)
-            path = self.camera.retrieve(client, ident, folder / (job['id'] + '.jpg'), thumbnail)
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            job.update(phase='retrieved', image_id=ident, path=str(path), sha256=digest, thumbnail=thumbnail)
+        if action == 'list':
+            job.update(phase='result', result={'state': 'complete', 'catalog': self.camera.catalog(options.get('before'))})
             save(self.pending, job)
+            return
+        ident = job.get('image_id', options.get('image_id'))
+        thumbnail = action == 'thumbnail' or options.get('thumbnail', False)
+        if action == 'capture' and job['phase'] == 'accepted':
+            ident = self.camera.capture()
+            job.update(phase='captured', image_id=ident)
+            save(self.pending, job)  # Restart resumes this ID, not capture.
+        if ident is None:
+            ident = self.camera.info()['id']
+        folder = self.root / 'images'
+        folder.mkdir(exist_ok=True)
+        path = self.camera.retrieve(ident, folder / (job['id'] + '.jpg'), thumbnail)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        job.update(phase='retrieved', image_id=ident, path=str(path), sha256=digest, thumbnail=thumbnail)
+        save(self.pending, job)
 
     def deliver(self, job):
         if job['phase'] in ('accepted', 'captured'):
@@ -126,13 +129,13 @@ class Relay:
             if hashlib.sha256(data).hexdigest() != job['sha256']:
                 raise ValueError('Saved photo checksum changed; refusing upload')
             with self.http('/photos', data) as response:
-                uploaded = json.load(response)
+                uploaded = self.response(response)
             if uploaded.get('sha256') != job['sha256']:
                 raise ValueError('Photo inbox checksum mismatch')
             job.update(phase='result', result={'state': 'complete', 'photo_id': uploaded['id']})
             save(self.pending, job)
         with self.http(QUEUE + '/' + job['id'] + '/result', job['result']) as response:
-            result = json.load(response)
+            result = self.response(response)
         save(self.root / 'last-result.json', {**job, 'acknowledged': result})
         self.pending.unlink()
         print(f'Photo request {job["id"]}: {job["result"]["state"]}', flush=True)
@@ -150,7 +153,10 @@ class Relay:
                     self.deliver(job)
                 with self.http(QUEUE + '/wait') as stream:
                     print('Authenticated LTE photo-request stream connected', flush=True)
-                    for line in stream:
+                    while True:
+                        line = stream.readline(4097)
+                        if not line:
+                            break
                         if not line.strip():
                             continue
                         if len(line) > 4096:
@@ -185,7 +191,7 @@ def main():
         if args.before: options['before'] = args.before
         if args.thumbnail: options['thumbnail'] = True
         with relay.http(QUEUE, photo_options(options)) as response:
-            print(json.dumps(json.load(response), indent=2))
+            print(json.dumps(relay.response(response), indent=2))
 
 
 if __name__ == '__main__':

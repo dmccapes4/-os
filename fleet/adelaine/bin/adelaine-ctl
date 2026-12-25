@@ -41,12 +41,23 @@ case "$cmd" in
 	led-on) /usr/local/sbin/adelaine-led on ;;
 	led-off) /usr/local/sbin/adelaine-led off ;;
 	ble-off)
-		systemctl stop adelaine-ble.service
+		if [[ -r /etc/fleet/peers.json ]]; then
+			systemctl stop blessh-server.service
+		else
+			systemctl stop adelaine-ble.service
+		fi
 		bluetoothctl power off
 		reply "ok ble-off"
 		;;
 	ble-on)
 		bluetoothctl power on
+		if [[ -r /etc/fleet/peers.json ]]; then
+			bluetoothctl pairable off
+			bluetoothctl discoverable off
+			systemctl start blessh-server.service
+			reply 'ok blessh-on'
+			exit 0
+		fi
 		bluetoothctl pairable on
 		bluetoothctl discoverable on
 		systemctl start adelaine-ble.service

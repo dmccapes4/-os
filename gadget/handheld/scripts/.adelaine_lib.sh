@@ -1,25 +1,11 @@
 #!/usr/bin/env bash
-# Direct SSH on the LAN; BLE control when Adelaine is offline.
+# All fleet controls use blessh SSH; no LAN discovery or fallback.
 adelaine_ssh() {
-    local host="$1"; shift
-    timeout 95 ssh -4 -F /dev/null -i "${ADELAINE_KEY:-$HOME/.ssh/id_ed25519}" \
-        -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-        -o ConnectTimeout=15 -o ServerAliveInterval=10 -o ServerAliveCountMax=2 \
-        "root@$host" "$@"
+    shift # Historical callers pass a host; BLE registry now owns addressing.
+    fleet exec adelaine -- "$@"
 }
-adelaine_candidate_hosts() {
-    printf '%s\n' "${ADELAINE_HOST:-10.0.0.241}" 10.42.0.199
-}
-adelaine_resolve_host() {
-    local host
-    while IFS= read -r host; do
-        if adelaine_ssh "$host" true </dev/null >/dev/null 2>&1; then
-            printf '%s\n' "$host"
-            return 0
-        fi
-    done < <(adelaine_candidate_hosts)
-    return 1
-}
+adelaine_candidate_hosts() { printf '%s\n' adelaine; }
+adelaine_resolve_host() { printf '%s\n' adelaine; }
 adelaine_ctl_ssh() {
     local host="$1" cmd="$2"
     case "$cmd" in
@@ -42,14 +28,7 @@ adelaine_ctl_ssh() {
 adelaine_ctl_ble() {
     python3 "$(dirname "${BASH_SOURCE[0]}")/adelaine_ble_cmd.py" "$1"
 }
-adelaine_cmd() {
-    local host
-    if host=$(adelaine_resolve_host); then
-        adelaine_ctl_ssh "$host" "$1"
-    else
-        adelaine_ctl_ble "$1"
-    fi
-}
+adelaine_cmd() { adelaine_ctl_ssh adelaine "$1"; }
 adelaine_banner() { printf '\n=== ADELAINE · %s ===\n' "$1"; }
 
 # Read-only transfers may retry once. Never replay toggle/network commands.

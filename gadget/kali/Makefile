@@ -22,7 +22,8 @@ install: test install-tools ## Install console input and authenticated controlle
 	install -m 755 gadget-keyboard /usr/local/bin/gadget-keyboard
 	install -m 755 gadget gadget-menu gadget-wifi gadget-utility gadget-grafo gadget-adelaine /usr/local/bin/
 	install -d /usr/local/lib/gadget
-	install -m 644 adelaine_le.py /usr/local/lib/gadget/adelaine_le.py
+	test -x /usr/bin/blessh
+	test -r /etc/fleet/peers.json
 	install -d /usr/local/libexec
 	install -m 755 gadget-tool-window /usr/local/libexec/
 	install -d /usr/local/share/gadget
@@ -44,8 +45,8 @@ install: test install-tools ## Install console input and authenticated controlle
 install-tools: ## Install only inspectable utilities; keep the active controller running
 	install -m 755 gadget-menu gadget-utility gadget-adelaine /usr/local/bin/
 	install -d /usr/local/lib/gadget
-	install -m 644 adelaine_le.py /usr/local/lib/gadget/
-	install -m 644 adelaine_bluez.py /usr/local/lib/gadget/
+	test -x /usr/bin/blessh
+	test -r /etc/fleet/peers.json
 
 apply: ## Rebuild natively, test, install and restart console input
 	$(MAKE) -B gadget-pad gadget-keyboard

@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import subprocess
+import sys
+sys.path.insert(0, "/opt/fleet-blessh/current/fleet/blessh")
+from fleet_ssh import Camera
 import select
 import threading
 import tkinter as tk
@@ -22,24 +25,11 @@ def run(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 def retrieve_file(remote: str, destination: Path) -> subprocess.CompletedProcess[bytes]:
-    """Copy a binary file over SSH without requiring an SFTP subsystem."""
-    tmp = destination.with_name(f".{destination.name}.tmp")
     try:
-        proc = subprocess.run(
-            [
-                "ssh", "-i", str(KEY), "-o", "BatchMode=yes",
-                "-o", "StrictHostKeyChecking=accept-new", "-o", "ConnectTimeout=5",
-                HOST, "cat", remote,
-            ], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=15, check=False,
-        )
-        if proc.returncode == 0 and proc.stdout:
-            tmp.write_bytes(proc.stdout)
-            tmp.replace(destination)
-        return proc
-    except OSError as exc:
-        return subprocess.CompletedProcess([], 1, b"", str(exc).encode())
-    finally:
-        tmp.unlink(missing_ok=True)
+        Camera().retrieve(Path(remote).stem, destination)
+        return subprocess.CompletedProcess([], 0, b'', b'')
+    except (OSError, ValueError, RuntimeError, TimeoutError) as exc:
+        return subprocess.CompletedProcess([], 1, b'', str(exc).encode())
 
 
 def latest_local() -> Path | None:
@@ -181,14 +171,7 @@ class AdelainePhotos:
         self.status.config(text=f"{path.name} · {state} · Left/Right cycle")
 
     def latest_id(self) -> str | None:
-        latest = run(
-            "ssh", "-i", str(KEY), "-o", "BatchMode=yes", "-o", "ConnectTimeout=5",
-            HOST, "cat /var/lib/adelaine/latest_id",
-        )
-        image_id = latest.stdout.strip()
-        if latest.returncode != 0 or not image_id.isdigit():
-            return None
-        return image_id
+        return Camera().info()['id']
 
     def _retrieve_worker(self, requested_id: str | None, quiet: bool, current_name: str | None) -> None:
         try:

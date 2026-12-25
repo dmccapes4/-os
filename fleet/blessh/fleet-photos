@@ -1,0 +1,5 @@
+#!/usr/bin/python3
+import sys
+sys.path.insert(0, '/opt/fleet-blessh/current/fleet/blessh')
+from fleet_ssh import photo_main
+photo_main()

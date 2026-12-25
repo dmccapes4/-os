@@ -15,6 +15,10 @@ Arch Linux ARM from microSD with USB SSH. Its stock kernel and vendor drivers
 remain in place. The tablet is [Minnakht](fleet/minnakht/README.md), with stock
 Linux tools and a local fleet hub. [Fleet terminals over BLE](fleet/ble-terminal/README.md)
 carry normal authenticated SSH without requiring a shared Wi-Fi network.
+The replacement [blessh fleet transport](fleet/blessh/README.md) unifies terminals,
+camera commands and image transfer through upstream blessh and normal SSH.
+It is staged for migration; field deployment and physical radio tests are pending.
+The earlier custom BLE provider is retired for new installations. Historical
 Minnakht → Gadget login, stream integrity and concurrent terminal channels
 passed live tests; tablet cold-boot radios, landscape and secure Badwolf startup
 remain under qualification. A tablet reboot now preserves USB access and powered

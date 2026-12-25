@@ -25,10 +25,9 @@ class RelayTests(unittest.TestCase):
         self.root = Path(self.directory.name)
         token = self.root / 'token'
         token.write_text('x' * 64)
-        self.camera, self.transport = Mock(), MagicMock()
-        self.peer = self.transport.return_value.__enter__.return_value
+        self.camera = Mock()
         self.relay = module.Relay({'url': 'https://example.com', 'token_file': str(token),
-                                  'address': 'AA:BB:CC:DD:EE:FF'}, self.root, self.camera, self.transport)
+                                  'camera_peer': 'adelaine'}, self.root, self.camera)
 
     def job(self, action):
         return self.relay.accept({'id': 'a' * 32, 'action': action, 'expires_at': time.time() + 600})
@@ -39,8 +38,8 @@ class RelayTests(unittest.TestCase):
     def test_upload_retry_reuses_captured_photo_without_camera_visit(self):
         data = b'verified JPEG bytes'
         digest = hashlib.sha256(data).hexdigest()
-        self.peer.command.return_value = 'ok capture id=7'
-        def retrieve(peer, ident, path, thumbnail):
+        self.camera.capture.return_value = '7'
+        def retrieve(ident, path, thumbnail):
             self.assertEqual(ident, '7')
             Path(path).write_bytes(data)
             return Path(path)
@@ -55,8 +54,7 @@ class RelayTests(unittest.TestCase):
         self.relay.http = Mock(side_effect=[self.response({'id': digest, 'sha256': digest}),
                                            self.response({'state': 'complete'})])
         self.relay.deliver(recovered)
-        self.transport.assert_called_once()
-        self.peer.command.assert_called_once_with('capture', 'ok capture', timeout=55)
+        self.camera.capture.assert_called_once_with()
         self.assertFalse(self.relay.pending.exists())
 
     def test_unknown_capture_after_restart_never_replays_camera_write(self):
@@ -64,7 +62,7 @@ class RelayTests(unittest.TestCase):
         job['resuming'] = True
         self.relay.http = Mock(return_value=self.response({'state': 'failed'}))
         self.relay.deliver(job)
-        self.transport.assert_not_called()
+        self.camera.capture.assert_not_called()
         self.assertIn('capture was not repeated', job['result']['error'])
 
     def test_confirmed_capture_can_resume_download_without_new_capture(self):
@@ -73,8 +71,8 @@ class RelayTests(unittest.TestCase):
         self.camera.retrieve.side_effect = ConnectionError('download failed')
         self.relay.http = Mock(return_value=self.response({'state': 'failed'}))
         self.relay.deliver(job)
-        self.peer.command.assert_not_called()
-        self.assertEqual(self.camera.retrieve.call_args.args[1], '7')
+        self.camera.capture.assert_not_called()
+        self.assertEqual(self.camera.retrieve.call_args.args[0], '7')
 
     def test_catalog_returns_ids_without_uploading_image(self):
         self.camera.catalog.return_value = {'ids': ['7', '6'], 'more': False}
@@ -98,5 +96,18 @@ class RelayTests(unittest.TestCase):
     def test_expired_request_does_not_touch_camera(self):
         with self.assertRaisesRegex(ValueError, 'expired'):
             self.relay.accept({'id': 'a' * 32, 'action': 'capture', 'expires_at': 1})
-        self.transport.assert_not_called()
+        self.camera.capture.assert_not_called()
         self.assertFalse(self.relay.pending.exists())
+
+    def test_bad_remote_schema_never_touches_camera_or_pending_file(self):
+        for value in (None, [], {'id': 123}, {'id': 'a' * 32, 'expires_at': 'tomorrow'},
+                      {'id': 'a' * 32, 'expires_at': float('nan')},
+                      {'id': 'a' * 32, 'expires_at': float('inf')}):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.relay.accept(value)
+        self.assertFalse(self.relay.pending.exists())
+        self.camera.capture.assert_not_called()
+
+    def test_oversized_api_response_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'Oversized'):
+            self.relay.response(io.BytesIO(b'x' * 65537))

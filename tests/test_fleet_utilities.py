@@ -47,26 +47,17 @@ class FleetUtilities(unittest.TestCase):
             with self.assertRaises(ValueError):console.action('gadget','ble-connect','; reboot')
             remote.assert_not_called()
 
-    def test_changed_dhcp_address_is_discovered_without_changing_host_identity(self):
-        bad={'code':255,'ok':False,'output':'unreachable'}
-        good={'code':0,'ok':True,'output':'ready'}
-        with patch.object(console,'ADELAINE_ADDRESS',None), patch.object(console,'run',side_effect=[dict(bad),dict(bad),dict(good)]) as run, patch.object(console,'ble_adelaine',return_value={'ok':True,'output':'ok status ip=10.0.0.240/24'}):
-            result=console.remote('adelaine','hostname')
+    def test_fleet_remote_uses_blessh_and_never_discovers_a_lan_address(self):
+        args = ['ssh', '-o', 'ProxyCommand=/usr/bin/blessh proxy wifi-extender-a17', 'root@adelaine']
+        with patch.object(console, 'ssh_args', return_value=args), patch.object(console, 'run', return_value={'code':0,'ok':True,'output':'ready'}) as run:
+            result = console.remote('adelaine', 'hostname')
         self.assertTrue(result['ok'])
-        argv=run.call_args.args[0]
-        self.assertIn('root@10.0.0.240',argv)
-        self.assertIn('HostKeyAlias=10.0.0.241',argv)
-        self.assertIn('StrictHostKeyChecking=yes',argv)
+        self.assertEqual(run.call_args.args[0], args + ['hostname'])
+        self.assertIn('blessh', result['via'])
 
-    def test_adelaine_can_reach_ssh_through_gadget_after_dhcp_discovery(self):
-        bad={'code':255,'ok':False,'output':'unreachable'}
-        good={'code':0,'ok':True,'output':'ready'}
-        with patch.object(console,'ADELAINE_ADDRESS',None), patch.object(console,'run',side_effect=[dict(bad),dict(bad),dict(bad),dict(good)]) as run, patch.object(console,'ble_adelaine',return_value={'ok':True,'output':'ok status ip=10.0.0.240/24'}):
-            result=console.remote('adelaine','hostname')
-        self.assertTrue(result['ok'])
-        self.assertIn('Gadget',result['via'])
-        argv=run.call_args.args[0]
-        self.assertTrue(any('ProxyCommand=' in item and '10.0.0.159' in item for item in argv))
-        self.assertIn('HostKeyAlias=10.0.0.241',argv)
+    def test_failed_ble_call_does_not_fall_back_to_wifi(self):
+        with patch.object(console, 'ssh_args', return_value=['ssh', 'adelaine']), patch.object(console, 'run', return_value={'code':255,'ok':False,'output':'unreachable'}) as run:
+            self.assertFalse(console.remote('adelaine', 'hostname')['ok'])
+        self.assertEqual(run.call_count, 1)
 
 if __name__=='__main__':unittest.main()

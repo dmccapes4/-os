@@ -1,5 +1,5 @@
-# Python standard library plus Debian's python3-dbus; no pip packages on phone.
-# Native dependencies: BlueZ with Experimental=true (PreferredBearer),
-# NetworkManager, ModemManager and the existing LTE radio/firmware services.
-# systemd-timesyncd keeps the handset's nonpersistent clock valid for HTTPS.
-# Thumbnail generation uses FFmpeg on Adelaine, not on this phone.
+# Python >=3.11 standard library; upstream blessh 0.3.2 and OpenSSH.
+# BlueZ >=5.55, systemd, NetworkManager/ModemManager and existing LTE firmware.
+# No Python GATT libraries, gatttool, pairing or Experimental/PreferredBearer setup.
+# FFmpeg runs on Adelaine for thumbnails. Host keys and fleet identities are
+# provisioned by fleet/blessh; existing HTTPS credentials are retained.

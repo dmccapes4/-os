@@ -5,7 +5,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import argparse
 import json
-import ipaddress
 import os
 import re
 import secrets
@@ -14,6 +13,7 @@ import subprocess
 import threading
 import time
 import webbrowser
+import sys
 
 ROOT=Path(__file__).resolve().parents[2]
 HOME=Path.home()
@@ -33,51 +33,18 @@ def run(argv,timeout=15):
     output=ANSI.sub('',(p.stdout+'\n'+p.stderr).strip())
     return {'ok':p.returncode==0,'code':p.returncode,'output':output[-24000:]}
 
-def ssh_args(device,proxy=False,address=None):
-    args=['ssh','-F','/dev/null','-i',KEYS[device],'-o','IdentitiesOnly=yes',
-          '-o','BatchMode=yes','-o','StrictHostKeyChecking=yes','-o','ConnectTimeout=4',
-          '-o','ServerAliveInterval=3','-o','ServerAliveCountMax=2']
-    if device=='krotoa':
-        args+=['-o','UserKnownHostsFile='+str(ROOT/'krotoa/config/krotoa-known-hosts-20261212')]
-    if proxy:
-        base=ssh_args('gadget' if proxy=='gadget' else 'krotoa')
-        phone=base[:-1]+['-W','%h:%p',base[-1]]
-        args+=['-o','HostKeyAlias=10.0.0.241','-o','ProxyCommand='+shlex.join(phone),'root@'+address if proxy=='gadget' else 'root@10.42.0.199']
-    else:
-        if device=='adelaine':args+=['-o','HostKeyAlias=10.0.0.241']
-        args.append('root@'+address if address else HOSTS[device])
-    return args
+def ssh_args(device):
+    # Intra-fleet transport is always blessh; LAN/USB remain explicit maintenance paths.
+    sys.path.insert(0, str(ROOT / 'fleet/blessh'))
+    from fleet_ssh import ssh_args as fleet_args
+    return fleet_args(device)
 
-def remote(device,command,timeout=18):
-    global ADELAINE_ADDRESS
-    candidates=[(False,ADELAINE_ADDRESS),(False,None),(True,None)] if device=='adelaine' else [(False,None)]
-    if device=='adelaine' and ADELAINE_ADDRESS:candidates.insert(1,('gadget',ADELAINE_ADDRESS))
-    errors=[]
-    for proxy,address in dict.fromkeys(candidates):
-        try:result=run(ssh_args(device,proxy,address)+[command],timeout)
-        except subprocess.TimeoutExpired:
-            result={'ok':False,'code':255,'output':'SSH timed out'}
-        result['via']='SSH through Gadget' if proxy=='gadget' else 'Krotoa USB → hotspot' if proxy else ('root@'+address if address else HOSTS[device])
-        if result['code']!=255:return result
-        errors.append(result['output'])
-    # DHCP addresses can change on any network. Ask the Pi over its BLE service
-    # only after known SSH paths fail, then verify the same saved SSH host key.
-    if device=='adelaine':
-        discovery=ble_adelaine('status')
-        match=re.search(r'\bip=(\d+\.\d+\.\d+\.\d+)(?:/|\s|$)',discovery['output'])
-        if discovery['ok'] and match:
-            address=str(ipaddress.IPv4Address(match[1]))
-            if address!=ADELAINE_ADDRESS:
-                ADELAINE_ADDRESS=address
-                for relay in (False,'gadget'):
-                    try:
-                        result=run(ssh_args(device,proxy=relay,address=address)+[command],timeout)
-                        result['via']=('SSH through Gadget → ' if relay else 'root@')+address+' (address discovered over BLE)'
-                        if result['code']!=255:return result
-                        errors.append(result['output'])
-                    except subprocess.TimeoutExpired:errors.append('Discovered address SSH timed out')
-    result['output']='\n'.join(errors)
+
+def remote(device, command, timeout=60):
+    result = run(ssh_args(device) + [command], timeout)
+    result['via'] = 'blessh / authenticated SSH over BLE'
     return result
+
 
 STATUS="""printf 'HOST: '; hostname; printf '\\nUPTIME: '; uptime
 printf '\\nADDRESSES\\n'; ip -brief address
@@ -95,15 +62,12 @@ FALLBACK={'status':'device-status','camera-start':'camera-start','camera-stop':'
           'hotspot-join':'hotspot'}
 
 def ble_adelaine(command):
-    return remote('gadget',shlex.join(['python3','/scripts/adelaine_ble_cmd.py',command,'--timeout','60']),80)
+    return remote('adelaine', shlex.join(['/usr/local/sbin/adelaine-ctl', command]), 80)
+
 
 def status(device):
     try:
         result=remote(device,STATUS)
-        if device=='adelaine' and result['code']==255:
-            fallback=ble_adelaine('device-status')
-            if fallback['ok']:
-                result=fallback;result['via']='BLE through Gadget (SSH to Adelaine unavailable)'
         result['checked']=time.time()
     except Exception as exc:result={'ok':False,'output':str(exc),'checked':time.time()}
     with LOCK:CACHE[device]=result

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Stock dialog uses Gadget's existing D-pad/Enter/Escape translation.
+set -eu
+device=${1:-adelaine}
+case "$device" in adelaine|kangaroo-pouch) ;; *) echo 'Choose adelaine or kangaroo-pouch'; exit 2;; esac
+if ! command -v dialog >/dev/null; then
+    echo "Use fleet-manager --cli status --device $device --transport maintenance --execute"
+    exit 0
+fi
+while true; do
+    phase=$(dialog --stdout --title "Recover $device / SSH" --menu 'Existing USB/LAN SSH access is required. Prepare both devices before activation.' 19 65 10 status 'Check device' deliver 'Deliver blessh installer' preflight 'Check identity and architecture' prepare 'Prepare alongside old BLE' probe 'Probe Adelaine from Pouch' activate 'Activate new applications' retire 'Retire old BLE after testing' rollback 'Restore previous applications') || break
+    case "$phase" in deliver|prepare|activate|retire|rollback)
+        dialog --yesno "$phase on $device using maintenance SSH?" 8 60 || continue;; esac
+    log=$(mktemp)
+    "$HOME/.local/bin/fleet-manager" --cli "$phase" --device "$device" --transport maintenance --execute >"$log" 2>&1 || true
+    dialog --title "$device / $phase" --textbox "$log" 21 70
+    rm -f "$log"
+done

@@ -5,21 +5,9 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 source "$SCRIPT_DIR/.adelaine_lib.sh"
 
 store_latest() {
-    local host="$1" store="${ADELAINE_IMAGE_DIR:-$HOME/adelaine-images}" info id size sum tmp
-    info=$(adelaine_ssh_read "$host" /usr/local/sbin/adelaine-export info)
-    read -r id size sum < <(python3 -c 'import json,sys; x=json.load(sys.stdin); print(x["id"],x["bytes"],x["sha256"])' <<<"$info")
-    [[ "$id" =~ ^[1-9][0-9]{0,11}$ && "$size" =~ ^[0-9]+$ && "$sum" =~ ^[a-f0-9]{64}$ ]] || return 1
-    mkdir -p "$store"
-    tmp=$(mktemp "$store/.retrieving.XXXXXX")
-    if ! adelaine_ssh_read "$host" /usr/local/sbin/adelaine-export image "$id" >"$tmp"; then
-        rm -f "$tmp"; return 1
-    fi
-    if [[ "$(wc -c <"$tmp")" != "$size" || "$(sha256sum "$tmp" | cut -d' ' -f1)" != "$sum" ]]; then
-        rm -f "$tmp"; echo 'Photo transfer failed checksum verification' >&2; return 1
-    fi
-    mv "$tmp" "$store/$id.jpg"
-    printf 'Saved %s (%s bytes)\n' "$store/$id.jpg" "$size"
+    fleet-photos latest
 }
+
 retrieve() {
     local host
     host=$(adelaine_resolve_host) || { echo 'Adelaine SSH unavailable; try setup.' >&2; return 1; }
@@ -33,10 +21,7 @@ monitor() {
 }
 setup() {
     local host
-    if ! host=$(adelaine_resolve_host); then
-        adelaine_ctl_ble home
-        host=$(adelaine_resolve_host) || return 1
-    fi
+    host=adelaine
     adelaine_ctl_ssh "$host" start
     adelaine_ctl_ssh "$host" status
 }

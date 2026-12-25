@@ -1,5 +1,10 @@
 # Kangaroo Pouch: LTE requests and Adelaine photos over BLE
 
+The replacement source now uses **upstream blessh + OpenSSH** for every camera
+operation. See [migration and staging](../blessh/README.md). This change is
+staged, not yet deployed to the field devices; older deployment evidence below
+describes the previous GATT implementation.
+
 This is the Debian phone at `root@172.16.42.1` over maintenance USB, with the
 `kangaroo-reef` operator key. Its hostname is `kangaroo-pouch`; it is distinct
 from Krotoa. Routine changes copy inspectable source and restart one service.
@@ -10,10 +15,11 @@ No phone image or firmware rebuild is involved.
 1. An authenticated request enters
    `https://krotoa.dylanmccapes.systems/photos/pouch/requests`.
 2. Pouch receives it through an outbound HTTPS stream over its LTE connection.
-3. It connects directly to Adelaine's camera GATT service over BLE. No shared
-   Wi-Fi, SSH camera transfer or hotspot is needed.
+3. It opens an authenticated SSH connection to Adelaine through blessh over BLE.
+   No shared Wi-Fi, IP address, pairing or hotspot is needed.
 4. It lists stored IDs, retrieves a chosen/latest JPEG or thumbnail, or requests
-   one new capture. Downloads use pinned IDs, offsets and SHA-256 verification.
+   one new capture. Downloads use pinned IDs and SHA-256 verification, with raw
+   JPEG stdout through SSH rather than custom BLE chunks.
 5. Photos are uploaded to the existing authenticated `POST /photos` inbox.
    The phone verifies the returned checksum, then acknowledges the request.
    Catalog requests return IDs directly without uploading photos.

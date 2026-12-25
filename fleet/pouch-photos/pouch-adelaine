@@ -1,9 +1,7 @@
 #!/usr/bin/python3
-"""Local BLE utilities, independent of LTE and the upload service."""
-import json
-import os
-from pathlib import Path
+"""Local camera operations through blessh, independent of LTE."""
 import sys
-config = json.loads(Path('/etc/pouch-photos/config.json').read_text())
-os.execv(sys.executable, [sys.executable, '/usr/local/lib/pouch-photos/adelaine_camera.py',
-                        '--backend', 'bluez', '--address', config['address'], *sys.argv[1:]])
+sys.path.insert(0, '/opt/fleet-blessh/current/fleet/blessh')
+from fleet_ssh import photo_main
+if __name__ == '__main__':
+    photo_main()
