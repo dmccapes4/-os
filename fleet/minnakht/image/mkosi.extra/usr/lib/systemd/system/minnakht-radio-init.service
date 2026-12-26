@@ -1,0 +1,10 @@
+[Unit]
+Description=Initialize preserved MediaTek connsys drivers
+After=systemd-udev-trigger.service minnakht-devices.service
+Before=minnakht-connsys.service
+# vm/run.sh passes this; everything else about the image is the same there.
+ConditionKernelCommandLine=!minnakht.vm
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/minnakht/radio-modules.sh
+RemainAfterExit=yes

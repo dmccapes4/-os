@@ -1,0 +1,10 @@
+enable sshd.service
+enable NetworkManager.service
+enable bluetooth.service
+enable systemd-networkd.service
+enable minnakht-devices.service
+enable minnakht-bluetooth-transport.service
+enable seatd.service
+enable minnakht-console.service
+disable systemd-networkd-wait-online.service
+disable *

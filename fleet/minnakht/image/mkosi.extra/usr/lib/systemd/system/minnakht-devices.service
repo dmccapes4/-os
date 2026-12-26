@@ -1,0 +1,10 @@
+[Unit]
+Description=Device nodes for a kernel without devtmpfs
+After=systemd-udev-trigger.service
+Before=minnakht-radio-init.service
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/busybox mdev -s
+ExecStart=/usr/bin/busybox mdev -df
+[Install]
+WantedBy=multi-user.target

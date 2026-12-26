@@ -1,0 +1,14 @@
+# USB maintenance link, set up by the boot shim: tablet .1, workstation .2.
+[Match]
+MACAddress=02:4f:4e:4e:00:01
+[Network]
+Address=172.16.44.1/24
+DHCPServer=yes
+LinkLocalAddressing=no
+IPv6AcceptRA=no
+ConfigureWithoutCarrier=yes
+[DHCPServer]
+PoolOffset=2
+PoolSize=1
+EmitRouter=no
+EmitDNS=no
