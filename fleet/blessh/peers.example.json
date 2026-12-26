@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "identity_file": "/etc/fleet/identity",
+  "known_hosts_file": "/etc/fleet/known_hosts",
+  "peers": {
+    "adelaine": {"user": "root", "radio_name": "wifi-extender-a17"},
+    "kangaroo-pouch": {"user": "kangaroo", "radio_name": "pihole-b42"},
+    "gadget": {"user": "kali", "radio_name": "wifi-extender-c26"},
+    "minnakht": {"user": "dylan", "radio_name": "pihole-d08"},
+    "krotoa": {"user": "krotoa", "radio_name": "wifi-extender-e31"},
+    "heuristic-friction": {"user": "dylanmccapes", "radio_name": "pihole-f63"},
+    "lightbringer": {"user": "dylan", "radio_name": "wifi-extender-g24"}
+  }
+}

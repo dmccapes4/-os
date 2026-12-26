@@ -1,0 +1,10 @@
+{
+  "project": "https://github.com/lomalkin/blessh",
+  "version": "0.3.2",
+  "tag": "blessh-v0.3.2",
+  "commit": "8e9aac6ab623b01c4ce0bc08de92eab7074dd1ad",
+  "assets": {
+    "arm64": {"file": "blessh_0.3.2-1_arm64.deb", "sha256": "3c5777d6ffffb557cdfc188b0733338cc9f010fac90e17b6a79bf1af95f1f12c"},
+    "amd64": {"file": "blessh_0.3.2-1_amd64.deb", "sha256": "dcc54499370d243d38851938c82ea74bd302e0d361363040bcc5e616c1c38eb4"}
+  }
+}

@@ -1,0 +1,308 @@
+#!/usr/bin/python3
+"""Borrow this device's Wi-Fi for a while, then put it back as it was.
+
+Runs as root on a fleet device, normally called by Minnakht over BLE:
+
+    fleet-wifi up --ssid NAME [--minutes 15]          join a saved network
+    fleet-wifi up --ssid NAME --new [--remember]      WPA passphrase on stdin
+    fleet-wifi down                                   restore the earlier state
+    fleet-wifi status
+
+The off-timer is armed before the radio comes on, so a lost BLE link cannot
+leave Wi-Fi running. Wi-Fi that was already on is left on.
+"""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+
+STATE = Path(os.environ.get('FLEET_WIFI_STATE', '/run/fleet-wifi'))
+IFACE = os.environ.get('FLEET_WIFI_IFACE', 'wlan0')
+TIMER = 'fleet-wifi-lease'
+JOIN_SECONDS = 60
+
+
+class WifiError(RuntimeError):
+    pass
+
+
+def run(*argv, timeout=20, check=True):
+    done = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+    if check and done.returncode:
+        raise WifiError(f'{argv[0]}: ' + (done.stderr or done.stdout).strip())
+    return done.stdout.strip()
+
+
+def wait_for(check, seconds, message):
+    deadline = time.monotonic() + seconds
+    while True:
+        value = check()
+        if value:
+            return value
+        if time.monotonic() >= deadline:
+            raise WifiError(message)
+        time.sleep(.5)
+
+
+def psk(ssid, passphrase):
+    """The derived WPA key. The passphrase itself is never stored or in argv."""
+    if not 8 <= len(passphrase.encode()) <= 63:
+        raise WifiError('WPA passphrase must be 8-63 bytes')
+    return hashlib.pbkdf2_hmac('sha1', passphrase.encode(), ssid.encode(), 4096, 32).hex()
+
+
+def addresses():
+    out = run('ip', '-4', '-o', 'addr', 'show', 'dev', IFACE, check=False)
+    return re.findall(r'inet ([0-9.]+)/', out)
+
+
+class NetworkManager:
+    ONCE = Path('/run/NetworkManager/system-connections')
+    KEEP = Path('/etc/NetworkManager/system-connections')
+
+    def radio(self):
+        return run('nmcli', 'radio', 'wifi') == 'enabled'
+
+    def on(self):
+        run('nmcli', 'radio', 'wifi', 'on')
+        wait_for(lambda: self._state() >= 30, 15, 'Wi-Fi radio did not become ready')
+
+    def off(self):
+        run('nmcli', 'radio', 'wifi', 'off')
+
+    def _state(self):
+        text = run('nmcli', '-g', 'GENERAL.STATE', 'device', 'show', IFACE, check=False)
+        return int(text.split()[0]) if text else 0
+
+    def current(self):
+        """SSID in use, whatever the profile is called."""
+        name = run('nmcli', '-g', 'GENERAL.CONNECTION', 'device', 'show', IFACE, check=False)
+        if not name or name == '--':
+            return None
+        return run('nmcli', '-g', '802-11-wireless.ssid', 'connection', 'show', name, check=False) or None
+
+    def join(self, ssid):
+        for uuid in run('nmcli', '-g', 'UUID', 'connection', 'show').splitlines():
+            if run('nmcli', '-g', '802-11-wireless.ssid', 'connection', 'show', uuid, check=False) == ssid:
+                run('nmcli', '--wait', str(JOIN_SECONDS), 'connection', 'up', 'uuid', uuid,
+                    'ifname', IFACE, timeout=JOIN_SECONDS + 10)
+                return
+        raise WifiError(f'No saved network named {ssid}')
+
+    def add(self, ssid, key, remember):
+        name = 'fleet-' + hashlib.sha256(ssid.encode()).hexdigest()[:12]
+        folder = self.KEEP if remember else self.ONCE
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / (name + '.nmconnection')
+        # SSID as byte values and the key as hex: nothing here needs escaping.
+        text = (f'[connection]\nid={name}\ntype=wifi\ninterface-name={IFACE}\nautoconnect={str(remember).lower()}\n\n'
+                f'[wifi]\nssid={"".join(f"{b};" for b in ssid.encode())}\n\n'
+                f'[wifi-security]\nkey-mgmt=wpa-psk\npsk={key}\n\n[ipv4]\nmethod=auto\n')
+        path.unlink(missing_ok=True)
+        with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w') as f:
+            f.write(text)
+        run('nmcli', 'connection', 'load', str(path))
+        return name
+
+    def forget(self, name):
+        run('nmcli', 'connection', 'delete', name, check=False)
+
+
+class Supplicant:
+    """ifupdown plus wpa_supplicant, as on Adelaine and Pi Tail."""
+
+    def radio(self):
+        rows = json.loads(run('rfkill', '--json', '--output', 'TYPE,SOFT'))
+        return any(r['type'] == 'wlan' and r['soft'] == 'unblocked' for r in next(iter(rows.values())))
+
+    def on(self):
+        run('rfkill', 'unblock', 'wifi')
+        if not self._alive():
+            run('ifup', '--force', IFACE, timeout=30, check=False)
+        wait_for(self._alive, 20, 'wpa_supplicant is not answering')
+
+    def off(self):
+        run('rfkill', 'block', 'wifi')
+
+    def _alive(self):
+        try:
+            return self.ask('PING') == 'PONG'
+        except OSError:
+            return False
+
+    def ask(self, command):
+        # The control socket keeps keys out of the process list.
+        with tempfile.TemporaryDirectory(prefix='fleet-wifi-') as tmp, \
+                socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as sock:
+            sock.settimeout(5)
+            sock.bind(tmp + '/reply')
+            sock.connect(f'/run/wpa_supplicant/{IFACE}')
+            sock.send(command.encode())
+            reply = sock.recv(65535).decode(errors='replace').strip()
+        if reply.startswith(('FAIL', 'UNKNOWN COMMAND')):
+            raise WifiError('wpa_supplicant refused ' + command.split()[0])
+        return reply
+
+    def _status(self):
+        return dict(line.split('=', 1) for line in self.ask('STATUS').splitlines() if '=' in line)
+
+    def current(self):
+        try:
+            status = self._status()
+        except OSError:
+            return None
+        return status.get('ssid') if status.get('wpa_state') == 'COMPLETED' else None
+
+    def join(self, ssid):
+        rows = [line.split('\t') for line in self.ask('LIST_NETWORKS').splitlines()[1:]]
+        ident = next((row[0] for row in rows if len(row) > 1 and row[1] == ssid), None)
+        if ident is None:
+            raise WifiError(f'No saved network named {ssid}')
+        self.ask('SELECT_NETWORK ' + ident)
+        try:
+            wait_for(lambda: self.current() == ssid, JOIN_SECONDS, f'Could not join {ssid}')
+        finally:
+            self.ask('ENABLE_NETWORK all')   # SELECT_NETWORK disables the others
+
+    def add(self, ssid, key, remember):
+        ident = self.ask('ADD_NETWORK')
+        self.ask(f'SET_NETWORK {ident} ssid {ssid.encode().hex()}')
+        self.ask(f'SET_NETWORK {ident} psk {key}')
+        if remember:
+            self.ask('SET update_config 1')
+            self.ask('SAVE_CONFIG')
+        return ident
+
+    def forget(self, ident):
+        try:
+            self.ask('REMOVE_NETWORK ' + ident)
+        except (OSError, WifiError):
+            pass    # gone already, or the supplicant restarted without it
+
+
+def backend():
+    if run('systemctl', 'is-active', 'NetworkManager', check=False) == 'active':
+        return NetworkManager()
+    return Supplicant()
+
+
+def arm(minutes):
+    run('systemctl', 'stop', TIMER + '.timer', check=False)
+    run('systemd-run', '--quiet', '--collect', '--unit=' + TIMER, f'--on-active={minutes}min',
+        '--timer-property=AccuracySec=1s', sys.executable, os.path.realpath(__file__), 'down')
+
+
+def disarm():
+    run('systemctl', 'stop', TIMER + '.timer', check=False)
+
+
+def lease_file():
+    return STATE / 'lease.json'
+
+
+def read_lease():
+    try:
+        return json.loads(lease_file().read_text())
+    except FileNotFoundError:
+        return None
+
+
+def write_lease(lease):
+    temp = lease_file().with_suffix('.new')
+    temp.write_text(json.dumps(lease))
+    temp.replace(lease_file())
+
+
+def up(wifi, ssid, minutes, passphrase=None, remember=False):
+    if not 1 <= len(ssid.encode()) <= 32 or not ssid.isprintable():
+        raise WifiError('SSID must be 1-32 printable bytes')
+    if not 1 <= minutes <= 120:
+        raise WifiError('Lease must be 1-120 minutes')
+    key = psk(ssid, passphrase) if passphrase is not None else None
+    lease = read_lease()
+    if lease is None:
+        was_on = wifi.radio()
+        current = wifi.current() if was_on else None
+        if current == ssid:
+            return {'ssid': ssid, 'addresses': addresses(), 'borrowed': False}
+        if current:
+            # Someone is using it. Moving the device could cut them off.
+            raise WifiError(f'Wi-Fi is already in use on {current}')
+        lease = {'was_on': was_on, 'temporary': None}
+    lease['minutes'] = minutes
+    write_lease(lease)
+    arm(minutes)
+    try:
+        wifi.on()
+        if wifi.current() != ssid:
+            if key:
+                added = wifi.add(ssid, key, remember)
+                if not remember:
+                    lease['temporary'] = added
+                    write_lease(lease)
+            wifi.join(ssid)
+        found = wait_for(addresses, 30, f'Joined {ssid} but got no address')
+    except Exception:
+        down(wifi)
+        raise
+    return {'ssid': ssid, 'addresses': found, 'borrowed': True, 'minutes': minutes}
+
+
+def down(wifi):
+    lease = read_lease()
+    if lease is None:
+        return {'restored': False}
+    if lease['temporary']:
+        wifi.forget(lease['temporary'])
+    if not lease['was_on']:
+        wifi.off()
+    # Only after the radio is back as it was; a failure keeps the timer armed.
+    lease_file().unlink(missing_ok=True)
+    disarm()
+    return {'restored': True, 'radio': lease['was_on']}
+
+
+def status(wifi):
+    on = wifi.radio()
+    return {'radio': on, 'ssid': wifi.current() if on else None,
+            'addresses': addresses() if on else [], 'lease': read_lease()}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    sub = parser.add_subparsers(dest='action', required=True)
+    join = sub.add_parser('up')
+    join.add_argument('--ssid', required=True)
+    join.add_argument('--minutes', type=int, default=15)
+    join.add_argument('--new', action='store_true', help='read a WPA passphrase from stdin')
+    join.add_argument('--remember', action='store_true', help='keep the new network')
+    sub.add_parser('down')
+    sub.add_parser('status')
+    args = parser.parse_args(argv)
+    try:
+        STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
+        with open(STATE / 'lock', 'w') as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            wifi = backend()
+            if args.action == 'up':
+                secret = sys.stdin.readline().rstrip('\n') if args.new else None
+                answer = up(wifi, args.ssid, args.minutes, secret, args.remember)
+            else:
+                answer = down(wifi) if args.action == 'down' else status(wifi)
+    except (WifiError, OSError, subprocess.SubprocessError) as exc:
+        print(json.dumps({'error': str(exc)}))
+        return 1
+    print(json.dumps(answer))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
