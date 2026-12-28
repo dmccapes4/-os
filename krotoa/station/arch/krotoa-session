@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$HOME"
+export LANG=C.UTF-8 GDK_BACKEND=x11 GTK_A11Y=none
+xset s off
+xset -dpms 2>/dev/null || true
+exec dbus-run-session -- /usr/bin/python3 /opt/krotoa/station/console.py

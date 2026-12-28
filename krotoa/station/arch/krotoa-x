@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+umask 077
+export HOME=/home/krotoa XAUTHORITY=/run/krotoa-station/auth
+touch "$XAUTHORITY"
+printf 'add :0 . %s\n' "$(mcookie)" | xauth -q -f "$XAUTHORITY"
+chown krotoa:krotoa "$XAUTHORITY"
+if [ -w /sys/class/graphics/fb0/blank ]; then echo 0 >/sys/class/graphics/fb0/blank; fi
+for panel in /sys/class/backlight/*; do
+    [ -d "$panel" ] || continue
+    [ ! -w "$panel/bl_power" ] || echo 0 >"$panel/bl_power"
+    if [ "$(cat "$panel/brightness")" = 0 ]; then
+        echo $(( $(cat "$panel/max_brightness") / 3 )) >"$panel/brightness"
+    fi
+done
+exec xinit /usr/bin/runuser -u krotoa /usr/local/bin/krotoa-session -- \
+    /usr/lib/Xorg :0 vt1 -keeptty -nolisten tcp -auth "$XAUTHORITY"

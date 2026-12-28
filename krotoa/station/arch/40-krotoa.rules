@@ -1,0 +1,8 @@
+// Voice and SMS only, scoped to the console account.
+polkit.addRule(function(action, subject) {
+    if (subject.user === "krotoa" &&
+        (action.id === "org.freedesktop.ModemManager1.Voice" ||
+         action.id === "org.freedesktop.ModemManager1.Messaging")) {
+        return polkit.Result.YES;
+    }
+});

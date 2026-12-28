@@ -1,5 +1,10 @@
 # Krotoa — Linux phone and on-demand camera relay
 
+The [Arch ARM station build](station/README.md) has a live preview on Krotoa.
+From the original home terminal run `make arch`. EXIT then CONFIRM returns
+to Debian. The separate hardware image has passed offline checks. The phone
+still boots its original system.
+
 Krotoa is the Moto G Play 2024 (`fogona`, serial `ZL8324ZNRK`) running Debian
 Bookworm ARM64 with a device-specific Linux kernel. It provides a local touch
 terminal/search interface, cellular connectivity, and brief photo transfers

@@ -1,0 +1,19 @@
+[Unit]
+Description=Krotoa offline Qwen 1.7B
+After=local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/krotoa/station/book.py serve
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_UNIX
+Environment=HOME=/tmp
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

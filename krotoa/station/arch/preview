@@ -1,0 +1,31 @@
+#!/bin/bash
+# Start the staged Arch UI on the existing X display. No boot links or disk mounts.
+set -euo pipefail
+root=/opt/krotoa-station-preview
+test "$(id -u)" -eq 0
+test "$(tr -d '\000' </sys/firmware/devicetree/base/serial-number)" = ZL8324ZNRK
+test "$(id -u krotoa)" = 1000
+test -f "$root/etc/krotoa/BASE-ONLY"
+test -s /run/krotoa-terminal/Xauthority
+test -S /tmp/.X11-unix/X0
+test -r /var/lib/krotoa/models/Qwen3-1.7B-Q4_K_M.gguf
+test -r /var/lib/krotoa/models/ggml-base.en-q5_1.bin
+if ss -H -lnt 'sport = :18086' | grep -q .; then
+    echo 'The local model port is already in use.' >&2
+    exit 1
+fi
+exec systemd-run --unit=krotoa-station-preview --collect \
+    -p BindsTo=krotoa-terminal.service -p After=krotoa-terminal.service \
+    -p "RootDirectory=$root" -p MountAPIVFS=yes -p NoNewPrivileges=yes \
+    -p User=krotoa -p Group=krotoa -p SupplementaryGroups=audio \
+    -p WorkingDirectory=/home/krotoa -p PrivateTmp=yes \
+    -p BindReadOnlyPaths=/tmp/.X11-unix -p BindReadOnlyPaths=/run/krotoa-terminal \
+    -p BindReadOnlyPaths=/run/dbus/system_bus_socket -p BindReadOnlyPaths=/run/systemd/resolve \
+    -p BindReadOnlyPaths=/var/lib/krotoa/models -p BindPaths=/dev/snd \
+    -E HOME=/home/krotoa -E DISPLAY=:0 -E XAUTHORITY=/run/krotoa-terminal/Xauthority \
+    -E KROTOA_PREVIEW=1 -E GDK_BACKEND=x11 -E GTK_A11Y=none -E LANG=C.UTF-8 \
+    /bin/bash -ec '
+        export PATH=/usr/local/sbin:/usr/local/bin:/usr/bin
+        /usr/bin/python3 /opt/krotoa/station/book.py serve &
+        exec dbus-run-session -- /usr/bin/python3 /opt/krotoa/station/console.py
+    '
