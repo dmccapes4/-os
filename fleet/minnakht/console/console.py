@@ -104,6 +104,7 @@ APP_TILES = [
     ('CODE', 'app',  'code'),
     ('ARCH', 'app',  'arch'),
     ('PERF', 'app',  'perf'),
+    ('DOOM', 'app',  'doom'),
 ]
 
 

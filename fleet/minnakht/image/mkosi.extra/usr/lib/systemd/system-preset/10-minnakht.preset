@@ -4,8 +4,11 @@ enable bluetooth.service
 enable systemd-networkd.service
 enable minnakht-devices.service
 enable minnakht-bluetooth-transport.service
-enable seatd.service
-enable minnakht-console.service
+# Display stack: tty1 autologin + ~/.bash_profile execs startx + ~/.xinitrc
+# runs xterm fullscreen with the Textual console in a restart loop.
+# Requires a kernel with CONFIG_VT=y + CONFIG_FB=y
+# (see fleet/minnakht/kernel/README.md).
+enable getty@tty1.service
 enable minnakht-touch.service
 disable systemd-networkd-wait-online.service
 disable *

@@ -40,7 +40,7 @@ ALL_HOSTS := $(shell $(PY) -c 'import json; d=json.load(open("$(HERE)/fleet.json
 # binaries). On the workstation they will fail loudly, which is fine — they are
 # not the workstation operator's path.
 
-.PHONY: web play code arch perf scan
+.PHONY: web play code arch perf scan doom
 
 # Args (all optional):
 #   WEB_URL=https://... make web
@@ -69,6 +69,16 @@ arch:
 perf:
 	@swaymsg -t command "exec foot -e btop" >/dev/null
 
+# DOOM. Baseline-fun proof the hardware isn't the ceiling. The shareware
+# IWAD is kept at /usr/share/doom/doom1.wad (SHA-256
+# 1d7d43be501e67d927e415e0b8f3e29c3bf33075e859721816f652a526cac771, straight
+# from Debian non-free).
+#   WAD=/path/to/other.wad make doom    to use a different IWAD
+WAD ?= /usr/share/doom/doom1.wad
+
+doom:
+	@swaymsg -t command "exec env SDL_VIDEODRIVER=wayland doomretro -iwad '$(WAD)' -fullscreen" >/dev/null
+
 # Bluetooth-only scan. Prints each name on its own line as JSON.
 scan:
 	@blessh scan --format json --timeout 10
@@ -81,7 +91,7 @@ help:
 	@printf 'Fleet orchestrator — the Minnakht console contract.\n\n'
 	@printf 'Per-host verbs:   status  processes  connections  mounts  logs  ping  board  exec\n'
 	@printf 'Example:          make status-lucifer   make processes-2nd   make board-adelaine\n\n'
-	@printf 'On-tablet apps:   web  play  code  arch  perf  scan\n'
+	@printf 'On-tablet apps:   web  play  code  arch  perf  scan  doom\n'
 	@printf 'Example:          make play PLAY_URL=https://youtu.be/...\n\n'
 	@printf 'Discovery:        make list           make reachable        make ping-all   make status-all\n'
 	@printf 'Setup:            make install-ssh-config\n\n'
