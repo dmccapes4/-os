@@ -1,0 +1,42 @@
+#!/bin/sh
+# charger-guard — refuse to full-boot when the device was powered on by
+# charger insertion alone (no user intent).
+#
+# Background: the MediaTek LK bootloader sets androidboot.mode=charger on
+# the kernel command line when the device was powered on via USB-C plug-in
+# instead of a power-button press. Stock Android reads this and enters a
+# "charger-only" mode (minimal UI, no services) so the battery can actually
+# charge. We deleted Android, so without this guard the device full-boots
+# on every charger insert and the UI consumes most of the charger's input.
+#
+# What we do here (primary path): if the kernel cmdline carries
+# androidboot.mode=charger, power the device off immediately. The device
+# still has power from the charger, so it charges offline until the user
+# deliberately presses the power button — which gets a different boot
+# mode and skips this guard.
+#
+# What we do here (fallback path, in case the ONN LK does NOT set
+# androidboot.mode=charger): no-op. If this turns out to be the case we
+# add a secondary heuristic (power_supply/usb/online + battery below N%
+# + no touch events in M seconds) in a later revision.
+#
+# Logging goes to the journal, tag "charger-guard".
+
+set -u
+
+CMDLINE=$(cat /proc/cmdline 2>/dev/null || true)
+
+log() { command -v logger >/dev/null && logger -t charger-guard -- "$*" || echo "charger-guard: $*" >&2; }
+
+case " $CMDLINE " in
+    *' androidboot.mode=charger '*)
+        log "androidboot.mode=charger on cmdline — powering off so battery charges"
+        # systemctl poweroff is cleaner than plain poweroff; honors systemd.
+        exec systemctl --no-block poweroff
+        ;;
+    *)
+        log "boot mode is not 'charger' — continuing normal boot (cmdline fragment: $(echo "$CMDLINE" | tr ' ' '\n' | grep -i androidboot || echo 'no androidboot.* keys'))"
+        ;;
+esac
+
+exit 0

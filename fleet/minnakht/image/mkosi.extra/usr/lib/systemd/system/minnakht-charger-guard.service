@@ -1,0 +1,21 @@
+# Refuse to full-boot the UI when the bootloader signalled charger-only
+# boot (androidboot.mode=charger on the kernel cmdline). See the script
+# at /usr/local/libexec/minnakht/charger-guard for the full rationale.
+
+[Unit]
+Description=Minnakht charger-only boot guard
+DefaultDependencies=no
+# Run after basic kernel setup is done (udev, mounts, journald), but
+# BEFORE anything heavy starts: no sway yet, no touch service, no getty.
+After=sysinit.target
+Before=basic.target multi-user.target
+# Keep the journal alive so our 'logger' line survives the poweroff.
+Wants=systemd-journald.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=no
+ExecStart=/usr/local/libexec/minnakht/charger-guard
+
+[Install]
+WantedBy=sysinit.target
