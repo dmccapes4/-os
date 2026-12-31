@@ -62,6 +62,14 @@ static void write_all(int fd, const uint8_t *p, size_t n) {
         p += written; n -= (size_t)written;
     }
 }
+static int64_t now_ms(void) {
+    struct timespec t;
+    if (clock_gettime(CLOCK_MONOTONIC, &t)) fail("read clock");
+    return (int64_t)t.tv_sec * 1000 + t.tv_nsec / 1000000;
+}
+/* A full STP transmit queue is normal during a burst, such as an SSH session
+ * starting. This is how long it may stay full before the radio counts as dead. */
+#define QUEUE_FULL_LIMIT_MS 5000
 int main(void) {
     setvbuf(stdout, NULL, _IOLBF, 0);
     signal(SIGINT, stop); signal(SIGTERM, stop);
@@ -82,28 +90,44 @@ int main(void) {
     puts("Bluetooth is attached through Linux hci_uart");
     uint8_t buffer[65540], reply[65540];
     size_t used = 0, received = 0;
+    int64_t full_since = -1; /* -1: the STP queue is accepting packets */
     struct pollfd fds[2] = {{.fd=master, .events=POLLIN}, {.fd=stp, .events=POLLIN}};
     while (running) {
-        int ready = poll(fds, 2, -1);
+        /* While the queue is full, take no more from Linux but keep reading the
+         * radio, whose replies help the queue empty. Retry on a timer rather
+         * than trusting the vendor driver to report when it is writable. */
+        fds[0].events = full_since < 0 ? POLLIN : 0;
+        int ready = poll(fds, 2, full_since < 0 ? -1 : 2);
         if (ready < 0 && errno == EINTR) continue;
         if (ready < 0) fail("poll HCI");
         if ((fds[0].revents | fds[1].revents) & (POLLERR | POLLHUP | POLLNVAL)) {
             fprintf(stderr, "Bluetooth transport disconnected\n"); break;
         }
-        if (fds[0].revents & POLLIN) {
-            ssize_t count = read(master, buffer + used, sizeof(buffer) - used);
+        if ((fds[0].revents & POLLIN) || full_since >= 0) {
+            ssize_t count = full_since >= 0 ? 0 : read(master, buffer + used, sizeof(buffer) - used);
             if (count < 0 && errno != EAGAIN && errno != EINTR) fail("read HCI UART");
             if (count > 0) used += (size_t)count;
             size_t size;
             while ((size = packet_size(buffer, used)) && used >= size) {
-                enable_remote_features_event(buffer, size);
+                if (full_since < 0) enable_remote_features_event(buffer, size);
                 /* The STP driver requires one complete H4 packet per write. */
                 ssize_t n;
                 do { n = write(stp, buffer, size); } while (n < 0 && errno == EINTR);
+                if (n < 0 && errno == EAGAIN) {
+                    if (full_since < 0) full_since = now_ms();
+                    else if (now_ms() - full_since > QUEUE_FULL_LIMIT_MS)
+                        fail("STP queue stayed full");
+                    break; /* The packet stays at the front of the buffer. */
+                }
                 if (n != (ssize_t)size) fail("write complete STP packet");
+                if (full_since >= 0) {
+                    int64_t waited = now_ms() - full_since;
+                    if (waited >= 100) printf("STP queue was full for %lld ms\n", (long long)waited);
+                    full_since = -1;
+                }
                 memmove(buffer, buffer + size, used - size); used -= size;
             }
-            if (used == sizeof(buffer)) { fprintf(stderr, "Oversize H4 frame\n"); break; }
+            if (used == sizeof(buffer) && full_since < 0) { fprintf(stderr, "Oversize H4 frame\n"); break; }
         }
         if (fds[1].revents & POLLIN) {
             ssize_t count = read(stp, reply + received, sizeof(reply) - received);

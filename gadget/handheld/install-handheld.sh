@@ -95,6 +95,18 @@ install -m 0755 "$HANDHELD_SRC/pad/xterm_gamepad.py" /opt/gpi-pad/xterm_gamepad.
 install -m 0755 "$HANDHELD_SRC/pad/ddgr_session.sh" /opt/gpi-pad/ddgr_session.sh
 install -m 0755 "$HANDHELD_SRC/pad/terminal_session.sh" /opt/gpi-pad/terminal_session.sh
 
+# 4a. Install shared fleet helpers (make_targets.py is used by the pad menu and
+#     by `make categories`). Sourced from fleet/common via upgrade-gadget.sh.
+MAKE_TARGETS_SRC=""
+for cand in \
+    "$HANDHELD_SRC/../../fleet/common/make_targets.py" \
+    "$HANDHELD_SRC/../common/make_targets.py"; do
+    if [[ -f "$cand" ]]; then MAKE_TARGETS_SRC="$cand"; break; fi
+done
+if [[ -n "$MAKE_TARGETS_SRC" ]]; then
+    install -D -m 0755 "$MAKE_TARGETS_SRC" /usr/local/lib/fleet/make_targets.py
+fi
+
 # 4b. Seed /scripts + Makefile for Terminal [A,B,X,Y,R,L] Script Deck (owned by TARGET_USER, chmod +x)
 install -d -m 0755 -o "$TARGET_USER" -g "$TARGET_USER" /scripts
 if [[ -d "$HANDHELD_SRC/scripts" ]]; then

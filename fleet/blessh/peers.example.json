@@ -8,7 +8,7 @@
     "gadget": {"user": "kali", "radio_name": "wifi-extender-c26"},
     "minnakht": {"user": "dylan", "radio_name": "pihole-d08"},
     "krotoa": {"user": "krotoa", "radio_name": "wifi-extender-e31"},
-    "heuristic-friction": {"user": "dylanmccapes", "radio_name": "pihole-f63"},
+    "heuristic-friction": {"user": "dylan", "radio_name": "pihole-f63"},
     "lightbringer": {"user": "dylan", "radio_name": "wifi-extender-g24"}
   }
 }

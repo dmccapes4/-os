@@ -1,5 +1,22 @@
 # Adelaine handoff — 15 December 2026
 
+**26 December 2026: the old card was erased, so everything below describes the previous system.**
+Adelaine now runs a new DietPi (Debian 13) install with OpenSSH, FFmpeg and mjpg-streamer.
+The old camera, screen, Grafo and BLE control services are not installed. `setup-card.sh` adds:
+
+- Bluetooth and blessh (`wifi-extender-a17`, login `root`, listed keys only), so Minnakht can board it.
+- Wi-Fi from boot. It joins Breakdown whenever it is in range and stays on; other networks can be
+  added with `fleet-wifi up --ssid NAME --new --remember`.
+
+Automatic joining has passed in the VM only; confirm it on the real Pi. Before that change, when Wi-Fi
+was off until requested, these were checked on the real Pi on 26 December, from Minnakht: blessh commands and an interactive
+shell, Wi-Fi staying up after the blessh session closes, a 20 MB `scp` from the workstation (about
+7 s), and Wi-Fi switching off by its timer and by command. mjpg-streamer fails to start
+(`init_VideoIn failed`) when no camera is attached. The camera (`349c:3601`, "HD video") must be put
+in PC Camera mode on the camera itself; it then appears as UVC at `/dev/video0` (MJPEG to 1920x1080).
+Capture verified 26 December: stills, 1280x720 video, and mjpg-streamer on port 8082 all work.
+Frames were black apart from the camera's own timestamp, so check its lens/aim.
+
 The authoritative operating guide is [README.md](README.md).
 The [network recovery record](../../docs/audits/2026-12-15-network-recovery.md)
 supersedes the older network policy below. Restart and a Wi-Fi-blocked Grafo reconnect test passed.

@@ -1,0 +1,143 @@
+{
+  "_comment": [
+    "Canonical fleet manifest. Every host Dylan interacts with regularly.",
+    "Minnakht's console reads this directly; its old flat fleet.json is a symlink.",
+    "Fields:",
+    "  ssh_host     : canonical hostname or IP for TCP SSH (empty = BLE-only)",
+    "  ssh_user     : default SSH user",
+    "  ssh_port     : TCP port (default 22)",
+    "  ssh_alias    : short alias used in ~/.ssh/config and `ssh <alias>`",
+    "  identity     : ~/.ssh/<file> private key, or null to use default",
+    "  radio_name   : BLE GAP name for blessh (empty = no BLE)",
+    "  user         : alias for ssh_user (Minnakht console backward-compat)",
+    "  net_addrs    : extra known IPs (USB CDC, BLE Wi-Fi fallback, ...)",
+    "  role         : human description of what this host is for",
+    "  links        : preferred link order ['ble','wifi','usb']",
+    "  status       : 'online' | 'intermittent' | 'planned' | 'offline'"
+  ],
+  "hosts": {
+    "heuristic-friction": {
+      "ssh_alias": "hf",
+      "ssh_host": "10.0.0.82",
+      "ssh_user": "dylan",
+      "user": "dylan",
+      "radio_name": "pihole-f63",
+      "net_addrs": ["10.0.0.82"],
+      "role": "primary workstation (Pop!_OS); hosts dev/-os, hf-backup drive, Minnakht USB",
+      "links": ["wifi"],
+      "status": "online"
+    },
+    "minnakht": {
+      "ssh_alias": "minnakht",
+      "ssh_host": "172.16.44.1",
+      "ssh_user": "minnakht",
+      "user": "minnakht",
+      "radio_name": "minnakht-radio",
+      "net_addrs": ["172.16.44.1"],
+      "role": "desk-mounted ONN 7\" tablet; operator seat; Textual console; BLE hub",
+      "links": ["usb", "wifi"],
+      "status": "online"
+    },
+    "adelaine": {
+      "ssh_alias": "adelaine",
+      "ssh_host": "10.0.0.240",
+      "ssh_user": "root",
+      "user": "root",
+      "identity": "~/.ssh/id_adelaine",
+      "radio_name": "wifi-extender-a17",
+      "net_addrs": ["10.0.0.240"],
+      "role": "Pi Zero 2 W camera + Wi-Fi + mjpg-streamer",
+      "links": ["ble", "wifi"],
+      "status": "intermittent"
+    },
+    "gadget": {
+      "ssh_alias": "gadget",
+      "ssh_host": "10.0.0.159",
+      "ssh_user": "kali",
+      "user": "kali",
+      "identity": "~/.ssh/id_ed25519_gadget",
+      "radio_name": "wifi-extender-c26",
+      "net_addrs": ["10.0.0.159"],
+      "role": "GPi Case Zero 2 W Kali handheld; FLEET/KALI/SYSTEM action deck",
+      "links": ["ble", "wifi"],
+      "status": "intermittent"
+    },
+    "lucifer": {
+      "ssh_alias": "lucifer",
+      "ssh_host": "10.0.0.102",
+      "ssh_user": "dylan",
+      "user": "dylan",
+      "radio_name": "pihole-luc",
+      "net_addrs": ["10.0.0.102"],
+      "role": "Ubuntu workstation on Breakdown via new NetGear AX1800 Wi-Fi adapter; formerly 'lightbringer'; 64-bit, will run blessh server; also holds the kyrios-os checkout",
+      "links": ["wifi", "ble"],
+      "status": "online"
+    },
+    "2nd": {
+      "ssh_alias": "2nd",
+      "ssh_host": "10.0.0.2",
+      "ssh_user": "dylanmccapes",
+      "user": "dylanmccapes",
+      "radio_name": "pihole-2nd",
+      "net_addrs": ["10.0.0.2"],
+      "role": "macOS workstation; local ollama host (expected port 11434); 64-bit, BLE via custom GATT (no blessh macOS build)",
+      "links": ["wifi", "ble"],
+      "status": "online"
+    },
+    "krotoa": {
+      "ssh_alias": "krotoa",
+      "ssh_host": "172.16.43.1",
+      "ssh_user": "root",
+      "user": "krotoa",
+      "radio_name": "wifi-extender-e31",
+      "net_addrs": ["172.16.43.1", "10.42.0.1"],
+      "role": "fogona shoal in Linux maintenance mode; USB CDC gadget",
+      "links": ["usb", "ble"],
+      "status": "intermittent"
+    },
+    "kangaroo-pouch": {
+      "ssh_alias": "kangaroo-pouch",
+      "ssh_host": "172.16.42.1",
+      "ssh_user": "root",
+      "user": "kangaroo",
+      "radio_name": "pihole-b42",
+      "net_addrs": ["172.16.42.1"],
+      "role": "fogona reef in Kangaroo Park Linux maintenance mode; USB CDC gadget",
+      "links": ["usb"],
+      "status": "intermittent"
+    },
+    "onyx": {
+      "ssh_alias": "onyx",
+      "ssh_host": "10.0.0.199",
+      "ssh_user": "kali",
+      "user": "kali",
+      "radio_name": "",
+      "net_addrs": ["10.0.0.199"],
+      "role": "Raspberry Pi 4B Kali scanner; periodic defensive scans across the fleet; reports to kyrios port 7038",
+      "links": ["wifi"],
+      "status": "online"
+    },
+    "kyrios": {
+      "ssh_alias": "kyrios",
+      "ssh_host": "",
+      "ssh_user": "",
+      "user": "",
+      "radio_name": "",
+      "net_addrs": [],
+      "role": "Pi 5 bare-metal intelligence-graph port authority; operator port 7037, onyx audit port 7038 (not SSH)",
+      "links": ["wifi"],
+      "status": "planned"
+    },
+    "anchor": {
+      "ssh_alias": "",
+      "ssh_host": "",
+      "ssh_user": "",
+      "user": "",
+      "radio_name": "Anker A7726",
+      "net_addrs": [],
+      "role": "Anker compact wireless keyboard; heuristic-friction's quiet backup; may pair to minnakht over BT when hands-on",
+      "links": ["ble"],
+      "status": "planned"
+    }
+  }
+}

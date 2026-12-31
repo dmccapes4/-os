@@ -83,3 +83,13 @@ adelaine_camera_stop:
 .PHONY: adelaine_interval
 adelaine_interval:
 	@"$(SCRIPTS_DIR)/adelaine_interval.sh"
+
+# --- Custom Targets ---
+# Everything below this marker is preserved by pad/script_makefile.sync_makefile
+# when it rewrites /scripts/Makefile. Discovered scripts (kali_*.sh, system_*.sh,
+# adelaine_*.sh, fleet_*.sh ...) are added above by the sync; categorization into
+# FLEET / KALI / SYSTEM happens in fleet/common/make_targets.py by filename prefix.
+
+.PHONY: categories
+categories:
+	@python3 /usr/local/lib/fleet/make_targets.py "$(SCRIPTS_DIR)" --categorized

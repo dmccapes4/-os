@@ -38,8 +38,12 @@ hardware=${HARDWARE:-$(ls -d ~/dev/device-backups/minnakht-card-*/hardware-files
 rm -rf _build/hw-tree
 mkdir _build/hw-tree
 # The 7.x modules belong to Arch's generic kernel, which the tablet never runs.
-tar -C _build/hw-tree --exclude='usr/lib/modules/7.*' --exclude='*/minnakht/busybox' -xf "$hardware"
+# Without its firmware file the touch driver can never reflash the touch chip.
+tar -C _build/hw-tree --exclude='usr/lib/modules/7.*' --exclude='*/JD9365TL_*.bin' --exclude='*/minnakht/busybox' -xf "$hardware"
 install -m 755 ../hw/{radio-modules,load-vendor-module}.sh _build/hw-tree/usr/local/libexec/minnakht/
+# Built from source: the backup's copy quits when the radio's queue fills up.
+aarch64-linux-gnu-gcc -O2 -Wall -Wextra -Werror -static \
+    -o _build/hw-tree/usr/local/libexec/minnakht/stp-hci-bridge ../hw/stp-hci-bridge.c
 
 mkosi --force "${args[@]}" build
 

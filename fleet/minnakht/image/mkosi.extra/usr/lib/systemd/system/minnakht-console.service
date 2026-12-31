@@ -11,6 +11,9 @@ User=minnakht
 RuntimeDirectory=minnakht-console
 RuntimeDirectoryMode=0700
 WorkingDirectory=/home/minnakht
+# The tablet's display driver began underflowing, and the screen went black,
+# when Grafo's mouse gave sway a hardware pointer layer. Draw it in software.
+Environment=WLR_NO_HARDWARE_CURSORS=1
 Environment=XDG_RUNTIME_DIR=/run/minnakht-console LIBSEAT_BACKEND=seatd WLR_RENDERER=pixman
 ExecStart=/usr/bin/sway --config /etc/minnakht/sway.conf
 Restart=on-failure

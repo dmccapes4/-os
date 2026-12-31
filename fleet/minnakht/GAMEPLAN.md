@@ -1,7 +1,7 @@
 # Minnakht game plan
 
-Written 2026-12-25, updated 2026-12-26. Status: **the new image boots on the tablet and shows the
-console.** The devices on screen are still simulated.
+Written 2026-12-25, updated 2026-12-26. Status: **the console on the tablet runs on real BLE scans,
+boards over blessh, and has its first touch button.** No real fleet device has been boarded yet.
 
 Minnakht is the ONN 7" tablet (`onn7core`, model 36020962) running Arch Linux ARM.
 It has two jobs:
@@ -22,14 +22,20 @@ Run `image/build.sh`, then `vm/test.sh`. Neither needs `sudo`.
 | Item | State |
 |---|---|
 | Image boots in QEMU on Google's 6.6.102 kernel, no failed units | Passed 3 of 3 runs |
-| Console on a virtual 600×1024 panel, keyboard working | Works, with **simulated** devices |
+| Console on a virtual 600×1024 panel, keyboard working | Works |
+| Boarding from the console, by key presses, to a virtual fleet machine | Works in the VM: fingerprint shown, login, return, row marked LINKED |
+| G button pairing with a virtual Grafo | Works in the VM: found, paired, connected |
 | blessh between two virtual adapters inside one VM, L2CAP and GATT | 200 KB round trip identical, 3 of 3 runs |
 | 32-bit blessh for Gadget | Passes upstream's loopback test under emulation; not yet run on Gadget |
 | `fleetd`, second VM | Not started |
 | Backup of the 128 GB card | Done 25 December; checksums and filesystem check pass |
 | `host/write-card.sh` | Rehearsed in the VM: refuses wrong cards, reads every file back, and the card it wrote passes `vm/test.sh` |
 | **Tablet, first boot from the 8 GB card** | Console on the panel, seen by Dylan. USB SSH works, no failed units, no service restarts, no display underflow messages in the first 5 minutes |
-| Tablet Bluetooth | Adapter powered, Grafo's bond carried over. Scanning, Grafo typing and blessh **not yet tried** |
+| Tablet Bluetooth | Grafo paired, typing, and reconnecting after a restart. blessh reaches a real server over L2CAP |
+| Tablet overnight | 11 h 54 min, no restarts or display faults, without Grafo connected |
+| Tablet touch | Driver loads at boot. Injected taps land correctly; **a real finger is not yet confirmed** |
+| `wifi-extender-c26` on the air | Its host key is not Gadget's saved key, so boarding is refused. Dylan to identify it |
+| Adelaine | New card, 26 December: boards over blessh; Wi-Fi and `scp` on request |
 
 Phase 1 is open until `makepkg` is installed (rerun `host/setup.sh`) and the image builds from
 a clean checkout.
@@ -46,6 +52,16 @@ Faults the VM exposed, all fixed in the image:
   terminals. The console also started before its socket existed.
 - **First boot stopped** at a timezone prompt.
 
+Faults the tablet exposed, also fixed in the image:
+
+- **Black screen when Grafo connected.** Its mouse made sway use a hardware pointer layer, and the
+  display driver underflowed until a restart. The pointer is now drawn in software.
+- **Touch did not turn with the picture.** It is now tied to the display.
+- **The touch driver can reflash its chip** if given its firmware file, so the image leaves that out.
+
+Before writing a card, run `host/save-state.sh`: `host/write-card.sh` restores the tablet's keys and
+Bluetooth bonds from that copy.
+
 ## 1. Review of the existing work
 
 Verdict: the *hardware knowledge* is hard-won and worth keeping. The *application and
@@ -55,7 +71,7 @@ desktop* should be thrown away.
 |---|---|---|
 | `onn7core/init` and custom `init_boot_a` | Keep, freeze | Boots Arch from SD by UUID, falls back to a USB rescue shell |
 | `request-fastboot.py`, `verify-bootstrap.py` | Keep | The way back in if a boot fails |
-| `radio-modules.sh`, `radio-init.c`, `stp-hci-bridge.c`, `test-h4.c` | Keep, package | Makes MediaTek Bluetooth look like a normal HCI device. The firmware path must be set before init; a missing `WMT_SOC.cfg` caused a kernel BUG |
+| `radio-modules.sh`, `radio-init.c`, `stp-hci-bridge.c`, `test-h4.c` | Keep, package | Makes MediaTek Bluetooth look like a normal HCI device. The firmware path must be set before init; a missing `WMT_SOC.cfg` caused a kernel BUG. The bridge is now built from source: the old binary quit, taking all Bluetooth down, when the radio's send queue filled |
 | `load-vendor-module.sh`, `mdev.conf`, seat rules, block discovery config | Keep, package | Works around the stock kernel's missing features |
 | `fleet/blessh/` (`fleet_ssh.py`, `target.py`, `stage.py`) | Keep, finish | Pinned host keys, per-device identities, rollback. Staged, never tested over real radios |
 | `kernel-extra.config` | Keep as a starting point | Needed for a sandboxed browser (section 8) |
@@ -226,8 +242,8 @@ Grafo ► Minnakht ► selected session ► headless device
   `reboot` is never typed into the wrong machine.
 - One reserved key returns to the console from anywhere. It is never forwarded.
 - Unplugging or losing the target drops back to the console, not to another device.
-- Grafo changes its BLE address in pairing mode, so re-pairing is a guided console screen that
-  replaces the old bond.
+- Grafo changes its BLE address in pairing mode, so re-pairing is one press of the **G** button.
+  Filled is linked, blinking is looking, an outline is no link, red is failed.
 - For BLE sessions, set OpenSSH `ObscureKeystrokeTiming=no`. blessh's notes put that
   feature's cost at about 2 KB/s, and BLE still encrypts through SSH itself.
 
@@ -259,7 +275,7 @@ voice. Decoration never hides state: no fake readings, and anything unmeasured s
 Screens: **Fleet**, **Device** (links, sessions, files), **Peripherals** (scan, pair, trust,
 forget), **Archive** (media), **Log**, **Systems** (radio, storage, power).
 
-Everything works from the keyboard. Touch is an extra until it is proven.
+Everything works from the keyboard. Touch is an extra, starting with the G button.
 
 ## 8. Media and browser
 
@@ -361,7 +377,6 @@ Each has a default, so none of them blocks phase 0 to 3.
 ## 12. First steps
 
 1. On the tablet: type with Grafo, a one-hour display run, then ten cold boots (phase 4).
-2. `fleetd`: replace the simulated BLE column with real blessh scans and host-key checks,
-   against the virtual radio first.
+2. Board a real fleet device, after checking its host key fingerprint on the device itself.
 3. A second VM as a headless device, and a simulated Grafo.
 4. Dylan reruns `host/setup.sh` for `makepkg`, so the image builds from a clean checkout.

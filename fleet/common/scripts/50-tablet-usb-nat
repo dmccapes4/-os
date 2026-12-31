@@ -1,0 +1,35 @@
+#!/bin/bash
+# NetworkManager dispatcher: whenever the tablet's USB CDC ethernet comes up
+# on heuristic-friction, engage NAT + push the default route to the tablet.
+# When it goes down, tear the rules back out.
+#
+# Install to: /etc/NetworkManager/dispatcher.d/50-tablet-usb-nat (root:root 0755)
+# NM invokes dispatchers with:   $1 = interface,  $2 = action
+#
+# INVOKER: NM runs as root; the SSH leg inside tablet-usb-nat.sh wants the
+# key + known_hosts of a real user. We hand-pick dylan here.
+set -eu
+IFACE=${1:-}
+ACTION=${2:-}
+
+# Only react to the fixed-MAC CDC interface the tablet enumerates as.
+[ "$IFACE" = enx024f4e4e0002 ] || exit 0
+
+SCRIPT=/home/dylan/dev/-os/fleet/common/scripts/tablet-usb-nat.sh
+[ -x "$SCRIPT" ] || { logger -t tablet-usb-nat "$SCRIPT missing"; exit 0; }
+
+# Default workstation egress + invoking user — override here, not in the
+# repo script, so nothing in version control knows your network layout.
+export OUT=${OUT:-enp0s31f6}
+export SUDO_USER=${SUDO_USER:-dylan}
+
+case "$ACTION" in
+    up)
+        logger -t tablet-usb-nat "iface $IFACE up; engaging NAT"
+        "$SCRIPT" up 2>&1 | logger -t tablet-usb-nat
+        ;;
+    down|pre-down)
+        logger -t tablet-usb-nat "iface $IFACE $ACTION; tearing NAT"
+        "$SCRIPT" down 2>&1 | logger -t tablet-usb-nat
+        ;;
+esac

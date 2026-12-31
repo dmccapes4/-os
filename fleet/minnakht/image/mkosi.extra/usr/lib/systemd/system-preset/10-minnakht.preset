@@ -6,5 +6,6 @@ enable minnakht-devices.service
 enable minnakht-bluetooth-transport.service
 enable seatd.service
 enable minnakht-console.service
+enable minnakht-touch.service
 disable systemd-networkd-wait-online.service
 disable *

@@ -1,0 +1,14 @@
+[Unit]
+Description=Touchscreen
+After=minnakht-devices.service minnakht-radio-init.service
+ConditionKernelCommandLine=!minnakht.vm
+# Given this file the driver may reflash the touch chip. It works without it.
+ConditionPathExists=!/usr/lib/firmware/onn7core/JD9365TL_INX6P95_VER39_CID04_600x1024_LV_20251210.bin
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/libexec/minnakht/load-vendor-module.sh jd9365tl.ko
+
+[Install]
+WantedBy=multi-user.target

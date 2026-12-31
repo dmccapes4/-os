@@ -126,7 +126,10 @@ class Supplicant:
     def on(self):
         run('rfkill', 'unblock', 'wifi')
         if not self._alive():
-            run('ifup', '--force', IFACE, timeout=30, check=False)
+            # In its own scope: systemd ends everything started inside a blessh
+            # session when that session closes, wpa_supplicant included.
+            run('systemd-run', '--quiet', '--collect', '--scope',
+                'ifup', '--force', IFACE, timeout=30, check=False)
         wait_for(self._alive, 20, 'wpa_supplicant is not answering')
 
     def off(self):

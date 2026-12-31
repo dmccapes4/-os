@@ -1,0 +1,5 @@
+# Minnakht has no human password: identity is SSH keys + the local console.
+# Granting wheel NOPASSWD keeps `sudo` usable from a key-authenticated SSH
+# session (like the one install scripts use) without a password prompt that
+# would hang forever.
+%wheel ALL=(ALL:ALL) NOPASSWD: ALL
